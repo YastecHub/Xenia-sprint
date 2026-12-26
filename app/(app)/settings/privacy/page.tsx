@@ -15,7 +15,7 @@ export default async function PrivacySettings() {
       <section className="set-group"><div className="set-card"><PrivateAccountToggle initial={!!(profile as { is_private?: boolean }).is_private} /></div>
         <p className="text-xs text-muted mt-2">When on, other people see only your name and picture, and cannot follow you or see your progress.</p></section>
       <section className="set-group"><div className="set-card"><GeneralBoardToggle initial={(profile as { show_on_general?: boolean }).show_on_general !== false} /></div>
-        <p className="text-xs text-muted mt-2">Everyone appears on the general leaderboard unless they turn this off. To win a monthly prize you may hide on at most 3 days of that month.</p></section>
+        <p className="text-xs text-muted mt-2">Everyone appears on the general leaderboard unless they turn this off. To win a monthly prize, your total hidden time in that month must not pass 3 days.</p></section>
       <section className="set-group"><div className="set-card"><PrivacyToggle initial={profile.show_on_leaderboards} /></div>
         <p className="text-xs text-muted mt-2">When this is off you stay off class boards and out of friend search and suggestions, and only people you accept as followers see your progress.</p></section>
       <section className="set-group"><div className="set-card"><FeedShareToggle initial={(profile as { share_feed?: boolean }).share_feed !== false} /></div></section>
