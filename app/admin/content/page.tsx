@@ -5,6 +5,7 @@ import { moduleCover } from "@/lib/moduleArt";
 import { LessonPager } from "@/components/LessonPager";
 import { AForm, F, StatusButtons, ActionButton } from "@/components/AdminForm";
 import { PublishAll } from "@/components/PublishAll";
+import { CleanupRepeats } from "./cleanup";
 import { createCourse, createModule, createLesson, setStatus, publishModule, publishModuleDrafts, archiveSamples } from "../actions";
 
 export const metadata = { title: "Content" };
@@ -34,7 +35,10 @@ export default async function Content({ searchParams }: { searchParams: Promise<
     .sort((a, b) => cIdx(a.course_id) - cIdx(b.course_id) || (a.semester ?? 0) - (b.semester ?? 0) || (a.position ?? 0) - (b.position ?? 0) || (a.code ?? "").localeCompare(b.code ?? ""));
   const tabs: [Tab, string][] = [["live", "Published"], ["drafts", "Drafts & in review"], ["archived", "Archived"]];
 
+  // Empty until the database lets an admin read the list, so the card only appears when its button can work.
+  const { count: repeats } = isAdmin ? await sb.from("_content_hidden").select("id", { count: "exact", head: true }).eq("kind", "question") : { count: 0 };
   return (<>
+    {!!repeats && <CleanupRepeats total={repeats} />}
     <h1 className="text-2xl font-black">Content</h1>
     <Link href="/admin/levels" className="card flex items-center justify-between gap-3"><span className="font-black">Levels: 200 Level medicine, JUPEB and new ones</span><span className="adm-btn">Open</span></Link>
     {liveSamples > 0 && isAdmin && (

@@ -11,7 +11,7 @@ const words = (t: string) => new Set(t.toLowerCase().match(/[a-z]{4,}/g) ?? []);
 
 async function shape(sb: SupabaseClient, s: Row): Promise<HandData> {
   const [{ data: f }, { data: dc }] = await Promise.all([
-    sb.from("flashcards").select("front,back,image").eq("section_id", s.id).order("position").limit(200),
+    sb.from("flashcards").select("front,back,image").eq("section_id", s.id).eq("hidden", false).order("position").limit(200),
     sb.from("diagram_cards").select("title,labeled").eq("lesson_id", s.lesson_id).order("position").limit(60),
   ]);
   const cards = (f ?? []) as { front: string; back: string; image: string | null }[];

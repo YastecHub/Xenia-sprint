@@ -21,7 +21,7 @@ export default async function PartQuizPage({ searchParams }: { searchParams: Pro
     title = (names ?? []).length > 2 ? `${names![0].name} and ${names!.length - 1} more` : (names ?? []).map((x) => x.name).join(" and ") || "Quiz";
   } else {
     const key = (sp.part ?? "").toLowerCase().replace(/[^a-z0-9-]/g, "");
-    const { data } = key ? await sb.from("questions").select("id,stem,image,kind,qtype,payload,time_limit,question_options(id,text,position)").contains("parts", [key]).is("model3d", null).limit(60) : { data: [] };
+    const { data } = key ? await sb.from("questions").select("id,stem,image,kind,qtype,payload,time_limit,question_options(id,text,position)").contains("parts", [key]).is("model3d", null).neq("status", "archived").limit(60) : { data: [] };
     qs = (data ?? []).map((q) => ({ id: q.id, stem: q.stem, image: q.image, kind: q.kind, qtype: q.qtype, payload: q.payload, options: [...(q.question_options ?? [])].sort((a, b) => a.position - b.position) }));
     title = `${key.replace(/-/g, " ") || "Part"} quiz`; count = 10;
   }

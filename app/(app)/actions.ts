@@ -337,7 +337,7 @@ export type LibCard = { id: string; front: string; back: string; image?: string 
 export async function libraryFlashAction(lessonId: string): Promise<LibCard[]> {
   if (!/^[0-9a-f-]{36}$/i.test(lessonId)) return [];
   const sb = await supabaseServer();
-  const { data } = await sb.from("flashcards").select("id,front,back,image,image_back,section_id").eq("lesson_id", lessonId).order("position").limit(400);
+  const { data } = await sb.from("flashcards").select("id,front,back,image,image_back,section_id").eq("lesson_id", lessonId).eq("hidden", false).order("position").limit(400);
   return (data as LibCard[] | null) ?? [];
 }
 

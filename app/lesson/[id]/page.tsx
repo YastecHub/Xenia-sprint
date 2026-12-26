@@ -16,14 +16,14 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const { data: access } = await sb.rpc("has_access");
   if (access === false && !(((await sb.rpc("free_lessons")).data as string[] | null) ?? []).includes(id)) redirect("/plans");
   const [{ data: qs }, { data: done }, { data: mod }, { data: secs }, { data: sprog }, { data: qstate }, { data: chk }, { data: cardRows }] = await Promise.all([
-    sb.from("questions").select("id,stem,image,position,section_id,kind,qtype,payload,model3d,time_limit,question_options(id,text,position)").eq("lesson_id", id).order("position"),
+    sb.from("questions").select("id,stem,image,position,section_id,kind,qtype,payload,model3d,time_limit,question_options(id,text,position)").eq("lesson_id", id).neq("status", "archived").order("position"),
     sb.from("lesson_progress").select("lesson_id").eq("user_id", user.id).eq("lesson_id", id).maybeSingle(),
     sb.from("modules").select("code,course_id,courses(slug,title)").eq("id", lesson.module_id).single(),
     sb.from("lesson_sections").select("id,position,title,body,source,textbook_ref,videos,slides,summary,checks,models,status").eq("lesson_id", id).order("position"),
     sb.from("section_progress").select("section_id").eq("user_id", user.id),
     sb.rpc("quiz_state", { p_lesson: id }),
     sb.from("check_progress").select("ticks").eq("user_id", user.id).eq("lesson_id", id).maybeSingle(),
-    sb.from("flashcards").select("id,front,back,image,image_back,section_id").eq("lesson_id", id).order("position"),
+    sb.from("flashcards").select("id,front,back,image,image_back,section_id").eq("lesson_id", id).eq("hidden", false).order("position"),
   ]);
   const { data: sibs } = await sb.from("lessons").select("id,title").eq("module_id", lesson.module_id).order("position");
   const sibIds = (sibs ?? []).filter((r) => !r.title.startsWith("Clinical Level")).map((r) => r.id);

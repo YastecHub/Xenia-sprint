@@ -176,7 +176,7 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
   const { data: dc } = await sb.from("diagram_cards").select("id,lesson_id,position,title,labeled,unlabeled").in("lesson_id", ids).order("position");
   const { data: fc } = await sb.rpc("flash_counts", { p_modules: [code] });
   const fcm = new Map(((fc as { lesson_id: string; with_img: number; no_img: number }[] | null) ?? []).map((r) => [r.lesson_id, r]));
-  const { data: fci } = await sb.from("flashcards").select("lesson_id,image").in("lesson_id", ids).like("image", "fc-%");
+  const { data: fci } = await sb.from("flashcards").select("lesson_id,image").in("lesson_id", ids).eq("hidden", false).like("image", "fc-%");
   const realImg = new Map<string, string>(); for (const r of fci ?? []) if (!realImg.has(r.lesson_id as string)) realImg.set(r.lesson_id as string, r.image as string);
   const diagrams: DiagramGroup[] = [];
   // Anatomy card covers are the front page of the lesson's own hand-written deck, never the plain text title page.
