@@ -32,6 +32,7 @@ export function NotifyWatcher() {
     const sb = supabaseBrowser(); let hide: ReturnType<typeof setTimeout> | undefined; let dead = false;
     const check = async () => {
       if (document.visibilityState !== "visible") return;
+      void sb.rpc("my_feed_new").then(({ data }) => { if (!dead && typeof data === "number") window.dispatchEvent(new CustomEvent("xs-feed-count", { detail: data })); });
       const r = await sb.rpc("my_unread_notifications"); if (dead || !Array.isArray(r.data)) return;
       const list = r.data as U[];
       window.dispatchEvent(new CustomEvent("xs-notif-count", { detail: list.length }));
