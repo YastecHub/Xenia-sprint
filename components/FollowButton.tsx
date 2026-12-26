@@ -10,7 +10,7 @@ export function FollowButton({ id, initial, small = false, wide = false, onChang
   const router = useRouter();
   const [on, setOn] = useState(initial); const [busy, setBusy] = useState(false);
   const [ask, setAsk] = useState(false); const [streak, setStreak] = useState<number | null>(null);
-  const set = async (next: boolean) => { setBusy(true); const { data } = await supabaseBrowser().rpc("follow_user", { p_user: id, p_on: next }); setBusy(false); if ((data as { ok?: boolean } | null)?.ok) { setOn(next); onChange?.(next); router.refresh(); } };
+  const set = async (next: boolean) => { setBusy(true); const { data } = await supabaseBrowser().rpc("follow_user", { p_user: id, p_on: next }); setBusy(false); if ((data as { ok?: boolean } | null)?.ok) { setOn(next); if (next) window.dispatchEvent(new Event("xs-poke-notif")); onChange?.(next); router.refresh(); } };
   const tap = async () => {
     if (!on) { void set(true); return; }
     setStreak(null); setAsk(true);

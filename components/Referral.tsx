@@ -8,7 +8,7 @@ export function ReferralShare({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
   const share = async () => {
     const url = `${window.location.origin}/invite/${code}`;
-    const text = `Join my Xenia Sprint and get 20% off: ₦1,280 instead of ₦1,600 for your first month. My code is ${code}.`;
+    const text = document.documentElement.dataset.play ? `Join me on Xenia Sprint. My code is ${code}.` : `Join my Xenia Sprint and get 20% off: ₦1,280 instead of ₦1,600 for your first month. My code is ${code}.`;
     try { if (navigator.share) { await navigator.share({ title: "Xenia Sprint", text, url }); return; } } catch { return; }
     try { await navigator.clipboard.writeText(`${text} ${url}`); setCopied(true); } catch { /* ignore */ }
   };

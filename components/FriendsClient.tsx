@@ -14,7 +14,7 @@ import { Icon } from "@/components/Icons";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
 type P = { id: string; name: string; avatar: string | null; username: string; i_follow?: boolean; why?: string; private?: boolean };
-type F = { name: string; avatar: string | null; username: string; text: string; at: string; kind?: string; code?: string; key?: string; likes?: number; liked?: boolean; comments?: number; liked_by?: string[]; likers?: { name: string; avatar: string | null; username: string }[] };
+type F = { hidden?: boolean; name: string; avatar: string | null; username: string; text: string; at: string; kind?: string; code?: string; key?: string; likes?: number; liked?: boolean; comments?: number; liked_by?: string[]; likers?: { name: string; avatar: string | null; username: string }[] };
 
 const Row = ({ p, sub }: { p: P; sub?: string }) => (
   <li className="flex items-center gap-3 py-2.5">
@@ -192,7 +192,7 @@ function FeedList({ items, sug = [], resume = [] }: { items: F[]; sug?: P[]; res
       return (<li key={key} className="py-4 flex gap-3">
         <Link href={`/u/${f.username}`} className="shrink-0"><Avatar avatar={f.avatar} name={f.name} size={44} plain /></Link>
         <div className="min-w-0 flex-1">
-          <div className="flex items-baseline gap-2"><Link href={`/u/${f.username}`} className="font-black truncate">{f.name}</Link><span className="text-xs font-bold text-muted shrink-0">{when(f.at)}</span></div>
+          <div className="flex items-baseline gap-2"><Link href={`/u/${f.username}`} className="font-black truncate">{f.name}</Link>{f.hidden && <span className="shrink-0 rounded-md border border-line bg-snow px-1.5 text-[10px] font-black uppercase leading-4 text-muted">Hidden</span>}<span className="text-xs font-bold text-muted shrink-0">{when(f.at)}</span></div>
           <p className="text-[15px] font-semibold mt-0.5">{f.kind === "achievement" ? <>Earned the <b>{f.text}</b> achievement</> : <>Finished <b>{f.text}</b></>}</p>
           {f.key && <Actions k={f.key} f={{ ...f, comments: count }} onComments={() => setOpen(open === f.key ? null : f.key!)} />}
           {f.key && open === f.key && <CommentSheet k={f.key} who={f.name} onClose={() => setOpen(null)} onCount={(n) => setCn((o) => ({ ...o, [key]: n }))} />}

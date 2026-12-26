@@ -9,6 +9,21 @@ import { markNotificationsReadAction } from "@/app/(app)/actions";
 
 type U = { id: string; title: string; body: string | null; link: string | null; actor_avatar: string | null; actor_name: string | null; cohort_id: string | null };
 
+const KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
+const bytes = (s: string) => Uint8Array.from(atob((s + "=".repeat((4 - (s.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+
+/** A phone that allowed notifications under an older key is signed up again, quietly. */
+async function renewPush() {
+  if (!KEY || !("serviceWorker" in navigator) || !("Notification" in window) || Notification.permission !== "granted") return;
+  const reg = await navigator.serviceWorker.ready; const old = await reg.pushManager.getSubscription();
+  if (!old?.options.applicationServerKey) return;
+  if (new Uint8Array(old.options.applicationServerKey).join() === bytes(KEY).join()) return;
+  const sb = supabaseBrowser(); const uid = (await sb.auth.getSession()).data.session?.user.id; if (!uid) return;
+  await sb.from("push_subscriptions").delete().eq("endpoint", old.endpoint); await old.unsubscribe();
+  const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(KEY) }); const j = sub.toJSON();
+  await sb.from("push_subscriptions").upsert({ endpoint: sub.endpoint, user_id: uid, p256dh: j.keys?.p256dh ?? "", auth: j.keys?.auth ?? "" });
+}
+
 /** Watches for new notifications: slides one in from the top with the sender's picture, updates the bell, and asks the server to send phone pushes. */
 export function NotifyWatcher() {
   const seen = useRef<Set<string> | null>(null);
@@ -27,7 +42,7 @@ export function NotifyWatcher() {
       if (fresh.length) { const f = fresh[fresh.length - 1]; setToast(f); clearTimeout(hide); hide = setTimeout(() => setToast(null), 6000); try { navigator.vibrate?.(30); } catch { /* ignore */ } try { sfx.notify(); } catch { /* ignore */ } }
     };
     const flush = () => { if (document.visibilityState !== "visible") return; fetch("/api/push/flush", { method: "POST" }).catch(() => {}); };
-    check(); flush();
+    check(); flush(); renewPush().catch(() => {});
     const t = setInterval(() => { void check(); flush(); }, 90_000);   // each check costs the database, so keep it slow; xs-poke-notif still checks at once
     let seenAt = Date.now();   // coming back to the app checks again, but not more than twice a minute
     const vis = () => { if (document.visibilityState === "visible" && Date.now() - seenAt > 30_000) { seenAt = Date.now(); void check(); flush(); } };
@@ -40,6 +55,6 @@ export function NotifyWatcher() {
   return (<Link href={toast.link ?? "/notifications"} onClick={() => { setToast(null); void markNotificationsReadAction().then(() => window.dispatchEvent(new CustomEvent("xs-notif-count", { detail: 0 }))); }} role="status" aria-live="polite"
     className="fixed left-1/2 -translate-x-1/2 z-[120] w-[min(94vw,26rem)] flex items-center gap-3 rounded-2xl border-2 border-line bg-paper px-3 py-2.5 shadow-xl notif-toast" style={{ top: "calc(env(safe-area-inset-top, 0px) + 10px)" }}>
     {toast.actor_avatar !== null || toast.actor_name ? <Avatar avatar={toast.actor_avatar} name={toast.actor_name ?? "?"} size={44} /> : <ClassLogo avatar={null} name="X" size={44} />}
-    <span className="min-w-0 flex-1"><span className="block font-black leading-tight truncate">{toast.title}</span>{toast.body && <span className="block text-xs font-semibold text-muted truncate">{toast.body}</span>}</span>
+    <span className="min-w-0 flex-1"><span className="block font-black leading-tight truncate">{toast.title}</span>{toast.body && <span className="block text-xs font-semibold text-muted line-clamp-2">{toast.body}</span>}</span>
   </Link>);
 }

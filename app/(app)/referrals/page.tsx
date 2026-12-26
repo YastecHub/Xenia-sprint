@@ -24,7 +24,7 @@ export default async function Referrals() {
   ];
   return (<div className="max-w-xl mx-auto space-y-4">
     <header className="set-top"><h1>Invite friends</h1><Link href="/settings" className="set-done">DONE</Link></header>
-<div className="pt-2"><InviteCard name={profile.display_name ?? "You"} avatar={profile.avatar} code={me.code} /></div>
+<div data-noplay className="pt-2"><InviteCard name={profile.display_name ?? "You"} avatar={profile.avatar} code={me.code} /></div>
     <ReferralShare code={me.code} />
     <section data-noplay className="set-card space-y-3" aria-label="Your next free month">
       <div className="flex items-baseline justify-between gap-3"><h2 className="font-black">Next free month</h2><span className="text-sm font-black tabular-nums">{have} of 5</span></div>

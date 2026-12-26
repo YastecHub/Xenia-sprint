@@ -11,6 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     orientation: "any",
     background_color: "#FFC800",
     theme_color: "#12141D",
+    related_applications: [{ platform: "play", id: "com.xeniasprint.app", url: "https://play.google.com/store/apps/details?id=com.xeniasprint.app" }],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

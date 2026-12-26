@@ -10,7 +10,7 @@ export type Winners = { month: string; rows: Winner[]; seen?: boolean; fresh?: b
 const METAL = [["#FFE58A", "#F5B800", "#B98300"], ["#EEF1F6", "#B8C2CF", "#7C8896"], ["#FFD2A8", "#E08A3C", "#A55A1C"]];
 const PLACE = ["first", "second", "third"];
 const CASH = ["₦10,000", "₦7,000", "₦5,000"];
-export const prizeText = (w: { place: number; reward?: string; days: number; naira?: number | null }) => `${CASH[w.place - 1]} cash + ${w.reward === "discount" ? `a month for ₦${w.naira}` : `${w.days} days free`}`;
+export const prizeText = (w: { place: number; reward?: string; days: number; naira?: number | null }) => `${CASH[w.place - 1]} cash + ${w.reward === "discount" ? (typeof document !== "undefined" && document.documentElement.dataset.play ? "a discounted month" : `a month for ₦${w.naira}`) : `${w.days} days free`}`;
 const CONFETTI = Array.from({ length: 28 }, (_, i) => ({ left: (i * 37) % 100, delay: (i % 9) * 0.35, dur: 3 + (i % 5) * 0.5, c: ["#FFC800", "#58CC02", "#1CB0F6", "#FF4B91", "#A560FF"][i % 5] }));
 
 /** The month's top three on a podium, with what each one won. */
