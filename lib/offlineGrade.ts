@@ -36,3 +36,26 @@ export function numNorm(t: string): string {
   UNITS.forEach((w, i) => { s = s.replace(new RegExp(`\\b${w}\\b`, "g"), String(i + 1)); });
   return s;
 }
+
+const stem = (w: string) => {
+  const s = /^.{3,}ing$/.test(w) ? w.slice(0, -3) : /^.{3,}ed$/.test(w) ? w.slice(0, -2) : /^.{3,}[^siu]s$/.test(w) ? w.slice(0, -1) : w;
+  return s.length >= 4 && s.endsWith("e") ? s.slice(0, -1) : s;
+};
+// Real terms one letter apart from another: never treated as a typo of each other.
+const REAL = new Set(["thymine", "thiamine", "estrogen", "oestrogen", "mucous", "mucus"]);
+const oneDropped = (a: string, b: string) => {
+  const [s, l] = a.length < b.length ? [a, b] : [b, a];
+  return l.length - s.length === 1 && [...l].some((_, i) => l.slice(0, i) + l.slice(i + 1) === s);
+};
+/** Offline copy of the server's _loosen, stricter on typos (a single missing or extra letter): word forms become the key's own words. */
+export function loosen(k: string, r: string): string {
+  const kw = (k ?? "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  return (r ?? "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w) => {
+    if (kw.includes(w)) return w;
+    const same = kw.find((a) => stem(a) === stem(w));
+    if (same) return same;
+    if (w.length < 6 || REAL.has(w)) return w;
+    const near = kw.filter((a) => a[0] === w[0] && (oneDropped(a, w) || oneDropped(stem(a), stem(w))));
+    return near.length === 1 ? near[0] : w;
+  }).join(" ");
+}
