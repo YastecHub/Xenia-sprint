@@ -18,7 +18,7 @@ function Art({ src }: { src: string }) {
 /** Three announcements, shown once on this device when the app is opened. */
 export function IntroScreens() {
   const [open, setOpen] = useState(false); const [page, setPage] = useState(0);
-  const row = useRef<HTMLDivElement>(null); const tour = useGate().tour;
+  const row = useRef<HTMLDivElement>(null); const g = useGate(); const tour = g.tour || g.party;   // waits for the tour and the celebration
   useEffect(() => {
     if (tour) return;
     const t = setTimeout(() => { try { if (!localStorage.getItem(KEY)) setOpen(true); } catch { /* ignore */ } }, 900);

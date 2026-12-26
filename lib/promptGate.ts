@@ -2,10 +2,10 @@
 import { useSyncExternalStore } from "react";
 
 // The tour comes first. The reminder prompt waits for it, and the install prompt waits for both, so nothing covers anything else.
-const g = { tour: false, push: false }; const subs = new Set<() => void>();
+const g = { tour: false, push: false, party: false }; const subs = new Set<() => void>();
 const emit = () => subs.forEach((f) => f());
 export const gate = {
-  set(k: "tour" | "push", v: boolean) { if (g[k] === v) return; g[k] = v; snap = { ...g }; emit(); },
+  set(k: "tour" | "push" | "party", v: boolean) { if (g[k] === v) return; g[k] = v; snap = { ...g }; emit(); },
   get: () => g,
 };
 let snap = { ...g };
