@@ -12,7 +12,7 @@ export function UsernameField({ initial }: { initial: string }) {
     const r = data as { ok: boolean; why?: string; username?: string } | null;
     setBusy(false);
     if (r?.ok) { setV(r.username ?? v); setMsg({ ok: true, t: "Saved." }); }
-    else setMsg({ ok: false, t: r?.why === "taken" ? "That username is taken." : r?.why === "format" ? "Use 3 to 20 letters, numbers or underscores." : "Could not save." });
+    else setMsg({ ok: false, t: r?.why === "limit" ? "You can change your username twice a month. Try again next month." : r?.why === "taken" ? "That username is taken." : r?.why === "format" ? "Use 3 to 20 letters, numbers or underscores." : "Could not save." });
   };
   return (<div>
     <label className="label" htmlFor="uname">Username</label>

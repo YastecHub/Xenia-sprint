@@ -8,7 +8,7 @@ export function UsernameEditor({ initial }: { initial: string }) {
   const [u, setU] = useState(initial); const [edit, setEdit] = useState(false); const [v, setV] = useState(initial); const [err, setErr] = useState("");
   const save = async () => {
     const { data } = await supabaseBrowser().rpc("set_username", { p: v }); const d = data as { ok: boolean; username?: string; why?: string } | null;
-    if (d?.ok) { setU(d.username!); setEdit(false); setErr(""); } else setErr(d?.why === "taken" ? "That username is taken." : "Use 3 to 20 letters, numbers or underscores.");
+    if (d?.ok) { setU(d.username!); setEdit(false); setErr(""); } else setErr(d?.why === "limit" ? "You can change your username twice a month. Try again next month." : d?.why === "taken" ? "That username is taken." : "Use 3 to 20 letters, numbers or underscores.");
   };
   if (!edit) return <button type="button" onClick={() => { setV(u); setEdit(true); }} className="inline-flex items-center gap-1.5 font-bold text-muted" aria-label="Change username">@{u}<Icon name="camera" size={0} /><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 20h4L20 8l-4-4L4 16z" /></svg></button>;
   return (<div className="space-y-1"><div className="flex items-center justify-center gap-2"><span className="font-bold text-muted">@</span>
