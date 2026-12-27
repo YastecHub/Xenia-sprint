@@ -15,7 +15,7 @@ import { type Card } from "@/components/Sections";
 import { MixDeck } from "@/components/MixDeck";
 import { libraryFlashAction, setLibraryDoneAction, saveLibraryTotalAction } from "@/app/(app)/actions";
 
-export type LibItem = { key: string; kind: "slides" | "textbook" | "video"; title: string; id: string; topic: string; sort: number; where: string; blurb?: string; channel?: string; art?: string; fallback?: string; cov?: string; tile?: string; x?: string; n?: string; r?: string; pages?: { label: string; page: number }[] };
+export type LibItem = { key: string; kind: "slides" | "textbook" | "video"; title: string; id: string; topic: string; sort: number; seq?: number; where: string; blurb?: string; channel?: string; art?: string; fallback?: string; cov?: string; tile?: string; x?: string; n?: string; r?: string; pages?: { label: string; page: number }[] };
 const TABS = [["slides", "Slides"], ["textbook", "Textbooks"], ["video", "Videos"], ["diagrams", "Cards"]] as const;
 const href = (it: LibItem, code: string, page?: number) => it.id.startsWith("https://openstax.org/") ? `/read?u=${encodeURIComponent(it.id)}&b=${encodeURIComponent(`/library/${code}`)}` : /^https:\/\//.test(it.id) ? it.id : `/view?k=${it.x ? "textbook" : it.kind}${it.x ? `&x=${encodeURIComponent(it.x)}&n=${encodeURIComponent(it.n ?? "")}${it.r ? `&r=${it.r}` : ""}` : ""}&id=${encodeURIComponent(it.id)}${page ? `&p=${page}` : ""}&b=${encodeURIComponent(`/library/${code}`)}`;
 
@@ -228,7 +228,7 @@ export function LibraryView({ booksLocked, items: all, code, title = "", diagram
     const rank = (t: string) => /intro|overview|^human anatomy|start here/i.test(t) ? 0 : /clinical|revision|question|mcq|mock|steeplechase|past /i.test(t) ? 2 : 1;
     // Videos follow the curated order (sort). The keyword level only breaks ties, because words like "intro" also appear in later topics such as staining.
     const vlevel = (t: string) => /intro|overview|basics?|what is|terminology|general|fundamental|start here|orientation/i.test(t) ? 0 : /bones?|osteology|skeleton|surface anatomy|muscles?|joints?|compartment/i.test(t) ? 1 : /nerves?|plexus|arter|vein|vessel|lymph|supply|innervation|blood/i.test(t) ? 2 : /clinical|injur|fracture|palsy|syndrome|dislocation|lesion|case|approach/i.test(t) ? 3 : /revision|review|mcq|quiz|mock|recap|summary|high.?yield|past /i.test(t) ? 4 : 1.5;
-    if (tab === "video") for (const x of all) x.list.sort((a, b) => a.sort - b.sort || vlevel(a.title) - vlevel(b.title) || a.title.localeCompare(b.title));
+    if (tab === "video") for (const x of all) x.list.sort((a, b) => a.sort - b.sort || (a.seq ?? 1e6) - (b.seq ?? 1e6) || vlevel(a.title) - vlevel(b.title) || a.title.localeCompare(b.title));
     else if (tab === "textbook" && code.startsWith("BCH")) for (const x of all) x.list.sort((a, b) => a.sort - b.sort);
     else if (tab !== "textbook") for (const x of all) x.list.sort((a, b) => Number(!!a.x) - Number(!!b.x) || rank(a.title) - rank(b.title) || a.sort - b.sort || a.title.localeCompare(b.title));
     // Never leave a dropdown with fewer than three (videos, slides, notes, textbooks). Neighbouring topics (already in learning order) are joined until each holds three or more.

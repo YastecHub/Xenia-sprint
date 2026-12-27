@@ -53,14 +53,16 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
   };
   const map = new Map<string, LibItem>();
   const upsert = (it: LibItem) => { const ex = map.get(it.key); if (!ex) { map.set(it.key, it); return it; } if (!ex.where.includes(it.where)) ex.where += (ex.where ? "; " : "") + it.where; return ex; };
-  for (const s of secs ?? []) {
+  // Teaching order: by lesson, then by section. A video used twice belongs to the first place it is taught.
+  const lp = (s: { lesson_id: unknown }) => (les.get(s.lesson_id as string)?.position as number | undefined) ?? 0;
+  for (const s of [...(secs ?? [])].sort((a, b) => lp(a) - lp(b) || (a.position as number) - (b.position as number))) {
     const l = les.get(s.lesson_id as string); if (!l) continue;
     for (const x of (s.slides as Slide[]) ?? []) {
       const kind = x.kind === "textbook" ? "textbook" : "slides";
       const it = upsert({ key: `${kind}-${x.id}`, kind, title: x.title, id: x.id, topic: l.title as string, sort: l.position as number, where: l.title as string, fallback: fb(l.thumb as string | null, l.title as string) });
       if (kind === "textbook" && x.page) { it.pages = [...(it.pages ?? []), { label: l.title as string, page: x.page }]; it.topic = "Textbooks"; it.sort = 0; }
     }
-    for (const v of (s.videos as Vid[]) ?? []) upsert({ key: `video-${v.id}`, kind: "video", title: v.title, id: v.id, topic: l.title as string, sort: l.position as number, where: l.title as string, channel: v.channel, fallback: fb(l.thumb as string | null, l.title as string) });
+    for (const [n, v] of ((s.videos as Vid[]) ?? []).entries()) upsert({ key: `video-${v.id}`, seq: (s.position as number) * 100 + n, kind: "video", title: v.title, id: v.id, topic: l.title as string, sort: l.position as number, where: l.title as string, channel: v.channel, fallback: fb(l.thumb as string | null, l.title as string) });
   }
   const KEY = OWN_KEY;
   // Match a slide to the lesson it is about by its words, so it never lands under an unrelated lesson.

@@ -42,21 +42,15 @@ function studyRaw(code: string | undefined, lessonTitle: string, titles: string[
 type Vid = { id: string; title: string; channel?: string };
 /**
  * Videos for one lesson, spread over its sections so none is crowded while another has none.
- * A video stays where it was put while that section has room; the overflow goes to the section whose title fits it best, then to the lightest one.
+ * The teaching order is never changed: a crowded section only hands its last videos on to the section after it,
+ * and an empty section takes the first video of the one after it.
  */
 export function spreadVideos<T extends { title: string; videos: Vid[] }>(sections: T[]): T[] {
   const s = sections.length; if (s < 2) return sections;
-  const seen = new Set<string>(); const all: { v: Vid; from: number }[] = [];
-  sections.forEach((x, k) => { for (const v of x.videos) if (!seen.has(v.id)) { seen.add(v.id); all.push({ v, from: k }); } });
-  const cap = Math.max(2, Math.ceil(all.length / s));
-  const load = new Array(s).fill(0) as number[]; const out: Vid[][] = sections.map(() => []);
-  const over: { v: Vid; from: number }[] = [];
-  for (const a of all) { if (load[a.from] < cap) { out[a.from].push(a.v); load[a.from]++; } else over.push(a); }
-  for (const a of over) {
-    let b = -1, bs = -1;
-    sections.forEach((x, k) => { if (load[k] >= cap) return; const sc = overlap(a.v.title, x.title) * 10 - load[k]; if (sc > bs) { bs = sc; b = k; } });
-    if (b < 0) b = load.indexOf(Math.min(...load));
-    out[b].push(a.v); load[b]++;
-  }
-  return sections.map((x, k) => ({ ...x, videos: out[k] }));
+  const seen = new Set<string>();
+  const own = sections.map((x) => x.videos.filter((v) => !seen.has(v.id) && !!seen.add(v.id)));
+  const cap = Math.max(2, Math.ceil(seen.size / s));
+  for (let k = 0; k < s - 1; k++) if (own[k].length > cap) own[k + 1] = [...own[k].splice(cap), ...own[k + 1]];
+  for (let k = 0; k < s - 1; k++) if (!own[k].length && own[k + 1].length > 1) own[k].push(own[k + 1].shift()!);
+  return sections.map((x, k) => ({ ...x, videos: own[k] }));
 }
