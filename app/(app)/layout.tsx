@@ -27,6 +27,7 @@ import { StreakNudge } from "@/components/StreakNudge";
 import { AppTour } from "@/components/AppTour";
 import { GlobalHaptics } from "@/components/GlobalHaptics";
 import { StreakCelebration } from "@/components/StreakCelebration";
+import { XpToast } from "@/components/XpToast";
 import { DailyChest } from "@/components/DailyChest";
 import { ChestUnlocked } from "@/components/ChestUnlocked";
 import { InstallPrompt } from "@/components/InstallPrompt";
@@ -48,7 +49,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <NetworkBanner />
       <AppTour userId={profile.id} fresh={Date.now() - new Date((profile as { created_at?: string }).created_at ?? 0).getTime() < 3 * 86400000} />
       <GlobalHaptics /><DeviceGuard userId={profile.id} />
-      <StreakCelebration /><DailyChest /><ChestUnlocked /><InviteApply />
+      <StreakCelebration /><XpToast /><DailyChest /><ChestUnlocked /><InviteApply />
       <PushPrompt userId={profile.id} /><InstallPrompt />
       <ReminderRunner userId={profile.id} />
       <Nav isStaff={isStaff} locked={locked} atlas={(profile as { track?: string }).track === "mbbs"} />

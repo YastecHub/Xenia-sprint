@@ -8,7 +8,7 @@ import { useGate } from "@/lib/promptGate";
 
 const KEY = "xs-intro-2"; // change the number to show a new set to everyone again
 const OLD = "xs-intro-1"; // people who saw the first set only get the new Studying pays screen
-const STUDY: [IconName | "play", string, string, number][] = [["book", "--color-info", "Finish a section", 3], ["play", "--color-bad", "Watch a video (80% or more)", 5], ["cards", "--color-ok", "Study a slide deck", 3], ["bolt", "--color-gold", "Finish a quiz", 5]];
+const STUDY: [IconName | "play", string, string, number][] = [["book", "--color-info", "Study a section 5 minutes", 3], ["play", "--color-bad", "Watch a video (80% or more)", 5], ["cards", "--color-ok", "Study a slide deck", 3], ["bolt", "--color-gold", "Finish a quiz", 5], ["target", "--color-ok", "Practice test (by accuracy, up to)", 5], ["cards", "--color-info", "10 flashcards", 1]];
 const SHOP: [IconName, string, string, number][] = [["heart", "--color-bad", "Refill hearts", 10], ["bolt", "--color-gold", "Double XP", 20], ["fire", "--color-info", "Streak freeze", 15], ["cards", "--color-info", "Extra Match round", 5]];
 
 function Art({ src }: { src: string }) {
@@ -50,7 +50,7 @@ export function IntroScreens() {
         <ul className="space-y-2 text-left">{STUDY.map(([icon, tone, name, xp]) => (<li key={name} className="flex items-center gap-3 rounded-2xl border-2 border-b-4 border-line px-4 py-3">
           <span style={{ color: `var(${tone})` }}>{icon === "play" ? <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M8 5l11 7-11 7z" /></svg> : <Icon name={icon} size={26} />}</span><span className="flex-1 font-black">{name}</span><span className="rounded-full bg-gold-soft px-3 py-1 font-black text-gold-deep">+{xp} XP</span></li>))}</ul>
         {earned > 0 && <p className="rounded-2xl border-2 border-line bg-gold-soft px-4 py-3 font-black">You already earned {earned} XP from your studying. It is in your total.</p>}
-        <p className="text-sm font-semibold text-muted">Each one pays once. Up to 15 XP a day from reading and watching. Watch at least 80% of a video for it to count.</p>
+        <p className="text-sm font-semibold text-muted">Each one pays once. Up to 15 XP a day from notes, videos and slides. Watch at least 80% of a video for it to count.</p>
         <Link href="/learn" onClick={close} className={link}>START STUDYING</Link>
       </div></section>
       {!onlyNew && <>

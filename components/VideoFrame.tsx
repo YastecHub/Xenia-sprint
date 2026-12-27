@@ -1,4 +1,5 @@
 "use client";
+import { showXp } from "@/lib/xpToast";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { setLibraryDoneAction } from "@/app/(app)/actions";
@@ -137,7 +138,7 @@ export function VideoFrame({ id, title, autoplay, flat, back, prev: prevProp, ne
     try { localStorage.setItem(`vfrac:${vid}`, "1"); } catch { /* ignore */ }
     const m = /^\/library\/([^/?#]+)/.exec(back ?? "");
     if (m) { try { const lk = `xs-libdone:${decodeURIComponent(m[1])}`; localStorage.setItem(lk, JSON.stringify({ ...JSON.parse(localStorage.getItem(lk) ?? "{}"), [`video-${vid}`]: 1 })); } catch { /* ignore */ } }
-    if (onEnd) onEnd(); else void setLibraryDoneAction(`video-${vid}`, m ? decodeURIComponent(m[1]) : null, true);
+    if (onEnd) onEnd(); else void setLibraryDoneAction(`video-${vid}`, m ? decodeURIComponent(m[1]) : null, true).then((r) => showXp(r.xp ?? 0, "Video watched"));
   };
   useEffect(() => { if (state !== 0) return; const d = dur; if (d > 0 && w.current.id === loaded.current && w.current.s >= 0.8 * d) finishRef.current(); }, [state, dur]);
   // Play on to the next video in the library order.

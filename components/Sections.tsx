@@ -11,7 +11,8 @@ import { Md } from "@/components/ui";
 import { Model3D } from "@/components/Model3D";
 import { sfx } from "@/lib/sfx";
 import { VideoFrame, warmVideo } from "@/components/VideoFrame";
-import { sectionCheckAction, gradeXAction, setSectionDoneAction, markLessonProgressAction, saveChecksAction, type Checked } from "@/app/(app)/actions";
+import { sectionCheckAction, gradeXAction, setSectionDoneAction, markLessonProgressAction, saveChecksAction, sectionTickAction, awardStudyAction, type Checked } from "@/app/(app)/actions";
+import { showXp } from "@/lib/xpToast";
 import { XAnswer, OptText } from "@/components/XQuestion";
 import { isX, xInit, xReady, xAnswerText } from "@/lib/xq";
 
@@ -29,7 +30,7 @@ function SectionVideos({ vids, lessonId }: { vids: Sec["videos"]; lessonId: stri
   const prev = i > 0 ? vids[i - 1].id : null, next = i < vids.length - 1 ? vids[i + 1].id : null;
   const step = (to: string) => { const k = vids.findIndex((x) => x.id === to); if (k >= 0) setI(k); };
   return (<div className="space-y-1.5">
-    <VideoFrame id={v.id} title={v.title} local={step} prev={prev} next={next} onEnd={() => { void markLessonProgressAction(lessonId, `video-${v.id}`); }} />
+    <VideoFrame id={v.id} title={v.title} local={step} prev={prev} next={next} onEnd={() => { void markLessonProgressAction(lessonId, `video-${v.id}`).then((r) => showXp(r.xp ?? 0, "Video watched")); }} />
     <div className="text-sm font-bold leading-snug">{v.title}{v.channel ? <span className="text-muted font-semibold"> · {v.channel}</span> : null}</div>
     {vids.length > 1 && <div className="text-xs font-black text-muted">Video {i + 1} of {vids.length}</div>}
     <div className="text-xs font-bold text-muted">Watch at least 80% of a video to tick it off and earn +5 XP (once per video).</div>
@@ -66,14 +67,14 @@ function SlideLink({ x, lessonId }: { x: NonNullable<Sec["slides"]>[number]; les
     <span className="min-w-0 flex-1"><span className="block text-sm font-black leading-snug">{x.title}</span>
       {x.note && <span className="block text-xs font-semibold text-muted leading-snug">{x.note}</span>}
       <span className="block text-sm font-black text-info mt-0.5">Read the free chapter →</span></span></a>);
-  return (<a className="slide-card" onClick={(e) => { if (!book && !x.x) void markLessonProgressAction(lessonId, `slides-${x.id}`); const a = e.currentTarget; if (!a.href.includes("&b=")) a.href += `&b=${encodeURIComponent(location.pathname + location.search)}`; }} href={`/view?k=${book ? "textbook" : "slides"}${x.x && !x.page ? `&x=${encodeURIComponent(x.x)}&n=${encodeURIComponent(x.n ?? "")}${x.r ? `&r=${x.r}` : ""}` : ""}&id=${encodeURIComponent(x.id)}${x.page ? `&p=${x.page}` : ""}`}>
+  return (<a className="slide-card" onClick={(e) => { if (!book && !x.x) void markLessonProgressAction(lessonId, `slides-${x.id}`).then((r) => showXp(r.xp ?? 0, "Slide deck studied")); const a = e.currentTarget; if (!a.href.includes("&b=")) a.href += `&b=${encodeURIComponent(location.pathname + location.search)}`; }} href={`/view?k=${book ? "textbook" : "slides"}${x.x && !x.page ? `&x=${encodeURIComponent(x.x)}&n=${encodeURIComponent(x.n ?? "")}${x.r ? `&r=${x.r}` : ""}` : ""}&id=${encodeURIComponent(x.id)}${x.page ? `&p=${x.page}` : ""}`}>
     <span className={`slide-thumb ${book ? "book" : ""}`} aria-hidden>{book ? <BookThumb id={x.id} words={x.x && !x.page ? x.x.split(",") : undefined} name={x.title.includes(": ") ? x.title.slice(x.title.indexOf(": ") + 2) : x.title} /> : <SlideThumb x={x} />}</span>
     <span className="min-w-0 flex-1"><span className="block text-sm font-black leading-snug">{x.title}{book && x.page ? `, page ${x.page}` : ""}</span>
       {x.note && <span className="block text-xs font-semibold text-muted leading-snug">{x.note}</span>}
       <span className="block text-sm font-black text-info mt-0.5">Click to study more →</span></span></a>);
 }
 
-export function Practice({ qs, extra = [], count = 20 }: { qs: SecQ[]; extra?: SecQ[]; count?: number }) {
+export function Practice({ qs, extra = [], count = 20, xpRef }: { qs: SecQ[]; extra?: SecQ[]; count?: number; xpRef?: string }) {
   const set = useMemo(() => { const sh = (a: SecQ[]) => [...a].sort(() => Math.random() - 0.5); const own = sh(qs).slice(0, count); const ids = new Set(own.map((x) => x.id)); return own.length >= count ? own : [...own, ...sh(extra).filter((x) => !ids.has(x.id))].slice(0, count); }, [qs, extra, count]);
   const [i, setI] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
@@ -84,10 +85,13 @@ export function Practice({ qs, extra = [], count = 20 }: { qs: SecQ[]; extra?: S
   const q = set[i];
   const x = !!q && isX(q);
   const [val, setVal] = useState<unknown>(null);
+  const [won, setWon] = useState<number | null>(null);
+  const paid = useRef(-1);
+  useEffect(() => { if (q || !xpRef || set.length < 5 || paid.current === again) return; paid.current = again; void awardStudyAction("practice", xpRef, set.length, good).then((x) => { setWon(x); showXp(x, `Practice test: ${good} of ${set.length} correct`); }); }, [q, again]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (q) setVal(isX(q) ? xInit(q) : null); }, [q?.id, again]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!q) return (<div className="rounded-2xl bg-ok-soft border-2 border-ok p-4 text-center space-y-2">
     <div className="text-xl font-black text-ok-dark">{good} of {set.length} correct</div>
-    <p className="text-sm font-bold text-ok-dark">Practice questions on this section do not cost hearts or change your XP.</p>
+    <p className="text-sm font-bold text-ok-dark">{xpRef ? (won ? `You earned +${won} XP for your accuracy.` : won === 0 ? "No XP this time: score 50% or more to earn XP, and each practice test pays once a day." : "Counting your XP...") : "Practice questions on this section do not cost hearts."}</p>
     <button className="btn" onClick={() => { setI(0); setGood(0); setChosen(null); setFb(null); setAgain((a) => a + 1); }}>Try again</button></div>);
   const ready = x ? xReady(q, val) : !!chosen;
   const check = async () => {
@@ -98,6 +102,7 @@ export function Practice({ qs, extra = [], count = 20 }: { qs: SecQ[]; extra?: S
     setFb(r); if (r.correct) { setGood((g) => g + 1); sfx.correct(); } else sfx.wrong();
   };
   return (<div className="space-y-3" key={again}>
+    {xpRef && i === 0 && !fb && <div className="rounded-xl bg-gold-soft px-3 py-2 text-xs font-black text-gold-deep">Earn XP by accuracy: 90% = +5 XP, 75% = +3 XP, 50% = +1 XP</div>}
     <div className="text-xs font-black uppercase tracking-widest text-muted flex items-center gap-2">Practice {i + 1} of {set.length}{q.kind === "clinical" && <span className="sec-chip !bg-bad-soft !text-bad-dark">Clinical</span>}</div>
     <div className="font-black text-lg leading-snug">{q.stem}</div>
     {q.image && <figure className="qfig"><img src={`/media/${q.image}`} alt="Diagram for this question." loading="lazy" /></figure>}
@@ -114,18 +119,24 @@ export function Practice({ qs, extra = [], count = 20 }: { qs: SecQ[]; extra?: S
 /** Notes as drop-down sections with ticks, videos, optional practice, then summary and self-check. */
 export type Card = { id: string; front: string; back: string; image?: string | null; image_back?: string | null; section_id?: string | null };
 
-export function Flashcards({ cards }: { cards: Card[] }) {
+export function Flashcards({ cards, xpRef }: { cards: Card[]; xpRef?: string }) {
   const [order, setOrder] = useState<number[]>(() => cards.map((_, i) => i));
   const [i, setI] = useState(0);
   const [flip, setFlip] = useState(false);
   const [known, setKnown] = useState<Set<string>>(new Set());
   const c = cards[order[i]];
+  const seen = useRef<Set<string>>(new Set()); const [seenN, setSeenN] = useState(0);
+  useEffect(() => {
+    if (!c || seen.current.has(c.id)) return; seen.current.add(c.id); setSeenN(seen.current.size);
+    if (xpRef && seen.current.size % 10 === 0) void awardStudyAction("cards", xpRef, seen.current.size, 0).then((x) => showXp(x, "10 flashcards reviewed"));
+  }, [c?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!c) return null;
   const go = (d: number) => { setFlip(false); setI((x) => Math.min(order.length - 1, Math.max(0, x + d))); };
   const mark = (ok: boolean) => { setKnown((k) => { const n = new Set(k); if (ok) n.add(c.id); else n.delete(c.id); return n; }); go(1); };
   return (<div className="space-y-3">
     <div className="fc-bar"><span style={{ width: `${((i + 1) / order.length) * 100}%` }} /></div>
     <div className="flex items-center justify-between text-xs font-black uppercase tracking-widest"><span className="fc-chip">Card {i + 1} of {order.length}</span><span className="fc-chip ok">{known.size} known</span></div>
+    {xpRef && <div className="rounded-xl bg-gold-soft px-3 py-2 text-xs font-black text-gold-deep">+1 XP for every 10 cards you go through ({seenN % 10} of 10 so far, up to 10 XP a day)</div>}
     <Swipe onNext={() => go(1)} onPrev={() => go(-1)} canNext={i < order.length - 1} canPrev={i > 0}>
     <button type="button" className={`fc-card ${flip ? "flip" : ""}`} onClick={() => setFlip((f) => !f)} aria-label={flip ? "Show the question" : "Show the answer"}>
       <span className="fc-face fc-front"><span className="fc-tag">Question</span>{c.image && /* eslint-disable-next-line @next/next/no-img-element */ <img src={`/media/${c.image}`} alt="" loading="lazy" />}<span className="fc-text">{c.front}</span><span className="fc-hint">Tap to flip</span></span>
@@ -135,6 +146,21 @@ export function Flashcards({ cards }: { cards: Card[] }) {
     <div className="grid grid-cols-3 gap-2"><button type="button" className="fc-btn again" onClick={() => mark(false)}>Again</button><button type="button" className="fc-btn skip" onClick={() => go(1)} disabled={i >= order.length - 1}>Skip</button><button type="button" className="fc-btn got" onClick={() => mark(true)}>Got it</button></div>
     <div className="flex gap-2"><button type="button" className="fc-btn skip flex-1" onClick={() => go(-1)} disabled={i === 0}>Back</button><button type="button" className="fc-btn skip flex-1" onClick={() => { setOrder((o) => [...o].sort(() => Math.random() - 0.5)); setI(0); setFlip(false); }}>Shuffle</button></div>
   </div>);
+}
+
+/** Counts the time spent on a section's notes: 5 minutes earns the 3 XP once the section is finished. */
+function SectionTimer({ id }: { id: string }) {
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    const iv = setInterval(() => { if (document.visibilityState === "visible") setT((x) => x + 1); }, 1000);
+    return () => clearInterval(iv);
+  }, []);
+  useEffect(() => {
+    if (t === 0 || t % 60 !== 0) return;
+    void sectionTickAction(id).then((x) => showXp(x, "Section studied for 5 minutes"));
+  }, [t, id]);
+  const left = Math.max(0, 300 - t); const m = Math.floor(left / 60), sec = String(left % 60).padStart(2, "0");
+  return <div className="rounded-xl bg-gold-soft px-3 py-2 text-center text-xs font-black text-gold-deep">{left > 0 ? `Study these notes for 5 minutes, then finish the section for +3 XP. ${m}:${sec} left` : "You studied this long enough. Finish the section to get +3 XP."}</div>;
 }
 
 export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks = {}, cards = [], onChecks }: { lessonId: string; sections: Sec[]; done: string[]; ticks?: Record<string, boolean>; cards?: Card[]; onChecks?: (left: number) => void }) {
@@ -161,7 +187,7 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
   };
   const toggle = async (id: string) => {
     const now = !done.has(id); const n = new Set(done); if (now) n.add(id); else n.delete(id); setDone(n); if (now) sfx.tap();
-    const r = await setSectionDoneAction(id, now); if (r.error) { const b = new Set(n); if (now) b.delete(id); else b.add(id); setDone(b); }
+    const r = await setSectionDoneAction(id, now); if (r.error) { const b = new Set(n); if (now) b.delete(id); else b.add(id); setDone(b); } else if (r.xp) showXp(r.xp, "Section finished");
   };
   // Final deck: lesson-wide cards, held to 70 to 100. Short decks are topped up with evenly spread section cards; long ones are cut at 100.
   const finalCards = useMemo(() => {
@@ -175,7 +201,7 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
   const saveT = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tick = (k: string) => { const n = { ...ticks, [k]: !ticks[k] }; setTicks(n); if (saveT.current) clearTimeout(saveT.current); saveT.current = setTimeout(() => { saveChecksAction(lessonId, n); }, 700); };
   return (<div className="space-y-3">
-    <div className="flex items-center justify-between text-xs font-black uppercase tracking-widest text-muted"><span>{done.size} of {sections.length} sections done</span><span>+3 XP a section, +5 a video, +3 a deck</span></div>
+    <div className="flex items-center justify-between text-xs font-black uppercase tracking-widest text-muted"><span>{done.size} of {sections.length} sections done</span><span>+3 XP a section (5 min), +5 a video, +3 a deck</span></div>
     {sections.map((s, n) => { const isOpen = open === s.id; const d = done.has(s.id); return (
       <section key={s.id} id={`sec-${s.id}`} className="sec" style={{ scrollMarginTop: 80 }}>
         <button type="button" className="sec-h" aria-expanded={isOpen} onClick={() => openSec(s.id)}>
@@ -190,13 +216,14 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
           {!!s.locked && <Link data-noplay href="/plans" className="flex items-center gap-3 rounded-2xl border-2 border-line bg-snow p-3"><Padlock /><span className="min-w-0 flex-1 text-sm font-black">{s.locked} more {s.locked === 1 ? "item is" : "items are"} locked</span><span className="text-xs font-black text-info">SEE PLANS</span></Link>}
           {(s.slides ?? []).length > 0 && <div className="space-y-2"><div className="font-black text-lg">Study the slides and notes · +3 XP a deck</div>{(s.slides ?? []).map((x) => <SlideLink key={`${x.id}-${x.page ?? 0}`} x={x} lessonId={lessonId} />)}</div>}
           {(() => { const mine = cards.filter((c) => c.section_id === s.id).slice(0, 50); return (<div className="flex flex-col gap-2 pt-1">
+            <SectionTimer id={s.id} />
             <button type="button" className={`btn w-full ${d ? "btn-ok" : ""}`} aria-pressed={d} onClick={() => toggle(s.id)}>{d ? "Section finished ✓" : "I finished this section · +3 XP"}</button>
             {(s.questions.length > 0 || mine.length > 0) && <div className="grid grid-cols-2 gap-2">
               {s.questions.length > 0 && <button type="button" className={`btn !min-h-10 !text-sm ${practice === s.id ? "btn-theme" : ""}`} aria-pressed={practice === s.id} onClick={() => setPractice(practice === s.id ? null : s.id)}>Practice test</button>}
               {mine.length > 0 && <button type="button" className={`btn !min-h-10 !text-sm ${deck === s.id ? "btn-theme" : ""}`} aria-pressed={deck === s.id} onClick={() => setDeck(deck === s.id ? null : s.id)}>Flashcards · {mine.length}</button>}
             </div>}
-            {practice === s.id && s.questions.length > 0 && <div className="rounded-2xl border-2 border-line p-3"><Practice qs={s.questions} extra={s.more ?? []} /></div>}
-            {deck === s.id && mine.length > 0 && <div className="rounded-2xl border-2 border-line p-3"><Flashcards key={s.id} cards={mine} /></div>}
+            {practice === s.id && s.questions.length > 0 && <div className="rounded-2xl border-2 border-line p-3"><Practice qs={s.questions} extra={s.more ?? []} xpRef={s.id} /></div>}
+            {deck === s.id && mine.length > 0 && <div className="rounded-2xl border-2 border-line p-3"><Flashcards key={s.id} cards={mine} xpRef={s.id} /></div>}
           </div>); })()}
           </div>}
       </section>); })}

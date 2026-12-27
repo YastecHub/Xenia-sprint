@@ -183,7 +183,19 @@ export async function setSectionDoneAction(sectionId: string, done: boolean) {
   const { error } = done
     ? await sb.from("section_progress").upsert({ user_id: user.id, section_id: sectionId }, { ignoreDuplicates: true })
     : await sb.from("section_progress").delete().eq("user_id", user.id).eq("section_id", sectionId);
-  return error ? { error: "Could not save." } : { ok: true };
+  if (error) return { error: "Could not save." };
+  const { data: xp } = done ? await sb.rpc("section_study", { p_section: sectionId, p_tick: false }) : { data: 0 };
+  return { ok: true, xp: (xp as number | null) ?? 0 };
+}
+export async function sectionTickAction(sectionId: string): Promise<number> {
+  const sb = await supabaseServer();
+  const { data } = await sb.rpc("section_study", { p_section: sectionId, p_tick: true });
+  return (data as number | null) ?? 0;
+}
+export async function awardStudyAction(kind: "cards" | "practice", ref: string, n: number, good: number): Promise<number> {
+  const sb = await supabaseServer();
+  const { data } = await sb.rpc("award_study", { p_kind: kind, p_ref: ref, p_n: Math.round(n), p_good: Math.round(good) });
+  return (data as number | null) ?? 0;
 }
 
 /** Optional: join a class with an invite code. Only affects the class leaderboard. */
@@ -359,17 +371,21 @@ export async function libraryFlashAction(lessonId: string): Promise<LibCard[]> {
 }
 
 /** Tick or untick a library item (video, slides, textbook) for the signed-in learner. */
-export async function setLibraryDoneAction(key: string, code: string | null, done: boolean): Promise<{ error?: string }> {
+async function recentXp(sb: Awaited<ReturnType<typeof supabaseServer>>, uid: string, key: string): Promise<number> {
+  const { data } = await sb.from("xp_events").select("amount,created_at").eq("user_id", uid).eq("idempotency_key", key).maybeSingle();
+  return data && Date.now() - Date.parse(data.created_at as string) < 15000 ? (data.amount as number) : 0;
+}
+export async function setLibraryDoneAction(key: string, code: string | null, done: boolean): Promise<{ error?: string; xp?: number }> {
   if (!/^[\w.:-]{3,200}$/.test(key)) return { error: "Bad item" };
   const sb = await supabaseServer();
   const { data } = await sb.auth.getClaims(); const uid = data?.claims?.sub as string | undefined;
   if (!uid) return { error: "Sign in" };
-  if (done) { const { error } = await sb.from("library_progress").upsert({ user_id: uid, item_key: key, module_code: code }, { onConflict: "user_id,item_key", ignoreDuplicates: true }); return error ? { error: error.message } : {}; }
+  if (done) { const { error } = await sb.from("library_progress").upsert({ user_id: uid, item_key: key, module_code: code }, { onConflict: "user_id,item_key", ignoreDuplicates: true }); return error ? { error: error.message } : { xp: await recentXp(sb, uid, `lib:${uid}:${key}`) }; }
   const { error } = await sb.from("library_progress").delete().eq("user_id", uid).eq("item_key", key);
   return error ? { error: error.message } : {};
 }
 /** A video finished or a slide deck opened from inside a lesson counts as library progress for that lesson's module. */
-export async function markLessonProgressAction(lessonId: string, key: string): Promise<{ error?: string }> {
+export async function markLessonProgressAction(lessonId: string, key: string): Promise<{ error?: string; xp?: number }> {
   if (!/^[\w.:-]{3,200}$/.test(key) || !/^[0-9a-f-]{36}$/i.test(lessonId)) return { error: "Bad item" };
   const sb = await supabaseServer();
   const { data } = await sb.auth.getClaims(); const uid = data?.claims?.sub as string | undefined;
@@ -377,7 +393,7 @@ export async function markLessonProgressAction(lessonId: string, key: string): P
   const { data: l } = await sb.from("lessons").select("modules(code)").eq("id", lessonId).maybeSingle();
   const m = (l as { modules?: { code?: string } | { code?: string }[] } | null)?.modules; const code = (Array.isArray(m) ? m[0]?.code : m?.code) ?? null;
   const { error } = await sb.from("library_progress").upsert({ user_id: uid, item_key: key, module_code: code }, { onConflict: "user_id,item_key" });
-  return error ? { error: error.message } : {};
+  return error ? { error: error.message } : { xp: await recentXp(sb, uid, `lib:${uid}:${key}`) };
 }
 /** Remember how many items a module's library holds, so the library home can show a percentage. */
 export async function saveLibraryTotalAction(code: string, total: number): Promise<void> {

@@ -1,0 +1,1 @@
+-- see migration xp_study_dwell_cards_practice applied via the dashboard: section_dwell table, section_study(), award_study(); section_xp trigger dropped.
