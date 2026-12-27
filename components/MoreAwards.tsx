@@ -2,11 +2,12 @@ import { Icon, type IconName } from "@/components/Icons";
 
 /** Admin preview of the extra monthly awards. The cash adds up to N10,000 a month and must not go above it. */
 const AWARDS: { name: string; how: string; cash: number; xp: number; icon: IconName }[] = [
-  { name: "Sharpshooter", how: "Highest accuracy, at least 200 questions", cash: 2500, xp: 200, icon: "target" },
-  { name: "Comeback", how: "Biggest jump from last month", cash: 2000, xp: 150, icon: "bolt" },
+  { name: "Sharpshooter", how: "Highest accuracy, at least 200 questions", cash: 2000, xp: 200, icon: "target" },
+  { name: "Top Referrer", how: "Most friends brought in this month, at least 3 who finished a lesson. Earns the Referral badge", cash: 2000, xp: 150, icon: "friends" },
+  { name: "Comeback", how: "Biggest jump from last month", cash: 1500, xp: 150, icon: "bolt" },
   { name: "Marathoner", how: "Most active study time", cash: 1500, xp: 150, icon: "fire" },
-  { name: "Explorer", how: "Most lessons covered across all subjects", cash: 1500, xp: 150, icon: "book" },
-  { name: "Speedster", how: "Fastest correct answers, at least 80% accuracy", cash: 1000, xp: 100, icon: "flag" },
+  { name: "Explorer", how: "Most lessons covered across all subjects", cash: 1000, xp: 150, icon: "book" },
+  { name: "Speedster", how: "Fastest correct answers, at least 80% accuracy", cash: 500, xp: 100, icon: "flag" },
   { name: "Anatomy Champion", how: "Best in Anatomy", cash: 500, xp: 100, icon: "trophy" },
   { name: "Physiology Champion", how: "Best in Physiology", cash: 500, xp: 100, icon: "trophy" },
   { name: "Biochemistry Champion", how: "Best in Biochemistry", cash: 500, xp: 100, icon: "trophy" },
