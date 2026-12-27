@@ -1,5 +1,5 @@
 import { Bee } from "@/components/Bee";
-import { Char, type VecChar } from "@/components/Chars";
+import { Char, CHAR_LABEL, type VecChar } from "@/components/Chars";
 
 export type CharName = "beaker" | "blitz" | "capsule" | "cranio" | "femo" | "flexo" | "germina" | "heartley" | "helix" | "lungo" | "mito" | "nephra" | "neura" | "optic" | "scopey" | "stetho";
 const SIZES: Record<CharName, [number, number]> = {"beaker": [196, 256], "blitz": [241, 317], "capsule": [196, 283], "cranio": [205, 273], "femo": [185, 296], "flexo": [245, 259], "germina": [237, 270], "heartley": [214, 237], "helix": [215, 262], "lungo": [237, 251], "mito": [228, 261], "nephra": [219, 253], "neura": [229, 247], "optic": [219, 230], "scopey": [218, 292], "stetho": [223, 311]};
@@ -10,7 +10,7 @@ const MOTION = ["mx-bob", "mx-sway", "mx-hop"];
 export function Mascot({ name, size = 96, motion, label, still = false }: { name: CharName; size?: number; motion?: "bob" | "sway" | "hop"; label?: string; still?: boolean }) {
   void SIZES; void MOTION; void LABEL;
   if (name === "blitz") return <Bee pose={motion === "hop" ? "cheer" : "welcome"} size={size} still={still} label={label ?? "Zen the Xenia bee"} />;
-  return <Char name={name as VecChar} size={size} still={still} label={label ?? LABEL[name]} motion={motion} />;
+  return <Char name={name as VecChar} size={size} still={still} label={label ?? CHAR_LABEL[name as VecChar] ?? LABEL[name]} motion={motion} />;
 }
 export { Bee };
 /** A character picked from a stable key, so the same question or achievement always shows the same face. */

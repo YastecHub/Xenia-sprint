@@ -1,132 +1,152 @@
 "use client";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { sfx } from "@/lib/sfx";
 
-/** The Xenia cast, drawn in the same flat two-tone style as Zen: Beaker, Capsule, Cranio, Femo, Flexo, Germina, Heartley, Helix, Lungo, Mito, Nephra, Neura, Optic, Scopey and Professor Stetho. */
+/**
+ * The Xenia cast: friendly students, drawn in the same flat two-tone style as Zen. They are for everyone (JUPEB, medicine, statistics and more).
+ * The keys keep their old names so saved profile pictures still work; each key is now a person.
+ */
 export type VecChar = "beaker" | "capsule" | "cranio" | "femo" | "flexo" | "germina" | "heartley" | "helix" | "lungo" | "mito" | "nephra" | "neura" | "optic" | "scopey" | "stetho";
 export const VEC_NAMES: VecChar[] = ["beaker", "capsule", "cranio", "femo", "flexo", "germina", "heartley", "helix", "lungo", "mito", "nephra", "neura", "optic", "scopey", "stetho"];
-const NAME: Record<VecChar, string> = { beaker: "Beaker", capsule: "Capsule", cranio: "Cranio", femo: "Femo", flexo: "Flexo", germina: "Germina", heartley: "Heartley", helix: "Helix", lungo: "Lungo", mito: "Mito", nephra: "Nephra", neura: "Neura", optic: "Optic", scopey: "Scopey", stetho: "Professor Stetho" };
-const INK = "#3C3C3C", OR = "#FF9600", ORS = "#E07400", BR = "#7A3B0C";
-const c = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
-const rr = (x: number, y: number, w: number, h: number, r: number) => `M${x + r} ${y}H${x + w - r}a${r} ${r} 0 0 1 ${r} ${r}V${y + h - r}a${r} ${r} 0 0 1 ${-r} ${r}H${x + r}a${r} ${r} 0 0 1 ${-r} ${-r}V${y + r}a${r} ${r} 0 0 1 ${r} ${-r}Z`;
+type Hair = "short" | "afro" | "curly" | "bun" | "ponytail" | "braids" | "locs" | "hijab" | "cap" | "bald";
+type Spec = { name: string; skin: string; hair: string; style: Hair; shirt: string; glasses?: boolean; beard?: boolean; cap?: string; hijab?: string; iris?: string };
+const SPEC: Record<VecChar, Spec> = {
+  beaker: { name: "Ada", skin: "#8D5A3B", hair: "#241711", style: "afro", shirt: "#58CC02", glasses: true },
+  capsule: { name: "Tunde", skin: "#B07A52", hair: "#241711", style: "short", shirt: "#FF4B4B" },
+  cranio: { name: "Amina", skin: "#C68E63", hair: "#241711", style: "hijab", shirt: "#CE82FF", hijab: "#7C5CFC" },
+  femo: { name: "Chidi", skin: "#6B4226", hair: "#1A1210", style: "bald", shirt: "#1CB0F6", beard: true },
+  flexo: { name: "Bayo", skin: "#8D5A3B", hair: "#241711", style: "cap", shirt: "#FF6B6B", cap: "#FF9600" },
+  germina: { name: "Ngozi", skin: "#5E3720", hair: "#16100C", style: "braids", shirt: "#FFC800" },
+  heartley: { name: "Zainab", skin: "#A56B45", hair: "#241711", style: "ponytail", shirt: "#FF5A7A" },
+  helix: { name: "Emeka", skin: "#7A4B2E", hair: "#1A1210", style: "curly", shirt: "#8E4FE0", glasses: true },
+  lungo: { name: "Tobi", skin: "#D9A073", hair: "#4A2E1B", style: "short", shirt: "#2DD4BF" },
+  mito: { name: "Sade", skin: "#8D5A3B", hair: "#241711", style: "bun", shirt: "#FFA83D" },
+  nephra: { name: "Kemi", skin: "#B5764B", hair: "#1A1210", style: "locs", shirt: "#F2765F" },
+  neura: { name: "Ife", skin: "#F2C9A0", hair: "#7A4A2A", style: "curly", shirt: "#FFA5CE" },
+  optic: { name: "Yusuf", skin: "#A9714B", hair: "#1A1210", style: "short", shirt: "#34D399", glasses: true, beard: true },
+  scopey: { name: "Kunle", skin: "#6B4226", hair: "#1A1210", style: "short", shirt: "#F7F9FC", glasses: true },
+  stetho: { name: "Professor Ade", skin: "#C68E63", hair: "#C9CED6", style: "short", shirt: "#3C4B5E", glasses: true, beard: true },
+};
+export const CHAR_LABEL: Record<VecChar, string> = Object.fromEntries(VEC_NAMES.map((k) => [k, SPEC[k].name])) as Record<VecChar, string>;
 
-/** A flat shape with a darker bottom edge. */
-function Two({ d, main, shade, dy = 12 }: { d: string; main: string; shade: string; dy?: number }) {
+const INK = "#3A2417", MOUTH = "#7A2E1B";
+const darken = (hex: string, f: number) => { const n = parseInt(hex.slice(1), 16); const ch = (s: number) => Math.round(((n >> s) & 255) * (1 - f)); return `#${[16, 8, 0].map((s) => ch(s).toString(16).padStart(2, "0")).join("")}`; };
+const rr = (x: number, y: number, w: number, h: number, r: number) => `M${x + r} ${y}H${x + w - r}a${r} ${r} 0 0 1 ${r} ${r}V${y + h - r}a${r} ${r} 0 0 1 ${-r} ${r}H${x + r}a${r} ${r} 0 0 1 ${-r} ${-r}V${y + r}a${r} ${r} 0 0 1 ${r} ${-r}Z`;
+const HEAD = "M90 172C90 100 140 62 200 62S310 100 310 172C310 236 262 280 200 280S90 236 90 172Z";
+
+function Two({ d, main, shade, dy = 10 }: { d: string; main: string; shade: string; dy?: number }) {
   const id = useId().replace(/:/g, "");
   return (<g><path d={d} fill={shade} /><clipPath id={id}><path d={d} /></clipPath><g clipPath={`url(#${id})`}><path d={d} fill={main} transform={`translate(0 ${-dy})`} /></g></g>);
 }
 
-function Face({ x = 200, y = 210, s = 1, mood = "happy", blink }: { x?: number; y?: number; s?: number; mood?: string; blink: boolean }) {
-  return (<g transform={`translate(${x} ${y}) scale(${s})`}>
-    <ellipse cx="-62" cy="30" rx="18" ry="11" fill="#FF7E94" opacity=".8" /><ellipse cx="62" cy="30" rx="18" ry="11" fill="#FF7E94" opacity=".8" />
-    <g style={{ transformBox: "fill-box", transformOrigin: "center", transform: blink ? "scaleY(.08)" : "none", transition: "transform .08s" }}>
-      {[-40, 40].map((dx) => (<g key={dx}><ellipse cx={dx} cy="0" rx="30" ry="36" fill="#fff" /><ellipse cx={dx + (dx < 0 ? 4 : -4)} cy="4" rx="17" ry="23" fill={INK} /><ellipse cx={dx + (dx < 0 ? 10 : 2)} cy="-6" rx="6" ry="7" fill="#fff" /></g>))}
-    </g>
-    {mood === "happy" ? (<g><path d="M-22 44 Q0 52 22 44 Q20 80 0 80 Q-20 80 -22 44 Z" fill={BR} /><ellipse cx="0" cy="80" rx="13" ry="9" fill="#FF7A59" /></g>) : null}
-  </g>);
+function HairBack({ s }: { s: Spec }) {
+  const h = s.hair, d = darken(h, 0.18);
+  switch (s.style) {
+    case "afro": return <circle cx="200" cy="138" r="132" fill={h} />;
+    case "ponytail": return <g><ellipse cx="336" cy="214" rx="26" ry="74" transform="rotate(-14 336 214)" fill={h} /><circle cx="318" cy="150" r="13" fill="#FF9600" /></g>;
+    case "braids": return <g>{[78, 322].map((x) => <g key={x}><path d={rr(x - 15, 150, 30, 170, 15)} fill={h} />{[190, 226, 262, 298].map((y) => <path key={y} d={`M${x - 14} ${y}H${x + 14}`} stroke={d} strokeWidth="4" />)}<circle cx={x} cy="322" r="9" fill="#FF4B91" /></g>)}</g>;
+    case "locs": return <g>{[[76, 150, 130], [100, 170, 150], [324, 150, 130], [300, 170, 150]].map(([x, y, l]) => <path key={`${x}`} d={rr(x - 11, y, 22, l, 11)} fill={h} />)}</g>;
+    case "hijab": return <path d="M68 184C60 92 130 44 200 44S340 92 332 184C336 262 300 332 262 346L138 346C100 332 64 262 68 184Z" fill={s.hijab} />;
+    default: return null;
+  }
 }
-
-function Body({ name, blink }: { name: VecChar; blink: boolean }) {
-  const f = (p?: { x?: number; y?: number; s?: number }) => <Face {...p} blink={blink} />;
-  switch (name) {
-    case "beaker": return (<>
-      <Two d="M150 70H250V150L322 336Q334 392 280 392H120Q66 392 78 336L150 150Z" main="#B8E8FF" shade="#7CC8F0" />
-      <clipPath id="bk"><path d="M150 70H250V150L322 336Q334 392 280 392H120Q66 392 78 336L150 150Z" /></clipPath>
-      <g clipPath="url(#bk)"><path d="M60 250 Q130 232 200 250 T340 250 V400 H60Z" fill="#58CC02" /><path d="M60 250 Q130 232 200 250 T340 250 V268 Q270 252 200 268 T60 268Z" fill="#89E219" /></g>
-      <rect x="138" y="58" width="124" height="22" rx="11" fill="#E8F7FF" /><circle cx="150" cy="320" r="6" fill="#fff" opacity=".7" /><circle cx="262" cy="300" r="9" fill="#fff" opacity=".6" />
-      {f({ y: 270, s: .9 })}</>);
-    case "capsule": return (<>
-      <Two d={rr(118, 56, 164, 340, 82)} main="#fff" shade="#DDE3EA" />
-      <clipPath id="cp"><path d={rr(118, 56, 164, 340, 82)} /></clipPath>
-      <g clipPath="url(#cp)"><rect x="100" y="40" width="200" height="170" fill="#FF4B4B" /><rect x="100" y="198" width="200" height="14" fill="#C93636" /><ellipse cx="156" cy="120" rx="12" ry="34" fill="#fff" opacity=".35" /></g>
-      {f({ y: 250, s: .85 })}</>);
-    case "cranio": return (<>
-      <Two d="M64 196C64 100 128 56 200 56S336 100 336 196C336 244 306 262 294 284V342Q294 366 270 366H130Q106 366 106 342V284C94 262 64 244 64 196Z" main="#F6F2E4" shade="#D9D2B8" />
-      <path d="M160 366V332M200 366V332M240 366V332" stroke="#D9D2B8" strokeWidth="6" strokeLinecap="round" /><path d="M192 262l8 -14l8 14Z" fill="#B7AE92" />
-      {f({ y: 196, s: .95 })}</>);
-    case "femo": return (<>
-      <Two d={rr(150, 90, 100, 250, 30)} main="#F8EBD2" shade="#E0CCA2" />
-      {[[150, 92], [250, 92], [150, 338], [250, 338]].map(([x, y], i) => <Two key={i} d={c(x, y, 44)} main="#F8EBD2" shade="#E0CCA2" dy={8} />)}
-      {f({ y: 222, s: .85 })}</>);
-    case "flexo": return (<>
-      <Two d="M200 60C290 56 340 120 332 210C326 300 290 388 200 388C110 388 74 300 68 210C60 120 110 64 200 60Z" main="#FF6B6B" shade="#D94A4A" />
-      <path d="M118 150Q104 230 126 320M282 150Q296 230 274 320" stroke="#D94A4A" strokeWidth="7" fill="none" strokeLinecap="round" /><rect x="96" y="104" width="208" height="26" rx="13" fill="#fff" /><rect x="96" y="104" width="208" height="8" rx="4" fill="#E3E3E3" opacity=".7" />
-      {f({ y: 230, s: .95 })}</>);
-    case "germina": return (<>
-      {Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2, x = 200 + Math.cos(a) * 150, y = 220 + Math.sin(a) * 150; return <g key={i}><path d={`M200 220L${x} ${y}`} stroke="#3FA300" strokeWidth="16" strokeLinecap="round" /><circle cx={x} cy={y} r="17" fill="#3FA300" /></g>; })}
-      <Two d={c(200, 220, 130)} main="#7BE02B" shade="#52B000" /><ellipse cx="150" cy="130" rx="30" ry="14" fill="#fff" opacity=".3" transform="rotate(-30 150 130)" />
-      {f({ y: 218 })}</>);
-    case "heartley": return (<>
-      <Two d="M200 384C70 296 38 206 58 144C78 82 160 72 200 134C240 72 322 82 342 144C362 206 330 296 200 384Z" main="#FF5A7A" shade="#D93358" />
-      <ellipse cx="110" cy="130" rx="26" ry="14" fill="#fff" opacity=".4" transform="rotate(-35 110 130)" />
-      {f({ y: 200, s: .95 })}</>);
-    case "helix": return (<>
-      <Two d={rr(110, 60, 180, 336, 90)} main="#B57CFF" shade="#8E4FE0" />
-      <clipPath id="hx"><path d={rr(110, 60, 180, 336, 90)} /></clipPath>
-      <g clipPath="url(#hx)" fill="none" strokeLinecap="round"><path d="M140 80C250 140 150 190 260 250S150 330 260 390" stroke="#fff" strokeWidth="9" opacity=".75" /><path d="M260 80C150 140 250 190 140 250S250 330 140 390" stroke="#E9D5FF" strokeWidth="9" opacity=".75" /></g>
-      {f({ y: 196, s: .8 })}</>);
-    case "lungo": return (<>
-      <rect x="182" y="40" width="36" height="120" rx="18" fill="#8E8E99" />
-      <Two d="M190 110C100 100 56 190 62 300C66 360 110 388 160 380C196 374 198 330 198 300V140Z" main="#FF9DB0" shade="#E3708A" />
-      <Two d="M210 110C300 100 344 190 338 300C334 360 290 388 240 380C204 374 202 330 202 300V140Z" main="#FF9DB0" shade="#E3708A" />
-      {f({ y: 250, s: .78 })}</>);
-    case "mito": return (<>
-      <Two d={rr(50, 110, 300, 250, 125)} main="#FFA83D" shade="#E07F00" />
-      <path d="M96 170Q116 220 96 270M304 170Q284 220 304 270M140 330Q170 300 200 330T260 330" stroke="#E07F00" strokeWidth="9" fill="none" strokeLinecap="round" opacity=".8" />
-      {f({ y: 218, s: .95 })}</>);
-    case "nephra": return (<>
-      <Two d="M150 66C70 72 46 170 64 262C80 340 140 392 220 376C300 360 336 296 300 238C276 198 304 156 286 112C268 68 206 60 150 66Z" main="#F2765F" shade="#CC513C" />
-      <ellipse cx="100" cy="140" rx="22" ry="12" fill="#fff" opacity=".35" transform="rotate(-40 100 140)" />
-      {f({ y: 216, s: .95 })}</>);
-    case "neura": return (<>
-      <Two d="M200 64C250 40 316 64 330 120C366 138 372 200 344 232C360 278 322 330 276 328C250 372 176 372 150 330C100 336 54 296 64 244C34 212 44 148 82 128C92 76 152 44 200 64Z" main="#FFA5CE" shade="#E678AE" />
-      <path d="M200 70V200M120 120Q150 150 130 190M280 120Q250 150 270 190M110 250Q150 240 160 280M290 250Q250 240 240 280" stroke="#E678AE" strokeWidth="8" fill="none" strokeLinecap="round" />
-      {f({ y: 232, s: .85 })}</>);
-    case "optic": return (<>
-      <Two d={c(200, 220, 150)} main="#fff" shade="#D9E2EC" />
-      <path d="M70 180Q100 190 110 220M330 180Q300 190 290 220M90 300Q120 290 134 270" stroke="#FF8A8A" strokeWidth="5" fill="none" strokeLinecap="round" />
-      <circle cx="200" cy="190" r="66" fill="#1CB0F6" /><circle cx="200" cy="190" r="66" fill="none" stroke="#1899D6" strokeWidth="8" /><circle cx="200" cy="190" r="32" fill={INK} /><circle cx="222" cy="166" r="14" fill="#fff" /><circle cx="184" cy="214" r="6" fill="#fff" opacity=".8" />
-      <path d="M170 300Q200 322 230 300Q226 336 200 336Q174 336 170 300Z" fill={BR} /><ellipse cx="108" cy="276" rx="18" ry="11" fill="#FF7E94" opacity=".8" /><ellipse cx="292" cy="276" rx="18" ry="11" fill="#FF7E94" opacity=".8" /></>);
-    case "scopey": return (<>
-      <path d="M296 120C380 130 396 300 320 340" stroke="#3B3F4A" strokeWidth="26" fill="none" strokeLinecap="round" />
-      <Two d={rr(60, 350, 280, 42, 21)} main="#4A4F5E" shade="#33373F" dy={8} />
-      <rect x="176" y="22" width="48" height="50" rx="12" fill="#3B3F4A" />
-      <Two d={rr(130, 60, 140, 250, 50)} main="#1CB0F6" shade="#1590C8" />
-      <rect x="168" y="304" width="64" height="46" rx="10" fill="#3B3F4A" />
-      {f({ y: 168, s: .85 })}</>);
-    case "stetho": return (<>
-      <Two d={rr(96, 120, 208, 268, 70)} main="#F7F9FC" shade="#D3DBE6" />
-      <path d="M128 130C120 230 164 270 200 270C236 270 280 230 272 130" stroke="#3C4B5E" strokeWidth="9" fill="none" strokeLinecap="round" /><circle cx="200" cy="296" r="19" fill="#C9D1DC" stroke="#3C4B5E" strokeWidth="7" />
-      <Two d={c(200, 140, 108)} main="#FFD7B0" shade="#E7B589" dy={10} />
-      <path d="M96 104Q110 40 200 36Q290 40 304 104Q250 70 200 78Q150 70 96 104Z" fill="#C9CED6" />
-      <g stroke="#B8860B" strokeWidth="6" fill="none"><circle cx="160" cy="146" r="30" /><circle cx="240" cy="146" r="30" /><path d="M190 146H210" /></g>
-      <g transform="translate(200 146)"><g style={{ transformBox: "fill-box", transformOrigin: "center", transform: blink ? "scaleY(.1)" : "none", transition: "transform .08s" }}>{[-40, 40].map((dx) => <g key={dx}><ellipse cx={dx} cy="0" rx="19" ry="22" fill="#fff" /><ellipse cx={dx + (dx < 0 ? 3 : -3)} cy="3" rx="10" ry="14" fill={INK} /><circle cx={dx + (dx < 0 ? 7 : 1)} cy="-4" r="4" fill="#fff" /></g>)}</g></g>
-      <path d="M172 196Q200 216 228 196" stroke={INK} strokeWidth="8" fill="none" strokeLinecap="round" /><path d="M176 182Q200 172 224 182Q200 194 176 182Z" fill="#C9CED6" />
-      <path d="M188 232l12 14l12 -14l-12 -8Z" fill="#FF4B4B" /></>);
+function HairFront({ s }: { s: Spec }) {
+  const h = s.hair;
+  const fringe = "M88 172C80 94 138 54 200 54S320 94 312 172C298 132 262 112 214 108C182 126 130 118 88 172Z";
+  switch (s.style) {
+    case "short": case "ponytail": case "braids": case "locs": return <path d={fringe} fill={h} />;
+    case "afro": return <path d="M92 164C92 100 140 70 200 70S308 100 308 164C294 130 262 114 214 112C180 128 130 120 92 164Z" fill={h} />;
+    case "curly": return <g fill={h}><path d={fringe} />{[[118, 92], [156, 70], [200, 62], [244, 70], [282, 92], [96, 134], [304, 134]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="30" />)}</g>;
+    case "bun": return <g fill={h}><circle cx="200" cy="40" r="34" /><path d={fringe} /></g>;
+    case "cap": return <g><path d="M92 156C88 72 150 40 200 40S312 72 308 156Z" fill={s.cap} /><path d="M92 156C88 72 150 40 200 40" fill="none" stroke="#fff" strokeOpacity=".25" strokeWidth="6" strokeLinecap="round" /><path d={rr(84, 142, 232, 24, 12)} fill={darken(s.cap ?? "#FF9600", 0.22)} /><circle cx="200" cy="40" r="9" fill={darken(s.cap ?? "#FF9600", 0.22)} /></g>;
+    case "hijab": return <path d="M104 138C132 92 268 92 296 138C276 112 230 100 200 100C170 100 124 112 104 138Z" fill={darken(s.hijab ?? "#7C5CFC", 0.14)} />;
+    default: return null;
   }
 }
 
-const FACE_Y: Record<VecChar, number> = { beaker: 270, capsule: 250, cranio: 196, femo: 222, flexo: 230, germina: 218, heartley: 200, helix: 196, lungo: 250, mito: 218, nephra: 216, neura: 232, optic: 220, scopey: 168, stetho: 150 };
+function Person({ name, blink, gaze, brow, open, waving, face }: { name: VecChar; blink: boolean; gaze: [number, number]; brow: number; open: boolean; waving: boolean; face: boolean }) {
+  const s = SPEC[name]; const sk = darken(s.skin, 0.13); const sh = darken(s.shirt, 0.16);
+  const [gx, gy] = gaze; const isH = s.style === "hijab";
+  const headD = isH ? "M104 176C104 112 148 82 200 82S296 112 296 176C296 236 256 276 200 276S104 236 104 176Z" : HEAD;
+  const eyes = [[160, 178], [240, 178]] as const;
+  return (<g>
+    <HairBack s={s} />
+    {/* body and arms */}
+    {!face && <g>
+      <g transform="translate(120 296)"><g className="ch-armL"><path d={rr(-17, -8, 34, 70, 17)} fill={sh} /><path d={rr(-17, -8, 34, 62, 17)} fill={s.shirt} /><circle cx="0" cy="64" r="16" fill={s.skin} /></g></g>
+      <g transform="translate(280 296)"><g className="ch-armR" style={{ transform: `rotate(${waving ? -138 : -6}deg)`, transition: "transform .5s cubic-bezier(.3,1.5,.5,1)", animation: waving ? "chWaveA .5s ease-in-out infinite alternate" : undefined }}><path d={rr(-17, -8, 34, 70, 17)} fill={sh} /><path d={rr(-17, -8, 34, 62, 17)} fill={s.shirt} /><circle cx="0" cy="64" r="16" fill={s.skin} /></g></g>
+      <Two d={rr(120, 256, 160, 134, 54)} main={s.shirt} shade={sh} />
+      <rect x="176" y="250" width="48" height="30" rx="16" fill={sk} />
+    </g>}
+    <g className="ch-head" style={{ transformOrigin: "200px 262px" }}>
+      {!isH && <g fill={sk}><circle cx="92" cy="182" r="20" /><circle cx="308" cy="182" r="20" /></g>}
+      <Two d={headD} main={s.skin} shade={sk} dy={12} />
+      {s.beard && <path d="M98 190C98 266 146 292 200 292S302 266 302 190C288 236 250 250 200 250S112 236 98 190Z" fill={s.hair} />}
+      {/* face */}
+      <ellipse cx="124" cy="214" rx="17" ry="11" fill="#FF6F7A" opacity=".32" /><ellipse cx="276" cy="214" rx="17" ry="11" fill="#FF6F7A" opacity=".32" />
+      <g style={{ transform: `translateY(${-brow}px)`, transition: "transform .25s" }} stroke={s.hair === "#C9CED6" ? "#8E949E" : s.hair} strokeWidth="8" strokeLinecap="round" fill="none"><path d="M132 136Q160 122 188 134" /><path d="M212 134Q240 122 268 136" /></g>
+      <g style={{ transformBox: "fill-box", transformOrigin: "center", transform: blink ? "scaleY(.08)" : "none", transition: "transform .07s" }}>
+        {eyes.map(([x, y], i) => (<g key={i}>
+          <ellipse cx={x} cy={y} rx="27" ry="32" fill="#fff" />
+          <g style={{ transform: `translate(${gx * 7}px, ${gy * 6}px)`, transition: "transform .28s cubic-bezier(.3,1.3,.5,1)" }}>
+            <ellipse cx={x} cy={y + 3} rx="17" ry="22" fill={s.iris ?? INK} /><ellipse cx={x} cy={y + 4} rx="9.5" ry="13" fill="#140B07" />
+            <circle cx={x + 6} cy={y - 7} r="7" fill="#fff" /><circle cx={x - 6} cy={y + 11} r="3.2" fill="#fff" opacity=".9" />
+          </g>
+        </g>))}
+      </g>
+      <path d="M194 202Q200 210 206 202" stroke={sk} strokeWidth="5" fill="none" strokeLinecap="round" />
+      {open ? (<g><path d="M172 226Q200 232 228 226Q226 262 200 262Q174 262 172 226Z" fill={MOUTH} /><ellipse cx="200" cy="262" rx="15" ry="9" fill="#FF7A59" /><path d="M176 227Q200 233 224 227V234Q200 240 176 234Z" fill="#fff" /></g>)
+        : (<path d="M176 230Q200 252 224 230" stroke={MOUTH} strokeWidth="7" fill="none" strokeLinecap="round" />)}
+      <HairFront s={s} />
+      {s.glasses && <g fill="rgba(255,255,255,.10)" stroke={s.hair === "#C9CED6" ? "#6B5B3A" : "#2B2118"} strokeWidth="6"><circle cx="160" cy="178" r="38" /><circle cx="240" cy="178" r="38" /><path d="M198 176H202" /><path d="M122 172L98 164M278 172L302 164" strokeLinecap="round" /></g>}
+    </g>
+    {!face && <g>
+      <g className="ch-shoeL"><rect x="124" y="398" width="62" height="26" rx="13" fill="#2B2B2B" /><rect x="124" y="394" width="62" height="26" rx="13" fill="#fff" /><rect x="124" y="408" width="62" height="12" rx="6" fill="#E3E3E3" /></g>
+      <g className="ch-shoeR"><rect x="214" y="398" width="62" height="26" rx="13" fill="#2B2B2B" /><rect x="214" y="394" width="62" height="26" rx="13" fill="#fff" /><rect x="214" y="408" width="62" height="12" rx="6" fill="#E3E3E3" /></g>
+    </g>}
+  </g>);
+}
 
 export function Char({ name, size = 96, still = false, label, motion, face = false }: { name: VecChar; size?: number; still?: boolean; label?: string; motion?: "bob" | "sway" | "hop"; face?: boolean }) {
-  const [blink, setBlink] = useState(false); const [hop, setHop] = useState(0);
   if (face) still = true;
+  const root = useRef<SVGSVGElement>(null);
+  const [blink, setBlink] = useState(false); const [hop, setHop] = useState(0);
+  const [gaze, setGaze] = useState<[number, number]>([0, 0]); const [brow, setBrow] = useState(0); const [waving, setWaving] = useState(false); const [open, setOpen] = useState(false);
+  const lastPtr = useRef(0);
   useEffect(() => {
     if (still) return;
-    let t: ReturnType<typeof setTimeout>;
-    const next = () => { t = setTimeout(() => { setBlink(true); setTimeout(() => setBlink(false), 130); next(); }, 2200 + Math.random() * 3000); };
-    next(); return () => clearTimeout(t);
-  }, [still]);
-  const fy = FACE_Y[name];
-  const anim = still ? "none" : motion === "hop" ? "chHop 1.4s ease-in-out infinite" : motion === "sway" ? "chSway 3s ease-in-out infinite" : "chBob 2.8s ease-in-out infinite";
+    if (typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ts: ReturnType<typeof setTimeout>[] = [];
+    const later = (f: () => void, ms: number) => { ts.push(setTimeout(f, ms)); };
+    const blinkLoop = () => later(() => { setBlink(true); later(() => setBlink(false), 120); if (Math.random() < 0.25) later(() => { setBlink(true); later(() => setBlink(false), 110); }, 260); blinkLoop(); }, 2000 + Math.random() * 3000);
+    const gazeLoop = () => later(() => { if (Date.now() - lastPtr.current > 3000) { setGaze([Math.random() * 1.8 - 0.9, Math.random() * 1 - 0.5]); setBrow(Math.random() < 0.4 ? 5 : 0); later(() => setBrow(0), 700); } gazeLoop(); }, 1400 + Math.random() * 2600);
+    const waveLoop = () => later(() => { if (size >= 70) { setWaving(true); later(() => setWaving(false), 1900); } waveLoop(); }, 7000 + Math.random() * 6000);
+    blinkLoop(); gazeLoop(); waveLoop();
+    return () => ts.forEach(clearTimeout);
+  }, [still, size]);
+  useEffect(() => {
+    if (still || size < 100) return;
+    let raf = 0;
+    const move = (e: PointerEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = root.current?.getBoundingClientRect(); if (!r) return;
+        const x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 220)), y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * 0.4)) / 220));
+        lastPtr.current = Date.now(); setGaze([Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
+      });
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => { window.removeEventListener("pointermove", move); cancelAnimationFrame(raf); };
+  }, [still, size]);
+  const tap = () => { if (still) return; setHop((n) => n + 1); setOpen(true); setBrow(8); setTimeout(() => { setOpen(false); setBrow(0); }, 900); try { sfx.pop(); } catch { /* no sound */ } };
   const w = Math.round(size / 1.1);
-  return (<svg viewBox={face ? `50 ${fy - 150} 300 300` : "0 0 400 440"} width={face ? size : w} height={size} role="img" aria-label={label ?? NAME[name]} onClick={() => { if (still) return; setHop((n) => n + 1); try { sfx.pop(); } catch { /* no sound */ } }} style={{ overflow: face ? "hidden" : "visible", cursor: still ? undefined : "pointer", touchAction: "manipulation", flexShrink: 0 }}>
-    <style>{`.chb{transform-box:view-box;transform-origin:200px 420px}@keyframes chBob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-9px) scale(.985,1.02)}}@keyframes chSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}@keyframes chHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-26px)}}@keyframes chTap{0%{transform:scale(1.1,.88)}30%{transform:translateY(-50px) scale(.95,1.08)}60%{transform:translateY(-14px)}80%{transform:scale(1.06,.94)}100%{transform:none}}@media (prefers-reduced-motion:reduce){.chb,.cht{animation:none!important}}`}</style>
-    <ellipse cx="200" cy="428" rx="96" ry="9" fill="#000" opacity=".09" />
+  const bob = still ? "none" : motion === "hop" ? "chHop 1.5s ease-in-out infinite" : "chBob 2.8s ease-in-out infinite";
+  return (<svg ref={root} viewBox={face ? "52 0 296 300" : "0 0 400 440"} width={face ? size : w} height={face ? Math.round(size * (300 / 296)) : size} role="img" aria-label={label ?? SPEC[name].name} onClick={tap} style={{ overflow: face ? "hidden" : "visible", cursor: still ? undefined : "pointer", touchAction: "manipulation", flexShrink: 0 }}>
+    <style>{`.chb{transform-box:view-box;transform-origin:200px 420px}.ch-head{transform-box:view-box;animation:chSway 5s ease-in-out infinite}.ch-armL{transform-origin:0 0;animation:chArm 3.4s ease-in-out infinite}@keyframes chBob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-8px) scale(.985,1.02)}}@keyframes chHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-26px)}}@keyframes chSway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}@keyframes chArm{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}@keyframes chWaveA{from{transform:rotate(-124deg)}to{transform:rotate(-156deg)}}@keyframes chTap{0%{transform:scale(1.1,.88)}30%{transform:translateY(-52px) scale(.95,1.08)}60%{transform:translateY(-14px)}80%{transform:scale(1.06,.94)}100%{transform:none}}${still ? ".ch-head,.ch-armL{animation:none}" : ""}@media (prefers-reduced-motion:reduce){.chb,.cht,.ch-head,.ch-armL{animation:none!important}}`}</style>
+    {!face && <ellipse cx="200" cy="428" rx="96" ry="9" fill="#000" opacity=".09" />}
     <g key={hop} className="cht" style={{ transformBox: "view-box", transformOrigin: "200px 420px", animation: hop ? "chTap .7s cubic-bezier(.3,.8,.4,1)" : undefined }}>
-      <g className="chb" style={{ animation: anim }}>
-        {!face && <g><rect x="120" y="398" width="64" height="26" rx="13" fill={ORS} /><rect x="120" y="394" width="64" height="26" rx="13" fill={OR} /><rect x="216" y="398" width="64" height="26" rx="13" fill={ORS} /><rect x="216" y="394" width="64" height="26" rx="13" fill={OR} /></g>}
-        <Body name={name} blink={blink} />
+      <g className="chb" style={{ animation: bob }}>
+        <Person name={name} blink={blink} gaze={gaze} brow={brow} open={open} waving={waving} face={face} />
       </g>
     </g>
   </svg>);
