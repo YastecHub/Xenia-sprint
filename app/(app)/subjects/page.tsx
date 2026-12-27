@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/session";
 import { loadLearn } from "@/lib/learn";
 import { subjectCover } from "@/lib/moduleArt";
-import { enrolAction } from "../actions";
+import { enrolAction, addOtherSubjectAction } from "../actions";
 import { SubmitButton } from "@/components/SubmitButton";
 import { ProgressBar } from "@/components/ui";
 import { THEMES } from "@/lib/theme";
@@ -12,13 +12,21 @@ export const metadata = { title: "Subjects" };
 export default async function Subjects() {
   const { sb, user } = await requireUser();
   const { courses } = await loadLearn(sb, user.id);
+  const other = ((await sb.rpc("other_subjects")).data as { id: string; title: string; level: string }[] | null) ?? [];
   return (
     <div className="max-w-xl mx-auto space-y-4">
       <div><h1 className="text-2xl">Subjects</h1><p className="text-sm text-muted">Pick what you study. Each subject has its own learning path.</p></div>
-      <SemesterTabs panels={(courses.some((c) => c.slug.startsWith("l100-")) ? [1, 2] : [1, 2, 3]).map((n) => {
+      <SemesterTabs panels={(courses.every((c) => c.slug.startsWith("l100-")) ? [1, 2] : [1, 2, 3]).map((n) => {
         const list = courses.filter((c) => c.modules.some((m) => m.semester === n) || (n === 1 && c.modules.length === 0));
         return list.length ? card(list) : null;
       })} />
+      {other.length > 0 && <section className="space-y-3" aria-label="Subjects from other levels">
+        <div><h2 className="text-lg">From other levels</h2><p className="text-sm text-muted">Study these without changing level. Their XP does not count on your leaderboard.</p></div>
+        {other.map((o) => (
+          <form key={o.id} action={addOtherSubjectAction} className="card flex items-center gap-3"><input type="hidden" name="course" value={o.id} />
+            <span className="min-w-0 flex-1"><span className="block font-black">{o.title}</span><span className="block text-xs font-bold text-muted">{o.level}</span></span>
+            <SubmitButton busy="Adding" className="btn !min-h-10 !px-4 shrink-0">Add</SubmitButton></form>))}
+      </section>}
     </div>);
 }
 function card(list: Awaited<ReturnType<typeof loadLearn>>["courses"]) {

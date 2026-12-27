@@ -1,0 +1,4 @@
+-- Applied to production via MCP (ladders_extra_subjects_feed_cbt): xp_events.track and trigger xp_zz_ladder, leaderboard,
+-- league and feed filtered to the learner's level, league restart on a level change (not for admins), courses_track policy
+-- extended to enrolled subjects of other open levels, other_subjects, add_other_subject, cbt_paper, cbt_mark, and a
+-- matric or registration number required in save_student_record.

@@ -20,6 +20,10 @@ const STEPS: Step[] = [
   { pose: "congrats", title: "You are ready", body: "Start with your first lesson on the map. I will be in Settings if you want the tour again.", href: "/learn", target: "nav[aria-label='Main'] a[href='/learn']" },
 ];
 
+const CBT_STEP: Step = { pose: "sprint", title: "Blitz and CBT Mock", body: "CBT Mock is a timed test from one course, like the real thing. Blitz mixes questions from any topics you choose.", href: "/cbt", target: "nav[aria-label='Main'] a[href='/cbt']" };
+// Levels without an atlas have the CBT mock exam in that place on the bar.
+const steps = () => (typeof document !== "undefined" && document.querySelector("nav a[href='/cbt']") ? STEPS.map((x) => (x.href === "/atlas" ? CBT_STEP : x)) : STEPS);
+
 type Box = { x: number; y: number; w: number; h: number };
 const visible = (q: string): HTMLElement | null => { for (const el of Array.from(document.querySelectorAll<HTMLElement>(q))) { const r = el.getBoundingClientRect(); if (r.width > 4 && r.height > 4) return el; } return null; };
 
@@ -37,10 +41,10 @@ export function AppTour({ fresh, userId }: { fresh: boolean; userId: string }) {
   }, [fresh, key]);
   useEffect(() => { const f = () => { forced.current = false; gate.set("tour", true); setI(0); }; window.addEventListener("xs-tour", f); return () => window.removeEventListener("xs-tour", f); }, []);
   const end = useCallback(() => { try { localStorage.setItem(key, "1"); } catch { /* ignore */ } setI(null); setBox(null); gate.set("tour", false); }, [key]);
-  const go = (n: number) => { if (n >= STEPS.length) { end(); return; } setI(n); const h = STEPS[n].href; if (h) router.push(h); };
+  const go = (n: number) => { if (n >= STEPS.length) { end(); return; } setI(n); const h = steps()[n].href; if (h) router.push(h); };
   // Find the thing Blitz is pointing at (the page may still be loading), bring it into view and follow it.
   useEffect(() => {
-    if (i === null) return; const st = STEPS[i]; let off = false; let tries = 0; let acted = false;
+    if (i === null) return; const st = steps()[i]; let off = false; let tries = 0; let acted = false;
     const measure = () => { setVp({ w: window.innerWidth, h: window.innerHeight }); if (!st.target) { setBox(null); return true; } const el = visible(st.target); if (!el) return false; const r = el.getBoundingClientRect(); setBox({ x: r.left, y: r.top, w: r.width, h: r.height }); return true; };
     const tick = () => {
       if (off) return; const ok = measure(); tries++;
@@ -54,7 +58,7 @@ export function AppTour({ fresh, userId }: { fresh: boolean; userId: string }) {
   }, [i]);
   useLayoutEffect(() => { if (card.current) setCh(card.current.getBoundingClientRect().height); }, [i, box]);
   if (i === null) return null;
-  const s = STEPS[i]; const last = i === STEPS.length - 1;
+  const s = steps()[i]; const last = i === STEPS.length - 1;
   const pad = 8; const spot = box ? { left: box.x - pad, top: box.y - pad, width: box.w + pad * 2, height: box.h + pad * 2 } : null;
   const below = box ? box.y + box.h / 2 < vp.h * 0.5 : false;
   const beeSize = 84; const W = Math.min(vp.w - 24, 400);

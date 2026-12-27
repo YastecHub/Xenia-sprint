@@ -16,10 +16,11 @@ const items: { href: string; label: string; icon: IconName; color: string }[] = 
   { href: "/planner", label: "Plan & Notes", icon: "planner", color: "#58CC02" },
   { href: "/library", label: "Library and Quiz", icon: "library", color: "#A560FF" },
 ];
-const PAID = new Set(["/atlas", "/library"]);
+const PAID = new Set(["/atlas", "/cbt", "/library"]);
+const CBT = { href: "/cbt", label: "CBT Mock", icon: "target" as IconName, color: "#1CB0F6" };
 const Padlock = () => (<span className="absolute -right-1.5 -top-1 grid size-4 place-items-center rounded-full bg-gold" aria-hidden><svg width="10" height="10" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="11" rx="3" fill="#111" /><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#111" strokeWidth="3.5" /></svg></span>);
 export function Nav({ isStaff, locked = false, atlas = true }: { isStaff: boolean; locked?: boolean; atlas?: boolean }) {
-  const shown = atlas ? items : items.filter((i) => i.href !== "/atlas");
+  const shown = atlas ? items : items.map((i) => (i.href === "/atlas" ? CBT : i));
   const real = usePathname();
   const [tap, setTap] = useState<string | null>(null);
   const path = tap ?? real;

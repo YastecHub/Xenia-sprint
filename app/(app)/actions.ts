@@ -87,6 +87,11 @@ async function openHiddenCourse(sb: Awaited<ReturnType<typeof supabaseServer>>, 
   const { data: mods } = await sb.from("modules").select("id").eq("course_id", id);
   await Promise.all((mods ?? []).map((m) => sb.rpc("publish_module", { p_module: m.id })));
 }
+export async function addOtherSubjectAction(fd: FormData) {
+  const sb = await supabaseServer();
+  await sb.rpc("add_other_subject", { p_course: String(fd.get("course")) });
+  revalidatePath("/", "layout");
+}
 export async function enrolAction(fd: FormData) {
   const sb = await supabaseServer();
   const { data: { user } } = await sb.auth.getUser();

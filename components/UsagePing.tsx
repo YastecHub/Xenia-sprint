@@ -12,6 +12,7 @@ function areaOf(path: string, k: string | null): string {
   if (path.startsWith("/flashcards")) return "Flashcards";
   if (path.startsWith("/profile") && path.includes("notes") || path.startsWith("/s/") || path.includes("/notes")) return "Notes";
   if (path.startsWith("/atlas")) return "Atlas";
+  if (path.startsWith("/cbt")) return "CBT mock exam";
   if (path.startsWith("/lobby") || path.startsWith("/match") || path.startsWith("/compete")) return "Games";
   if (path.startsWith("/planner") || path.startsWith("/plan")) return "Planner";
   if (path.startsWith("/friends") || path.startsWith("/people") || path.startsWith("/streak")) return "Friends";
