@@ -185,7 +185,8 @@ export async function setSectionDoneAction(sectionId: string, done: boolean) {
     : await sb.from("section_progress").delete().eq("user_id", user.id).eq("section_id", sectionId);
   if (error) return { error: "Could not save." };
   const { data: xp } = done ? await sb.rpc("section_study", { p_section: sectionId, p_tick: false }) : { data: 0 };
-  return { ok: true, xp: (xp as number | null) ?? 0 };
+  const v = (xp as number | null) ?? 0;
+  return { ok: true, xp: Math.max(0, v), locked: v < 0 };
 }
 export async function sectionTickAction(sectionId: string): Promise<number> {
   const sb = await supabaseServer();
@@ -390,6 +391,8 @@ export async function markLessonProgressAction(lessonId: string, key: string): P
   const sb = await supabaseServer();
   const { data } = await sb.auth.getClaims(); const uid = data?.claims?.sub as string | undefined;
   if (!uid) return { error: "Sign in" };
+  const { data: l0 } = await sb.from("lessons").select("prerequisite_lesson_id").eq("id", lessonId).maybeSingle();
+  if (l0?.prerequisite_lesson_id) { const { data: pre } = await sb.from("lesson_progress").select("lesson_id").eq("user_id", uid).eq("lesson_id", l0.prerequisite_lesson_id).maybeSingle(); if (!pre) return {}; }   // a level that is not unlocked earns nothing
   const { data: l } = await sb.from("lessons").select("modules(code)").eq("id", lessonId).maybeSingle();
   const m = (l as { modules?: { code?: string } | { code?: string }[] } | null)?.modules; const code = (Array.isArray(m) ? m[0]?.code : m?.code) ?? null;
   const { error } = await sb.from("library_progress").upsert({ user_id: uid, item_key: key, module_code: code }, { onConflict: "user_id,item_key" });

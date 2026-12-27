@@ -1746,3 +1746,16 @@ html.xs-away body { filter: blur(28px); }
 @keyframes motto-fly { 0%, 100% { transform: translate(0, 1px) rotate(-3deg); } 50% { transform: translate(5px, -5px) rotate(4deg); } }
 @keyframes motto-flap { from { transform: scaleY(1); } to { transform: scaleY(.6); } }
 @media (prefers-reduced-motion: reduce) { .motto-bee, .motto-wing { animation: none; } }
+
+/* Zeni comes alive: a wiggle now and then, and a squash-and-jump with sparkles when tapped */
+.bee-fx { display: inline-block; position: relative; flex-shrink: 0; transform-origin: 50% 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bee-fx > img { display: block; }
+.mx-wig { animation: beeWig .9s ease-in-out; }
+.mx-tap { animation: beeTap .75s cubic-bezier(.3,.8,.4,1); }
+@keyframes beeWig { 0%,100% { transform: rotate(0); } 15% { transform: rotate(-9deg) scale(1.03); } 35% { transform: rotate(8deg); } 55% { transform: rotate(-6deg); } 75% { transform: rotate(4deg); } }
+@keyframes beeTap { 0% { transform: scale(1.08,.9); } 30% { transform: translateY(-22%) scale(.95,1.08) rotate(-6deg); } 55% { transform: translateY(-8%) scale(1,1) rotate(5deg); } 78% { transform: scale(1.06,.93); } 100% { transform: none; } }
+.bee-sp { position: absolute; inset: 0; pointer-events: none; }
+.bee-sp i { position: absolute; font-style: normal; color: #FFC800; font-size: 18px; text-shadow: 0 0 6px #fff; opacity: 0; animation: beeSp .8s ease-out forwards; }
+.bee-sp i:nth-child(1) { left: 8%; top: 20%; } .bee-sp i:nth-child(2) { right: 6%; top: 10%; animation-delay: .08s; font-size: 24px; } .bee-sp i:nth-child(3) { left: 46%; top: -6%; animation-delay: .16s; font-size: 14px; }
+@keyframes beeSp { 0% { opacity: 0; transform: translateY(8px) scale(.4) rotate(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px) scale(1.2) rotate(120deg); } }
+@media (prefers-reduced-motion: reduce) { .mx-wig, .mx-tap, .bee-sp i { animation: none !important; } }

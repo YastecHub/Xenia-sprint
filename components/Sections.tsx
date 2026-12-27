@@ -172,7 +172,7 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
   };
   const toggle = async (id: string) => {
     const now = !done.has(id); const n = new Set(done); if (now) n.add(id); else n.delete(id); setDone(n); if (now) sfx.tap();
-    const r = await setSectionDoneAction(id, now); if (r.error) { const b = new Set(n); if (now) b.delete(id); else b.add(id); setDone(b); } else if (r.xp) showXp(r.xp, "Section finished: 3 XP added"); else if (now && !r.xp) showXpNote("Section finished. Open the notes for 5 minutes to earn its 3 XP.");
+    const r = await setSectionDoneAction(id, now); if (r.error) { const b = new Set(n); if (now) b.delete(id); else b.add(id); setDone(b); } else if (r.xp) showXp(r.xp, "Section finished: 3 XP added"); else if (now && !r.xp) showXpNote(r.locked ? "This level is not unlocked yet, so it earns no XP. Finish the lessons above to unlock it." : "Section finished. Open the notes for 5 minutes to earn its 3 XP.");
   };
   // Final deck: lesson-wide cards, held to 70 to 100. Short decks are topped up with evenly spread section cards; long ones are cut at 100.
   const finalCards = useMemo(() => {
