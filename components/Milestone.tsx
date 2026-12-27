@@ -3,13 +3,13 @@ import { useEffect, useState } from "react";
 import { sfx } from "@/lib/sfx";
 import { gate, useGate } from "@/lib/promptGate";
 
-const KEY = "xs-party-100";
+const KEY = "xs-party-250";
 const UNTIL = Date.parse("2027-01-31T23:59:59+01:00");   // old news after this
 const COLORS = ["#FFC800", "#FFFFFF", "#FFE27A", "#1CB0F6", "#FF4B91", "#58CC02"];
 const BITS = Array.from({ length: 60 }, (_, i) => ({ left: (i * 41) % 100, delay: (i % 12) * 0.18, dur: 2.6 + (i % 5) * 0.45, c: COLORS[i % COLORS.length], w: 6 + (i % 4) * 2 }));
-const NEWS = "Xenia Sprint just reached 100 learners. Come learn with us: https://www.xeniasprint.com";
+const NEWS = "Xenia Sprint just reached 250 learners. Come learn with us: https://www.xeniasprint.com";
 
-/** A one-time party when the app is opened: confetti, the bee, a count up to 100 and a fanfare. */
+/** A one-time party when the app is opened: confetti, the bee, a count up to 250 and a fanfare. */
 export function Milestone() {
   const [open, setOpen] = useState(false);
   const [n, setN] = useState(0);
@@ -29,7 +29,7 @@ export function Milestone() {
   useEffect(() => {
     if (!open) return;
     let frame = 0; const start = performance.now();
-    const step = (now: number) => { const p = Math.min(1, (now - start) / 1600); setN(Math.round(100 * (1 - Math.pow(1 - p, 3)))); if (p < 1) frame = requestAnimationFrame(step); };
+    const step = (now: number) => { const p = Math.min(1, (now - start) / 1900); setN(Math.round(250 * (1 - Math.pow(1 - p, 3)))); if (p < 1) frame = requestAnimationFrame(step); };
     frame = requestAnimationFrame(step);
     // Phones only allow sound after a touch: play now if we may, otherwise on the first touch.
     const cheer = () => { try { sfx.win(); setTimeout(() => sfx.fanfare(), 900); } catch { /* no sound */ } };
@@ -43,7 +43,7 @@ export function Milestone() {
   const share = async () => {
     try { if (navigator.share) { await navigator.share({ text: NEWS }); return; } await navigator.clipboard.writeText(NEWS); setCopied(true); } catch { /* cancelled */ }
   };
-  return (<div role="dialog" aria-modal="true" aria-label="We reached 100 learners" className="fixed inset-0 z-[130] grid place-items-center overflow-hidden p-5" style={{ background: "rgba(0,0,0,.78)" }}>
+  return (<div role="dialog" aria-modal="true" aria-label="We reached 250 learners" className="fixed inset-0 z-[130] grid place-items-center overflow-hidden p-5" style={{ background: "rgba(0,0,0,.78)" }}>
     <style>{`@keyframes ms-fall{0%{transform:translateY(-12vh) rotate(0)}100%{transform:translateY(112vh) rotate(720deg)}}
 @keyframes ms-in{0%{transform:scale(.5) translateY(60px);opacity:0}65%{transform:scale(1.04);opacity:1}100%{transform:none;opacity:1}}
 @keyframes ms-bee{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
