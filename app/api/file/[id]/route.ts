@@ -9,6 +9,7 @@ import { autoSectionId } from "@/lib/autoNotesLoad";
 import { handPdf, type HandData } from "@/lib/handNotes";
 import { loadSection, loadDeck } from "@/lib/handNotesLoad";
 import { hasConverted } from "@/lib/driveProbe";
+import { CONV_IDS } from "@/lib/convIds";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -71,6 +72,15 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     sb.from("lesson_sections").select("id").contains("slides", JSON.stringify([{ id }])).limit(1),
   ]);
   if (!a.data?.length && !b.data?.length) return new Response("Not found", { status: 404 });
+  if (CONV_IDS.has(id)) {
+    // Too many to pack into this function, so they are read from the site itself (the proxy asks for a plan there too).
+    const range = req.headers.get("range");
+    const r = await fetch(new URL(`/conv/${id}.pdf`, req.url), { headers: { cookie: req.headers.get("cookie") ?? "", ...(range ? { Range: range } : {}) }, redirect: "manual", cache: "no-store" });
+    if (!r.ok || !r.body) return new Response("Unavailable", { status: 415 });
+    const h = new Headers({ "Content-Type": "application/pdf", "Accept-Ranges": "bytes", "Cache-Control": "private, max-age=3600", "Content-Disposition": "inline" });
+    for (const k of ["content-length", "content-range"]) { const v = r.headers.get(k); if (v) h.set(k, v); }
+    return new Response(r.body, { status: r.status, headers: h });
+  }
   if (hasConverted(id)) {
     const buf = await readAsset("ppt", `${id}.pdf`);
     const h = new Headers({ "Content-Type": "application/pdf", "Accept-Ranges": "bytes", "Cache-Control": "private, max-age=3600", "Content-Disposition": "inline" });
