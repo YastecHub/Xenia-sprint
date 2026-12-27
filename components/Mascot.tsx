@@ -7,8 +7,10 @@ const LABEL: Record<CharName, string> = { blitz: "Blitz", heartley: "Heartley", 
 const MOTION = ["mx-bob", "mx-sway", "mx-hop"];
 /** One of the 3D Xenia characters. `size` is the rendered height in px. Motion picks a gentle idle loop. */
 export function Mascot({ name, size = 96, motion, label, still = false }: { name: CharName; size?: number; motion?: "bob" | "sway" | "hop"; label?: string; still?: boolean }) {
-  void SIZES; void MOTION; void LABEL; void name;
-  return <Bee pose={motion === "hop" ? "cheer" : "welcome"} size={size} still={still} label={label ?? "Zen the Xenia bee"} />;
+  const [w, h] = SIZES[name] ?? SIZES.blitz;
+  const m = motion ? `mx-${motion}` : MOTION[name.length % 3];
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={`/mascot/chars/${name}.webp`} alt={label ?? LABEL[name]} width={Math.round((size * w) / h)} height={size} className={`shrink-0 object-contain ${still ? "" : `mx ${m}`}`} style={{ height: size, width: "auto" }} draggable={false} />;
 }
 export { Bee };
 /** A character picked from a stable key, so the same question or achievement always shows the same face. */
