@@ -31,7 +31,7 @@ export default function Help() {
       <p className="text-center text-xs font-bold text-muted">In higher leagues, too little XP moves you down.</p>
     </Card>
 
-    <Card title="Monthly top 3 only">
+    <Card title="Monthly prizes: the top 3">
       <ScoreBar />
       <p className="text-center text-xs font-bold text-muted">Accuracy and speed count the first time you answer a question. Full boost needs 20 first answers.</p>
       <ol data-noplay className="grid grid-cols-3 gap-2 text-center">{[["1st", "₦10,000", "#f5b800"], ["2nd", "₦7,000", "#9aa6b5"], ["3rd", "₦5,000", "#d07c34"]].map(([p, c, t]) => (<li key={p} className="rounded-2xl py-2" style={{ background: `color-mix(in srgb, ${t} 24%, transparent)`, borderTop: `5px solid ${t}` }}><span className="block text-lg font-black">{c}</span><span className="block text-[11px] font-black text-muted">{p}, plus plan reward</span></li>))}</ol>

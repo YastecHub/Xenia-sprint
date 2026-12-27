@@ -5,7 +5,7 @@ import { Tiles, Steps, ScoreBar } from "@/components/Infographic";
 import { MoreAwards } from "@/components/MoreAwards";
 import { requireUser } from "@/lib/session";
 
-export const metadata = { title: "Monthly prizes" };
+export const metadata = { title: "Monthly prizes and awards" };
 // Shown in podium order: second, first, third.
 const PODIUM = [
   { rank: 2, xp: 350, cash: "₦7,000", extra: "A month for ₦500", gold: 20, gems: 7, height: 96, tint: "#9aa6b5" },
@@ -14,13 +14,13 @@ const PODIUM = [
 ];
 
 export default async function Page() {
-  const { isAdmin } = await requireUser();
+  await requireUser();
   return (<div className="mx-auto max-w-xl space-y-5">
     <header className="text-center">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/email/point.png" alt="" className="mx-auto h-24 w-auto object-contain" />
-      <h1 className="text-3xl font-black">Monthly prizes</h1>
-      <p className="text-sm font-bold text-muted">Only the top 3 win. Starts January 2027.</p>
+      <h1 className="text-3xl font-black">Monthly prizes and awards</h1>
+      <p className="text-sm font-bold text-muted">Top 3 prizes and 8 awards. Starts January 2027.</p>
     </header>
     <ol className="grid grid-cols-3 items-end gap-2" aria-label="Prizes">{PODIUM.map((p) => (
       <li key={p.rank} className="grid justify-items-center gap-1 text-center">
@@ -32,9 +32,9 @@ export default async function Page() {
           {p.rank === 1 ? p.extra : <><span data-noplay>{p.extra}</span><span data-playonly>A discounted month</span></>}
         </span>
       </li>))}</ol>
-    {isAdmin && <MoreAwards />}
+    <MoreAwards />
     <section data-noplay className="space-y-2"><h2 className="text-lg font-black">How you get paid</h2>
-      <Steps items={[{ icon: "bolt", text: "Earn XP all month" }, { icon: "trophy", text: "Finish top 3" }, { icon: "bank", text: "Cash to your bank" }]} /></section>
+      <Steps items={[{ icon: "bolt", text: "Earn XP all month" }, { icon: "trophy", text: "Win a place or an award" }, { icon: "bank", text: "Cash to your bank" }]} /></section>
     <section className="space-y-2"><h2 className="text-lg font-black">To qualify</h2>
       <div data-playonly><Tiles cols={2} items={[{ icon: "bolt", tone: "gold", big: "No broken streak", small: "study every day of the month" }, { icon: "calendar", tone: "blue", big: "2 weeks", small: "account age or more" }, { icon: "eye", tone: "purple", big: "Stay visible", small: "hidden 3 days in total at most" }]} /></div>
       <div data-noplay><Tiles cols={2} items={[{ icon: "bolt", tone: "gold", big: "No broken streak", small: "study every day of the month" }, { icon: "calendar", tone: "blue", big: "2 weeks", small: "account age or more" }, { icon: "plan", tone: "green", big: "Paid plan", small: "when the month ends" }, { icon: "eye", tone: "purple", big: "Stay visible", small: "hidden 3 days in total at most" }]} /></div></section>

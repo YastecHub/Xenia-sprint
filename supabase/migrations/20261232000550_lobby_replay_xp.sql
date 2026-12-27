@@ -1,0 +1,2 @@
+-- Applied to production via MCP (lobby_replay_xp): lobby XP key includes started_at so a replay in the same lobby pays again,
+-- and XP dropped from earlier replays was paid.

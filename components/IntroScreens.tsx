@@ -43,7 +43,7 @@ export function IntroScreens() {
       <section className={slide}><div className="mx-auto max-w-sm space-y-3">
         <Art src="celebrate" />
         <h2 className="text-3xl font-black leading-tight"><span data-noplay>Monthly cash prizes</span><span data-playonly>Monthly prizes</span></h2>
-        <p className="font-semibold text-muted">The top 3 win every month, starting January 2027.</p>
+        <p className="font-semibold text-muted">Top 3 prizes and 8 awards every month, starting January 2027.</p>
         <ol data-noplay className="grid grid-cols-3 items-end gap-2 pt-1">{PRIZES.map((p) => (<li key={p.rank} className="grid justify-items-center gap-1">
           <Medal rank={p.rank} /><span className="text-xl font-black">{p.cash}</span><span className="w-full rounded-t-2xl bg-gold-soft" style={{ height: p.h, borderTop: "5px solid var(--color-gold)" }} /></li>))}</ol>
         <p data-noplay className="rounded-2xl border-2 border-line px-4 py-3 font-black">The prize money will keep increasing.</p>
