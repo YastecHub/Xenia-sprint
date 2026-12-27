@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Xenia Sprint",
     short_name: "Xenia Sprint",
-    description: "Learn, practise and compete. Study your course like a game.",
+    description: "Learn, practise and compete. Keep the mind buzzing.",
     start_url: "/home",
     scope: "/",
     display: "standalone",

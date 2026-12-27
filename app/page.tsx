@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 import { Bee } from "@/components/Bee";
 import { Emblem } from "@/components/Brand";
-import { BRAND } from "@/lib/brand";
+import { Motto } from "@/components/Motto";
 
 export default async function Landing() {
   const sb = await supabaseServer();
@@ -15,7 +15,8 @@ export default async function Landing() {
       <div className="lp-one-mid">
         <div className="lp-one-bee" aria-hidden><div className="lp-glow" /><Bee pose="hero" size={230} /></div>
         <h1 className="lp-one-h1">Xenia <span className="lp-hl">Sprint</span></h1>
-        <p className="lp-one-sub">{BRAND.tagline} Short lessons for Anatomy, Physiology and Biochemistry.</p>
+        <Motto />
+        <p className="lp-one-sub">Short lessons for Anatomy, Physiology and Biochemistry.</p>
         <div className="lp-one-cta">
           <Link href="/signup" className="btn btn-gold !min-h-14 !text-base">Create account</Link>
           <Link href="/login" className="btn !min-h-14 !text-base">I have an account</Link>

@@ -33,7 +33,7 @@ ${o.button ? `<tr><td align="center" style="padding:20px 28px 6px;">
 <p style="margin:0;font-size:13px;line-height:1.5;color:#8b8b93;text-align:center;">${o.foot}</p>
 </td></tr>
 </table>
-<p style="${FONT};font-size:12px;color:#8b8b93;margin:16px 0 0;">Xenia Sprint &middot; Study your course like a game</p>
+<p style="${FONT};font-size:12px;color:#8b8b93;margin:16px 0 0;">Xenia Sprint &middot; Keep the mind buzzing</p>
 </td></tr>
 </table>
 </body></html>`;

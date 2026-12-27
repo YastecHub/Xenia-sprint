@@ -1737,3 +1737,12 @@ html body { visibility: visible !important; }
 @media print { html body { display: none !important; } }
 /* Covered while the app is in the background, so the app switcher shows nothing. */
 html.xs-away body { filter: blur(28px); }
+
+/* The motto and its flying bee */
+.motto { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 900; font-size: 1.02rem; color: var(--color-ink); }
+.motto-bee { flex: none; overflow: visible; animation: motto-fly 2.6s ease-in-out infinite; }
+.motto-wing { transform-box: fill-box; transform-origin: 50% 100%; animation: motto-flap .22s ease-in-out infinite alternate; }
+.motto-wing.late { animation-delay: -.11s; }
+@keyframes motto-fly { 0%, 100% { transform: translate(0, 1px) rotate(-3deg); } 50% { transform: translate(5px, -5px) rotate(4deg); } }
+@keyframes motto-flap { from { transform: scaleY(1); } to { transform: scaleY(.6); } }
+@media (prefers-reduced-motion: reduce) { .motto-bee, .motto-wing { animation: none; } }
