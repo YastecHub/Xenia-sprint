@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PartQuiz } from "@/app/(app)/atlas/quiz/quiz";
 import type { SecQ } from "@/components/Sections";
 import type { OQ } from "@/lib/offline";
-import type { GenQ, GenCard } from "@/lib/textQuiz";
+import { cleanSource, type GenQ, type GenCard } from "@/lib/textQuiz";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { Icon } from "@/components/Icons";
 import { Bee } from "@/components/Bee";
@@ -12,6 +12,15 @@ import { SuggestQuestions } from "@/components/SuggestQuestions";
 
 const STYLES = [["mcq", "Multiple choice"], ["fill", "Fill in the blank"], ["tf", "True or false"], ["mix", "Mix"]] as const;
 type Style = (typeof STYLES)[number][0];
+
+/** Sets saved before the header clean-up: strip the header, and drop questions that were only about it. */
+function tidy(q: GenQ): GenQ | null {
+  const stem = cleanSource(q.stem);
+  if (q.stem.includes("_____") && !stem.includes("_____")) return null;
+  const right = q.options.find((o) => o.id === q.ok)?.text ?? "";
+  const same = q.options.filter((o) => /^\d/.test(o.text) === /^\d/.test(right) && !/^(yourself|itself|themselves)$/i.test(o.text));
+  return { ...q, stem, ex: cleanSource(q.ex), options: same.length >= 2 ? same : q.options };
+}
 
 /** Turns a saved fill-the-gap question into the kind the learner picked. */
 function styled(q: GenQ, k: number, style: Style): { sq: SecQ; ok: string | null; key: unknown } {
@@ -45,7 +54,9 @@ function Cards({ cards }: { cards: GenCard[] }) {
 }
 
 /** Quiz, flashcards and sharing for a set made from the learner's own text. */
-export function TextSetRunner({ setId, title, qs, cards, by, mine, code, back, initialCode }: { setId: string | null; title: string; qs: GenQ[]; cards: GenCard[]; by?: string | null; mine: boolean; code?: string | null; back: string; initialCode?: string | null }) {
+export function TextSetRunner({ setId, title, qs: saved, cards: savedCards, by, mine, code, back, initialCode }: { setId: string | null; title: string; qs: GenQ[]; cards: GenCard[]; by?: string | null; mine: boolean; code?: string | null; back: string; initialCode?: string | null }) {
+  const qs = useMemo(() => saved.map(tidy).filter((q): q is GenQ => q !== null), [saved]);
+  const cards = useMemo(() => savedCards.map((c) => ({ front: cleanSource(c.front), back: cleanSource(c.back) })).filter((c) => c.front && c.back), [savedCards]);
   const [tab, setTab] = useState<"quiz" | "cards" | "share" | "bank">("quiz");
   const [playing, setPlaying] = useState(false), [see, setSee] = useState(false), [shareCode, setShareCode] = useState<string | null>(initialCode ?? code ?? null);
   const [res, setRes] = useState<Res[] | null>(null), [msg, setMsg] = useState("");

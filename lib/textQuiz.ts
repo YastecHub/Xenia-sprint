@@ -3,14 +3,18 @@
 export type GenQ = { id: string; stem: string; options: { id: string; text: string }[]; ok: string; ex: string };
 export type GenCard = { front: string; back: string };
 
-const STOP = new Set("about above after again against also among because been before being below between both but can could did does doing down during each either else for from further had has have having her here hers him his how into its itself just may might more most much must not now off once only other our out over own same she should some such than that the their them then there these they this those through too under until upon very was were what when where which while who whom why will with within without would you your yours and are any all one two three four five six seven eight nine ten per via use used using called known often usually generally".split(" "));
+const STOP = new Set("about above after again against also among because been before being below between both but can could did does doing down during each either else for from further had has have having her here hers him his how into its itself just may might more most much must not now off once only other our out over own same she should some such than that the their them then there these they this those through too under until upon very was were what when where which while who whom why will with within without would you your yours and are any all one two three four five six seven eight nine ten per via use used using called known often usually generally yourself itself himself herself myself ourselves themselves however therefore whereas although another different following example important several certain various whether".split(" "));
 const ABBR = /\b(e\.g|i\.e|etc|vs|fig|dr|prof|approx|cf)\.$/i;
 
 function rng(seed: number) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
 function hash(t: string) { let h = 2166136261; for (let i = 0; i < Math.min(t.length, 4000); i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 
+const HEADER = /(?:[^\s.]+ )?(?:[A-Z]{3}|_____) ?(?:\d{3}|_____) ?· [^.]{0,110}?(?:\d{1,3}|_____) ?\/ ?(?:\d{1,3}|_____)\s*/g;
+/** Removes slide headers, footers and page numbers that end up inside extracted text. */
+export function cleanSource(t: string) { return t.replace(HEADER, "").replace(/\bpage \d{1,3} of \d{1,3}\b/gi, "").replace(/(?:https?:\/\/|www\.)\S+/g, ""); }
+
 export function sentences(text: string, loose = false): string[] {
-  const clean = text.replace(/\r/g, "\n").replace(/[ \t]+/g, " ").replace(/\u00a0/g, " ");
+  const clean = cleanSource(text).replace(/\r/g, "\n").replace(/[ \t]+/g, " ").replace(/\u00a0/g, " ");
   const out: string[] = [];
   for (const line of clean.split(/\n+/)) {
     const t = line.trim().replace(/^[-*•\d.)\s]+(?=[A-Za-z])/, "");
@@ -63,6 +67,15 @@ function terms(s: string, ctx: { lower: Set<string>; caps: Map<string, number> }
   return [...found];
 }
 
+/** Believable wrong values for a number answer, keeping its unit. */
+function numbersNear(pick: string): string[] {
+  const m = pick.match(/^(\d+(?:[.,]\d+)?)(.*)$/); if (!m) return [];
+  const v = Number(m[1].replace(",", ".")), dp = m[1].split(/[.,]/)[1]?.length ?? 0;
+  const out = [v * 2, v / 2, v * 1.5, v + (v < 10 ? 1 : 10), v - (v < 10 ? 1 : 10), v * 3].filter((x) => x > 0).map((x) => `${dp ? x.toFixed(dp) : Math.round(x)}${m[2]}`);
+  return [...new Set(out)].filter((x) => x !== pick);
+}
+const DEFINITION = /^([A-Z][A-Za-z0-9 \-/()]{2,50}?) (?:is|are|refers to|means|is defined as|are defined as) ((?:a|an|the|any|one|when|where) .{20,})$/;
+
 const kind = (t: string) => (/^\d/.test(t) ? "n" : /^[A-Z]/.test(t) ? "c" : "w");
 
 /** Make up to `want` questions (and as many cards) from the text. It goes back over the text, taking a different key term from each sentence on every pass, and relaxes its rules when the strict ones run dry, so a count of 20, 50 or 100 is met whenever the text can carry it. */
@@ -75,6 +88,22 @@ export function buildFromText(text: string, want = 20): { qs: GenQ[]; cards: Gen
   const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   // Words from the whole text to fall back on when a sentence's own kind has too few look-alikes.
   const words = [...new Set([...text.matchAll(/[A-Za-z][A-Za-z-]{5,}/g)].map((m) => m[0].toLowerCase()).filter((w) => !STOP.has(w)))];
+  // Definition questions first: they read like real exam questions.
+  const defs = new Map<string, { term: string; desc: string; s: string }>();
+  for (const s of sentences(text)) {
+    const m = s.match(DEFINITION); if (!m) continue;
+    const bare = m[1].trim().replace(/^(the|a|an) /i, ""), term = bare[0].toUpperCase() + bare.slice(1);
+    if (term.split(" ").length > 4 || /^(it|this|these|those|they|there|he|she|which|each|one)\b/i.test(term) || m[2].toLowerCase().includes(term.toLowerCase())) continue;
+    defs.set(term.toLowerCase(), { term, desc: m[2].replace(/[.!]+$/, ""), s });
+  }
+  const used = new Set<string>();
+  if (defs.size >= 4) for (const d of [...defs.values()].sort(() => rand() - 0.5)) {
+    if (qs.length >= want) break;
+    const dis = [...defs.values()].filter((x) => x.term.toLowerCase() !== d.term.toLowerCase()).sort(() => rand() - 0.5).slice(0, 3).map((x) => x.term);
+    const opts = [d.term, ...dis].sort(() => rand() - 0.5); const id = `g${qs.length}`;
+    qs.push({ id, stem: `Which term is being described? ${d.desc[0].toUpperCase()}${d.desc.slice(1)}.`, options: opts.map((t, j) => ({ id: `${id}o${j}`, text: t })), ok: `${id}o${opts.indexOf(d.term)}`, ex: d.s });
+    used.add(d.s);
+  }
   for (const loose of [false, true]) {
     if (qs.length >= want && cards.length >= want) break;
     const ss = sentences(text, loose);
@@ -96,14 +125,16 @@ export function buildFromText(text: string, want = 20): { qs: GenQ[]; cards: Gen
           const def = s.match(/^(?:The |A |An )?([A-Z][A-Za-z0-9 \-/()]{2,50}?) (?:is|are|refers to|means|is defined as|are defined as|consists of|consist of) (.{15,})$/);
           if (def && cards.length < want && !seenCard.has(s)) { seenCard.add(s); cards.push({ front: `What ${/ are /.test(s.slice(def[1].length, def[1].length + 6)) ? "are" : "is"} ${def[1]}?`, back: s }); }
         }
-        if (qs.length >= want) continue;
+        if (qs.length >= want || (pass === 0 && used.has(s))) continue;
         const ts = per[i].filter((t) => !taken[i].has(t.toLowerCase()) && s.toLowerCase().indexOf(t.toLowerCase()) > (pass === 0 ? 8 : 0));
         if (!ts.length) continue;
         const pick = ts.map((t) => ({ t, w: (kind(t) === "c" ? 3 : kind(t) === "n" ? 2 : 1) + t.length / 10 - (freq.get(t.toLowerCase()) ?? 1) * 0.4 + rand() })).sort((a, b) => b.w - a.w)[0].t;
         taken[i].add(pick.toLowerCase());
         const k = kind(pick);
-        const cand = (same: boolean) => all.filter((t) => t.toLowerCase() !== pick.toLowerCase() && (!same || kind(t) === k) && !s.toLowerCase().includes(t.toLowerCase()));
-        const near = [...cand(true).sort((a, b) => Math.abs(a.length - pick.length) - Math.abs(b.length - pick.length) + (rand() - 0.5) * 3).slice(0, 10), ...cand(false).sort(() => rand() - 0.5).slice(0, 10)];
+        // Wrong options must be the same sort of thing as the answer, so it cannot be spotted by elimination.
+        const cand = all.filter((t) => t.toLowerCase() !== pick.toLowerCase() && (k === "n" ? false : kind(t) !== "n") && !/(ly|ates|izes|ises)$/i.test(t) && VERB.exec(t)?.[0].length !== t.length && !s.toLowerCase().includes(t.toLowerCase()));
+        const score = (t: string) => (kind(t) === k ? 0 : 4) + (t.slice(-3).toLowerCase() === pick.slice(-3).toLowerCase() ? -3 : 0) + Math.abs(t.length - pick.length) / 2 + rand() * 2;
+        const near = k === "n" ? numbersNear(pick).sort(() => rand() - 0.5) : cand.map((t) => ({ t, v: score(t) })).sort((a, b) => a.v - b.v).map((x) => x.t);
         const dis: string[] = []; for (const d of near) { if (dis.length < 3 && !dis.some((x) => x.toLowerCase() === d.toLowerCase())) dis.push(d); }
         const stem = s.replace(new RegExp(esc(pick), "i"), "_____");
         if (stem === s || seenStem.has(stem)) continue;

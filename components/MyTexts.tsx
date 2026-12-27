@@ -8,6 +8,7 @@ import { CountPicker } from "@/components/CountPicker";
 import { Icon } from "@/components/Icons";
 import { MakingBar, tick } from "@/components/MakingBar";
 import { pdfjs } from "@/lib/pdf";
+import { pdfText } from "@/lib/pdfText";
 
 type Set = { id: string; title: string; module_code: string | null; nq: number; nc: number };
 type Note = { id: string; title: string };
@@ -33,8 +34,9 @@ export function MyTexts({ sets, notes, mods }: { sets: Set[]; notes: Note[]; mod
       const n = f.name.toLowerCase();
       if (f.type.startsWith("text/") || /\.(txt|md|csv|tsv)$/.test(n)) addText(await f.text(), f.name);
       else if (f.type === "application/pdf" || n.endsWith(".pdf")) {
-        const m = await pdfjs(); const doc = await m.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise; let out = "";
-        for (let i = 1; i <= Math.min(doc.numPages, 80); i++) { const c = await (await doc.getPage(i)).getTextContent(); out += c.items.map((x: { str?: string }) => x.str ?? "").join(" ") + "\n"; setRead(`Reading page ${i} of ${Math.min(doc.numPages, 80)}`); }
+        const m = await pdfjs(); const doc = await m.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
+        const count = Math.min(doc.numPages, 80), all = Array.from({ length: count }, (_, i) => i + 1);
+        const out = await pdfText(doc, all, all, (p) => setRead(`Reading page ${p} of ${count}`));
         addText(out, f.name);
       } else if (/\.(docx|xlsx)$/.test(n)) {
         const Z = (await import("jszip")).default; const zip = await Z.loadAsync(await f.arrayBuffer());

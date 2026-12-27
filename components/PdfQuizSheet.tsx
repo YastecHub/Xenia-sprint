@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { buildFromText } from "@/lib/textQuiz";
+import { pdfText } from "@/lib/pdfText";
 import { MakingBar, tick } from "@/components/MakingBar";
 import { CountPicker } from "@/components/CountPicker";
 
@@ -30,9 +31,7 @@ export function PdfQuizSheet({ doc, pages, cur, label, onClose }: { doc: Doc; pa
     if (list.length > MAXP) { list = list.slice(0, MAXP); }
     setBusy(true);
     try {
-      let text = "";
-      let done = 0; for (const p of list) { setProg({ pct: 5 + (done++ / list.length) * 60, label: `Reading page ${p}` }); try { const tc = await (await doc.getPage(p)).getTextContent(); text += (tc.items as { str?: string }[]).map((x) => x.str ?? "").join(" ").replace(/\s+/g, " ") + ". "; } catch { /* skip page */ } }
-      text = text.trim();
+      const text = await pdfText(doc, list, pages, (p, i) => setProg({ pct: 5 + (i / list.length) * 60, label: `Reading page ${p}` }));
       if (text.length < 200) { setMsg(list.length === 1 ? "This page has too little readable text. Try a range of pages." : "Not enough readable text in these pages. Scanned pages cannot be read."); setProg(null); setBusy(false); return; }
       setProg({ pct: 75, label: `Writing ${want} questions` }); await tick();
       const { qs, cards } = buildFromText(text, want);
