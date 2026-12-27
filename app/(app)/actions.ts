@@ -78,13 +78,25 @@ export async function reportQuestionAction(questionId: string, reason: string) {
   const { error } = await sb.from("reports").insert({ question_id: questionId, reporter_id: user.id, reason: reason.trim().slice(0, 500) });
   return error ? { error: "Could not send the report." } : { ok: true };
 }
+/** An admin enrolling in a subject of a hidden level publishes it first. Learners cannot see a hidden level, so only admins get it. */
+async function openHiddenCourse(sb: Awaited<ReturnType<typeof supabaseServer>>, id: string) {
+  const { data: c } = await sb.from("courses").select("status,track").eq("id", id).maybeSingle();
+  if (!c || c.status === "published") return;
+  const { data: levels } = await sb.rpc("admin_levels"); // refused for everyone but admins
+  if (!(levels as { id: string; open: boolean }[] | null)?.some((l) => l.id === c.track && !l.open)) return;
+  const { data: mods } = await sb.from("modules").select("id").eq("course_id", id);
+  for (const m of mods ?? []) await sb.rpc("publish_module", { p_module: m.id });
+}
 export async function enrolAction(fd: FormData) {
   const sb = await supabaseServer();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return;
   const id = String(fd.get("course"));
   if (fd.get("op") === "leave") await sb.from("course_enrollments").delete().eq("user_id", user.id).eq("course_id", id);
-  else await sb.from("course_enrollments").upsert({ user_id: user.id, course_id: id }, { ignoreDuplicates: true });
+  else {
+    await openHiddenCourse(sb, id);
+    await sb.from("course_enrollments").upsert({ user_id: user.id, course_id: id }, { ignoreDuplicates: true });
+  }
   revalidatePath("/", "layout");
 }
 export async function updateProfileAction(fd: FormData) {

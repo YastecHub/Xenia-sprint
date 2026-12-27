@@ -185,7 +185,6 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
         {isOpen && <div className="px-4 pb-4 space-y-4">
           <Md text={s.body} />
           {(s.models ?? []).map((mm, k) => <Model3D key={k} modelKey={mm.key} focus={mm.focus} caption={mm.caption} />)}
-          {s.source !== "slides" && s.textbook_ref && <p className="text-xs font-bold text-muted border-l-4 border-ok pl-3">Textbook reference: {s.textbook_ref}</p>}
           {s.videos.length > 0 && <div className="space-y-3"><div className="font-black text-lg">Watch to understand it better</div><SectionVideos vids={s.videos} lessonId={lessonId} /></div>}
           {!!s.locked && <Link data-noplay href="/plans" className="flex items-center gap-3 rounded-2xl border-2 border-line bg-snow p-3"><Padlock /><span className="min-w-0 flex-1 text-sm font-black">{s.locked} more {s.locked === 1 ? "item is" : "items are"} locked</span><span className="text-xs font-black text-info">SEE PLANS</span></Link>}
           {(s.slides ?? []).length > 0 && <div className="space-y-2"><div className="font-black text-lg">Study the slides and notes</div>{(s.slides ?? []).map((x) => <SlideLink key={`${x.id}-${x.page ?? 0}`} x={x} lessonId={lessonId} />)}</div>}

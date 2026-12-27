@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { blockedIds } from "@/lib/driveProbe";
-import { OWN_DECKS, OWN_KEY, BOOKS, BOOK_WORDS, BOOK_PAGES, BOOK_SEARCH, HISTO_BOOKS, HISTO_EXTRACTS, HISTO_COVER, INTRO_EXTRACTS, pageText, DEAD_TITLE } from "@/lib/ownSlides";
+import { OWN_DECKS, OWN_KEY, HISTO_COVER, DEAD_TITLE } from "@/lib/ownSlides";
 
 export const metadata = { title: "Library" };
 type Slide = { id: string; title: string; kind?: "slides" | "textbook"; note?: string; page?: number };
@@ -23,16 +23,6 @@ const LESSON_ART_201: Record<string, string> = {"Introduction to physiology and 
 const LESSON_ART_201B: Record<string, string> = {"The neuron and nerve fibres": "/art/p201b-70.jpg", "Axonal transport, neurotrophins and metabolism of nerve": "/art/p201b-75.jpg", "Sensory receptors and transduction": "/art/p201b-77.jpg", "Excitability and the resting membrane potential": "/art/p201b-80.jpg", "Ion channels": "/art/p201b-85.jpg", "The action potential and nerve conduction": "/art/p201b-90.jpg", "Properties of nerve fibres": "/art/p201b-95.jpg", "Action potentials in cardiac and smooth muscle": "/art/p201b-97.jpg", "Nerve injury, degeneration and regeneration": "/art/p201b-100.jpg", "Clinical Level: Nerve and the action potential": "/art/p201b-101.jpg", "Neurotransmitters and neuromodulators": "/art/p201b-105.jpg", "Properties of synaptic transmission and plasticity": "/art/p201b-107.jpg", "Synapses and the neuromuscular junction": "/art/p201b-110.jpg", "Neuromuscular blockers and disorders of the junction": "/art/p201b-115.jpg", "Clinical Level: Synapses and the neuromuscular junction": "/art/p201b-116.jpg", "Skeletal muscle: classification and structure": "/art/p201b-120.jpg", "Muscle energetics and metabolism": "/art/p201b-125.jpg", "Skeletal muscle contraction": "/art/p201b-130.jpg", "Mechanics of muscle contraction and motor units": "/art/p201b-135.jpg", "Muscle fatigue and cardiac muscle": "/art/p201b-137.jpg", "Smooth muscle": "/art/p201b-140.jpg", "Muscle spindle, Golgi tendon organ and stretch reflex": "/art/p201b-145.jpg", "Nerve conduction studies, EMG and muscle disorders": "/art/p201b-150.jpg", "Reflexes and the reflex arc": "/art/p201b-155.jpg", "Clinical Level: Muscle, reflexes and EMG": "/art/p201b-156.jpg", "Organisation of the autonomic nervous system": "/art/p201b-160.jpg", "Autonomic neurotransmitter synthesis, release and removal": "/art/p201b-165.jpg", "The sympathetic division": "/art/p201b-170.jpg", "Autonomic control of the eye, heart and blood vessels": "/art/p201b-175.jpg", "The parasympathetic division": "/art/p201b-180.jpg", "Autonomic disorders and function tests": "/art/p201b-185.jpg", "Autonomic receptors and drugs": "/art/p201b-190.jpg", "Clinical Level: The autonomic nervous system": "/art/p201b-191.jpg"};
 const LESSON_ART_NEW: Record<string, string> = {"Valvular heart disease and murmurs":"/art/cyc.jpg","Ventricular function: the Frank-Starling law and pressure-volume loops":"/art/co.jpg","Baroreceptors and short-term control of blood pressure":"/art/bp.jpg","The renin-angiotensin-aldosterone system and long-term pressure control":"/art/bp.jpg","Measuring blood pressure, hypertension and hypotension":"/art/bp.jpg","Central venous pressure and the jugular venous pulse":"/art/cyc.jpg","Starling forces, oedema and lymph flow":"/art/bp.jpg","Local control of blood flow":"/art/bp.jpg","Ischaemic heart disease and myocardial infarction":"/art/ecg.jpg","Foetal circulation and congenital heart shunts":"/art/co.jpg","Thalassaemia and other haemoglobin disorders":"/art/ane.jpg","Leukaemias, lymphomas and bone marrow failure":"/art/ane.jpg","Laboratory tests of haemostasis and anticoagulant drugs":"/art/ane.jpg","Haemolytic disease of the newborn and Rhesus prophylaxis":"/art/ane.jpg"};
 const LESSON_ART: Record<string, string> = { ...LESSON_ART_NEW, ...LESSON_ART_BASE, ...LESSON_ART_201, ...LESSON_ART_201B };
-const PHS_BOOKS: { id: string; name: string; cov?: string }[] = [
-  { id: "1CyBtTGfPA-uD5p82T3owYNBjksrNyNZq", name: "Guyton and Hall: Textbook of Medical Physiology", cov: "/books/guyton.jpg" },
-  { id: "12BoI8SiMufQ8hT83zN2PKcYLsPfKi9IY", name: "Costanzo: Physiology", cov: "/covers/12BoI8SiMufQ8hT83zN2PKcYLsPfKi9IY.jpg" },
-  { id: "1Zi0wjQ9zP3FwNaYxRnMaJBzbAJPgol-Y", name: "Sofola: Physiology" },
-  { id: "1EpXHg7AtD5bebg6mQkRXUfT5LLBqnxnB", name: "Essentials of Physiology", cov: "/books/essentials.jpg" },
-  { id: "1NhmwuWVxfw1npQM64Vm1-kkpSgQtvEHF", name: "Medical Physiology" },
-  { id: "1RvQ_UzisYThhmhJGtajAi9wOCoC1409u", name: "Pocket Companion to Guyton and Hall" },
-  { id: "1acPmwz7xj1ZYQ3inHnBzyPXXFlwHKi1P", name: "Ganong's Review of Medical Physiology" },
-];
-
 export default async function ModuleLibrary({ params }: { params: Promise<{ code: string }> }) {
   const code = decodeURIComponent((await params).code);
   const { sb, user } = await requireUser();
@@ -41,7 +31,7 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
   const noBooks = await textbooksHidden(sb);
   if ((await sb.rpc("has_access")).data === false) {
     const { data: free } = await sb.rpc("free_library", { p_code: code });
-    return <FreeLibrary code={code} title={mod.title as string} data={free as FreeData | null} books={noBooks ? 0 : (BOOKS[code] ?? []).length} booksLocked={noBooks} note={freeNote(code)} />;
+    return <FreeLibrary code={code} title={mod.title as string} data={free as FreeData | null} books={0} booksLocked={noBooks} note={freeNote(code)} />;
   }
   const { data: lessons } = await sb.from("lessons").select("id,title,position,thumb").eq("module_id", mod.id).eq("status", "published").order("position");
   const ids = (lessons ?? []).map((l) => l.id as string);
@@ -98,53 +88,6 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
   for (const o of OWN_DECKS) if (o.module === code) {
     const re = KEY[o.topic]; const home = re ? [...(lessons ?? [])].find((l) => re.test(l.title as string) && (!/bone/i.test(l.title as string) || /bone|clavicle|scapula|humer/.test(re.source))) : undefined;
     map.set(`slides-${o.id}`, { key: `slides-${o.id}`, kind: "slides", title: o.title, id: o.id, topic: home ? (home.title as string) : o.topic, sort: home ? (home.position as number) + 0.7 + (oi++) * 0.001 : o.sort, where: "", blurb: o.sub, fallback: fb(home ? (home.thumb as string | null) : null, home ? (home.title as string) : o.topic) });
-  }
-  // Textbook pages on each topic, found by searching the class textbook, shown beside the slides.
-  const bkCount = new Map<string, number>();
-  for (const [bi, bk] of (BOOKS[code] ?? []).entries()) for (const [topic, words] of Object.entries(BOOK_WORDS)) {
-    const re = OWN_KEY[topic]; const home = re ? [...(lessons ?? [])].find((l) => re.test(l.title as string) && (!/bone/i.test(l.title as string) || /bone|clavicle|scapula|humer/.test(re.source))) : undefined;
-    if (code === "ANA 203" || !home || (!BOOK_PAGES[bk.id]?.[topic] && !BOOK_SEARCH[bk.id]?.includes(topic))) continue;
-    { const n = bkCount.get(home.id as string) ?? 0; if (n >= 2) continue; bkCount.set(home.id as string, n + 1); }
-    map.set(`slides-bk-${bi}-${topic}`, { key: `slides-bk-${bi}-${topic}`, kind: "slides", title: `${topic}: ${bk.name}`, id: bk.id, topic: home.title as string, sort: (home.position as number) + 0.9 + bi * 0.01, where: "", blurb: pageText(BOOK_PAGES[bk.id]?.[topic]) ? `${pageText(BOOK_PAGES[bk.id]?.[topic])} of ${bk.name}` : `Textbook pages from ${bk.name}`, x: words.join(","), n: bk.name, r: BOOK_PAGES[bk.id]?.[topic]?.join("-") });
-  }
-  // PHS 201a/b and 203: every lesson gets pages from each physiology textbook, found by searching the book for the lesson's own words.
-  if (code === "PHS 201a" || code === "PHS 201b" || code === "PHS 203" || code === "PHS 205") {
-    const STOP = new Set(["and", "the", "of", "in", "to", "for", "with", "from", "its", "their", "how", "what", "that", "this", "into", "level", "final", "boss", "clinical", "start", "here"]);
-    for (const l of lessons ?? []) {
-      const t = l.title as string; if (/^final boss/i.test(t)) continue;
-      const ws = [...new Set(t.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 3 && !STOP.has(w)))].slice(0, 3);
-      if (!ws.length) continue;
-      for (const [bi, bk] of PHS_BOOKS.slice(0, 2).entries()) {
-        const key = `slides-phs-${bi}-${l.id}`;
-        map.set(key, { key, kind: "slides", title: `${t}: ${bk.name}`, id: bk.id, topic: t, sort: (l.position as number) + 0.9 + bi * 0.01, where: "", blurb: `Textbook pages on ${t.toLowerCase()} from ${bk.name}`, x: ws.join(","), n: bk.name, fallback: "", art: fb(l.thumb as string | null, l.title as string) });
-      }
-    }
-  }
-  // Biochemistry: every lesson gets pages from three of the class textbooks, found by searching each book for the lesson's own words.
-  if (/^BCH 20[1359]$/.test(code)) {
-    const STOP = new Set(["and", "the", "of", "in", "to", "for", "with", "from", "its", "their", "how", "what", "that", "this", "into", "level", "final", "boss", "clinical", "start", "here", "introduction", "overview", "first"]);
-    const BCH_BOOKS = [
-      { id: "16W8jLlXcwR2Qk4_VTjd2SmrVb_oq4mT3", name: "Harper: Illustrated Biochemistry, 31st edition" },
-      { id: "1YQR6clKM7gPUYhwyKi7BehYdgHXPblfG", name: "Lehninger: Principles of Biochemistry" },
-      { id: "1zK1KDgBpTOadC9HayTTmUzDrnBxa9oXt", name: "Lippincott Illustrated Reviews: Biochemistry (Richard Harvey)" },
-    ];
-    for (const l of lessons ?? []) {
-      const t = l.title as string; if (/^(final boss|clinical level)/i.test(t)) continue;
-      const ws = [...new Set(t.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 3 && !STOP.has(w)))].slice(0, 3);
-      if (!ws.length) continue;
-      for (const [bi, bk] of BCH_BOOKS.slice(0, 2).entries()) {
-        const key = `slides-bchx-${bi}-${l.id}`;
-        map.set(key, { key, kind: "slides", title: `${t}: ${bk.name}`, id: bk.id, topic: t, sort: (l.position as number) + 0.9 + bi * 0.01, where: "", blurb: `Textbook pages on ${t.toLowerCase()} from ${bk.name}`, x: ws.join(","), n: bk.name, fallback: "", art: fb(l.thumb as string | null, l.title as string) });
-      }
-    }
-  }
-  // ANA 201a: the Introduction lesson also gets textbook pages that open at the right page.
-  if (code === "ANA 201a") { const il = (lessons ?? []).find((l) => /^start here/i.test(l.title as string)); const bk = BOOKS[code]?.find((b) => BOOK_PAGES[b.id]?.["Introduction to the upper limb"]);
-    if (il && bk) for (const [xi, [, label, a, z, w]] of INTRO_EXTRACTS.entries()) { const key = `slides-ix-${xi}`; map.set(key, { key, kind: "slides", title: label, id: bk.id, topic: il.title as string, sort: (il.position as number) + 0.9 + xi * 0.01, where: "", blurb: `${pageText([a, z])} of ${bk.name}`, x: w, n: bk.name, r: `${a}-${z}`, fallback: fb(il.thumb as string | null, il.title as string) }); } }
-  // ANA 203: every lesson gets textbook pages that open straight at the right page.
-  if (code === "ANA 203") for (const l of lessons ?? []) for (const [xi, [b, label, a, z, w]] of (HISTO_EXTRACTS[l.title as string] ?? []).entries()) {
-    const bk = HISTO_BOOKS[b]; const key = `slides-hx-${l.id}-${xi}`;
-    map.set(key, { key, kind: "slides", title: label, id: bk.id, topic: l.title as string, sort: (l.position as number) + 0.9 + xi * 0.01, where: "", blurb: `${pageText([a, z])} of ${bk.name}`, x: w, n: bk.name, r: `${a}-${z}`, fallback: fb(l.thumb as string | null, l.title as string) });
   }
   for (const [k, v] of [...map]) if (DEAD_TITLE.test(v.title)) map.delete(k);
   // Anything a learner could not open is left out.

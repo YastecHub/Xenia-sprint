@@ -28,7 +28,7 @@ export default async function ManageCourses() {
     </div>
     <div className="set-card !p-0 overflow-hidden">{mine.length ? mine.map((c) => row(c, true)) : <p className="p-4 font-bold text-muted">You have not joined a course yet.</p>}</div>
     <section className="set-group"><h2 className="set-h">Add a course</h2>
-      <SemesterTabs panels={[1, 2, 3].map((n) => {
+      <SemesterTabs panels={(courses.some((c) => c.slug.startsWith("l100-")) ? [1, 2] : [1, 2, 3]).map((n) => {
         const list = other.filter((c) => c.modules.some((m) => m.semester === n) || (n === 1 && c.modules.length === 0));
         if (list.length) return <div className="set-card !p-0 overflow-hidden">{list.map((c) => row(c, false))}</div>;
         return n === 1 ? <div className="set-card"><p className="font-bold text-muted">You have added every first semester course.</p></div> : null;

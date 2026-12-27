@@ -24,7 +24,7 @@ const LABELS = ["#1CB0F6", "#58CC02", "#FF9600", "#FF4B4B", "#FF86D0", "#14B8A6"
 const TONES = ["var(--t)", "var(--t-d)", "var(--t-hi)", "var(--t-deep)", "var(--t)", "var(--t-d)"]; // always the subject colour: purple anatomy, peach physiology, blue biochemistry
 const COVERS = [["#0F766E", "#14B8A6"], ["#1E3A8A", "#3B82F6"], ["#B91C1C", "#F87171"], ["#166534", "#4ADE80"], ["#6D28D9", "#A78BFA"], ["#C2410C", "#FB923C"]];
 /** Front covers of the class textbooks, kept as small files in the app so they are always there. */
-const BOOK_COVERS: [RegExp, string][] = [[/^guyton/i, "guyton"], [/^essentials of (medical )?physiology/i, "essentials"], [/^competency based/i, "competency"], [/yogesh/i, "yogesh"], [/textbook of clinical embryology/i, "clinical-embryology"], [/developing human/i, "developing-human"], [/langman/i, "langman"], [/^lehninger/i, "lehninger"], [/^vasudevan/i, "vasudevan"], [/^lippincott/i, "lippincott"]];
+const BOOK_COVERS: [RegExp, string][] = [];
 export const bookCover = (title: string) => { const h = BOOK_COVERS.find(([r]) => r.test(title)); return h ? `/books/${h[1]}.jpg` : undefined; };
 const TXT = ["#0F766E", "#1E3A8A", "#9F1239", "#166534", "#6D28D9", "#B45309"];
 /** A plain title cover for a book whose first page could not be drawn: the book's own name, never a picture. */
@@ -276,7 +276,7 @@ export function LibraryView({ booksLocked, items: all, code, title = "", diagram
       <PracticeButton label={code} blitzHref={`/blitz/${encodeURIComponent(code)}`} flashHref={`/flashcards?m=${encodeURIComponent(code)}`} />
     </header>
     <div className={`lib-sticky ${hide ? "away" : ""}`}>
-      <div className="lib-tabs" role="tablist">{TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}<span>{counts[k]}</span></button>)}</div>
+      <div className="lib-tabs" role="tablist">{TABS.filter(([k]) => k !== "textbook" || counts.textbook > 0).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}<span>{counts[k]}</span></button>)}</div>
       <div className="relative">
         <input ref={inputRef} className="input lib-slim !pr-12 w-full" type="text" inputMode="search" enterKeyHint="search" autoComplete="off" placeholder={tab === "diagrams" ? "Search cards" : tab === "video" ? "Search videos" : tab === "textbook" ? "Search textbooks" : "Search slides"} value={q} onChange={(e) => setQ(e.target.value)} onFocus={() => { focused.current = true; }} onBlur={() => { focused.current = false; }} aria-label="Search the library" />
         {q && <button type="button" aria-label="Clear search" onClick={() => { setQ(""); inputRef.current?.focus(); }} className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-black/10 flex items-center justify-center text-ink"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" aria-hidden><path d="M5 5l14 14M19 5 5 19" /></svg></button>}

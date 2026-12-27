@@ -22,7 +22,7 @@ export function SemesterTabs({ panels }: { panels: (ReactNode | null)[] }) {
   return (
     <div className="space-y-4">
       <div className="seg" role="tablist" aria-label="Semester">
-        {[1, 2, 3].map((n) => <button key={n} type="button" role="tab" aria-selected={sem === n} className={sem === n ? "on" : ""} onClick={() => setSem(n)}>{SEM[n - 1]}<span className="hidden sm:inline"> semester</span></button>)}
+        {panels.map((_, i) => i + 1).map((n) => <button key={n} type="button" role="tab" aria-selected={sem === n} className={sem === n ? "on" : ""} onClick={() => setSem(n)}>{SEM[n - 1]}<span className="hidden sm:inline"> semester</span></button>)}
       </div>
       {panels[sem - 1] ?? <SemesterSoon sem={sem} />}
     </div>

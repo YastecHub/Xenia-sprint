@@ -38,7 +38,7 @@ export function FreeLibrary({ code, title, data, books, note, booksLocked }: { b
   return (<div className="themed space-y-4" style={themeFor(subjectOfCode(code))}>
     <div className="flex items-center gap-3"><BackButton fallback="/library" /><h1 className="min-w-0 text-2xl font-black leading-tight">{code} · {title}</h1></div>
     <Link data-noplay href="/plans" className="flex items-center justify-between gap-3 rounded-2xl border-2 border-gold bg-gold-soft px-3 py-2"><span className="text-sm font-black">A plan opens the whole library</span><span className="rounded-xl bg-gold px-3 py-1 text-xs font-black text-black">SEE PLANS</span></Link>
-    <div className="lib-tabs" role="tablist">{TABS.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => { setTab(k); setOpen(null); }}>{l}</button>)}</div>
+    <div className="lib-tabs" role="tablist">{TABS.filter(([k]) => k !== "textbook" || nBooks > 0).map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => { setTab(k); setOpen(null); }}>{l}</button>)}</div>
     {cur ? <div className="space-y-3">
       <button type="button" onClick={() => setOpen(null)} className="min-h-11 font-black text-info">Back to all</button>
       <h2 className="lib-head">{cur.name}</h2>

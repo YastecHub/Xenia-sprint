@@ -63,7 +63,7 @@ export function LearnPicker({ courses, initialSlug, initialSem }: { courses: PCo
           <form action={enrolAction}><input type="hidden" name="course" value={course.id} /><input type="hidden" name="op" value="join" /><button className="btn btn-gold !min-h-10">Enrol</button></form></div>)}
 
       <div className="seg" role="tablist" aria-label="Semester">
-        {[1, 2, 3].map((n) => <button key={n} type="button" role="tab" aria-selected={sem === n} className={sem === n ? "on" : ""} onClick={() => setSem(n)}>{SEM[n - 1]}<span className="hidden sm:inline"> semester</span></button>)}
+        {(courses.some((c) => c.slug.startsWith("l100-")) ? [1, 2] : [1, 2, 3]).map((n) => <button key={n} type="button" role="tab" aria-selected={sem === n} className={sem === n ? "on" : ""} onClick={() => setSem(n)}>{SEM[n - 1]}<span className="hidden sm:inline"> semester</span></button>)}
       </div>
 
       {mods.length === 0 ? <SemesterSoon sem={sem} /> : (
