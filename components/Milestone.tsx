@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { sfx } from "@/lib/sfx";
-import { Bee } from "@/components/Bee";
+import { Zen } from "@/components/Zen";
 import { gate, useGate } from "@/lib/promptGate";
 
 const KEY = "xs-party-250";
@@ -54,7 +54,7 @@ export function Milestone() {
       <div className="text-xs font-black uppercase tracking-[.3em]" style={{ color: "#FFC800" }}>We just reached</div>
       <div className="font-black tabular-nums leading-none" style={{ fontSize: "6.5rem", color: "#FFC800", textShadow: "0 6px 0 #8a6b00" }}>{n}</div>
       <div className="text-3xl font-black tracking-wide">LEARNERS</div>
-      <div onClick={() => { setBurst((b) => b + 1); sfx.win(); }} className="mx-auto my-2 w-fit"><Bee pose="celebrate" size={160} /></div>
+      <div onClick={() => { setBurst((b) => b + 1); sfx.win(); }} className="mx-auto my-1 w-fit"><Zen mood="cheer" size={150} /></div>
       <p className="font-bold" style={{ color: "#e9e6da" }}>You are one of the reasons we got here. Thank you for learning with us.</p>
       <button type="button" onClick={close} className="mt-4 w-full min-h-12 rounded-2xl font-black text-black active:translate-y-1" style={{ background: "#FFC800", boxShadow: "0 5px 0 #a17e00" }}>LET&apos;S GO</button>
       <button type="button" onClick={share} className="mt-3 w-full min-h-11 font-black" style={{ color: "#FFC800" }}>{copied ? "COPIED" : "SHARE THE NEWS"}</button>
