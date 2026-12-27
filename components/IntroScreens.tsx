@@ -6,9 +6,10 @@ import { Icon, type IconName } from "@/components/Icons";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useGate } from "@/lib/promptGate";
 import { Zen } from "@/components/Zen";
+import { Char, type VecChar } from "@/components/Chars";
 
-const KEY = "xs-intro-3"; // change the number to show a new set to everyone again
-const OLD = "xs-intro-2"; // saw the set before Zen: only Meet Zen
+const KEY = "xs-intro-4"; // change the number to show a new set to everyone again
+const OLD = "xs-intro-3"; const OLD2 = "xs-intro-2"; // saw the set before Zen: only Meet Zen
 const OLD1 = "xs-intro-1"; // saw the very first set: Meet Zen and Studying pays
 const STUDY: [IconName | "play", string, string, number][] = [["book", "--color-info", "Study a section 5 minutes", 3], ["play", "--color-bad", "Watch a video (80% or more)", 5], ["cards", "--color-ok", "Study a slide deck", 3], ["bolt", "--color-gold", "Finish a quiz", 5], ["target", "--color-ok", "Practice test (by accuracy, up to)", 5], ["cards", "--color-info", "10 flashcards", 1]];
 const SHOP: [IconName, string, string, number][] = [["heart", "--color-bad", "Refill hearts", 10], ["bolt", "--color-gold", "Double XP", 20], ["fire", "--color-info", "Streak freeze", 15], ["cards", "--color-info", "Extra Match round", 5]];
@@ -24,7 +25,7 @@ export function IntroScreens() {
   const row = useRef<HTMLDivElement>(null); const g = useGate(); const tour = g.tour || g.party;   // waits for the tour and the celebration
   useEffect(() => {
     if (tour) return;
-    const t = setTimeout(() => { try { if (!localStorage.getItem(KEY)) { setSeen(localStorage.getItem(OLD) ? 2 : localStorage.getItem(OLD1) ? 1 : 0); setOpen(true); } } catch { /* ignore */ } }, 900);
+    const t = setTimeout(() => { try { if (!localStorage.getItem(KEY)) { setSeen(localStorage.getItem(OLD) || localStorage.getItem(OLD2) ? 2 : localStorage.getItem(OLD1) ? 1 : 0); setOpen(true); } } catch { /* ignore */ } }, 900);
     return () => clearTimeout(t);
   }, [tour]);
   useEffect(() => {
@@ -48,7 +49,9 @@ export function IntroScreens() {
         <Zen mood="happy" size={230} />
         <h2 className="text-3xl font-black leading-tight">Meet Zen</h2>
         <p className="font-semibold text-muted">Zen is the Xenia Sprint bee. Zen cheers you on, celebrates your wins and keeps you company all the way to the exam.</p>
-        <p className="rounded-2xl border-2 border-line bg-gold-soft px-4 py-3 font-black">Tap Zen to say hello. Tap three times quickly for a surprise.</p>
+        <p className="pt-1 text-xs font-black uppercase tracking-widest text-muted">And meet the crew</p>
+        <div className="flex items-end justify-center gap-1">{(["scopey", "heartley", "lungo", "neura", "stetho"] as VecChar[]).map((n) => <Char key={n} name={n} size={78} />)}</div>
+        <p className="text-sm font-semibold text-muted">They will pop up as you study, cheer your right answers and cheer you up after a wrong one. Tap any of them to say hello.</p>
       </div></section>
       {seen < 2 && <section className={slide}><div className="mx-auto max-w-sm space-y-3">
         <Art src="study" />
