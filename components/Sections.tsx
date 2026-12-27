@@ -11,8 +11,8 @@ import { Md } from "@/components/ui";
 import { Model3D } from "@/components/Model3D";
 import { sfx } from "@/lib/sfx";
 import { VideoFrame, warmVideo } from "@/components/VideoFrame";
-import { sectionCheckAction, gradeXAction, setSectionDoneAction, markLessonProgressAction, saveChecksAction, sectionTickAction, awardStudyAction, type Checked } from "@/app/(app)/actions";
-import { showXp } from "@/lib/xpToast";
+import { sectionCheckAction, gradeXAction, setSectionDoneAction, markLessonProgressAction, saveChecksAction, awardStudyAction, type Checked } from "@/app/(app)/actions";
+import { showXp, showXpNote } from "@/lib/xpToast";
 import { XAnswer, OptText } from "@/components/XQuestion";
 import { isX, xInit, xReady, xAnswerText } from "@/lib/xq";
 
@@ -56,7 +56,7 @@ function SlideThumb({ x }: { x: NonNullable<Sec["slides"]>[number] }) {
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={src} alt="" loading="lazy" decoding="async" onError={() => setBad(true)} onLoad={(e) => { if (e.currentTarget.naturalWidth < 24) setBad(true); }} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }} />;
 }
-function SlideLink({ x, lessonId }: { x: NonNullable<Sec["slides"]>[number]; lessonId: string }) {
+function SlideLink({ x, lessonId, sectionId }: { x: NonNullable<Sec["slides"]>[number]; lessonId: string; sectionId?: string }) {
   const book = x.kind === "textbook";
   const [gone, setGone] = useState(false);
   useEffect(() => { if (x.x) try { setGone(!!localStorage.getItem(`xs-miss:${x.id}:${x.x}`)); } catch { /* ignore */ } }, [x.id, x.x]);
@@ -67,7 +67,7 @@ function SlideLink({ x, lessonId }: { x: NonNullable<Sec["slides"]>[number]; les
     <span className="min-w-0 flex-1"><span className="block text-sm font-black leading-snug">{x.title}</span>
       {x.note && <span className="block text-xs font-semibold text-muted leading-snug">{x.note}</span>}
       <span className="block text-sm font-black text-info mt-0.5">Read the free chapter →</span></span></a>);
-  return (<a className="slide-card" onClick={(e) => { if (!book && !x.x) void markLessonProgressAction(lessonId, `slides-${x.id}`).then((r) => showXp(r.xp ?? 0, "Slide deck studied")); const a = e.currentTarget; if (!a.href.includes("&b=")) a.href += `&b=${encodeURIComponent(location.pathname + location.search)}`; }} href={`/view?k=${book ? "textbook" : "slides"}${x.x && !x.page ? `&x=${encodeURIComponent(x.x)}&n=${encodeURIComponent(x.n ?? "")}${x.r ? `&r=${x.r}` : ""}` : ""}&id=${encodeURIComponent(x.id)}${x.page ? `&p=${x.page}` : ""}`}>
+  return (<a className="slide-card" onClick={(e) => { if (!book && !x.x) void markLessonProgressAction(lessonId, `slides-${x.id}`).then((r) => showXp(r.xp ?? 0, "Slide deck studied")); const a = e.currentTarget; if (!a.href.includes("&b=")) a.href += `&b=${encodeURIComponent(location.pathname + location.search)}`; }} href={`/view?k=${book ? "textbook" : "slides"}${x.x && !x.page ? `&x=${encodeURIComponent(x.x)}&n=${encodeURIComponent(x.n ?? "")}${x.r ? `&r=${x.r}` : ""}` : ""}&id=${encodeURIComponent(x.id)}${x.page ? `&p=${x.page}` : ""}${sectionId ? `&s=${sectionId}` : ""}`}>
     <span className={`slide-thumb ${book ? "book" : ""}`} aria-hidden>{book ? <BookThumb id={x.id} words={x.x && !x.page ? x.x.split(",") : undefined} name={x.title.includes(": ") ? x.title.slice(x.title.indexOf(": ") + 2) : x.title} /> : <SlideThumb x={x} />}</span>
     <span className="min-w-0 flex-1"><span className="block text-sm font-black leading-snug">{x.title}{book && x.page ? `, page ${x.page}` : ""}</span>
       {x.note && <span className="block text-xs font-semibold text-muted leading-snug">{x.note}</span>}
@@ -148,21 +148,6 @@ export function Flashcards({ cards, xpRef }: { cards: Card[]; xpRef?: string }) 
   </div>);
 }
 
-/** Counts the time spent on a section's notes: 5 minutes earns the 3 XP once the section is finished. */
-function SectionTimer({ id }: { id: string }) {
-  const [t, setT] = useState(0);
-  useEffect(() => {
-    const iv = setInterval(() => { if (document.visibilityState === "visible") setT((x) => x + 1); }, 1000);
-    return () => clearInterval(iv);
-  }, []);
-  useEffect(() => {
-    if (t === 0 || t % 60 !== 0) return;
-    void sectionTickAction(id).then((x) => showXp(x, "Section studied for 5 minutes"));
-  }, [t, id]);
-  const left = Math.max(0, 300 - t); const m = Math.floor(left / 60), sec = String(left % 60).padStart(2, "0");
-  return <div className="rounded-xl bg-gold-soft px-3 py-2 text-center text-xs font-black text-gold-deep">{left > 0 ? `Study these notes for 5 minutes, then finish the section for +3 XP. ${m}:${sec} left` : "You studied this long enough. Finish the section to get +3 XP."}</div>;
-}
-
 export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks = {}, cards = [], onChecks }: { lessonId: string; sections: Sec[]; done: string[]; ticks?: Record<string, boolean>; cards?: Card[]; onChecks?: (left: number) => void }) {
   const [open, setOpen] = useState<string | null>(sections[0]?.id ?? null);
   const [done, setDone] = useState<Set<string>>(new Set(doneIds));
@@ -187,7 +172,7 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
   };
   const toggle = async (id: string) => {
     const now = !done.has(id); const n = new Set(done); if (now) n.add(id); else n.delete(id); setDone(n); if (now) sfx.tap();
-    const r = await setSectionDoneAction(id, now); if (r.error) { const b = new Set(n); if (now) b.delete(id); else b.add(id); setDone(b); } else if (r.xp) showXp(r.xp, "Section finished");
+    const r = await setSectionDoneAction(id, now); if (r.error) { const b = new Set(n); if (now) b.delete(id); else b.add(id); setDone(b); } else if (r.xp) showXp(r.xp, "Section finished: 3 XP added"); else if (now && !r.xp) showXpNote("Section finished. Open the notes for 5 minutes to earn its 3 XP.");
   };
   // Final deck: lesson-wide cards, held to 70 to 100. Short decks are topped up with evenly spread section cards; long ones are cut at 100.
   const finalCards = useMemo(() => {
@@ -214,9 +199,9 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
           {(s.models ?? []).map((mm, k) => <Model3D key={k} modelKey={mm.key} focus={mm.focus} caption={mm.caption} />)}
           {s.videos.length > 0 && <div className="space-y-3"><div className="font-black text-lg">Watch to understand it better</div><SectionVideos vids={s.videos} lessonId={lessonId} /></div>}
           {!!s.locked && <Link data-noplay href="/plans" className="flex items-center gap-3 rounded-2xl border-2 border-line bg-snow p-3"><Padlock /><span className="min-w-0 flex-1 text-sm font-black">{s.locked} more {s.locked === 1 ? "item is" : "items are"} locked</span><span className="text-xs font-black text-info">SEE PLANS</span></Link>}
-          {(s.slides ?? []).length > 0 && <div className="space-y-2"><div className="font-black text-lg">Study the slides and notes · +3 XP a deck</div>{(s.slides ?? []).map((x) => <SlideLink key={`${x.id}-${x.page ?? 0}`} x={x} lessonId={lessonId} />)}</div>}
+          {(s.slides ?? []).length > 0 && <div className="space-y-2"><div className="font-black text-lg">Study the slides and notes · +3 XP a deck</div>{(s.slides ?? []).map((x) => <SlideLink key={`${x.id}-${x.page ?? 0}`} x={x} lessonId={lessonId} sectionId={s.id} />)}</div>}
           {(() => { const mine = cards.filter((c) => c.section_id === s.id).slice(0, 50); return (<div className="flex flex-col gap-2 pt-1">
-            <SectionTimer id={s.id} />
+            <div className="rounded-xl bg-gold-soft px-3 py-2 text-center text-xs font-black text-gold-deep">Open the notes or slides above and keep them open for 5 minutes. Then tap finish for +3 XP (it pays once).</div>
             <button type="button" className={`btn w-full ${d ? "btn-ok" : ""}`} aria-pressed={d} onClick={() => toggle(s.id)}>{d ? "Section finished ✓" : "I finished this section · +3 XP"}</button>
             {(s.questions.length > 0 || mine.length > 0) && <div className="grid grid-cols-2 gap-2">
               {s.questions.length > 0 && <button type="button" className={`btn !min-h-10 !text-sm ${practice === s.id ? "btn-theme" : ""}`} aria-pressed={practice === s.id} onClick={() => setPractice(practice === s.id ? null : s.id)}>Practice test</button>}

@@ -2,6 +2,7 @@ import { textbookLocked, textbooksHidden } from "@/lib/textbookLock";
 import Link from "next/link";
 import { Padlock } from "@/components/Padlock";
 import { isFreeNote } from "@/lib/freeNotes";
+import { StudyTimer } from "@/components/StudyTimer";
 import { StudySound } from "@/components/StudySound";
 import { VideoDesc } from "@/components/VideoDesc";
 import { VideoFrame } from "@/components/VideoFrame";
@@ -18,9 +19,9 @@ export const metadata = { title: "Study" };
 const ID = /^[A-Za-z0-9_-]{6,80}$/;
 
 /** In-app viewer: slides, textbooks and videos open here, so learners never see a file name or leave the app. */
-export default async function View({ searchParams }: { searchParams: Promise<{ a?: string; k?: string; id?: string; p?: string; b?: string; x?: string; n?: string; r?: string }> }) {
+export default async function View({ searchParams }: { searchParams: Promise<{ a?: string; k?: string; id?: string; p?: string; b?: string; x?: string; n?: string; r?: string; s?: string }> }) {
   const { sb } = await requireUser();
-  const { a, k, id, p, b, x, n, r } = await searchParams;
+  const { a, k, id, p, b, x, n, r, s: secId } = await searchParams;
   const extract = x && /^[A-Za-z0-9 ,'-]{3,120}$/.test(x) ? { words: x.split(",").map((w) => w.trim()).filter(Boolean).slice(0, 6), name: (n ?? "the textbook").replace(/[^A-Za-z0-9 ,.'&-]/g, "").slice(0, 80), pages: /^\d{1,4}-\d{1,4}$/.test(r ?? "") ? (r as string).split("-").map(Number) as [number, number] : undefined } : undefined;
   const back = b && /^\/(?!\/)[A-Za-z0-9%_\-\/?=&. +]{1,300}$/.test(b) && !b.startsWith("/view") ? encodeURI(b) : "/library";
   if (!id || !ID.test(id) || !["slides", "textbook", "video"].includes(k ?? "")) redirect("/library");
@@ -58,6 +59,7 @@ export default async function View({ searchParams }: { searchParams: Promise<{ a
   }
   return (<SwipeDocs key={id} prev={prevHref} next={nextHref} prevTitle={prevTitle} nextTitle={nextTitle}><div className="space-y-3">
     <div className="flex items-center gap-3 pb-1"><BackButton fallback={back} /><h1 className="text-2xl font-black leading-tight line-clamp-2 min-w-0">{docTitle || label}</h1></div>
+    {secId && /^[0-9a-f-]{36}$/i.test(secId) && <StudyTimer section={secId} />}
     {k === "video"
       ? <VideoFrame id={id} title="Video" />
       : <PdfReader id={id} extract={extract} start={page ? Number(page) : undefined} hidden={hidden} label={label} fallback={

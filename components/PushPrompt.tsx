@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Zeni3D } from "@/components/Zeni3D";
+import { Bee } from "@/components/Bee";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { gate, useGate } from "@/lib/promptGate";
 
@@ -49,7 +49,7 @@ export function PushPrompt({ userId }: { userId: string }) {
   if (!show || !open) return null;
   return (<div role="dialog" aria-label="Turn on reminders" className="safe-top fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 push-drop">
     <div className="w-full max-w-md rounded-3xl bg-white border-2 border-line shadow-xl p-4 flex gap-3 items-center">
-      <Zeni3D size={84} />
+      <Bee pose="welcome" size={64} />
       <div className="min-w-0 flex-1">
         {done ? <div className="font-black">Reminders are on. See you daily!</div> : <>
           <div className="font-black leading-snug">Turn on notifications</div>
