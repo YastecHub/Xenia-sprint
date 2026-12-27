@@ -5,7 +5,7 @@ import { markNotificationsReadAction } from "@/app/(app)/actions";
 export function MarkRead() {
   useEffect(() => {
     let done = false;
-    const run = () => { if (done) return; done = true; void markNotificationsReadAction().then(() => window.dispatchEvent(new CustomEvent("xs-notif-count", { detail: 0 }))); };
+    const run = () => { if (done) return; done = true; void markNotificationsReadAction().then(() => window.dispatchEvent(new Event("xs-poke-notif"))); };
     const t = setTimeout(run, 1200);
     return () => { clearTimeout(t); run(); };
   }, []);

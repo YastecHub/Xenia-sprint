@@ -10,7 +10,7 @@ import { TopCourse } from "@/components/TopCourse";
 /** Mobile header + desktop corner: streak, XP and profile picture. */
 export async function TopBar() {
   const [{ profile, sb }, s, h] = await Promise.all([requireUser(), getStats(), getHearts()]);
-  const { count } = await sb.from("notifications").select("id", { count: "exact", head: true }).eq("read", false);
+  const { data: unread } = await sb.rpc("my_unread_notifications");
   const pill = "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-black text-sm";
   return (
     <header className="sticky top-0 z-20 topbar-flat">
@@ -20,7 +20,7 @@ export async function TopBar() {
         <Link href="/streak" className={`${pill} text-orange-500`} title="Day streak" aria-label={`${s?.current_streak ?? 0} day streak. Open your streak`}><Icon name="fire" size={22} /><span className="text-ink">{s?.current_streak ?? 0}</span></Link>
         <span className="relative inline-flex"><HeartsPill hearts={h.hearts} nextIn={h.next_in} />
           <ShopBadge /></span>
-        <Bell count={count ?? 0} />
+        <Bell count={Array.isArray(unread) ? unread.length : 0} />
       </div>
     </header>
   );
