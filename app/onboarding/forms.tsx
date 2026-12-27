@@ -7,7 +7,6 @@ import { Notice } from "@/components/ui";
 import { Icon } from "@/components/Icons";
 import { Bee, type BeePose } from "@/components/Bee";
 import { SchoolPicker, schoolValue } from "@/components/SchoolPicker";
-import { StudentFields, studentReady, type Student } from "@/components/StudentFields";
 
 type C = { id: string; title: string; description: string; color: string };
 
@@ -20,7 +19,6 @@ export function OnboardingForms({ courses, needPhone, initialName = "", uid = ""
   const [name, setName] = useState(initialName);
   const [picked, setPicked] = useState<string[]>(courses.length === 1 ? [courses[0].id] : []);
   const [code, setCode] = useState("");
-  const [student, setStudent] = useState<Student>({ level: "", matric: "", year: "" });
   const [refer, setRefer] = useState("");
   const [school, setSchool] = useState(""); const [otherSchool, setOtherSchool] = useState(""); const [showSchool, setShowSchool] = useState(true);
   // Answers are kept on the phone, so a reload or a slow connection never sends anyone back to the first question.
@@ -30,18 +28,17 @@ export function OnboardingForms({ courses, needPhone, initialName = "", uid = ""
     try { const d = JSON.parse(localStorage.getItem(KEY) ?? "null"); if (d && Date.now() - d.t < 86400000) {
       if (d.name && !initialName) setName(d.name); if (Array.isArray(d.picked) && d.picked.length) setPicked(d.picked.filter((x: string) => courses.some((c) => c.id === x)));
       if (d.school) setSchool(d.school); if (d.otherSchool) setOtherSchool(d.otherSchool); if (d.study) setStudy(d.study); if (d.otherStudy) setOtherStudy(d.otherStudy); if (d.phone) setPhone(d.phone);
-      if (d.student?.level !== undefined) setStudent(d.student); if (d.code) setCode(d.code); if (d.refer) setRefer(d.refer); if (typeof d.step === "number" && d.name) setStep(d.step);
+      if (d.code) setCode(d.code); if (d.refer) setRefer(d.refer); if (typeof d.step === "number" && d.name) setStep(d.step);
     } } catch { /* ignore */ }
     setReady(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  useEffect(() => { if (!ready) return; try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), name, picked, school, otherSchool, study, otherStudy, phone, code, refer, step, student })); } catch { /* ignore */ } }, [ready, name, picked, school, otherSchool, study, otherStudy, phone, code, refer, step, student]);
+  useEffect(() => { if (!ready) return; try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), name, picked, school, otherSchool, study, otherStudy, phone, code, refer, step })); } catch { /* ignore */ } }, [ready, name, picked, school, otherSchool, study, otherStudy, phone, code, refer, step]);
   const next = () => { if (step === 0) void saveOnboardName(name); setStep(step + 1); };
   const steps: { pose: BeePose; say: string; ok: boolean; body: React.ReactNode }[] = [
     { pose: "welcome", say: "Hi, I am Xenia. What should I call you?", ok: name.trim().length >= 2, body: <>
       <input aria-label="Display name" autoFocus maxLength={40} className="input !text-lg" placeholder="Your first name" value={name} onChange={(e) => setName(e.target.value)} />
       <p className="text-xs font-semibold text-muted">Only this name is shown to classmates. Your email is never displayed.</p></> },
-    { pose: "study", say: "What level are you in?", ok: studentReady(student), body: <StudentFields value={student} onChange={setStudent} /> },
     { pose: "encourage", say: "What do you want to start learning?", ok: picked.length > 0, body: <>{courses.map((c) => <Opt key={c.id} on={picked.includes(c.id)} onClick={() => setPicked((a) => a.includes(c.id) ? a.filter((x) => x !== c.id) : [...a, c.id])} multi><span className="font-black">{c.title}</span>{c.description && <span className="block text-sm font-semibold text-muted">{c.description}</span>}</Opt>)}
       {!courses.length && <Notice>No courses are published yet. Ask an administrator.</Notice>}</> },
     { pose: "encourage", say: "Which school are you from?", ok: schoolValue(school, otherSchool).length >= 2, body: <SchoolPicker school={school} other={otherSchool} show={showSchool} onSchool={setSchool} onOther={setOtherSchool} onShow={setShowSchool} /> },
@@ -63,7 +60,7 @@ export function OnboardingForms({ courses, needPhone, initialName = "", uid = ""
   const leave = () => startTransition(() => { void signOut(); });
   return (
     <form action={finish} className="space-y-5" onKeyDown={(e) => { if (e.key !== "Enter" || (e.target as HTMLElement).tagName === "BUTTON") return; e.preventDefault(); if (!last && cur.ok) next(); }}>
-      <input type="hidden" name="name" value={name.trim()} /><input type="hidden" name="level" value={student.level} /><input type="hidden" name="matric" value={student.matric.trim()} /><input type="hidden" name="entry_year" value={student.year} /><input type="hidden" name="study" value={studying} /><input type="hidden" name="phone" value={phone} /><input type="hidden" name="school" value={schoolValue(school, otherSchool)} /><input type="hidden" name="show_school" value={showSchool ? "1" : "0"} /><input type="hidden" name="class_code" value={code.trim()} /><input type="hidden" name="referral" value={refer.trim()} />
+      <input type="hidden" name="name" value={name.trim()} /><input type="hidden" name="study" value={studying} /><input type="hidden" name="phone" value={phone} /><input type="hidden" name="school" value={schoolValue(school, otherSchool)} /><input type="hidden" name="show_school" value={showSchool ? "1" : "0"} /><input type="hidden" name="class_code" value={code.trim()} /><input type="hidden" name="referral" value={refer.trim()} />
       {picked.map((c) => <input key={c} type="hidden" name="courses" value={c} />)}
       <div className="flex items-center gap-3">
         {step > 0 ? <button type="button" aria-label="Back" className="text-muted" onClick={() => setStep(step - 1)}><Icon name="back" size={26} /></button> : <button type="button" onClick={leave} aria-label="Back to sign in" className="text-muted"><Icon name="back" size={26} /></button>}

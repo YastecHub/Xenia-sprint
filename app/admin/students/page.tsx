@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/session";
 import { SubmitButton } from "@/components/SubmitButton";
+import { StudentPreview } from "@/components/StudentPrompt";
 
 export const metadata = { title: "Students" };
 export const dynamic = "force-dynamic";
@@ -21,6 +22,8 @@ export default async function Students() {
   const rows = ((await sb.rpc("admin_students")).data as Row[] | null) ?? [];
   return (<>
     <h1 className="text-2xl font-black">Students</h1>
+    <p className="text-sm font-bold text-muted">The level questions are switched off for students.</p>
+    <StudentPreview />
     <p className="text-sm font-bold text-muted">{rows.length} have told us their level. Check each matric number against your class list, then confirm it.</p>
     {rows.map((r) => (
       <form key={r.id} action={verify} className="card flex items-center gap-3">
