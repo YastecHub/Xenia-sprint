@@ -1,0 +1,3 @@
+-- Applied to production via MCP (levels_leaderboards_student_records): table student_records (level, matric, year of entry),
+-- functions my_student_record, save_student_record, admin_students, admin_student_verify, trigger move_to_opened_level,
+-- and a same-level filter on leaderboard, month_board, league_board, week_speeds, league_me and league_settle.
