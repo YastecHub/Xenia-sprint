@@ -1,0 +1,2 @@
+-- Applied to production via MCP: close_100_level (100 Level hidden from learners again) and name_history_for_admin
+-- (every display name is kept; admin_contacts() returns them).
