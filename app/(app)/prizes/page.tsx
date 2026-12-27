@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Medal } from "@/components/LeagueBoard";
 import { Gem, Gold } from "@/components/Currency";
 import { Tiles, Steps, ScoreBar } from "@/components/Infographic";
+import { MoreAwards } from "@/components/MoreAwards";
+import { requireUser } from "@/lib/session";
 
 export const metadata = { title: "Monthly prizes" };
 // Shown in podium order: second, first, third.
@@ -11,7 +13,8 @@ const PODIUM = [
   { rank: 3, cash: "₦5,000", extra: "A month for ₦800", gold: 15, gems: 3, height: 72, tint: "#d07c34" },
 ];
 
-export default function Page() {
+export default async function Page() {
+  const { isAdmin } = await requireUser();
   return (<div className="mx-auto max-w-xl space-y-5">
     <header className="text-center">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -28,6 +31,7 @@ export default function Page() {
           {p.rank === 1 ? p.extra : <><span data-noplay>{p.extra}</span><span data-playonly>A discounted month</span></>}
         </span>
       </li>))}</ol>
+    {isAdmin && <MoreAwards />}
     <section className="space-y-2"><h2 className="text-lg font-black">How you get paid</h2>
       <Steps items={[{ icon: "bolt", text: "Earn XP all month" }, { icon: "trophy", text: "Finish top 3" }, { icon: "bank", text: "Cash to your bank" }]} /></section>
     <section className="space-y-2"><h2 className="text-lg font-black">To qualify</h2>
