@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { sfx } from "@/lib/sfx";
+import { Icon } from "@/components/Icons";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
 type Pop = { id: number; amount: number; label: string };
@@ -19,8 +20,8 @@ export function XpToast() {
   const n = useRef(0); const uid = useRef<string | null>(null); const busy = useRef(false); const path = usePathname();
   const push = useCallback((amount: number, text: string) => {
     const id = ++n.current; setPops((p) => [...p.slice(-3), { id, amount, label: text }]);
-    try { if (amount) sfx.win(); else sfx.tap(); } catch { /* no sound */ }
-    setTimeout(() => setPops((p) => p.filter((x) => x.id !== id)), 3600);
+    try { sfx.pop(); } catch { /* no sound */ }
+    setTimeout(() => setPops((p) => p.filter((x) => x.id !== id)), 3400);
   }, []);
   const check = useCallback(async () => {
     if (busy.current) return; busy.current = true;
@@ -52,10 +53,15 @@ export function XpToast() {
   }, [check, push]);
   useEffect(() => { const t = setTimeout(() => void check(), 1200); return () => clearTimeout(t); }, [path, check]);
   if (!pops.length) return null;
-  return (<div aria-live="polite" className="pointer-events-none fixed inset-x-0 z-[120] flex flex-col items-center gap-2 px-4" style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 92px)" }}>
-    <style>{`@keyframes xp-pop{0%{transform:translateY(24px) scale(.8);opacity:0}12%{transform:translateY(0) scale(1.06);opacity:1}22%{transform:scale(1)}88%{opacity:1}100%{transform:translateY(-14px);opacity:0}}.xp-pop{animation:xp-pop 3.6s ease both}@media (prefers-reduced-motion:reduce){.xp-pop{animation:none}}`}</style>
-    {pops.map((p) => (<div key={p.id} className="xp-pop flex items-center gap-3 rounded-2xl border-2 border-b-4 px-4 py-2.5" style={{ background: "#17130a", borderColor: "#FFC800", color: "#fff", boxShadow: "0 10px 30px rgba(0,0,0,.35)" }}>
-      <span className="grid size-9 place-items-center rounded-full text-lg font-black" style={{ background: "#FFC800", color: "#3a2a00" }} aria-hidden>{p.amount ? "⚡" : "i"}</span>
-      {p.amount ? <span className="leading-tight"><span className="block text-xl font-black" style={{ color: "#FFC800" }}>+{p.amount} XP added</span><span className="block text-xs font-bold" style={{ color: "#e9e6da" }}>{p.label}</span></span> : <span className="max-w-[16rem] text-sm font-bold leading-snug">{p.label}</span>}</div>))}
+  return (<div aria-live="polite" role="status" style={{ top: "calc(env(safe-area-inset-top, 0px) + 5rem)" }} className="pointer-events-none fixed inset-x-0 z-[120] flex flex-col items-center gap-2 px-4">
+    <style>{`@keyframes xpt{0%{transform:translateY(-26px) scale(.7);opacity:0}14%{transform:translateY(0) scale(1.1);opacity:1}26%{transform:scale(.97)}36%{transform:scale(1)}86%{opacity:1;transform:scale(1)}100%{transform:translateY(-12px) scale(.96);opacity:0}}
+@keyframes xpbolt{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-14deg) scale(1.2)}55%{transform:rotate(10deg) scale(1.1)}}
+@keyframes xpshine{0%{transform:translateX(-120%)}40%,100%{transform:translateX(220%)}}
+.xpt{animation:xpt 3.4s cubic-bezier(.2,1.3,.4,1) both}.xpt-b{display:inline-block;animation:xpbolt 1s ease-in-out .25s 2}.xpt-s{position:absolute;inset:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:xpshine 1.6s ease-out .2s both}
+@media (prefers-reduced-motion:reduce){.xpt,.xpt-b,.xpt-s{animation:none}}`}</style>
+    {pops.map((p) => (<div key={p.id} className="xpt relative overflow-hidden rounded-2xl border-2 border-b-4 border-gold bg-gold-soft px-6 py-3 text-center text-gold-deep shadow-lg" style={{ minWidth: 180, maxWidth: "min(20rem, 92vw)" }}>
+      <span className="xpt-s" aria-hidden />
+      {p.amount ? <><div className="flex items-center justify-center gap-1 text-3xl font-black"><span className="xpt-b"><Icon name="bolt" size={28} /></span>+{p.amount} XP</div><div className="text-xs font-black uppercase tracking-widest">{p.label}</div></>
+        : <div className="text-sm font-black leading-snug">{p.label}</div>}</div>))}
   </div>);
 }
