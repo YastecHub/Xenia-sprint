@@ -74,6 +74,11 @@ export function LeagueBoard() {
       {LEAGUES.map((l, i) => <div key={l.key} role="listitem" className="shrink-0 grid justify-items-center gap-0.5"><span className="relative"><LeagueShield league={l} size={i === me.tier ? 70 : 54} locked={i > me.tier} />{i > me.tier && <span className="absolute inset-0 grid place-items-center text-[#6b7280]" aria-label="Locked"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M7 10V8a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zm2 0h6V8a3 3 0 0 0-6 0z" /></svg></span>}</span>{i <= me.tier && <span className={`text-[11px] font-black ${i === me.tier ? "text-ink" : "text-muted"}`}>{l.name}</span>}</div>)}
     </div>
     </div>
+    <div className="rounded-2xl border-2 border-b-4 border-line px-4 py-3 text-center space-y-1">
+      <div className="text-xs font-black uppercase tracking-widest text-muted">Leagues change every week</div>
+      {!top && (me.week_xp >= me.target ? <p className="font-black text-ok">You are in the promotion zone with {me.week_xp} XP. Keep it up to move up!</p> : <p className="font-black">You have {me.week_xp} XP. Earn <span className="text-gold-deep">{me.target - me.week_xp} more XP</span> to be promoted to the next league.</p>)}
+      <p className="text-sm font-bold text-muted">Keep your XP up to be promoted. Slack off and you lose your place.</p>
+    </div>
     {me.tier > 0 && dline > 0 && <p className="text-center text-xs font-bold text-muted">Earn at least {dline} XP this week to stay in {L.name}. Under that at the end of the week you drop down a league.</p>}
     <ol className="-mx-1 pt-2" aria-label="League standings">
       {rows.map((r) => (<li key={r.rank}>
