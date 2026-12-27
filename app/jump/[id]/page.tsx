@@ -17,9 +17,9 @@ export default async function JumpPage({ params }: { params: Promise<{ id: strin
   const todo = (before ?? []).filter((l) => !have.has(l.id as string)).map((l) => l.id as string);
   const back = <Link href="/learn" className="text-sm font-black text-info">‹ Back to the map</Link>;
   if (todo.length === 0) return <div className="p-6 space-y-3">{back}<p className="font-bold text-muted">There is nothing to skip here.</p></div>;
-  const n = Math.max(12, Math.min(30, 10 + todo.length));
+  const n = 50;
   const { data } = await sb.rpc("blitz_quiz", { p_lessons: todo.slice(0, 80), p_level: "mixed", p_type: "all", p_n: n, p_order: "random", p_style: "all" });
   const qs = (data as SecQ[] | null) ?? [];
-  if (qs.length < 12) return <div className="p-6 space-y-3">{back}<p className="font-bold text-muted">There are not enough questions yet to test you for this jump.</p></div>;
+  if (qs.length < 50) return <div className="p-6 space-y-3">{back}<p className="font-bold text-muted">There are not enough questions yet to test you for this jump.</p></div>;
   return <JumpQuiz id={id} qs={qs} unit={t.title} />;
 }
