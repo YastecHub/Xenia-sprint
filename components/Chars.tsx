@@ -106,22 +106,26 @@ function Body({ name, blink }: { name: VecChar; blink: boolean }) {
   }
 }
 
-export function Char({ name, size = 96, still = false, label, motion }: { name: VecChar; size?: number; still?: boolean; label?: string; motion?: "bob" | "sway" | "hop" }) {
+const FACE_Y: Record<VecChar, number> = { beaker: 270, capsule: 250, cranio: 196, femo: 222, flexo: 230, germina: 218, heartley: 200, helix: 196, lungo: 250, mito: 218, nephra: 216, neura: 232, optic: 220, scopey: 168, stetho: 150 };
+
+export function Char({ name, size = 96, still = false, label, motion, face = false }: { name: VecChar; size?: number; still?: boolean; label?: string; motion?: "bob" | "sway" | "hop"; face?: boolean }) {
   const [blink, setBlink] = useState(false); const [hop, setHop] = useState(0);
+  if (face) still = true;
   useEffect(() => {
     if (still) return;
     let t: ReturnType<typeof setTimeout>;
     const next = () => { t = setTimeout(() => { setBlink(true); setTimeout(() => setBlink(false), 130); next(); }, 2200 + Math.random() * 3000); };
     next(); return () => clearTimeout(t);
   }, [still]);
+  const fy = FACE_Y[name];
   const anim = still ? "none" : motion === "hop" ? "chHop 1.4s ease-in-out infinite" : motion === "sway" ? "chSway 3s ease-in-out infinite" : "chBob 2.8s ease-in-out infinite";
   const w = Math.round(size / 1.1);
-  return (<svg viewBox="0 0 400 440" width={w} height={size} role="img" aria-label={label ?? NAME[name]} onClick={() => { if (still) return; setHop((n) => n + 1); try { sfx.pop(); } catch { /* no sound */ } }} style={{ overflow: "visible", cursor: still ? undefined : "pointer", touchAction: "manipulation", flexShrink: 0 }}>
+  return (<svg viewBox={face ? `50 ${fy - 150} 300 300` : "0 0 400 440"} width={face ? size : w} height={size} role="img" aria-label={label ?? NAME[name]} onClick={() => { if (still) return; setHop((n) => n + 1); try { sfx.pop(); } catch { /* no sound */ } }} style={{ overflow: face ? "hidden" : "visible", cursor: still ? undefined : "pointer", touchAction: "manipulation", flexShrink: 0 }}>
     <style>{`.chb{transform-box:view-box;transform-origin:200px 420px}@keyframes chBob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-9px) scale(.985,1.02)}}@keyframes chSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}@keyframes chHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-26px)}}@keyframes chTap{0%{transform:scale(1.1,.88)}30%{transform:translateY(-50px) scale(.95,1.08)}60%{transform:translateY(-14px)}80%{transform:scale(1.06,.94)}100%{transform:none}}@media (prefers-reduced-motion:reduce){.chb,.cht{animation:none!important}}`}</style>
     <ellipse cx="200" cy="428" rx="96" ry="9" fill="#000" opacity=".09" />
     <g key={hop} className="cht" style={{ transformBox: "view-box", transformOrigin: "200px 420px", animation: hop ? "chTap .7s cubic-bezier(.3,.8,.4,1)" : undefined }}>
       <g className="chb" style={{ animation: anim }}>
-        <g><rect x="120" y="398" width="64" height="26" rx="13" fill={ORS} /><rect x="120" y="394" width="64" height="26" rx="13" fill={OR} /><rect x="216" y="398" width="64" height="26" rx="13" fill={ORS} /><rect x="216" y="394" width="64" height="26" rx="13" fill={OR} /></g>
+        {!face && <g><rect x="120" y="398" width="64" height="26" rx="13" fill={ORS} /><rect x="120" y="394" width="64" height="26" rx="13" fill={OR} /><rect x="216" y="398" width="64" height="26" rx="13" fill={ORS} /><rect x="216" y="394" width="64" height="26" rx="13" fill={OR} /></g>}
         <Body name={name} blink={blink} />
       </g>
     </g>

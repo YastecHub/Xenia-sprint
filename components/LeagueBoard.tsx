@@ -54,14 +54,14 @@ export function LeagueBoard() {
   </div>);
   const month = new Date().toLocaleDateString("en-GB", { month: "long", timeZone: "Africa/Lagos" });
   if (view === "all") return (<section aria-label="Everyone" className="space-y-3"><div className="flex items-center justify-between gap-3 pt-1"><h1 className="text-3xl">Leaderboard</h1>{games}</div>{strip}
-    <p className="text-xs font-bold text-muted text-center">Ranked by score: your XP, adjusted for accuracy and speed. Only XP earned in {month} counts.</p>
+    <p className="text-xs font-bold text-muted text-center">Ranked by XP. Answer faster and more accurately and you earn bonus XP. Only XP earned in {month} counts.</p>
     <ol className="-mx-1">{race.map((x) => (<li key={x.rank}>
       <Link href={x.is_me || !x.username ? "/profile" : `/u/${x.username}`} className="flex items-center gap-2.5 rounded-2xl px-3 py-2" style={x.is_me ? { background: "color-mix(in srgb, var(--color-info) 16%, transparent)", boxShadow: "inset 0 0 0 2px color-mix(in srgb, var(--color-info) 45%, transparent)" } : undefined}>
         <span className="grid w-9 shrink-0 place-items-center">{x.rank <= 3 && x.xp > 0 ? <Medal rank={x.rank} /> : <span className="font-black text-muted">{x.rank}</span>}</span>
         <Avatar avatar={x.avatar} name={x.name} size={44} plain />
         <span className="min-w-0 flex-1"><span className="flex min-w-0 items-center gap-1.5"><span className="truncate font-black">{x.name}{x.is_me ? " (you)" : ""}</span>{x.hidden && <span className="shrink-0 rounded-md border border-line bg-snow px-1.5 text-[10px] font-black uppercase leading-4 text-muted">Hidden</span>}</span>{x.school && <span className="block truncate text-[11px] font-bold text-muted">{x.school}</span>}</span>
         <LeagueShield league={LEAGUES[x.tier] ?? LEAGUES[0]} size={28} label={`${(LEAGUES[x.tier] ?? LEAGUES[0]).name} league`} />
-        <span className="w-20 shrink-0 text-right"><span className="block font-black tabular-nums">{x.score != null ? `${Math.round(x.score)} pts` : `${x.xp} XP`}</span>{x.score != null && <span className="block text-[11px] font-bold text-muted tabular-nums">{x.xp} XP</span>}{x.secs != null && <span className="block text-[11px] font-bold text-muted tabular-nums">{x.secs}s · {x.accuracy}%</span>}</span>
+        <span className="w-20 shrink-0 text-right"><span className="block font-black tabular-nums">{x.score != null ? Math.round(x.score) : x.xp} XP</span>{x.score != null && Math.round(x.score) > x.xp && <span className="block text-[11px] font-bold text-ok-dark tabular-nums">+{Math.round(x.score) - x.xp} bonus</span>}</span>
       </Link></li>))}</ol>
     {race.length === 0 && <p className="text-center font-bold text-muted py-6">No learners to show yet.</p>}
   </section>);

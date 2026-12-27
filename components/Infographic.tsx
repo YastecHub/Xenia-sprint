@@ -38,10 +38,10 @@ export function Steps({ items }: { items: { icon: IconName; text: string }[] }) 
     <span className="px-1 text-xs font-black leading-tight">{x.text}</span></li>))}</ol>);
 }
 
-/** How the monthly score is made up. */
+/** How the monthly XP is made up: your XP plus bonus XP for accuracy and speed. */
 export function ScoreBar() {
-  const parts: [string, string, number, Tone][] = [["XP", "100", 100, "gold"], ["Accuracy", "+30%", 30, "green"], ["Speed", "+20%", 20, "blue"]];
-  return (<figure aria-label="Monthly score: XP, plus up to 30 percent for accuracy and 20 percent for speed" className="space-y-2">
+  const parts: [string, string, number, Tone][] = [["Your XP", "100", 100, "gold"], ["Accuracy bonus", "+30%", 30, "green"], ["Speed bonus", "+20%", 20, "blue"]];
+  return (<figure aria-label="Monthly XP: your XP, plus up to 30 percent bonus XP for accuracy and 20 percent for speed" className="space-y-2">
     <div className="flex h-9 gap-1 overflow-hidden rounded-xl">{parts.map(([name, v, w, t]) => <span key={name} className="grid place-items-center text-xs font-black text-white" style={{ width: `${(w / 150) * 100}%`, background: TONES[t], color: t === "gold" ? "#111" : "#fff" }}>{v}</span>)}</div>
     <figcaption className="flex justify-center gap-4 text-xs font-black">{parts.map(([name, , , t]) => <span key={name} className="inline-flex items-center gap-1.5"><span className="size-3 rounded-full" style={{ background: TONES[t] }} />{name}</span>)}</figcaption>
   </figure>);

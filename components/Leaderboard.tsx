@@ -73,7 +73,6 @@ export function Leaderboard({ totalXp, idle = 0, courses, modules, initial }: { 
                 <span className="flex-1 min-w-0">
                   <span className="block truncate font-extrabold">{r.display_name}{r.is_me ? " (you)" : ""}</span>
                   <span className="lb-bar" aria-hidden><span style={{ width: `${Math.max(6, (r.xp / maxXp) * 100)}%` }} /></span>
-                  <span className="text-[11px] font-bold text-muted">{r.accuracy}% accuracy</span>
                 </span>
                 <span className="lb-xp">{r.xp}<small>XP</small></span>
               </li>))}

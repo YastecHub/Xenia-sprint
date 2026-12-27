@@ -9,7 +9,7 @@ export type ZenMood = "happy" | "cheer" | "sleep" | "think" | "oops";
  * springy antennae, random blinks, eyes and head that follow your finger, and a jump with sparkles and hearts when tapped.
  * Tap three times quickly and Zen does a spin.
  */
-export function Zen({ mood = "happy", size = 200, wave = true, doctor = true, interactive = true, still = false, label }: { mood?: ZenMood; size?: number; wave?: boolean; doctor?: boolean; interactive?: boolean; still?: boolean; label?: string }) {
+export function Zen({ mood = "happy", size = 200, wave = true, doctor = true, interactive = true, still = false, face = false, label }: { mood?: ZenMood; size?: number; wave?: boolean; doctor?: boolean; interactive?: boolean; still?: boolean; face?: boolean; label?: string }) {
   const uid = useId().replace(/:/g, "");
   const g = (n: string) => `${uid}-${n}`;
   const root = useRef<SVGSVGElement>(null);
@@ -83,7 +83,7 @@ export function Zen({ mood = "happy", size = 200, wave = true, doctor = true, in
   const Y = "#FFC800", YD = "#F0A800", YL = "#FFDF4D", INK = "#3A2A12", EYE = "#3C3C3C", OR = "#FF9600", ORD = "#E07F00";
   const body = "M62 190 C62 96 120 62 200 62 C280 62 338 96 338 190 L338 296 C338 348 300 376 250 376 L150 376 C100 376 62 348 62 296 Z";
   const Wing = () => (<g><path d="M0 0 C-10 -60 -60 -96 -104 -84 C-130 -76 -118 -26 -78 6 C-52 24 -16 20 0 0 Z" fill="#CDEEFF" /><path d="M-18 -4 C-30 -34 -60 -58 -90 -64 C-70 -30 -44 -4 -18 -4 Z" fill="#E9F8FF" /></g>);
-  return (<svg ref={root} viewBox="0 0 400 440" width={size} height={Math.round(size * 1.1)} role="img" aria-label={label ?? "Zen, the Xenia Sprint bee"} className={`zn zn-${mood} ${still ? "zn-still" : ""} ${fx ? `zn-${fx}` : ""}`} onClick={tap} style={{ cursor: interactive ? "pointer" : undefined, overflow: "visible", touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}>
+  return (<svg ref={root} viewBox={face ? "36 20 328 316" : "0 0 400 440"} width={size} height={Math.round(face ? size * (316 / 328) : size * 1.1)} role="img" aria-label={label ?? "Zen, the Xenia Sprint bee"} className={`zn zn-${mood} ${still || face ? "zn-still" : ""} ${face ? "zn-face" : ""} ${fx ? `zn-${fx}` : ""}`} onClick={tap} style={{ cursor: interactive && !face ? "pointer" : undefined, overflow: face ? "hidden" : "visible", touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}>
     <style>{CSS}</style>
     <defs>
       <clipPath id={g("clipBody")}><path d={body} /></clipPath>
@@ -198,5 +198,6 @@ const CSS = `
 .zn .zn-burst text{animation:znBurst .95s ease-out forwards;opacity:0;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 @keyframes znBurst{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(25deg)}}
 .zn-still *{animation:none!important;transition:none!important}
+.zn-face .zn-armL,.zn-face .zn-armR,.zn-face .zn-footL,.zn-face .zn-footR,.zn-face .zn-shadow{display:none}
 @media (prefers-reduced-motion:reduce){.zn *{animation:none!important;transition:none!important}}
 `;

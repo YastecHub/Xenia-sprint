@@ -1,5 +1,13 @@
 import { Bee, type BeePose } from "@/components/Bee";
-import { Mascot, CHAR_NAMES, type CharName } from "@/components/Mascot";
+import { CHAR_NAMES } from "@/components/Mascot";
+import { Zen, type ZenMood } from "@/components/Zen";
+import { Char, type VecChar } from "@/components/Chars";
+
+const faceMood = (p: string): ZenMood => (p === "celebrate" || p === "congrats" || p === "sprint" ? "cheer" : p === "encourage" ? "think" : "happy");
+/** Just the face, still and centred, like Duolingo's profile picture. */
+function FaceArt({ pose, size }: { pose: string; size: number }) {
+  return (CHAR_NAMES as string[]).includes(pose) && pose !== "blitz" ? <Char name={pose as VecChar} size={size} face label="" /> : <Zen mood={faceMood(pose)} size={size} face label="" />;
+}
 
 export const AVATAR_POSES: BeePose[] = ["welcome", "study", "celebrate", "encourage", "congrats", "sprint"];
 // Each bee pose gets its own colourful backdrop so avatars feel distinct.
@@ -41,8 +49,7 @@ export function Avatar({ avatar, name, size = 40, live = false, crown = false, p
       {!plain && <span className={`avatar-ring absolute inset-0 rounded-full ${live ? "is-live" : ""} ${frame ? "frame-" + frame : ""}`} />}
       <span className="absolute rounded-full overflow-hidden grid place-items-center bg-white" style={{ inset: ring, background: isChar ? CHAR_BG[pose as string] : isBee ? BACKDROP[pose as string] : initialBg(name) }}>
         {url ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={url} alt="" width={size} height={size} className="size-full object-cover" />
-          : isChar ? <span className="absolute left-1/2" style={{ top: size * 0.1, marginLeft: -(size * 0.85) / 2 }}><Mascot name={pose as CharName} size={size * 0.85} label="" still /></span>
-          : isBee ? <span className="avatar-bee absolute left-1/2" style={{ top: size * 0.04, marginLeft: -(size * 1.1) / 2 }}><Bee pose={pose as BeePose} size={size * 1.1} label="" still /></span>
+          : (isChar || isBee) ? <span className="absolute inset-0 grid place-items-center"><FaceArt pose={pose as string} size={(size - ring * 2) * 1.04} /></span>
           : <span className="font-black" style={{ fontSize: size * 0.5, color: "#fff" }}>{name.trim().slice(0, 1).toUpperCase()}</span>}
       </span>
     </span>
@@ -57,8 +64,7 @@ export function AvatarFill({ avatar, name }: { avatar?: string | null; name: str
   const isBee = AVATAR_POSES.includes(pose as BeePose);
   if (url) return /* eslint-disable-next-line @next/next/no-img-element */ <img src={url} alt="" className="size-full object-cover" />;
   return (<div className="size-full relative overflow-hidden" style={{ background: isChar ? CHAR_BG[pose] : isBee ? BACKDROP[pose] : initialBg(name) }}>
-    {isChar ? <div className="absolute inset-x-0 bottom-0 grid place-items-end justify-center" style={{ height: "108%", bottom: "-6%" }}><div className="fill-char"><Mascot name={pose as CharName} size={330} label="" /></div></div>
-      : isBee ? <div className="absolute inset-x-0 bottom-0 grid place-items-end justify-center" style={{ height: "108%", bottom: "-6%" }}><div className="fill-char"><Bee pose={pose as BeePose} size={340} label="" /></div></div>
+    {isChar || isBee ? <div className="absolute inset-0 grid place-items-center [&>svg]:size-full"><FaceArt pose={pose} size={300} /></div>
       : <span className="absolute inset-0 grid place-items-center font-black" style={{ fontSize: 140, color: "#fff" }}>{name.trim().slice(0, 1).toUpperCase()}</span>}
   </div>);
 }
