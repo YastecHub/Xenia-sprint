@@ -5,25 +5,26 @@ import { Gem } from "@/components/Currency";
 import { Icon, type IconName } from "@/components/Icons";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useGate } from "@/lib/promptGate";
+import { Zen } from "@/components/Zen";
 
-const KEY = "xs-intro-2"; // change the number to show a new set to everyone again
-const OLD = "xs-intro-1"; // people who saw the first set only get the new Studying pays screen
+const KEY = "xs-intro-3"; // change the number to show a new set to everyone again
+const OLD = "xs-intro-2"; // saw the set before Zen: only Meet Zen
+const OLD1 = "xs-intro-1"; // saw the very first set: Meet Zen and Studying pays
 const STUDY: [IconName | "play", string, string, number][] = [["book", "--color-info", "Study a section 5 minutes", 3], ["play", "--color-bad", "Watch a video (80% or more)", 5], ["cards", "--color-ok", "Study a slide deck", 3], ["bolt", "--color-gold", "Finish a quiz", 5], ["target", "--color-ok", "Practice test (by accuracy, up to)", 5], ["cards", "--color-info", "10 flashcards", 1]];
 const SHOP: [IconName, string, string, number][] = [["heart", "--color-bad", "Refill hearts", 10], ["bolt", "--color-gold", "Double XP", 20], ["fire", "--color-info", "Streak freeze", 15], ["cards", "--color-info", "Extra Match round", 5]];
 
 function Art({ src }: { src: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={`/mascot/${src}.webp`} alt="" className="mx-auto h-36 w-auto object-contain" />;
+  return <div className="mx-auto w-fit"><Zen mood={src === "celebrate" ? "cheer" : "happy"} size={140} /></div>;
 }
 
 /** Three announcements, shown once on this device when the app is opened. */
 export function IntroScreens() {
   const [open, setOpen] = useState(false); const [page, setPage] = useState(0);
-  const [onlyNew, setOnlyNew] = useState(false); const [earned, setEarned] = useState(0);
+  const [seen, setSeen] = useState(0); const [earned, setEarned] = useState(0);
   const row = useRef<HTMLDivElement>(null); const g = useGate(); const tour = g.tour || g.party;   // waits for the tour and the celebration
   useEffect(() => {
     if (tour) return;
-    const t = setTimeout(() => { try { if (!localStorage.getItem(KEY)) { setOnlyNew(!!localStorage.getItem(OLD)); setOpen(true); } } catch { /* ignore */ } }, 900);
+    const t = setTimeout(() => { try { if (!localStorage.getItem(KEY)) { setSeen(localStorage.getItem(OLD) ? 2 : localStorage.getItem(OLD1) ? 1 : 0); setOpen(true); } } catch { /* ignore */ } }, 900);
     return () => clearTimeout(t);
   }, [tour]);
   useEffect(() => {
@@ -35,7 +36,7 @@ export function IntroScreens() {
     });
   }, [open]);
   if (!open || tour) return null;
-  const count = onlyNew ? 1 : 3;
+  const count = 1 + (seen < 2 ? 1 : 0) + (seen < 1 ? 2 : 0);
   const close = () => { try { localStorage.setItem(KEY, "1"); } catch { /* ignore */ } setOpen(false); };
   const go = (i: number) => row.current?.scrollTo({ left: i * row.current.clientWidth, behavior: "smooth" });
   const slide = "w-full shrink-0 snap-center overflow-y-auto px-6 pb-4 text-center";
@@ -44,6 +45,12 @@ export function IntroScreens() {
     <div className="flex justify-end p-3"><button type="button" aria-label="Close" onClick={close} className="grid size-10 place-items-center rounded-full bg-snow text-muted"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
     <div ref={row} onScroll={(e) => setPage(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))} className="flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto" style={{ scrollbarWidth: "none" }}>
       <section className={slide}><div className="mx-auto max-w-sm space-y-3">
+        <Zen mood="happy" size={230} />
+        <h2 className="text-3xl font-black leading-tight">Meet Zen</h2>
+        <p className="font-semibold text-muted">Zen is the Xenia Sprint bee. Zen cheers you on, celebrates your wins and keeps you company all the way to the exam.</p>
+        <p className="rounded-2xl border-2 border-line bg-gold-soft px-4 py-3 font-black">Tap Zen to say hello. Tap three times quickly for a surprise.</p>
+      </div></section>
+      {seen < 2 && <section className={slide}><div className="mx-auto max-w-sm space-y-3">
         <Art src="study" />
         <h2 className="text-3xl font-black leading-tight">Studying pays</h2>
         <p className="font-semibold text-muted">Every section, video and slide deck you finish earns XP.</p>
@@ -52,8 +59,8 @@ export function IntroScreens() {
         {earned > 0 && <p className="rounded-2xl border-2 border-line bg-gold-soft px-4 py-3 font-black">You already earned {earned} XP from your studying. It is in your total.</p>}
         <p className="text-sm font-semibold text-muted">Each one pays once. Up to 15 XP a day from notes, videos and slides. Studying also keeps your streak alive. Watch at least 80% of a video for it to count.</p>
         <Link href="/learn" onClick={close} className={link}>START STUDYING</Link>
-      </div></section>
-      {!onlyNew && <>
+      </div></section>}
+      {seen < 1 && <>
       <section className={slide}><div className="mx-auto max-w-sm space-y-3">
         <Art src="pack" />
         <h2 className="text-3xl font-black leading-tight">The shop is open</h2>

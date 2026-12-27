@@ -2,18 +2,18 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { sfx } from "@/lib/sfx";
 
-export type ZeniMood = "happy" | "cheer" | "sleep" | "think" | "oops";
+export type ZenMood = "happy" | "cheer" | "sleep" | "think" | "oops";
 
 /**
  * Zen, the Xenia Sprint bee, drawn as a layered vector character and rigged with CSS: breathing, wing flutter, a waving arm,
  * springy antennae, random blinks, eyes and head that follow your finger, and a jump with sparkles and hearts when tapped.
- * Tap three times quickly and Zeni does a spin.
+ * Tap three times quickly and Zen does a spin.
  */
-export function Zeni({ mood = "happy", size = 200, wave = true, doctor = true, interactive = true, still = false, label }: { mood?: ZeniMood; size?: number; wave?: boolean; doctor?: boolean; interactive?: boolean; still?: boolean; label?: string }) {
+export function Zen({ mood = "happy", size = 200, wave = true, doctor = true, interactive = true, still = false, label }: { mood?: ZenMood; size?: number; wave?: boolean; doctor?: boolean; interactive?: boolean; still?: boolean; label?: string }) {
   const uid = useId().replace(/:/g, "");
   const g = (n: string) => `${uid}-${n}`;
   const root = useRef<SVGSVGElement>(null);
-  const headRef = useRef<SVGGElement>(null);
+  const head = useRef<SVGGElement>(null);
   const pupL = useRef<SVGGElement>(null);
   const pupR = useRef<SVGGElement>(null);
   const [blink, setBlink] = useState(false);
@@ -52,7 +52,7 @@ export function Zeni({ mood = "happy", size = 200, wave = true, doctor = true, i
     const px = c.x * 9, py = c.y * 8;
     pupL.current?.style.setProperty("transform", `translate(${px}px, ${py}px)`);
     pupR.current?.style.setProperty("transform", `translate(${px}px, ${py}px)`);
-    headRef.current?.style.setProperty("transform", `translate(${c.x * 9}px, ${c.y * 6}px)`);
+    head.current?.style.setProperty("transform", `translate(${c.x * 9}px, ${c.y * 6}px)`);
     if (Math.abs(t.x - c.x) > 0.003 || Math.abs(t.y - c.y) > 0.003) raf.current = requestAnimationFrame(frame); else raf.current = 0;
   }, []);
   const kick = useCallback(() => { if (!raf.current) raf.current = requestAnimationFrame(frame); }, [frame]);
@@ -80,79 +80,71 @@ export function Zeni({ mood = "happy", size = 200, wave = true, doctor = true, i
   const armR = mood === "cheer" ? -150 : mood === "sleep" ? -4 : mood === "think" ? -35 : mood === "oops" ? -18 : wave ? -138 : -8;
   const armL = mood === "cheer" ? 150 : mood === "think" ? 8 : mood === "oops" ? 138 : mood === "sleep" ? 4 : 8;
   const asleep = mood === "sleep", joy = mood === "cheer";
-  // palette: saturated, with a darker "bottom edge" on every shape, like Duo
-  const Y = "#FFC800", YS = "#F59A00", YH = "#FFE066", RING = "#FFE78A", INK = "#3C3C3C", OR = "#FF9600", ORS = "#E07400", BR = "#7A3B0C";
-  const head = "M44 204 C44 112 106 70 200 70 C294 70 356 112 356 204 C356 282 304 330 200 330 C96 330 44 282 44 204 Z";
-  const bodyP = "M112 278 C112 256 142 248 200 248 C258 248 288 256 288 278 L292 338 C294 378 262 394 200 394 C138 394 106 378 108 338 Z";
-  const Wing = () => (<g><path d="M0 0 C-10 -62 -62 -100 -108 -88 C-136 -80 -122 -26 -80 8 C-54 26 -16 22 0 0 Z" fill="#38BDF8" /><path d="M-8 -6 C-16 -52 -60 -82 -100 -78 C-98 -40 -60 -6 -8 -6 Z" fill="#9BE0FF" /></g>);
+  const Y = "#FFC800", YD = "#F0A800", YL = "#FFDF4D", INK = "#3A2A12", EYE = "#3C3C3C", OR = "#FF9600", ORD = "#E07F00";
+  const body = "M62 190 C62 96 120 62 200 62 C280 62 338 96 338 190 L338 296 C338 348 300 376 250 376 L150 376 C100 376 62 348 62 296 Z";
+  const Wing = () => (<g><path d="M0 0 C-10 -60 -60 -96 -104 -84 C-130 -76 -118 -26 -78 6 C-52 24 -16 20 0 0 Z" fill="#CDEEFF" /><path d="M-18 -4 C-30 -34 -60 -58 -90 -64 C-70 -30 -44 -4 -18 -4 Z" fill="#E9F8FF" /></g>);
   return (<svg ref={root} viewBox="0 0 400 440" width={size} height={Math.round(size * 1.1)} role="img" aria-label={label ?? "Zen, the Xenia Sprint bee"} className={`zn zn-${mood} ${still ? "zn-still" : ""} ${fx ? `zn-${fx}` : ""}`} onClick={tap} style={{ cursor: interactive ? "pointer" : undefined, overflow: "visible", touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}>
     <style>{CSS}</style>
     <defs>
-      <clipPath id={g("cHead")}><path d={head} /></clipPath>
-      <clipPath id={g("cBody")}><path d={bodyP} /></clipPath>
-      <clipPath id={g("clipMouth")}><path d="M172 262 Q200 270 228 262 Q226 304 200 304 Q174 304 172 262 Z" /></clipPath>
+      <clipPath id={g("clipBody")}><path d={body} /></clipPath>
+      <clipPath id={g("clipMouth")}><path d="M174 250 Q200 260 226 250 Q224 292 200 292 Q176 292 174 250 Z" /></clipPath>
     </defs>
 
-    <g className="zn-shadow"><ellipse cx="200" cy="428" rx="100" ry="9" fill="#000" opacity=".09" /></g>
+    <g className="zn-shadow"><ellipse cx="200" cy="424" rx="96" ry="10" fill="#000" opacity=".08" /></g>
 
     <g className="zn-all"><g className="zn-breathe">
       {/* wings */}
-      <g transform="translate(78 250) rotate(10)"><g className="zn-wingL"><Wing /></g></g>
-      <g transform="translate(322 250) scale(-1 1) rotate(10)"><g className="zn-wingR"><Wing /></g></g>
+      <g transform="translate(92 176) rotate(14)"><g className="zn-wingL"><Wing /></g></g>
+      <g transform="translate(308 176) scale(-1 1) rotate(14)"><g className="zn-wingR"><Wing /></g></g>
 
-      {/* feet */}
-      <g className="zn-footL"><rect x="116" y="396" width="64" height="28" rx="14" fill={ORS} transform="rotate(-6 148 410)" /><rect x="116" y="392" width="64" height="26" rx="13" fill={OR} transform="rotate(-6 148 405)" /></g>
-      <g className="zn-footR"><rect x="220" y="396" width="64" height="28" rx="14" fill={ORS} transform="rotate(6 252 410)" /><rect x="220" y="392" width="64" height="26" rx="13" fill={OR} transform="rotate(6 252 405)" /></g>
+      {/* antennae */}
+      <g transform="translate(166 74)"><g className="zn-antL"><path d="M0 0 Q-10 -26 -30 -42" stroke={INK} strokeWidth="9" fill="none" strokeLinecap="round" /><g className="zn-ball"><circle cx="-33" cy="-46" r="13" fill={INK} /></g></g></g>
+      <g transform="translate(234 74)"><g className="zn-antR"><path d="M0 0 Q10 -26 30 -42" stroke={INK} strokeWidth="9" fill="none" strokeLinecap="round" /><g className="zn-ball"><circle cx="33" cy="-46" r="13" fill={INK} /></g></g></g>
 
-      {/* body */}
-      <path d={bodyP} fill={YS} />
-      <g clipPath={`url(#${g("cBody")})`}>
-        <path d={bodyP} fill={Y} transform="translate(0 -12)" />
-        <path d="M90 296 Q200 312 310 296 L310 322 Q200 338 90 322 Z" fill={INK} />
-        <path d="M90 346 Q200 362 310 346 L310 376 Q200 392 90 376 Z" fill={INK} />
+      {/* detached feet, like Duo's */}
+      <g className="zn-footL"><rect x="116" y="384" width="62" height="28" rx="14" fill={OR} transform="rotate(-8 147 398)" /></g>
+      <g className="zn-footR"><rect x="222" y="384" width="62" height="28" rx="14" fill={OR} transform="rotate(8 253 398)" /></g>
+
+      {/* body: one flat squircle */}
+      <path d={body} fill={Y} />
+      <g clipPath={`url(#${g("clipBody")})`}>
+        <path d="M250 130 C330 150 360 240 340 330 L340 400 L240 400 C300 340 320 220 250 130 Z" fill={YD} opacity=".7" />
+        <path d="M40 286 Q200 312 360 286 L360 318 Q200 344 40 318 Z" fill={INK} />
+        <path d="M40 338 Q200 364 360 338 L360 400 L40 400 Z" fill={INK} />
       </g>
 
-      {/* head */}
-      <g ref={headRef} className="zn-headwrap" style={{ transformOrigin: "200px 200px" }}>
-        {/* antennae */}
-        <g transform="translate(152 78)"><g className="zn-antL"><path d="M0 0 Q-8 -30 -28 -50" stroke={INK} strokeWidth="10" fill="none" strokeLinecap="round" /><g className="zn-ball"><circle cx="-31" cy="-55" r="14" fill={INK} /></g></g></g>
-        <g transform="translate(248 78)"><g className="zn-antR"><path d="M0 0 Q8 -30 28 -50" stroke={INK} strokeWidth="10" fill="none" strokeLinecap="round" /><g className="zn-ball"><circle cx="31" cy="-55" r="14" fill={INK} /></g></g></g>
-        <path d={head} fill={YS} />
-        <g clipPath={`url(#${g("cHead")})`}>
-          <path d={head} fill={Y} transform="translate(0 -16)" />
-          <path d="M76 132 Q96 96 140 88" stroke={YH} strokeWidth="14" fill="none" strokeLinecap="round" />
-        </g>
-        <circle cx="148" cy="206" r="58" fill={RING} /><circle cx="252" cy="206" r="58" fill={RING} />
-        <ellipse cx="78" cy="262" rx="19" ry="12" fill="#FF7E94" opacity=".85" /><ellipse cx="322" cy="262" rx="19" ry="12" fill="#FF7E94" opacity=".85" />
-        {asleep ? (<g stroke={INK} strokeWidth="9" strokeLinecap="round" fill="none"><path d="M112 208 Q148 232 184 208" /><path d="M216 208 Q252 232 288 208" /></g>)
-          : joy ? (<g stroke={INK} strokeWidth="10" strokeLinecap="round" fill="none"><path d="M112 224 Q148 172 184 224" /><path d="M216 224 Q252 172 288 224" /></g>)
+      {/* face patch + face */}
+      <g ref={head} className="zn-headwrap" style={{ transformOrigin: "200px 200px" }}>
+        <ellipse cx="200" cy="196" rx="124" ry="82" fill={YL} />
+        <ellipse cx="94" cy="232" rx="17" ry="11" fill="#FF8FA3" opacity=".8" /><ellipse cx="306" cy="232" rx="17" ry="11" fill="#FF8FA3" opacity=".8" />
+        {asleep ? (<g stroke={INK} strokeWidth="8" strokeLinecap="round" fill="none"><path d="M128 190 Q158 210 188 190" /><path d="M212 190 Q242 210 272 190" /></g>)
+          : joy ? (<g stroke={INK} strokeWidth="9" strokeLinecap="round" fill="none"><path d="M126 204 Q158 160 190 204" /><path d="M210 204 Q242 160 274 204" /></g>)
           : (<g className={`zn-eyes ${blink ? "zn-blink" : ""}`}>
-            {[148, 252].map((x, i) => (<g key={x}>
-              <ellipse cx={x} cy="204" rx="43" ry="50" fill="#fff" />
-              <g ref={i ? pupR : pupL}><g transform={`translate(${i ? -4 : 4} ${mood === "think" ? -8 : mood === "oops" ? 6 : -4})`}>
-                <ellipse cx={x} cy="208" rx="24" ry="31" fill={INK} /><ellipse cx={x + 7} cy="196" rx="8" ry="9" fill="#fff" />
+            {[158, 242].map((x, i) => (<g key={x}>
+              <ellipse cx={x} cy="188" rx="38" ry="44" fill="#fff" />
+              <g ref={i ? pupR : pupL}><g transform={`translate(${i ? -3 : 3} ${mood === "think" ? -6 : mood === "oops" ? 5 : 2})`}>
+                <ellipse cx={x} cy="192" rx="20" ry="26" fill={EYE} /><circle cx={x + 6} cy="182" r="6" fill="#fff" />
               </g></g>
             </g>))}
           </g>)}
-        {mood === "think" && <g stroke={INK} strokeWidth="8" strokeLinecap="round" fill="none"><path d="M106 136 Q146 120 184 138" /><path d="M216 112 Q256 88 294 118" /></g>}
-        {mood === "oops" && <g stroke={INK} strokeWidth="8" strokeLinecap="round" fill="none"><path d="M106 140 Q146 140 184 112" /><path d="M216 112 Q256 140 294 140" /></g>}
-        {asleep ? (<ellipse cx="200" cy="274" rx="12" ry="10" fill={BR} />)
-          : mood === "oops" ? (<path d="M176 286 Q200 262 224 286" stroke={INK} strokeWidth="9" fill="none" strokeLinecap="round" />)
-          : mood === "think" ? (<path d="M180 276 Q202 286 226 270" stroke={INK} strokeWidth="9" fill="none" strokeLinecap="round" />)
+        {mood === "think" && <g stroke={INK} strokeWidth="7" strokeLinecap="round" fill="none"><path d="M122 130 Q154 120 186 132" /><path d="M214 112 Q244 94 276 116" /></g>}
+        {mood === "oops" && <g stroke={INK} strokeWidth="7" strokeLinecap="round" fill="none"><path d="M124 132 Q154 132 186 112" /><path d="M214 112 Q246 132 276 132" /></g>}
+        {asleep ? (<ellipse cx="200" cy="262" rx="11" ry="9" fill="#B5651D" />)
+          : mood === "oops" ? (<path d="M180 270 Q200 252 220 270" stroke={INK} strokeWidth="8" fill="none" strokeLinecap="round" />)
+          : mood === "think" ? (<path d="M182 262 Q202 270 222 258" stroke={INK} strokeWidth="8" fill="none" strokeLinecap="round" />)
           : (<g className={open ? "zn-mouth zn-mouth-open" : "zn-mouth"}>
-            <path d="M172 262 Q200 270 228 262 Q226 304 200 304 Q174 304 172 262 Z" fill={BR} />
-            <g clipPath={`url(#${g("clipMouth")})`}><ellipse cx="200" cy="306" rx="20" ry="13" fill="#FF7A59" /></g>
-            <path d="M168 261 Q200 273 232 261" stroke={OR} strokeWidth="9" fill="none" strokeLinecap="round" />
+            <path d="M174 250 Q200 260 226 250 Q224 292 200 292 Q176 292 174 250 Z" fill="#9A4F12" />
+            <g clipPath={`url(#${g("clipMouth")})`}><ellipse cx="200" cy="292" rx="19" ry="12" fill="#FF8A5C" /></g>
           </g>)}
       </g>
-      {/* arms, in front of the head so a wave is seen */}
-      <g transform="translate(104 300)"><g className="zn-armL" style={{ ["--a" as string]: `${armL}deg` }}><rect x="-17" y="-6" width="34" height="74" rx="17" fill={YS} /><rect x="-17" y="-6" width="34" height="68" rx="17" fill={Y} /></g></g>
-      <g transform="translate(296 300)"><g className={`zn-armR ${mood === "happy" && wave ? "zn-waving" : ""}`} style={{ ["--a" as string]: `${armR}deg` }}><rect x="-17" y="-6" width="34" height="74" rx="17" fill={YS} /><rect x="-17" y="-6" width="34" height="68" rx="17" fill={Y} /></g></g>
 
+      {/* detached arms */}
+      <g transform="translate(66 250)"><g className="zn-armL" style={{ ["--a" as string]: `${armL}deg` }}><rect x="-17" y="-6" width="34" height="74" rx="17" fill={YD} /></g></g>
+      <g transform="translate(334 250)"><g className={`zn-armR ${mood === "happy" && wave ? "zn-waving" : ""}`} style={{ ["--a" as string]: `${armR}deg` }}><rect x="-17" y="-6" width="34" height="74" rx="17" fill={YD} /></g></g>
     </g></g>
 
     {asleep && <g className="zn-zzz" fill="#6b7fd7" fontWeight="900" fontFamily="system-ui, sans-serif"><text x="318" y="96" fontSize="36">z</text><text x="344" y="64" fontSize="27">z</text><text x="364" y="38" fontSize="20">z</text></g>}
-    {mood === "think" && <g className="zn-q"><circle cx="344" cy="70" r="30" fill="#fff" stroke="#e5e5e5" strokeWidth="3" /><text x="344" y="82" textAnchor="middle" fontSize="38" fontWeight="900" fill="#1CB0F6" fontFamily="system-ui, sans-serif">?</text></g>}
+    {mood === "think" && <g className="zn-q"><circle cx="340" cy="76" r="30" fill="#fff" stroke="#e5e5e5" strokeWidth="3" /><text x="340" y="88" textAnchor="middle" fontSize="38" fontWeight="900" fill="#1CB0F6" fontFamily="system-ui, sans-serif">?</text></g>}
     {joy && <g className="zn-confetti">{[[34, 90, "#FF4B91"], [356, 110, "#1CB0F6"], [20, 220, "#58CC02"], [376, 240, "#FFC800"], [100, 20, "#FFC800"], [300, 14, "#FF4B91"]].map(([x, y, c], i) => (<rect key={i} x={x as number} y={y as number} width="11" height="19" rx="3" fill={c as string} style={{ animationDelay: `${i * 0.18}s` }} transform={`rotate(${i * 37} ${x} ${y})`} />))}</g>}
     {burst > 0 && <g key={burst} className="zn-burst" aria-hidden>
       {[[-100, -30, "✦", "#FFC800"], [100, -50, "✦", "#FFC800"], [0, -120, "♥", "#FF4B91"], [-70, -100, "✦", "#fff"], [76, -104, "♥", "#FF4B91"]].map(([dx, dy, ch, c], i) => (<text key={i} x="200" y="170" fontSize={i % 2 ? 30 : 38} fill={c as string} textAnchor="middle" style={{ ["--dx" as string]: `${dx}px`, ["--dy" as string]: `${dy}px`, animationDelay: `${i * 0.05}s` }}>{ch}</text>))}
