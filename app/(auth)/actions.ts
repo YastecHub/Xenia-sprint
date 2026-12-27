@@ -73,6 +73,13 @@ export async function signup(_: FormState, fd: FormData): Promise<FormState> {
   if (error) return { error: /rate/i.test(error.message) ? "Too many emails for now. Try again in a little while." : error.message };
   // Supabase answers "fine" for an address that already has an account, and sends nothing. Say so.
   if (data.user && data.user.identities?.length === 0) return { error: "This email already has an account. Tap Sign in below, or use Forgot password." };
+  // While email confirmation is switched off in the database, the new account can sign in straight away.
+  const sb = await supabaseServer();
+  const { error: inError } = await sb.auth.signInWithPassword({ email, password });
+  if (!inError) {
+    (await cookies()).delete(SIGNUP);
+    redirect("/learn");
+  }
   await rememberSignup(email);
   return { verify: email, kind: "signup", message: `We sent a confirmation link to ${email}. Tap it, then sign in.` };
 }
