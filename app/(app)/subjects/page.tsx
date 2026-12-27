@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/session";
 import { loadLearn } from "@/lib/learn";
 import { subjectCover } from "@/lib/moduleArt";
 import { enrolAction } from "../actions";
+import { SubmitButton } from "@/components/SubmitButton";
 import { ProgressBar } from "@/components/ui";
 import { THEMES } from "@/lib/theme";
 import { SemesterTabs } from "@/components/SemesterTabs";
@@ -37,7 +38,7 @@ function card(list: Awaited<ReturnType<typeof loadLearn>>["courses"]) {
             <div className="flex flex-col gap-2 shrink-0">
               {c.enrolled && <Link className="btn btn-gold !min-h-10 !px-4" href={`/learn?c=${c.slug}`}>Open</Link>}
               <form action={enrolAction}><input type="hidden" name="course" value={c.id} /><input type="hidden" name="op" value={c.enrolled ? "leave" : "join"} />
-                <button className={`btn !min-h-10 !px-4 w-full ${c.enrolled ? "" : "btn-gold"}`}>{c.enrolled ? "Leave" : "Enrol"}</button></form>
+                <SubmitButton busy={c.enrolled ? "Leaving" : "Enrolling"} className={`btn !min-h-10 !px-4 w-full ${c.enrolled ? "" : "btn-gold"}`}>{c.enrolled ? "Leave" : "Enrol"}</SubmitButton></form>
             </div>
           </div>))}
       </div>);

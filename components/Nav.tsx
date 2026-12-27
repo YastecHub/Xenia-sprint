@@ -18,7 +18,8 @@ const items: { href: string; label: string; icon: IconName; color: string }[] = 
 ];
 const PAID = new Set(["/atlas", "/library"]);
 const Padlock = () => (<span className="absolute -right-1.5 -top-1 grid size-4 place-items-center rounded-full bg-gold" aria-hidden><svg width="10" height="10" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="11" rx="3" fill="#111" /><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#111" strokeWidth="3.5" /></svg></span>);
-export function Nav({ isStaff, locked = false }: { isStaff: boolean; locked?: boolean }) {
+export function Nav({ isStaff, locked = false, atlas = true }: { isStaff: boolean; locked?: boolean; atlas?: boolean }) {
+  const shown = atlas ? items : items.filter((i) => i.href !== "/atlas");
   const real = usePathname();
   const [tap, setTap] = useState<string | null>(null);
   const path = tap ?? real;
@@ -54,7 +55,7 @@ export function Nav({ isStaff, locked = false }: { isStaff: boolean; locked?: bo
     <aside id="side-menu" className="side-panel hidden md:flex fixed inset-y-0 left-0 w-64 flex-col gap-2 overflow-y-auto border-r-2 border-line bg-white p-4 pt-16">
       <Link href="/learn" className="flex items-center gap-2 mb-3 px-2"><Bee pose="welcome" size={44} /><Wordmark /></Link>
       <nav aria-label="Main" className="flex flex-col gap-1.5">
-        {items.map((i) => (
+        {shown.map((i) => (
           <Link key={i.href} href={i.href} prefetch={false} aria-current={active(i.href) ? "page" : undefined}
             className={`side flex items-center gap-4 rounded-2xl border-2 px-4 py-2.5 font-black uppercase tracking-wide text-sm ${active(i.href) ? "is-active border-gold bg-gold-soft text-gold-deep" : "border-transparent text-muted hover:bg-snow"}`}>
             <span className="relative"><Icon name={i.icon} size={26} />{locked && PAID.has(i.href) && <Padlock />}<Dot h={i.href} /></span>{i.label}
@@ -64,7 +65,7 @@ export function Nav({ isStaff, locked = false }: { isStaff: boolean; locked?: bo
     </aside>
     <nav aria-label="Main" className="md:hidden fixed z-30 inset-x-0 bottom-0 botbar pb-[calc(env(safe-area-inset-bottom)*0.3)]">
       <ul className="flex max-w-md mx-auto">
-        {items.map((i) => { const on = active(i.href); return (
+        {shown.map((i) => { const on = active(i.href); return (
           <li key={i.href} className="flex-1">
             <Link href={i.href} prefetch={false} onClick={() => setTap(i.href)} aria-label={i.href === "/friends" && fresh > 0 && !onFeed ? `${i.label}, ${fresh} new` : i.label} aria-current={on ? "page" : undefined} className={`tab ${on ? "is-active" : ""}`}>
               <span className="tab-pip" aria-hidden /><span className="relative" style={{ color: i.color }}><Icon name={i.icon} size={30} />{locked && PAID.has(i.href) && <Padlock />}<Dot h={i.href} /></span><span>{i.label}</span>

@@ -85,7 +85,7 @@ async function openHiddenCourse(sb: Awaited<ReturnType<typeof supabaseServer>>, 
   const { data: levels } = await sb.rpc("admin_levels"); // refused for everyone but admins
   if (!(levels as { id: string; open: boolean }[] | null)?.some((l) => l.id === c.track && !l.open)) return;
   const { data: mods } = await sb.from("modules").select("id").eq("course_id", id);
-  for (const m of mods ?? []) await sb.rpc("publish_module", { p_module: m.id });
+  await Promise.all((mods ?? []).map((m) => sb.rpc("publish_module", { p_module: m.id })));
 }
 export async function enrolAction(fd: FormData) {
   const sb = await supabaseServer();
