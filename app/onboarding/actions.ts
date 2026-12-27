@@ -41,6 +41,11 @@ async function finishInner(fd: FormData): Promise<FormState> {
   // Save the name first: the class request and the referral both tell someone who you are.
   const { error: ne } = await sb.from("profiles").update({ display_name: name }).eq("id", user.id);
   if (ne) return { error: ne.message };
+  const uname = String(fd.get("username") ?? "").trim();
+  if (uname) {
+    const { data: u } = await sb.rpc("set_username", { p: uname });
+    if ((u as { why?: string } | null)?.why === "taken") return { error: `Someone else already uses @${uname}. Go back and choose another username.` };
+  }
   if (code) { const { error: ce } = await sb.rpc("redeem_invite", { p_code: code }); if (ce && !ce.message.includes("different")) return { error: "That class code is not valid or has expired. Clear it to learn on your own, or check it with your course team." }; }
   const referral = String(fd.get("referral") ?? "").trim();
   if (referral) { const { data: ok } = await sb.rpc("invite_accept", { p_username: referral }); if (!(ok as { ok?: boolean } | null)?.ok) return { error: "That referral code was not found. Check it with your friend, or clear it to continue." }; }

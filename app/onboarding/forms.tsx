@@ -7,6 +7,7 @@ import { Notice } from "@/components/ui";
 import { Icon } from "@/components/Icons";
 import { Bee, type BeePose } from "@/components/Bee";
 import { SchoolPicker, schoolValue } from "@/components/SchoolPicker";
+import { supabaseBrowser } from "@/lib/supabase/client";
 
 type C = { id: string; title: string; description: string; color: string };
 
@@ -17,6 +18,21 @@ export function OnboardingForms({ courses, needPhone, initialName = "", uid = ""
   const [s2, finish, p2] = useActionState(finishOnboarding, undefined);
   const [step, setStep] = useState(0);
   const [name, setName] = useState(initialName);
+  // The username is also the referral code, so no two people can share one. It follows the name until they type their own.
+  const [typed, setTyped] = useState("");
+  const uname = typed || name.toLowerCase().replace(/[^a-z0-9_]+/g, "").slice(0, 20);
+  const [avail, setAvail] = useState<{ u: string; ok: boolean; why?: string; suggestion?: string } | null>(null);
+  const check = avail?.u === uname ? avail : null;
+  useEffect(() => {
+    if (uname.length < 3) return;
+    let live = true;
+    const t = setTimeout(async () => {
+      const { data } = await supabaseBrowser().rpc("username_check", { p: uname });
+      // If the check itself cannot run, do not trap anyone on this screen: saving still refuses a taken name.
+      if (live) setAvail({ u: uname, ...((data as { ok: boolean; why?: string; suggestion?: string } | null) ?? { ok: true }) });
+    }, 350);
+    return () => { live = false; clearTimeout(t); };
+  }, [uname]);
   const [picked, setPicked] = useState<string[]>(courses.length === 1 ? [courses[0].id] : []);
   const [code, setCode] = useState("");
   const [refer, setRefer] = useState("");
@@ -26,19 +42,25 @@ export function OnboardingForms({ courses, needPhone, initialName = "", uid = ""
   const [ready, setReady] = useState(false);
   useEffect(() => {
     try { const d = JSON.parse(localStorage.getItem(KEY) ?? "null"); if (d && Date.now() - d.t < 86400000) {
-      if (d.name && !initialName) setName(d.name); if (Array.isArray(d.picked) && d.picked.length) setPicked(d.picked.filter((x: string) => courses.some((c) => c.id === x)));
+      if (d.name && !initialName) setName(d.name); if (d.typed) setTyped(d.typed); if (Array.isArray(d.picked) && d.picked.length) setPicked(d.picked.filter((x: string) => courses.some((c) => c.id === x)));
       if (d.school) setSchool(d.school); if (d.otherSchool) setOtherSchool(d.otherSchool); if (d.study) setStudy(d.study); if (d.otherStudy) setOtherStudy(d.otherStudy); if (d.phone) setPhone(d.phone);
       if (d.code) setCode(d.code); if (d.refer) setRefer(d.refer); if (typeof d.step === "number" && d.name) setStep(d.step);
     } } catch { /* ignore */ }
     setReady(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  useEffect(() => { if (!ready) return; try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), name, picked, school, otherSchool, study, otherStudy, phone, code, refer, step })); } catch { /* ignore */ } }, [ready, name, picked, school, otherSchool, study, otherStudy, phone, code, refer, step]);
-  const next = () => { if (step === 0) void saveOnboardName(name); setStep(step + 1); };
+  useEffect(() => { if (!ready) return; try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), name, typed, picked, school, otherSchool, study, otherStudy, phone, code, refer, step })); } catch { /* ignore */ } }, [ready, name, typed, picked, school, otherSchool, study, otherStudy, phone, code, refer, step]);
+  const next = () => { if (step === 0) void saveOnboardName(name); if (step === 1) void supabaseBrowser().rpc("set_username", { p: uname }).then(); setStep(step + 1); };
   const steps: { pose: BeePose; say: string; ok: boolean; body: React.ReactNode }[] = [
     { pose: "welcome", say: "Hi, I am Xenia. What should I call you?", ok: name.trim().length >= 2, body: <>
       <input aria-label="Display name" autoFocus maxLength={40} className="input !text-lg" placeholder="Your first name" value={name} onChange={(e) => setName(e.target.value)} />
       <p className="text-xs font-semibold text-muted">Only this name is shown to classmates. Your email is never displayed.</p></> },
+    { pose: "study", say: "Choose your username", ok: !!check?.ok, body: <>
+      <div className="relative"><span className="absolute left-4 top-1/2 -translate-y-1/2 font-black text-muted" aria-hidden>@</span>
+        <input aria-label="Username" className="input !pl-9 !text-lg" autoCapitalize="none" autoCorrect="off" autoComplete="off" spellCheck={false} maxLength={20} value={uname} onChange={(e) => setTyped(e.target.value.toLowerCase().replace(/[^a-z0-9_]+/g, ""))} /></div>
+      <p role="status" className={`text-sm font-black ${check ? (check.ok ? "text-ok" : "text-bad") : "text-muted"}`}>{uname.length < 3 ? "Use at least 3 letters, numbers or underscores." : !check ? "Checking" : check.ok ? `@${uname} is yours.` : check.why === "taken" ? `Someone else already uses @${uname}. Choose another.` : "Use 3 to 20 letters, numbers or underscores."}</p>
+      {check?.suggestion && <button type="button" className="btn w-full" onClick={() => setTyped(check.suggestion!)}>Use @{check.suggestion}</button>}
+      <p className="text-xs font-semibold text-muted">Friends find you by this, and it is your referral code.</p></> },
     { pose: "encourage", say: "What do you want to start learning?", ok: picked.length > 0, body: <>{courses.map((c) => <Opt key={c.id} on={picked.includes(c.id)} onClick={() => setPicked((a) => a.includes(c.id) ? a.filter((x) => x !== c.id) : [...a, c.id])} multi><span className="font-black">{c.title}</span>{c.description && <span className="block text-sm font-semibold text-muted">{c.description}</span>}</Opt>)}
       {!courses.length && <Notice>No courses are published yet. Ask an administrator.</Notice>}</> },
     { pose: "encourage", say: "Which school are you from?", ok: schoolValue(school, otherSchool).length >= 2, body: <SchoolPicker school={school} other={otherSchool} show={showSchool} onSchool={setSchool} onOther={setOtherSchool} onShow={setShowSchool} /> },
@@ -60,7 +82,7 @@ export function OnboardingForms({ courses, needPhone, initialName = "", uid = ""
   const leave = () => startTransition(() => { void signOut(); });
   return (
     <form action={finish} className="space-y-5" onKeyDown={(e) => { if (e.key !== "Enter" || (e.target as HTMLElement).tagName === "BUTTON") return; e.preventDefault(); if (!last && cur.ok) next(); }}>
-      <input type="hidden" name="name" value={name.trim()} /><input type="hidden" name="study" value={studying} /><input type="hidden" name="phone" value={phone} /><input type="hidden" name="school" value={schoolValue(school, otherSchool)} /><input type="hidden" name="show_school" value={showSchool ? "1" : "0"} /><input type="hidden" name="class_code" value={code.trim()} /><input type="hidden" name="referral" value={refer.trim()} />
+      <input type="hidden" name="name" value={name.trim()} /><input type="hidden" name="username" value={uname} /><input type="hidden" name="study" value={studying} /><input type="hidden" name="phone" value={phone} /><input type="hidden" name="school" value={schoolValue(school, otherSchool)} /><input type="hidden" name="show_school" value={showSchool ? "1" : "0"} /><input type="hidden" name="class_code" value={code.trim()} /><input type="hidden" name="referral" value={refer.trim()} />
       {picked.map((c) => <input key={c} type="hidden" name="courses" value={c} />)}
       <div className="flex items-center gap-3">
         {step > 0 ? <button type="button" aria-label="Back" className="text-muted" onClick={() => setStep(step - 1)}><Icon name="back" size={26} /></button> : <button type="button" onClick={leave} aria-label="Back to sign in" className="text-muted"><Icon name="back" size={26} /></button>}
