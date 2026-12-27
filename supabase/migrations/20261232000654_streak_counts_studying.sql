@@ -1,0 +1,1 @@
+-- streak_counts_studying, applied via MCP: _study_touch(); video, slide, 5-minute section, practice test and 10-flashcard study now count for the day's streak (streak_touch_days).

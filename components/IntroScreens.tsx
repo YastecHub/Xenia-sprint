@@ -50,7 +50,7 @@ export function IntroScreens() {
         <ul className="space-y-2 text-left">{STUDY.map(([icon, tone, name, xp]) => (<li key={name} className="flex items-center gap-3 rounded-2xl border-2 border-b-4 border-line px-4 py-3">
           <span style={{ color: `var(${tone})` }}>{icon === "play" ? <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M8 5l11 7-11 7z" /></svg> : <Icon name={icon} size={26} />}</span><span className="flex-1 font-black">{name}</span><span className="rounded-full bg-gold-soft px-3 py-1 font-black text-gold-deep">+{xp} XP</span></li>))}</ul>
         {earned > 0 && <p className="rounded-2xl border-2 border-line bg-gold-soft px-4 py-3 font-black">You already earned {earned} XP from your studying. It is in your total.</p>}
-        <p className="text-sm font-semibold text-muted">Each one pays once. Up to 15 XP a day from notes, videos and slides. Watch at least 80% of a video for it to count.</p>
+        <p className="text-sm font-semibold text-muted">Each one pays once. Up to 15 XP a day from notes, videos and slides. Studying also keeps your streak alive. Watch at least 80% of a video for it to count.</p>
         <Link href="/learn" onClick={close} className={link}>START STUDYING</Link>
       </div></section>
       {!onlyNew && <>
