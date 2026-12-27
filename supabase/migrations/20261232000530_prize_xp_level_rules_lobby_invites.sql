@@ -1,0 +1,3 @@
+-- Applied to production via MCP (prize_xp_level_rules_lobby_invites): level_changes table and 90-day rule in set_track,
+-- month-long level rule and 500/350/250 XP in _award_month, prize XP exempt from the daily cap and boosts and kept off
+-- leaderboards, lobby members may invite, and longer share link labels that follow the lobby's current game.

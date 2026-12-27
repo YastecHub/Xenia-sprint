@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import { readPublic } from "@/lib/assets";
+import { GameCard, isGame } from "./game-card";
 
 const KINDS: Record<string, { a: string; b: string; tag: string; sub: string; mascot: string }> = {
   blitz: { a: "#1CB0F6", b: "#6A3FD0", tag: "BLITZ", sub: "Quick practice questions", mascot: "blitz" },
@@ -25,6 +26,13 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ kind: strin
   const g = (q.get("g") ?? "").replace(/[^a-z_]/g, "").slice(0, 30);
   let gameArt = "";
   if (g && kind === "game") { try { { const b = new Uint8Array(await readPublic(`og-game/${g}.png`, req.nextUrl.origin)); let bin = ""; for (let i = 0; i < b.length; i += 8192) bin += String.fromCharCode(...b.subarray(i, i + 8192)); gameArt = `data:image/png;base64,${btoa(bin)}`; } } catch { gameArt = ""; } }
+  if (kind === "game" && isGame(g) && q.get("h")) {   // a lobby link gets that game's own card
+    const hav = q.get("ha") ?? "";
+    let face = PHOTO.test(hav.split("|")[0]) ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/avatars/${hav.split("|")[0]}` : "";
+    if (/^bee-[a-z]{2,12}$/.test(hav)) { try { const b = new Uint8Array(await readPublic(`og-mascot/av/${hav.slice(4)}.png`, req.nextUrl.origin)); let bin = ""; for (let i = 0; i < b.length; i += 8192) bin += String.fromCharCode(...b.subarray(i, i + 8192)); face = `data:image/png;base64,${btoa(bin)}`; } catch { /* initial instead */ } }
+    const [latin, ext] = await Promise.all([readPublic("og-mascot/latin.woff", req.nextUrl.origin), readPublic("og-mascot/latin-ext.woff", req.nextUrl.origin)]);
+    return new ImageResponse(<GameCard id={g} art={gameArt} host={clean(q.get("h"), 22)} face={face} module={clean(q.get("m"), 20)} players={(q.get("p") ?? "").replace(/\D/g, "").slice(0, 3)} code={(q.get("code") ?? "").replace(/[^A-Za-z0-9]/g, "").slice(0, 12).toUpperCase()} />, { width: 1200, height: 630, fonts: [{ name: "Card", data: latin, weight: 900, style: "normal" }, { name: "CardExt", data: ext, weight: 900, style: "normal" }] });
+  }
   const initial = (by.trim()[0] ?? "X").toUpperCase();
   return new ImageResponse((
     <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", padding: "60px 70px", background: `linear-gradient(135deg, ${k.a}, ${k.b})`, color: "#fff", fontFamily: "sans-serif", position: "relative" }}>

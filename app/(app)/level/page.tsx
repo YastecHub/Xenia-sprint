@@ -13,6 +13,7 @@ async function choose(form: FormData) {
   const { sb } = await requireUser();
   const { error } = await sb.rpc("set_track", { p_track: String(form.get("track")) });
   if (!error) { revalidatePath("/", "layout"); redirect("/learn"); }
+  redirect(`/level?problem=${encodeURIComponent(error.message.includes("too soon") ? "You changed level less than 90 days ago." : "That level could not be opened.")}`);
 }
 
 async function load() {
@@ -38,6 +39,7 @@ export default async function Level({ searchParams }: { searchParams: Promise<{ 
   return (
     <div className="max-w-xl mx-auto -mt-4 pb-4">
       <header className="set-top"><h1>My level</h1><Link href="/settings" className="set-done">DONE</Link></header>
+      {problem && !admin && <p role="alert" className="px-1 pt-3 text-sm font-black text-red-600">{problem}</p>}
       <LevelChooser tracks={tracks ?? []} current={me?.track as string | undefined} admin={admin === true} choose={choose} />
       {admin && (
         <form action={load} className="pt-5 space-y-2">

@@ -24,7 +24,7 @@ export function LevelChooser({ tracks, current, admin, choose }: { tracks: Track
       {ask && createPortal(<div className="confirm-back" role="alertdialog" aria-modal="true" aria-label="Change level">
         <div className="confirm-sheet">
           <h2 className="text-2xl">Move to {ask.title}?</h2>
-          <p className="font-semibold text-muted">You will join the {ask.title} leaderboard and start it from zero, with your league back at the beginning. XP from your current level does not come with you. Your lessons, streak and badges are kept. Only move when you have passed your level.</p>
+          <p className="font-semibold text-muted">You will join the {ask.title} leaderboard and start it from zero, with your league back at the beginning. XP from your current level does not come with you. Your lessons, streak and badges are kept. You can change only once every 90 days, and you cannot win this month's prizes after changing. Only move when you have passed your level.</p>
           <p className="font-semibold text-muted">To study another level without moving, add its subject instead.</p>
           <button type="button" onClick={() => go(ask.id)} className="btn btn-gold w-full !min-h-14">Yes, change my level</button>
           <button type="button" onClick={() => setAsk(null)} className="w-full min-h-11 font-black text-muted">Stay on my level</button>
