@@ -25,7 +25,7 @@ export default async function Page() {
     <ol className="grid grid-cols-3 items-end gap-2" aria-label="Prizes">{PODIUM.map((p) => (
       <li key={p.rank} className="grid justify-items-center gap-1 text-center">
         <Medal rank={p.rank} />
-        <span className="text-xl font-black leading-none">{p.cash}</span>
+        <span data-noplay className="text-xl font-black leading-none">{p.cash}</span>
         <span className="text-xs font-black text-ok">+{p.xp} XP</span>
         <span className="flex gap-2 text-xs font-black"><span className="inline-flex items-center gap-0.5"><Gold size={14} />{p.gold}</span><span className="inline-flex items-center gap-0.5"><Gem size={14} />{p.gems}</span></span>
         <span className="grid w-full place-items-center rounded-t-2xl px-1 text-[11px] font-black leading-tight" style={{ height: p.height, background: `color-mix(in srgb, ${p.tint} 28%, transparent)`, borderTop: `5px solid ${p.tint}` }}>
@@ -33,10 +33,11 @@ export default async function Page() {
         </span>
       </li>))}</ol>
     {isAdmin && <MoreAwards />}
-    <section className="space-y-2"><h2 className="text-lg font-black">How you get paid</h2>
+    <section data-noplay className="space-y-2"><h2 className="text-lg font-black">How you get paid</h2>
       <Steps items={[{ icon: "bolt", text: "Earn XP all month" }, { icon: "trophy", text: "Finish top 3" }, { icon: "bank", text: "Cash to your bank" }]} /></section>
     <section className="space-y-2"><h2 className="text-lg font-black">To qualify</h2>
-      <Tiles cols={2} items={[{ icon: "bolt", tone: "gold", big: "No broken streak", small: "study every day of the month" }, { icon: "calendar", tone: "blue", big: "2 weeks", small: "account age or more" }, { icon: "plan", tone: "green", big: "Paid plan", small: "when the month ends" }, { icon: "eye", tone: "purple", big: "Stay visible", small: "hidden 3 days in total at most" }]} /></section>
+      <div data-playonly><Tiles cols={2} items={[{ icon: "bolt", tone: "gold", big: "No broken streak", small: "study every day of the month" }, { icon: "calendar", tone: "blue", big: "2 weeks", small: "account age or more" }, { icon: "eye", tone: "purple", big: "Stay visible", small: "hidden 3 days in total at most" }]} /></div>
+      <div data-noplay><Tiles cols={2} items={[{ icon: "bolt", tone: "gold", big: "No broken streak", small: "study every day of the month" }, { icon: "calendar", tone: "blue", big: "2 weeks", small: "account age or more" }, { icon: "plan", tone: "green", big: "Paid plan", small: "when the month ends" }, { icon: "eye", tone: "purple", big: "Stay visible", small: "hidden 3 days in total at most" }]} /></div></section>
     <p className="text-sm font-bold text-muted">You must stay in one level for the whole month. Changing level mid-month rules you out until the next one.</p>
     <section className="space-y-2"><h2 className="text-lg font-black">Your score</h2><ScoreBar /></section>
     <details data-noplay className="rounded-2xl border-2 border-line px-3 py-2"><summary className="cursor-pointer text-sm font-black">On a 3, 6 or 12 month plan?</summary>

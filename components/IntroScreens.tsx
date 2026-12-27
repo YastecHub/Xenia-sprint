@@ -42,11 +42,11 @@ export function IntroScreens() {
       </div></section>
       <section className={slide}><div className="mx-auto max-w-sm space-y-3">
         <Art src="celebrate" />
-        <h2 className="text-3xl font-black leading-tight">Monthly cash prizes</h2>
+        <h2 className="text-3xl font-black leading-tight"><span data-noplay>Monthly cash prizes</span><span data-playonly>Monthly prizes</span></h2>
         <p className="font-semibold text-muted">The top 3 win every month, starting January 2027.</p>
-        <ol className="grid grid-cols-3 items-end gap-2 pt-1">{PRIZES.map((p) => (<li key={p.rank} className="grid justify-items-center gap-1">
+        <ol data-noplay className="grid grid-cols-3 items-end gap-2 pt-1">{PRIZES.map((p) => (<li key={p.rank} className="grid justify-items-center gap-1">
           <Medal rank={p.rank} /><span className="text-xl font-black">{p.cash}</span><span className="w-full rounded-t-2xl bg-gold-soft" style={{ height: p.h, borderTop: "5px solid var(--color-gold)" }} /></li>))}</ol>
-        <p className="rounded-2xl border-2 border-line px-4 py-3 font-black">The prize money will keep increasing.</p>
+        <p data-noplay className="rounded-2xl border-2 border-line px-4 py-3 font-black">The prize money will keep increasing.</p>
         <p className="text-sm font-semibold text-muted">Study every day of the month to qualify.<span data-noplay> A paid plan is needed.</span></p>
         <Link href="/prizes" onClick={close} className={link}>SEE THE RULES</Link>
       </div></section>
