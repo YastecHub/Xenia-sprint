@@ -5,6 +5,7 @@ import { Gem } from "@/components/Currency";
 import { Icon, type IconName } from "@/components/Icons";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useGate } from "@/lib/promptGate";
+import { Zeni3D } from "@/components/Zeni3D";
 
 const KEY = "xs-intro-2"; // change the number to show a new set to everyone again
 const OLD = "xs-intro-1"; // people who saw the first set only get the new Studying pays screen
@@ -44,7 +45,7 @@ export function IntroScreens() {
     <div className="flex justify-end p-3"><button type="button" aria-label="Close" onClick={close} className="grid size-10 place-items-center rounded-full bg-snow text-muted"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
     <div ref={row} onScroll={(e) => setPage(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))} className="flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto" style={{ scrollbarWidth: "none" }}>
       <section className={slide}><div className="mx-auto max-w-sm space-y-3">
-        <Art src="study" />
+        <Zeni3D size={150} />
         <h2 className="text-3xl font-black leading-tight">Studying pays</h2>
         <p className="font-semibold text-muted">Every section, video and slide deck you finish earns XP.</p>
         <ul className="space-y-2 text-left">{STUDY.map(([icon, tone, name, xp]) => (<li key={name} className="flex items-center gap-3 rounded-2xl border-2 border-b-4 border-line px-4 py-3">
