@@ -37,15 +37,20 @@ export function StreakCelebration() {
   const [name, setName] = useState("");
   const busy = useRef(false);
   const path = usePathname();
-  const check = useCallback(async () => {
+  const last = useRef(0);
+  const prevPath = useRef("");
+  const check = useCallback(async (force = false) => {
     if (busy.current) return;
+    // Opening, switching pages and refocusing all ask; one answer a minute is plenty. A finished lesson or a tap on Continue always asks.
+    if (!force && Date.now() - last.current < 60000) return;
+    last.current = Date.now();
     busy.current = true;
     try {
       const { data } = await supabaseBrowser().rpc("streak_celebration");
       if (data && typeof data === "object") setEv(data as Ev);
     } finally { busy.current = false; }
   }, []);
-  useEffect(() => { void check(); }, [path, check]);
+  useEffect(() => { const fromLesson = prevPath.current.startsWith("/lesson"); prevPath.current = path ?? ""; void check(fromLesson); }, [path, check]);
   useEffect(() => { void supabaseBrowser().auth.getUser().then(async ({ data }) => { if (!data.user) return; const { data: p } = await supabaseBrowser().from("profiles").select("display_name").eq("id", data.user.id).maybeSingle(); setName((p?.display_name as string) ?? ""); }); }, []);
   useEffect(() => {
     const on = () => { if (document.visibilityState === "visible") void check(); };
@@ -61,7 +66,7 @@ export function StreakCelebration() {
   const done = () => {
     const m = ev.kind === "milestone" ? ev.milestone : 0;
     setEv(null);
-    void supabaseBrowser().rpc("streak_ack", { p_milestone: m }).then(() => check());
+    void supabaseBrowser().rpc("streak_ack", { p_milestone: m }).then(() => check(true));
   };
   if (ev.kind === "broken") return createPortal(
     <div className="sc-overlay sc-sad" role="dialog" aria-modal="true" aria-label="Streak ended">

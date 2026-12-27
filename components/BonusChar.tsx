@@ -1,4 +1,5 @@
 "use client";
+import { cachedRpc } from "@/lib/rpcCache";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -40,7 +41,7 @@ function Round({ lessonId, char, onClose: closeIt, onStars }: { lessonId: string
   const [done, setDone] = useState<string[]>([]); const [pickL, setPickL] = useState<string | null>(null); const [bad, setBad] = useState<string | null>(null);
   const [mist, setMist] = useState(0); const [res, setRes] = useState<{ stars: number; xp: number } | null>(null);
   const mistRef = useRef(0);
-  useEffect(() => { sb.rpc("my_wallet").then((r) => { const d = r.data as { gold: number } | null; if (d) setCoins(d.gold); }); }, [sb]);
+  useEffect(() => { cachedRpc<{ gold: number }>("my_wallet").then((d) => { if (d) setCoins(d.gold); }); }, [sb]);
   useEffect(() => { const o = document.body.style.overflow; document.body.style.overflow = "hidden"; return () => { document.body.style.overflow = o; }; }, []);
   const start = async () => {
     setBusy(true); setErr("");

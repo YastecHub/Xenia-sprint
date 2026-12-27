@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { cachedRpc } from "@/lib/rpcCache";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/Icons";
 import { Gem, Gold } from "@/components/Currency";
@@ -24,7 +25,7 @@ export function HeartsPill({ hearts: h0, nextIn: n0 }: { hearts: number; nextIn:
   const path = usePathname();
   const [wal, setWal] = useState<{ gems: number; gold: number }>({ gems: 0, gold: 0 });
   const [msg, setMsg] = useState("");
-  const pullWal = async () => { const { data } = await supabaseBrowser().rpc("my_wallet"); const d = data as { gems: number; gold: number } | null; if (d) setWal({ gems: d.gems, gold: d.gold }); };
+  const pullWal = async () => { const d = await cachedRpc<{ gems: number; gold: number }>("my_wallet"); if (d) setWal({ gems: d.gems, gold: d.gold }); };
   useEffect(() => { pullWal(); window.addEventListener("xs-wallet", pullWal); return () => window.removeEventListener("xs-wallet", pullWal); }, []);
   const [ask, setAsk] = useState<"gems" | "gold" | null>(null);
   const buy = async (w: "gems" | "gold") => {
@@ -36,8 +37,7 @@ export function HeartsPill({ hearts: h0, nextIn: n0 }: { hearts: number; nextIn:
   useEffect(() => {
     let off = false;
     const pull = async () => {
-      const { data } = await supabaseBrowser().rpc("my_hearts");
-      const d = data as { hearts: number; next_in: number } | null;
+      const d = await cachedRpc<{ hearts: number; next_in: number }>("my_hearts", 20000);
       if (!off && d) setLive({ hearts: d.hearts, nextIn: d.next_in });
     };
     const onEv = (e: Event) => { const d = (e as CustomEvent).detail; if (d && typeof d.hearts === "number") setLive((l) => ({ hearts: d.hearts, nextIn: d.nextIn ?? l.nextIn })); pull(); };

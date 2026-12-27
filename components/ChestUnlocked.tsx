@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { cachedRpc } from "@/lib/rpcCache";
 import { Chest } from "@/components/Chest";
 import { Gem, Gold } from "@/components/Currency";
 import { sfx } from "@/lib/sfx";
@@ -45,8 +46,7 @@ export function ChestUnlocked() {
   const path = usePathname();
   const check = useCallback(async () => {
     if (kind) return;
-    const { data } = await supabaseBrowser().rpc("my_wallet");
-    const w = data as { early?: string; owl?: string } | null;
+    const w = await cachedRpc<{ early?: string; owl?: string }>("my_wallet", 30000);
     const day = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Lagos" });
     for (const k of ["early", "owl"] as Kind[]) {
       if (w?.[k] === "ready" && !seen.current.has(k + day)) { seen.current.add(k + day); setKind(k); setStep("ready"); sfx.fanfare(); return; }
