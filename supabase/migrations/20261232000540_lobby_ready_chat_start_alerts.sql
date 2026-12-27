@@ -1,0 +1,2 @@
+-- Applied to production via MCP (lobby_ready_chat_start_alerts): lobby_players.ready, lobby_chat, lobby_ready, lobby_say,
+-- lobby_nudge, start blocked until everyone is ready, "Game starting" notifications, and a 15 second countdown.

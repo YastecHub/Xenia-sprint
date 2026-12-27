@@ -1,4 +1,5 @@
 "use client";
+import { LobbyChat, type ChatLine } from "@/components/LobbyChat";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -15,14 +16,14 @@ import { Icon } from "@/components/Icons";
 import { FlagButton } from "@/components/FlagButton";
 import { RulesSheet, rulesOff } from "@/components/RulesSheet";
 
-type P = { id: string; name: string; avatar: string | null; score: number | null; host: boolean; answered: boolean; out: boolean; lives: number; team: string | null };
+type P = { id: string; name: string; avatar: string | null; score: number | null; host: boolean; answered: boolean; out: boolean; lives: number; team: string | null; ready?: boolean };
 type T = { team: string; members: number; total: number; avg: number };
 type Q = { id?: string; index: number; total: number; stem: string; image?: string | null; options: { id: string; text: string }[]; left: number; win: number; correct: string | null; mine: string | null; tf: boolean; tfTruth: boolean | null; seat: string | null; last: boolean; got: number | null; did: boolean; spot: { name: string; avatar: string | null; ms: number } | null; acc: number | null };
 type Aw = { id: string; name: string; avatar: string | null; score: number; team: string | null; answered: number; correct: number; avgms: number };
 type Who = { id: string; name: string; avatar: string | null; tag: string };
-type S = { ok: boolean; why?: string; code: string; status: string; phase: "lobby" | "countdown" | "q" | "reveal" | "done"; host: boolean; max: number; module: string | null; startsIn: number; players: P[]; question: Q | null; me: string; game: string; teams: T[] | null; hidden: boolean; format?: string; prize: { xp: number; gold: number; gems: number; win: boolean; streak: number; rank: number; correct: number; answered: number } | null; mine: { out: boolean; lives: number; streak: number; doubled: boolean; team: string | null } };
-type X = { ok: boolean; approval: boolean; requests: { id: string; name: string; avatar: string | null }[]; hostHere: boolean; permanent: boolean; canRun: boolean };
-const WHY: Record<string, string> = { alone: "Wait for at least one more player", noq: "Not enough questions in that module yet", started: "Already started", host: "Only the host can start", teams: "Players from at least two of the picked classes (or schools) must join first" };
+type S = { ok: boolean; why?: string; code: string; status: string; phase: "lobby" | "countdown" | "q" | "reveal" | "done"; host: boolean; max: number; module: string | null; startsIn: number; players: P[]; question: Q | null; me: string; game: string; teams: T[] | null; hidden: boolean; format?: string; prize: { xp: number; gold: number; gems: number; win: boolean; streak: number; rank: number; correct: number; answered: number } | null; mine: { out: boolean; lives: number; streak: number; doubled: boolean; team: string | null; ready?: boolean } };
+type X = { ok: boolean; approval: boolean; requests: { id: string; name: string; avatar: string | null }[]; hostHere: boolean; permanent: boolean; canRun: boolean; chat?: ChatLine[] };
+const WHY: Record<string, string> = { ready: "Everyone must tap Ready first. You can remove anyone who does not.", alone: "Wait for at least one more player", noq: "Not enough questions in that module yet", started: "Already started", host: "Only the host can start", teams: "Players from at least two of the picked classes (or schools) must join first" };
 
 /** One lobby: waiting room, then a shared quiz on a server clock, then the results. */
 export function LobbyRoom({ code }: { code: string }) {
@@ -39,6 +40,10 @@ export function LobbyRoom({ code }: { code: string }) {
   const inviteAll = async (ids: string[]) => { const todo = ids.filter((x) => !invited.has(x)); if (!todo.length) return; setInvited((p) => new Set([...p, ...todo])); const { data } = await sb.rpc("lobby_invite", { p_code: code, p_users: todo }); const d = data as { ok: boolean; sent?: number } | null; setInvMsg(d?.ok ? `Invite sent to ${d.sent ?? 0} ${d.sent === 1 ? "person" : "people"}` : "Could not send"); };
   const sendInvites = async () => { const { data } = await sb.rpc("lobby_invite", { p_code: code, p_users: [...pick] }); const d = data as { ok: boolean; sent?: number } | null; setInvMsg(d?.ok ? `Invite sent to ${d.sent ?? 0} ${d.sent === 1 ? "person" : "people"}` : "Could not send"); setPick(new Set()); };
   const kick = async (id: string) => { await sb.rpc("lobby_kick", { p_code: code, p_user: id }); pull(); };
+  const ready = async (on: boolean) => { sfx.pop(); if (s) setS({ ...s, mine: { ...s.mine, ready: on } }); await sb.rpc("lobby_ready", { p_code: code, p_on: on }); pull(); };
+  const say = async (text: string) => { const { data } = await sb.rpc("lobby_say", { p_code: code, p_text: text }); pull(); return data === true; };
+  const sendAlerts = () => fetch("/api/push/flush", { method: "POST" }).catch(() => {});
+  const nudge = async () => { const { data } = await sb.rpc("lobby_nudge", { p_code: code }); setMsg(Number(data) > 0 ? "Reminder sent" : "A reminder was just sent. Give them a moment."); void sendAlerts(); };
   const team = async (t: string) => { await sb.rpc("lobby_set_team", { p_code: code, p_team: t }); pull(); };
   const pull = useCallback(async () => {
     let { data } = await sb.rpc("lobby_state", { p_code: code }); let d = data as S | null;
@@ -46,6 +51,7 @@ export function LobbyRoom({ code }: { code: string }) {
     if (d?.ok) { setS(d); setWait(""); const ex = await sb.rpc("lobby_extra", { p_code: code }); const xd = ex.data as X | null; if (xd?.ok) setX(xd); } else if (d?.why === "none") setErr("No lobby has that code");
   }, [sb, code]);
   const [gone, setGone] = useState(false);
+  useEffect(() => { try { if (gone) sessionStorage.removeItem("xs-lobby"); else if (s?.ok && s.format !== "solo") sessionStorage.setItem("xs-lobby", code); } catch { /* ignore */ } }, [gone, s?.ok, s?.format, code]);
   useEffect(() => { if (gone) return; pull(); const t = setInterval(pull, 1200); return () => clearInterval(t); }, [pull, gone]);
   useEffect(() => {
     if (!s) return; const q = s.question; const key = `${s.phase}:${q?.index ?? ""}`; if (key === lastKey.current) return; lastKey.current = key;
@@ -97,7 +103,7 @@ export function LobbyRoom({ code }: { code: string }) {
   const del = async () => { await sb.rpc("lobby_delete", { p_code: code }); setGone(true); router.push("/lobby"); };
   const config = async (g: string) => { setPanel(null); await sb.rpc("lobby_config", { p_code: code, p_game: g, p_module: s?.module ?? "" }); pull(); };
   const again = async () => { await sb.rpc("lobby_config", { p_code: code, p_game: s?.game ?? "", p_module: s?.module ?? "" }); setAw([]); pull(); };
-  const start = async () => { const { data } = await sb.rpc("lobby_start", { p_code: code }); const d = data as { ok: boolean; why?: string } | null; setMsg(d?.ok ? "" : WHY[d?.why ?? ""] ?? "Could not start"); pull(); };
+  const start = async () => { const { data } = await sb.rpc("lobby_start", { p_code: code }); const d = data as { ok: boolean; why?: string } | null; setMsg(d?.ok ? "" : WHY[d?.why ?? ""] ?? "Could not start"); if (d?.ok) void sendAlerts(); pull(); };
   const answer = async (id: string, tf: boolean | null = null) => { sfx.pop(); if (s?.question) setS({ ...s, question: { ...s.question, mine: id, did: true } }); await sb.rpc("lobby_answer", { p_code: code, p_option: id, p_tf: tf, p_double: dbl }); setDbl(false); pull(); };
   if (gone) return <p className="pt-10 text-center font-bold text-muted">Leaving...</p>;
   if (err) return (<div className="space-y-4 pt-8 text-center"><p className="text-lg font-black">{err}</p><Link href="/lobby" className="btn btn-theme w-full">Back</Link></div>);
@@ -105,7 +111,7 @@ export function LobbyRoom({ code }: { code: string }) {
   if (!s) return <p className="pt-10 text-center font-bold text-muted">Opening the lobby...</p>;
   const roster = (<ul className="space-y-2">{s.players.map((p, i) => (<li key={p.id} className="flex items-center gap-3 rounded-2xl border-2 border-line bg-paper px-3 py-2" style={p.id === s.me ? { borderColor: "var(--color-info)" } : undefined}>
     {s.phase !== "lobby" && <span className="w-5 text-center font-black text-muted tabular-nums">{i + 1}</span>}
-    <Avatar avatar={p.id === "bot" ? "bee-beaker" : p.avatar} name={p.name} size={36} /><span className="min-w-0 flex-1 truncate font-black">{p.name}{p.host && <span className="ml-2 text-[11px] font-black uppercase text-gold-deep">Host</span>}{p.team && (s.game === "team_battle") && <span className="ml-2 rounded-full px-2 py-0.5 text-[10px] font-black uppercase text-white" style={{ background: p.team === "Red" ? "#E5484D" : "#1B6EC2" }}>{p.team}</span>}</span>
+    <Avatar avatar={p.id === "bot" ? "bee-beaker" : p.avatar} name={p.name} size={36} /><span className="min-w-0 flex-1 truncate font-black">{p.name}{p.host && <span className="ml-2 text-[11px] font-black uppercase text-gold-deep">Host</span>}{s.phase === "lobby" && s.format !== "solo" && p.id !== "bot" && !p.host && <span className={`ml-2 rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${p.ready ? "bg-ok text-white" : "border-2 border-line text-muted"}`}>{p.ready ? "Ready" : "Not ready"}</span>}{p.team && (s.game === "team_battle") && <span className="ml-2 rounded-full px-2 py-0.5 text-[10px] font-black uppercase text-white" style={{ background: p.team === "Red" ? "#E5484D" : "#1B6EC2" }}>{p.team}</span>}</span>
     {s.phase !== "lobby" && <span className="font-black tabular-nums">{p.out ? "Out" : p.score ?? "?"}</span>}
     {s.host && s.phase === "lobby" && !p.host && p.id !== "bot" && p.id !== s.me && <button type="button" onClick={() => kick(p.id)} aria-label={`Remove ${p.name}`} className="shrink-0 rounded-full border-2 border-line px-3 min-h-9 text-xs font-black text-bad active:scale-95">Remove</button>}
     {s.phase === "q" && <span className={`size-2.5 rounded-full ${p.answered ? "bg-ok" : "bg-line"}`} aria-label={p.answered ? "Answered" : "Thinking"} />}</li>))}</ul>);
@@ -128,7 +134,11 @@ export function LobbyRoom({ code }: { code: string }) {
         <Avatar avatar={x.avatar} name={x.name} size={52} /><span className="w-full truncate font-black text-sm">{x.name}</span><span className="text-[10px] font-black uppercase tracking-wide text-muted">{x.tag}</span>
         <button type="button" onClick={() => inviteOne(x.id)} disabled={on} className="mt-1 w-full rounded-full min-h-9 text-sm font-black text-white" style={{ background: on ? "var(--color-ok)" : "var(--color-info)" }}>{on ? "Invited" : "Invite"}</button></div></li>); })}</ul>
       <div className="shrink-0 space-y-1 border-t-2 border-line px-4 pt-3" style={{ background: "var(--color-paper)", paddingBottom: "calc(8px + env(safe-area-inset-bottom, 0px))" }}>{invMsg && <p role="status" className="text-center text-sm font-black text-ok">{invMsg}</p>}<button type="button" disabled={shown.every((x) => invited.has(x.id))} onClick={() => inviteAll(shown.map((x) => x.id))} className="btn btn-info w-full !min-h-12">Invite all shown</button><button type="button" onClick={() => setInv(null)} className="w-full min-h-10 font-black text-muted">Done</button></div></div></div>); })()}
-    {canRun ? <button type="button" onClick={start} className="btn btn-gold w-full">Start game</button> : <p className="text-center font-bold text-muted">Waiting for the host to start...</p>}
+    {s.format !== "solo" && !s.host && <button type="button" onClick={() => ready(!s.mine.ready)} aria-pressed={!!s.mine.ready} className={`btn w-full !min-h-14 ${s.mine.ready ? "" : "btn-gold"}`}>{s.mine.ready ? "You are ready. Tap to undo" : "Ready"}</button>}
+    {s.format !== "solo" && (() => { const waiting = s.players.filter((p) => !p.host && p.id !== "bot" && p.id !== s.me && !p.ready).length; return waiting > 0 ? <div className="flex items-center justify-between gap-2"><p className="text-sm font-black text-muted">{waiting} not ready yet</p><button type="button" onClick={nudge} className="rounded-full border-2 border-line px-3 min-h-9 text-xs font-black text-info">Remind them</button></div> : null; })()}
+    {msg && <p role="status" className={`text-center text-sm font-black ${msg.startsWith("Reminder") || msg.startsWith("A reminder") ? "text-muted" : "text-bad"}`}>{msg}</p>}
+    {canRun ? <button type="button" onClick={start} className={`btn w-full ${s.host || s.format === "solo" ? "btn-gold" : ""}`}>Start game</button> : <p className="text-center font-bold text-muted">The game starts when everyone is ready and the host taps Start.</p>}
+    {s.format !== "solo" && <LobbyChat lines={x?.chat ?? []} me={s.me} say={say} />}
     {s.format !== "solo" && !s.host && canRun && <p className="text-center text-xs font-bold text-muted">The host is away, so any player can start.</p>}
     {s.format !== "solo" && canRun && <button type="button" onClick={() => setPanel("game")} className="btn w-full">Change game</button>}
     {s.host && s.format !== "solo" && (<section className="space-y-3 rounded-3xl border-2 border-line bg-paper p-3.5" aria-label="Host controls">
