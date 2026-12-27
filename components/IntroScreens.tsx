@@ -5,6 +5,7 @@ import { Gem } from "@/components/Currency";
 import { Icon, type IconName } from "@/components/Icons";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useGate } from "@/lib/promptGate";
+import { Zeni } from "@/components/Zeni";
 
 const KEY = "xs-intro-2"; // change the number to show a new set to everyone again
 const OLD = "xs-intro-1"; // people who saw the first set only get the new Studying pays screen
@@ -12,8 +13,7 @@ const STUDY: [IconName | "play", string, string, number][] = [["book", "--color-
 const SHOP: [IconName, string, string, number][] = [["heart", "--color-bad", "Refill hearts", 10], ["bolt", "--color-gold", "Double XP", 20], ["fire", "--color-info", "Streak freeze", 15], ["cards", "--color-info", "Extra Match round", 5]];
 
 function Art({ src }: { src: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={`/mascot/${src}.webp`} alt="" className="mx-auto h-36 w-auto object-contain" />;
+  return <div className="mx-auto w-fit"><Zeni mood={src === "celebrate" ? "cheer" : "happy"} size={150} /></div>;
 }
 
 /** Three announcements, shown once on this device when the app is opened. */
