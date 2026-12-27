@@ -4,9 +4,16 @@ import { usePathname } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { Avatar } from "@/components/Avatar";
 import { Gem, Gold } from "@/components/Currency";
+import { Icon, type IconName } from "@/components/Icons";
 
 export type Winner = { place: number; name: string; avatar: string | null; xp: number; days: number; coins: number; gems: number; is_me: boolean; school?: string | null; reward?: "days" | "discount"; naira?: number | null };
-export type Winners = { month: string; rows: Winner[]; seen?: boolean; fresh?: boolean; preview?: boolean };
+export type Award = { award: string; name: string; avatar: string | null; value: number; is_me: boolean; school?: string | null };
+const AWARD: Record<string, [string, IconName, (v: number) => string]> = {
+  referrer: ["Top Referrer", "friends", (v) => `${v} friends`], sharpshooter: ["Sharpshooter", "target", (v) => `${v}% accuracy`],
+  marathoner: ["Marathoner", "fire", (v) => `${Math.floor(v / 60)}h ${v % 60}m studied`], explorer: ["Explorer", "book", (v) => `${v} lessons`],
+  speedster: ["Speedster", "flag", (v) => `${v}s per answer`], anatomy: ["Anatomy Champion", "trophy", (v) => `${v} XP`],
+  physiology: ["Physiology Champion", "trophy", (v) => `${v} XP`], biochemistry: ["Biochemistry Champion", "trophy", (v) => `${v} XP`] };
+export type Winners = { month: string; rows: Winner[]; awards?: Award[]; seen?: boolean; fresh?: boolean; preview?: boolean };
 const METAL = [["#FFE58A", "#F5B800", "#B98300"], ["#EEF1F6", "#B8C2CF", "#7C8896"], ["#FFD2A8", "#E08A3C", "#A55A1C"]];
 const PLACE = ["first", "second", "third"];
 const CASH = ["₦10,000", "₦7,000", "₦5,000"];
@@ -21,7 +28,7 @@ export function WinnersView({ data, onDone, done = "CONTINUE" }: { data: Winners
   return (<div className="relative mx-auto w-full max-w-md space-y-4 overflow-hidden pb-2 text-center">
     <style>{`@keyframes xs-fall{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(105vh) rotate(540deg)}}@media (prefers-reduced-motion:reduce){.xs-confetti{display:none}}`}</style>
     <div className="xs-confetti pointer-events-none fixed inset-0 overflow-hidden" aria-hidden>{CONFETTI.map((c, i) => <span key={i} className="absolute top-0 block h-3 w-2 rounded-sm" style={{ left: `${c.left}%`, background: c.c, animation: `xs-fall ${c.dur}s linear ${c.delay}s infinite` }} />)}</div>
-    <div><div className="text-xs font-black uppercase tracking-widest text-muted">{data.preview ? `Preview · ${month}` : month}</div><h1 className="text-3xl font-black">{me ? `Congratulations, you came ${PLACE[me.place - 1]}` : "Top 3 of the month"}</h1></div>
+    <div><div className="text-xs font-black uppercase tracking-widest text-muted">{data.preview ? `Preview · ${month}` : month}</div><h1 className="text-3xl font-black">{me ? `Congratulations, you came ${PLACE[me.place - 1]}` : data.awards?.some((a) => a.is_me) ? "Congratulations, you won an award" : "Monthly spotlight"}</h1></div>
     <div className="flex items-end justify-center gap-2 pt-4">{order.map((w) => { const [a, b, c] = METAL[w.place - 1]; const first = w.place === 1; return (
       <div key={w.place} className="flex min-w-0 flex-1 flex-col items-center gap-1.5">
         <span className="flex rounded-full p-1.5 leading-none" style={{ background: `linear-gradient(160deg,${a},${b})`, boxShadow: `0 4px 0 ${c}` }}><Avatar avatar={w.avatar} name={w.name} size={first ? 86 : 66} plain /></span>
@@ -32,7 +39,13 @@ export function WinnersView({ data, onDone, done = "CONTINUE" }: { data: Winners
       <span className="grid size-9 shrink-0 place-items-center rounded-full font-black text-white" style={{ background: METAL[w.place - 1][2] }}>{w.place}</span>
       <span className="min-w-0 flex-1"><span className="block truncate font-black">{w.is_me ? "You" : w.name}</span><span className="block text-xs font-bold text-muted">{prizeText(w)}</span></span>
       <span className="inline-flex items-center gap-1 text-sm font-black"><Gold size={20} />{w.coins}</span><span className="inline-flex items-center gap-1 text-sm font-black"><Gem size={20} />{w.gems}</span></li>))}</ul>
-    <p className="text-sm font-bold text-muted">{data.preview ? "This is only a preview. No prizes have been added." : me ? "Your prizes have been added to your account." : "Finish in the top 3 this month to win these."}</p>
+    {!!data.awards?.length && <section className="space-y-2" aria-label="Award winners"><h2 className="text-lg font-black">Award winners</h2>
+      <ul className="grid grid-cols-2 gap-2">{data.awards.map((w) => { const [title, icon, fmt] = AWARD[w.award] ?? [w.award, "trophy" as IconName, String]; return (
+        <li key={w.award} className={`grid justify-items-center gap-1 rounded-2xl border-2 border-b-4 bg-paper p-3 ${w.is_me ? "border-gold" : "border-line"}`}>
+          <span className="inline-flex items-center gap-1 text-[11px] font-black uppercase text-gold-deep"><Icon name={icon} size={14} />{title}</span>
+          <Avatar avatar={w.avatar} name={w.name} size={56} plain />
+          <span className="w-full truncate text-sm font-black">{w.is_me ? "You" : w.name}</span><span className="text-xs font-bold text-muted">{fmt(Number(w.value))}</span></li>); })}</ul></section>}
+    <p className="text-sm font-bold text-muted">{data.preview ? "This is only a preview. No prizes have been added." : me || data.awards?.some((a) => a.is_me) ? "Your prizes have been added to your account." : "Win a place or an award this month to be here."}</p>
     {onDone && <button type="button" onClick={onDone} className="btn btn-theme relative w-full">{done}</button>}
   </div>);
 }
@@ -40,7 +53,7 @@ export function WinnersView({ data, onDone, done = "CONTINUE" }: { data: Winners
 /** Shows last month's winners to everyone the first time they open the app after the draw. */
 export function WinnersGate() {
   const [data, setData] = useState<Winners | null>(null); const path = usePathname() ?? "";
-  useEffect(() => { supabaseBrowser().rpc("month_winners").then(({ data: d }) => { const w = d as Winners | null; if (w?.rows?.length && w.fresh && !w.seen) setData(w); }); }, []);
+  useEffect(() => { supabaseBrowser().rpc("month_winners").then(({ data: d }) => { const w = d as Winners | null; if ((w?.rows?.length || w?.awards?.length) && w.fresh && !w.seen) setData(w); }); }, []);
   if (!data || path.startsWith("/winners")) return null;
   const close = () => { supabaseBrowser().rpc("month_winners_ack", { p_month: data.month }).then(() => {}); setData(null); };
   return (<div className="fixed inset-0 z-[90] overflow-y-auto bg-paper p-5 pt-[calc(env(safe-area-inset-top)+1.25rem)] text-ink" role="dialog" aria-modal="true" aria-label="This month's winners"><WinnersView data={data} onDone={close} /></div>);

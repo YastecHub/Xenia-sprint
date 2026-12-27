@@ -7,10 +7,10 @@ const AWARDS: { name: string; how: string; xp: number; coins: number; gems: numb
   { name: "Sharpshooter", how: "Highest accuracy, 200 questions or more", xp: 200, coins: 15, gems: 3, icon: "target" },
   { name: "Marathoner", how: "Most active study time", xp: 150, coins: 10, gems: 2, icon: "fire" },
   { name: "Explorer", how: "Most lessons covered across all subjects", xp: 150, coins: 10, gems: 2, icon: "book" },
-  { name: "Speedster", how: "Fastest correct answers, 80% accuracy or more", xp: 100, coins: 10, gems: 2, icon: "flag" },
-  { name: "Anatomy Champion", how: "Best in Anatomy", xp: 100, coins: 10, gems: 2, icon: "trophy" },
-  { name: "Physiology Champion", how: "Best in Physiology", xp: 100, coins: 10, gems: 2, icon: "trophy" },
-  { name: "Biochemistry Champion", how: "Best in Biochemistry", xp: 100, coins: 10, gems: 2, icon: "trophy" },
+  { name: "Speedster", how: "Fastest correct answers, 100 or more questions at 80% accuracy", xp: 100, coins: 10, gems: 2, icon: "flag" },
+  { name: "Anatomy Champion", how: "Most XP in Anatomy", xp: 100, coins: 10, gems: 2, icon: "trophy" },
+  { name: "Physiology Champion", how: "Most XP in Physiology", xp: 100, coins: 10, gems: 2, icon: "trophy" },
+  { name: "Biochemistry Champion", how: "Most XP in Biochemistry", xp: 100, coins: 10, gems: 2, icon: "trophy" },
 ];
 
 export function MoreAwards() {
@@ -32,6 +32,6 @@ export function MoreAwards() {
       <h2 className="text-xl font-black">Monthly spotlight</h2>
       <p className="text-sm font-bold">Every winner is spotlighted for everyone to see: the top 3, Top Referrer, Sharpshooter, Marathoner, Explorer, Speedster and the Anatomy, Physiology and Biochemistry champions.</p>
     </section>
-    <p className="text-sm font-bold text-muted">One set of winners each month across all levels. <span data-noplay>Winners must be on a paid plan. </span>Bonus XP adds to your total, not to your ranking.</p>
+    <p className="text-sm font-bold text-muted">One set of winners each month across all levels, and one of these 8 awards per person. <span data-noplay>Winners must be on a paid plan. </span>Bonus XP adds to your total, not to your ranking.</p>
   </div>);
 }

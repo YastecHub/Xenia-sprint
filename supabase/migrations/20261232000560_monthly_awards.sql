@@ -1,0 +1,2 @@
+-- Applied to production via MCP (monthly_awards): month_awards table, top_referrer badge, _award_leaders, _award_extras
+-- (cron 'month-awards', 1st of the month), and month_winners() now also returns the awards for the spotlight.
