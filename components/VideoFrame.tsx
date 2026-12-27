@@ -116,7 +116,7 @@ export function VideoFrame({ id, title, autoplay, flat, back, prev: prevProp, ne
   // Keep the clock in step.
   useEffect(() => {
     if (!ready) return;
-    const t = setInterval(() => { try { const p = pl.current; if (p?.getCurrentTime && drag === null) { const t = p.getCurrentTime(); setCur(t); const d = p.getDuration(); if (d) setDur(d); if (p.getPlayerState?.() === 1) { if (d && t > d - 8) localStorage.setItem(`vfrac:${loaded.current}`, "1"); keepAt(loaded.current, d && t > d - 8 ? 0 : t, d); } } } catch { /* ignore */ } }, 400);
+    const t = setInterval(() => { try { const p = pl.current; if (p?.getCurrentTime && drag === null) { const t = p.getCurrentTime(); setCur(t); const d = p.getDuration(); if (d) setDur(d); if (p.getPlayerState?.() === 1) { { const wv = w.current; if (wv.id !== loaded.current) { wv.id = loaded.current; wv.s = 0; wv.t = null; wv.done = false; } if (wv.t !== null) { const dt = t - wv.t; if (dt > 0 && dt < 2.5) wv.s += dt; } wv.t = t; if (d > 0 && wv.s >= 0.8 * d) finishRef.current(); } if (d && t > d - 8) localStorage.setItem(`vfrac:${loaded.current}`, "1"); keepAt(loaded.current, d && t > d - 8 ? 0 : t, d); } } } catch { /* ignore */ } }, 400);
     return () => clearInterval(t);
   }, [ready, drag]);
   // Leaving the app or the page saves the spot at once; a finished video starts over next time.
@@ -128,8 +128,18 @@ export function VideoFrame({ id, title, autoplay, flat, back, prev: prevProp, ne
   }, []);
   useEffect(() => { if (state === 0) { try { localStorage.removeItem(`vpos:${loaded.current}`); } catch { /* ignore */ } } }, [state]);
   // Finishing a video ticks it off in the library.
-  useEffect(() => { if (state !== 0) return; try { localStorage.setItem(`vfrac:${id}`, "1"); } catch { /* ignore */ } const m = /^\/library\/([^/?#]+)/.exec(back ?? ""); if (m) { try { const lk = `xs-libdone:${decodeURIComponent(m[1])}`; localStorage.setItem(lk, JSON.stringify({ ...JSON.parse(localStorage.getItem(lk) ?? "{}"), [`video-${id}`]: 1 })); } catch { /* ignore */ } }
-    if (onEnd) onEnd(); else void setLibraryDoneAction(`video-${id}`, m ? decodeURIComponent(m[1]) : null, true); }, [state, id, back]);
+  // A video counts as watched once at least 80% of it has actually played (skipping ahead does not count).
+  const w = useRef({ id: "", s: 0, t: null as number | null, done: false });
+  const finishRef = useRef<() => void>(() => {});
+  finishRef.current = () => {
+    if (w.current.done) return; w.current.done = true;
+    const vid = loaded.current || id;
+    try { localStorage.setItem(`vfrac:${vid}`, "1"); } catch { /* ignore */ }
+    const m = /^\/library\/([^/?#]+)/.exec(back ?? "");
+    if (m) { try { const lk = `xs-libdone:${decodeURIComponent(m[1])}`; localStorage.setItem(lk, JSON.stringify({ ...JSON.parse(localStorage.getItem(lk) ?? "{}"), [`video-${vid}`]: 1 })); } catch { /* ignore */ } }
+    if (onEnd) onEnd(); else void setLibraryDoneAction(`video-${vid}`, m ? decodeURIComponent(m[1]) : null, true);
+  };
+  useEffect(() => { if (state !== 0) return; const d = dur; if (d > 0 && w.current.id === loaded.current && w.current.s >= 0.8 * d) finishRef.current(); }, [state, dur]);
   // Play on to the next video in the library order.
   useEffect(() => { if (state === 0 && next) go(next); }, [state, next, go]);
   // Coming back from next or previous in full screen keeps full screen.

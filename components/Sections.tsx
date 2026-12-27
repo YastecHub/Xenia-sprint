@@ -32,6 +32,7 @@ function SectionVideos({ vids, lessonId }: { vids: Sec["videos"]; lessonId: stri
     <VideoFrame id={v.id} title={v.title} local={step} prev={prev} next={next} onEnd={() => { void markLessonProgressAction(lessonId, `video-${v.id}`); }} />
     <div className="text-sm font-bold leading-snug">{v.title}{v.channel ? <span className="text-muted font-semibold"> · {v.channel}</span> : null}</div>
     {vids.length > 1 && <div className="text-xs font-black text-muted">Video {i + 1} of {vids.length}</div>}
+    <div className="text-xs font-bold text-muted">Watch at least 80% of a video to tick it off and earn +5 XP (once per video).</div>
   </div>);
 }
 
@@ -174,7 +175,7 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
   const saveT = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tick = (k: string) => { const n = { ...ticks, [k]: !ticks[k] }; setTicks(n); if (saveT.current) clearTimeout(saveT.current); saveT.current = setTimeout(() => { saveChecksAction(lessonId, n); }, 700); };
   return (<div className="space-y-3">
-    <div className="flex items-center justify-between text-xs font-black uppercase tracking-widest text-muted"><span>{done.size} of {sections.length} sections done</span><span>Reading is optional</span></div>
+    <div className="flex items-center justify-between text-xs font-black uppercase tracking-widest text-muted"><span>{done.size} of {sections.length} sections done</span><span>+3 XP a section, +5 a video, +3 a deck</span></div>
     {sections.map((s, n) => { const isOpen = open === s.id; const d = done.has(s.id); return (
       <section key={s.id} id={`sec-${s.id}`} className="sec" style={{ scrollMarginTop: 80 }}>
         <button type="button" className="sec-h" aria-expanded={isOpen} onClick={() => openSec(s.id)}>
@@ -187,9 +188,9 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
           {(s.models ?? []).map((mm, k) => <Model3D key={k} modelKey={mm.key} focus={mm.focus} caption={mm.caption} />)}
           {s.videos.length > 0 && <div className="space-y-3"><div className="font-black text-lg">Watch to understand it better</div><SectionVideos vids={s.videos} lessonId={lessonId} /></div>}
           {!!s.locked && <Link data-noplay href="/plans" className="flex items-center gap-3 rounded-2xl border-2 border-line bg-snow p-3"><Padlock /><span className="min-w-0 flex-1 text-sm font-black">{s.locked} more {s.locked === 1 ? "item is" : "items are"} locked</span><span className="text-xs font-black text-info">SEE PLANS</span></Link>}
-          {(s.slides ?? []).length > 0 && <div className="space-y-2"><div className="font-black text-lg">Study the slides and notes</div>{(s.slides ?? []).map((x) => <SlideLink key={`${x.id}-${x.page ?? 0}`} x={x} lessonId={lessonId} />)}</div>}
+          {(s.slides ?? []).length > 0 && <div className="space-y-2"><div className="font-black text-lg">Study the slides and notes · +3 XP a deck</div>{(s.slides ?? []).map((x) => <SlideLink key={`${x.id}-${x.page ?? 0}`} x={x} lessonId={lessonId} />)}</div>}
           {(() => { const mine = cards.filter((c) => c.section_id === s.id).slice(0, 50); return (<div className="flex flex-col gap-2 pt-1">
-            <button type="button" className={`btn w-full ${d ? "btn-ok" : ""}`} aria-pressed={d} onClick={() => toggle(s.id)}>{d ? "Section finished ✓" : "I finished this section"}</button>
+            <button type="button" className={`btn w-full ${d ? "btn-ok" : ""}`} aria-pressed={d} onClick={() => toggle(s.id)}>{d ? "Section finished ✓" : "I finished this section · +3 XP"}</button>
             {(s.questions.length > 0 || mine.length > 0) && <div className="grid grid-cols-2 gap-2">
               {s.questions.length > 0 && <button type="button" className={`btn !min-h-10 !text-sm ${practice === s.id ? "btn-theme" : ""}`} aria-pressed={practice === s.id} onClick={() => setPractice(practice === s.id ? null : s.id)}>Practice test</button>}
               {mine.length > 0 && <button type="button" className={`btn !min-h-10 !text-sm ${deck === s.id ? "btn-theme" : ""}`} aria-pressed={deck === s.id} onClick={() => setDeck(deck === s.id ? null : s.id)}>Flashcards · {mine.length}</button>}
