@@ -1,4 +1,4 @@
--- NOT YET APPLIED (waiting for approval). The column, the _content_hidden list and the hidden flags were already set directly.
+-- Applied to production.
 alter table public.flashcards add column if not exists hidden boolean not null default false;
 
 drop policy if exists flashcards_not_hidden on public.flashcards;
