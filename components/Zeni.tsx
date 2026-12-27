@@ -77,106 +77,75 @@ export function Zeni({ mood = "happy", size = 200, wave = true, doctor = true, i
   };
 
   const open = mood === "cheer" || fx !== "";
-  const armR = mood === "cheer" ? -150 : mood === "sleep" ? -6 : mood === "think" ? -35 : mood === "oops" ? -20 : wave ? -140 : -10;
-  const armL = mood === "cheer" ? 150 : mood === "think" ? 10 : mood === "oops" ? 140 : mood === "sleep" ? 6 : 10;
+  const armR = mood === "cheer" ? -150 : mood === "sleep" ? -4 : mood === "think" ? -35 : mood === "oops" ? -18 : wave ? -138 : -8;
+  const armL = mood === "cheer" ? 150 : mood === "think" ? 8 : mood === "oops" ? 138 : mood === "sleep" ? 4 : 8;
   const asleep = mood === "sleep", joy = mood === "cheer";
-  const INK = "#2A1E14";
-  const wingPath = "M0 8 C-14 -52 -62 -104 -110 -98 C-146 -92 -134 -30 -90 8 C-62 32 -22 32 0 8 Z";
-  const Wing = () => (<g>
-    <path d={wingPath} fill={`url(#${g("wing")})`} stroke="#fff" strokeOpacity=".9" strokeWidth="3" />
-    <g stroke="#8fc6ef" strokeOpacity=".55" strokeWidth="2.2" fill="none" strokeLinecap="round"><path d="M-6 6 Q-52 -22 -104 -82" /><path d="M-6 10 Q-62 4 -122 -48" /><path d="M-8 14 Q-50 24 -96 14" /></g>
-    <path d="M-34 -22 Q-60 -70 -100 -88" stroke="#fff" strokeOpacity=".9" strokeWidth="9" fill="none" strokeLinecap="round" />
-  </g>);
+  const Y = "#FFC800", YD = "#F0A800", YL = "#FFDF4D", INK = "#3A2A12", EYE = "#3C3C3C", OR = "#FF9600", ORD = "#E07F00";
+  const body = "M62 190 C62 96 120 62 200 62 C280 62 338 96 338 190 L338 296 C338 348 300 376 250 376 L150 376 C100 376 62 348 62 296 Z";
+  const Wing = () => (<g><path d="M0 0 C-10 -60 -60 -96 -104 -84 C-130 -76 -118 -26 -78 6 C-52 24 -16 20 0 0 Z" fill="#CDEEFF" /><path d="M-18 -4 C-30 -34 -60 -58 -90 -64 C-70 -30 -44 -4 -18 -4 Z" fill="#E9F8FF" /></g>);
   return (<svg ref={root} viewBox="0 0 400 440" width={size} height={Math.round(size * 1.1)} role="img" aria-label={label ?? "Zeni, the Xenia Sprint bee"} className={`zn zn-${mood} ${still ? "zn-still" : ""} ${fx ? `zn-${fx}` : ""}`} onClick={tap} style={{ cursor: interactive ? "pointer" : undefined, overflow: "visible", touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}>
     <style>{CSS}</style>
     <defs>
-      <radialGradient id={g("body")} cx=".34" cy=".24" r=".95" fx=".3" fy=".2"><stop offset="0" stopColor="#FFF08F" /><stop offset=".32" stopColor="#FFD21C" /><stop offset=".72" stopColor="#FFB300" /><stop offset="1" stopColor="#EC8F00" /></radialGradient>
-      <linearGradient id={g("stripe")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#46341F" /><stop offset=".5" stopColor="#2A1E14" /><stop offset="1" stopColor="#150E08" /></linearGradient>
-      <linearGradient id={g("wing")} x1="1" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#CFE9FF" stopOpacity=".78" /><stop offset="1" stopColor="#FFFFFF" stopOpacity=".95" /></linearGradient>
-      <radialGradient id={g("sclera")} cx=".5" cy=".62" r=".62"><stop offset=".6" stopColor="#FFFFFF" /><stop offset="1" stopColor="#E4EAF3" /></radialGradient>
-      <linearGradient id={g("lid")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#B8860B" stopOpacity=".28" /><stop offset=".38" stopColor="#B8860B" stopOpacity="0" /></linearGradient>
-      <radialGradient id={g("iris")} cx=".5" cy=".42" r=".6"><stop offset="0" stopColor="#5B4128" /><stop offset=".55" stopColor="#261A10" /><stop offset="1" stopColor="#0D0805" /></radialGradient>
-      <radialGradient id={g("blush")} cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#FF3F8E" stopOpacity=".5" /><stop offset=".6" stopColor="#FF3F8E" stopOpacity=".2" /><stop offset="1" stopColor="#FF3F8E" stopOpacity="0" /></radialGradient>
-      <linearGradient id={g("mouth")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8A1C3A" /><stop offset="1" stopColor="#4E0D22" /></linearGradient>
-      <radialGradient id={g("tongue")} cx=".5" cy=".3" r=".8"><stop offset="0" stopColor="#FFA6BC" /><stop offset="1" stopColor="#F2688C" /></radialGradient>
-      <radialGradient id={g("ball")} cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#FFF6B0" /><stop offset=".5" stopColor="#FFC400" /><stop offset="1" stopColor="#E58A00" /></radialGradient>
-      <linearGradient id={g("foot")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFB23A" /><stop offset="1" stopColor="#F08A00" /></linearGradient>
-      <linearGradient id={g("shine")} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".5" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
-      <filter id={g("b8")} x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9" /></filter>
-      <filter id={g("b3")} x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" /></filter>
-      <filter id={g("b14")} x="-60%" y="-200%" width="220%" height="500%"><feGaussianBlur stdDeviation="9" /></filter>
-      <clipPath id={g("clipBody")}><ellipse cx="200" cy="238" rx="140" ry="150" /></clipPath>
-      <clipPath id={g("clipMouth")}><path d="M166 262 Q200 271 234 262 Q229 308 200 308 Q171 308 166 262 Z" /></clipPath>
+      <clipPath id={g("clipBody")}><path d={body} /></clipPath>
+      <clipPath id={g("clipMouth")}><path d="M174 250 Q200 260 226 250 Q224 292 200 292 Q176 292 174 250 Z" /></clipPath>
     </defs>
 
-    <g className="zn-shadow"><ellipse cx="200" cy="421" rx="112" ry="13" fill="#2b1b00" opacity=".2" filter={`url(#${g("b14")})`} /></g>
+    <g className="zn-shadow"><ellipse cx="200" cy="424" rx="96" ry="10" fill="#000" opacity=".08" /></g>
 
     <g className="zn-all"><g className="zn-breathe">
       {/* wings */}
-      <g transform="translate(96 206) rotate(8)"><g className="zn-wingL"><Wing /></g></g>
-      <g transform="translate(304 206) scale(-1 1) rotate(8)"><g className="zn-wingR"><Wing /></g></g>
+      <g transform="translate(92 176) rotate(14)"><g className="zn-wingL"><Wing /></g></g>
+      <g transform="translate(308 176) scale(-1 1) rotate(14)"><g className="zn-wingR"><Wing /></g></g>
 
       {/* antennae */}
-      <g transform="translate(172 100)"><g className="zn-antL"><path d="M0 0 Q-14 -34 -34 -52" stroke={INK} strokeWidth="9" fill="none" strokeLinecap="round" /><g className="zn-ball"><circle cx="-37" cy="-58" r="15" fill={`url(#${g("ball")})`} /><circle cx="-42" cy="-63" r="4.6" fill="#fff" opacity=".85" /></g></g></g>
-      <g transform="translate(228 100)"><g className="zn-antR"><path d="M0 0 Q14 -34 34 -52" stroke={INK} strokeWidth="9" fill="none" strokeLinecap="round" /><g className="zn-ball"><circle cx="37" cy="-58" r="15" fill={`url(#${g("ball")})`} /><circle cx="32" cy="-63" r="4.6" fill="#fff" opacity=".85" /></g></g></g>
+      <g transform="translate(166 74)"><g className="zn-antL"><path d="M0 0 Q-10 -26 -30 -42" stroke={INK} strokeWidth="9" fill="none" strokeLinecap="round" /><g className="zn-ball"><circle cx="-33" cy="-46" r="13" fill={INK} /></g></g></g>
+      <g transform="translate(234 74)"><g className="zn-antR"><path d="M0 0 Q10 -26 30 -42" stroke={INK} strokeWidth="9" fill="none" strokeLinecap="round" /><g className="zn-ball"><circle cx="33" cy="-46" r="13" fill={INK} /></g></g></g>
 
-      {/* feet */}
-      {[150, 250].map((x) => (<g key={x}><ellipse cx={x} cy="398" rx="37" ry="17" fill="#D77A00" /><ellipse cx={x} cy="392" rx="37" ry="16" fill={`url(#${g("foot")})`} /><ellipse cx={x - 9} cy="385" rx="15" ry="4.8" fill="#FFE0A8" opacity=".85" /></g>))}
+      {/* detached feet, like Duo's */}
+      <g className="zn-footL"><rect x="116" y="384" width="62" height="28" rx="14" fill={OR} transform="rotate(-8 147 398)" /></g>
+      <g className="zn-footR"><rect x="222" y="384" width="62" height="28" rx="14" fill={OR} transform="rotate(8 253 398)" /></g>
 
-      {/* body */}
-      <ellipse cx="200" cy="238" rx="140" ry="150" fill={`url(#${g("body")})`} />
+      {/* body: one flat squircle */}
+      <path d={body} fill={Y} />
       <g clipPath={`url(#${g("clipBody")})`}>
-        <ellipse cx="290" cy="330" rx="130" ry="120" fill="#C46A00" opacity=".38" filter={`url(#${g("b8")})`} />
-        <ellipse cx="120" cy="392" rx="90" ry="34" fill="#FFE27A" opacity=".5" filter={`url(#${g("b8")})`} />
-        <path d="M40 306 Q200 340 360 306 L360 332 Q200 366 40 332 Z" fill={`url(#${g("stripe")})`} />
-        <path d="M40 350 Q200 384 360 350 L360 376 Q200 410 40 376 Z" fill={`url(#${g("stripe")})`} />
-        <path d="M44 308 Q200 342 356 308" stroke="#fff" strokeOpacity=".22" strokeWidth="2.5" fill="none" />
-        <path d="M44 352 Q200 386 356 352" stroke="#fff" strokeOpacity=".2" strokeWidth="2.5" fill="none" />
-        <ellipse cx="138" cy="126" rx="62" ry="26" fill="#fff" opacity=".6" transform="rotate(-32 138 126)" filter={`url(#${g("b3")})`} />
-        <ellipse cx="96" cy="170" rx="9" ry="14" fill="#fff" opacity=".55" transform="rotate(-18 96 170)" />
-        <path d="M326 170 Q346 240 314 318" stroke="#FFF2A6" strokeOpacity=".55" strokeWidth="7" fill="none" strokeLinecap="round" filter={`url(#${g("b3")})`} />
-        <g className="zn-sweep"><rect x="-120" y="40" width="70" height="380" fill={`url(#${g("shine")})`} transform="skewX(-18)" /></g>
+        <path d="M250 130 C330 150 360 240 340 330 L340 400 L240 400 C300 340 320 220 250 130 Z" fill={YD} opacity=".7" />
+        <path d="M40 286 Q200 312 360 286 L360 318 Q200 344 40 318 Z" fill={INK} />
+        <path d="M40 338 Q200 364 360 338 L360 400 L40 400 Z" fill={INK} />
       </g>
 
-      {/* face */}
-      <g ref={head} className="zn-headwrap" style={{ transformOrigin: "200px 238px" }}><g transform="translate(0 -18)">
-        <ellipse cx="102" cy="266" rx="30" ry="22" fill={`url(#${g("blush")})`} /><ellipse cx="298" cy="266" rx="30" ry="22" fill={`url(#${g("blush")})`} />
-        {asleep ? (<g stroke={INK} strokeWidth="8" strokeLinecap="round" fill="none"><path d="M128 214 Q160 238 192 214" /><path d="M208 214 Q240 238 272 214" /><path d="M134 220 l-8 6 M266 220 l8 6" strokeWidth="4" /></g>)
-          : joy ? (<g stroke={INK} strokeWidth="9" strokeLinecap="round" fill="none"><path d="M126 228 Q160 180 194 228" /><path d="M206 228 Q240 180 274 228" /></g>)
+      {/* face patch + face */}
+      <g ref={head} className="zn-headwrap" style={{ transformOrigin: "200px 200px" }}>
+        <ellipse cx="200" cy="196" rx="124" ry="82" fill={YL} />
+        <ellipse cx="94" cy="232" rx="17" ry="11" fill="#FF8FA3" opacity=".8" /><ellipse cx="306" cy="232" rx="17" ry="11" fill="#FF8FA3" opacity=".8" />
+        {asleep ? (<g stroke={INK} strokeWidth="8" strokeLinecap="round" fill="none"><path d="M128 190 Q158 210 188 190" /><path d="M212 190 Q242 210 272 190" /></g>)
+          : joy ? (<g stroke={INK} strokeWidth="9" strokeLinecap="round" fill="none"><path d="M126 204 Q158 160 190 204" /><path d="M210 204 Q242 160 274 204" /></g>)
           : (<g className={`zn-eyes ${blink ? "zn-blink" : ""}`}>
-            {[160, 240].map((x, i) => (<g key={x}>
-              <ellipse cx={x} cy="208" rx="40" ry="51" fill={`url(#${g("sclera")})`} />
-              <ellipse cx={x} cy="208" rx="40" ry="51" fill={`url(#${g("lid")})`} />
-              <g ref={i ? pupR : pupL}>
-                <g transform={`translate(0 ${mood === "think" ? -9 : mood === "oops" ? 6 : 0})`}>
-                  <ellipse cx={x} cy="216" rx="25" ry="30" fill={`url(#${g("iris")})`} />
-                  <ellipse cx={x} cy="218" rx="14" ry="17" fill="#080503" />
-                  <circle cx={x + 9} cy="203" r="9.5" fill="#fff" /><circle cx={x - 10} cy="230" r="4.4" fill="#fff" opacity=".92" /><circle cx={x + 14} cy="224" r="2.4" fill="#fff" opacity=".8" />
-                </g>
-              </g>
+            {[158, 242].map((x, i) => (<g key={x}>
+              <ellipse cx={x} cy="188" rx="38" ry="44" fill="#fff" />
+              <g ref={i ? pupR : pupL}><g transform={`translate(${i ? -3 : 3} ${mood === "think" ? -6 : mood === "oops" ? 5 : 2})`}>
+                <ellipse cx={x} cy="192" rx="20" ry="26" fill={EYE} /><circle cx={x + 6} cy="182" r="6" fill="#fff" />
+              </g></g>
             </g>))}
           </g>)}
-        {!asleep && !joy && mood === "happy" && <g stroke="#5A3E1E" strokeOpacity=".75" strokeWidth="6" strokeLinecap="round" fill="none"><path d="M122 150 Q154 130 188 148" /><path d="M212 148 Q246 130 278 150" /></g>}
-        {mood === "think" && <g stroke="#5A3E1E" strokeWidth="7" strokeLinecap="round" fill="none"><path d="M124 148 Q154 138 186 150" /><path d="M214 128 Q244 108 276 134" /></g>}
-        {mood === "oops" && <g stroke="#5A3E1E" strokeWidth="7" strokeLinecap="round" fill="none"><path d="M124 150 Q154 150 186 128" /><path d="M214 128 Q246 150 276 150" /></g>}
-        {asleep ? (<ellipse cx="200" cy="278" rx="12" ry="10" fill="#7A1F2E" />)
-          : mood === "oops" ? (<path d="M176 294 Q200 270 224 294" stroke={INK} strokeWidth="8" fill="none" strokeLinecap="round" />)
-          : mood === "think" ? (<path d="M180 284 Q202 294 226 278" stroke={INK} strokeWidth="8" fill="none" strokeLinecap="round" />)
+        {mood === "think" && <g stroke={INK} strokeWidth="7" strokeLinecap="round" fill="none"><path d="M122 130 Q154 120 186 132" /><path d="M214 112 Q244 94 276 116" /></g>}
+        {mood === "oops" && <g stroke={INK} strokeWidth="7" strokeLinecap="round" fill="none"><path d="M124 132 Q154 132 186 112" /><path d="M214 112 Q246 132 276 132" /></g>}
+        {asleep ? (<ellipse cx="200" cy="262" rx="11" ry="9" fill="#B5651D" />)
+          : mood === "oops" ? (<path d="M180 270 Q200 252 220 270" stroke={INK} strokeWidth="8" fill="none" strokeLinecap="round" />)
+          : mood === "think" ? (<path d="M182 262 Q202 270 222 258" stroke={INK} strokeWidth="8" fill="none" strokeLinecap="round" />)
           : (<g className={open ? "zn-mouth zn-mouth-open" : "zn-mouth"}>
-            <path d="M166 262 Q200 271 234 262 Q229 308 200 308 Q171 308 166 262 Z" fill={`url(#${g("mouth")})`} />
-            <g clipPath={`url(#${g("clipMouth")})`}><ellipse cx="200" cy="306" rx="27" ry="17" fill={`url(#${g("tongue")})`} /><path d="M176 264 Q200 270 224 264 L224 276 Q200 281 176 276 Z" fill="#fff" opacity=".92" /></g>
-            <path d="M164 261 Q200 272 236 261" stroke={INK} strokeWidth="4.5" fill="none" strokeLinecap="round" />
+            <path d="M174 250 Q200 260 226 250 Q224 292 200 292 Q176 292 174 250 Z" fill="#9A4F12" />
+            <g clipPath={`url(#${g("clipMouth")})`}><ellipse cx="200" cy="292" rx="19" ry="12" fill="#FF8A5C" /></g>
           </g>)}
-      </g></g>
+      </g>
 
-      {/* arms */}
-      <g transform="translate(70 300)"><g className="zn-armL" style={{ ["--a" as string]: `${armL}deg` }}><ellipse cx="0" cy="22" rx="22" ry="41" fill={`url(#${g("body")})`} /><ellipse cx="-8" cy="6" rx="6" ry="13" fill="#fff" opacity=".5" transform="rotate(12 -8 6)" /></g></g>
-      <g transform="translate(330 300)"><g className={`zn-armR ${mood === "happy" && wave ? "zn-waving" : ""}`} style={{ ["--a" as string]: `${armR}deg` }}><ellipse cx="0" cy="22" rx="22" ry="41" fill={`url(#${g("body")})`} /><ellipse cx="-8" cy="6" rx="6" ry="13" fill="#fff" opacity=".5" transform="rotate(12 -8 6)" /></g></g>
+      {/* detached arms */}
+      <g transform="translate(66 250)"><g className="zn-armL" style={{ ["--a" as string]: `${armL}deg` }}><rect x="-17" y="-6" width="34" height="74" rx="17" fill={YD} /></g></g>
+      <g transform="translate(334 250)"><g className={`zn-armR ${mood === "happy" && wave ? "zn-waving" : ""}`} style={{ ["--a" as string]: `${armR}deg` }}><rect x="-17" y="-6" width="34" height="74" rx="17" fill={YD} /></g></g>
     </g></g>
 
-    {asleep && <g className="zn-zzz" fill="#6b7fd7" fontWeight="900" fontFamily="system-ui, sans-serif"><text x="310" y="104" fontSize="36">z</text><text x="336" y="72" fontSize="27">z</text><text x="356" y="46" fontSize="20">z</text></g>}
-    {mood === "think" && <g className="zn-q"><circle cx="336" cy="84" r="30" fill="#fff" stroke="#e5e5e5" strokeWidth="3" /><text x="336" y="96" textAnchor="middle" fontSize="38" fontWeight="900" fill="#1899d6" fontFamily="system-ui, sans-serif">?</text></g>}
-    {joy && <g className="zn-confetti">{[[40, 90, "#FF4B91"], [350, 110, "#1CB0F6"], [24, 220, "#58CC02"], [372, 240, "#FFC800"], [100, 28, "#FFC800"], [300, 20, "#FF4B91"]].map(([x, y, c], i) => (<rect key={i} x={x as number} y={y as number} width="11" height="19" rx="3" fill={c as string} style={{ animationDelay: `${i * 0.18}s` }} transform={`rotate(${i * 37} ${x} ${y})`} />))}</g>}
+    {asleep && <g className="zn-zzz" fill="#6b7fd7" fontWeight="900" fontFamily="system-ui, sans-serif"><text x="318" y="96" fontSize="36">z</text><text x="344" y="64" fontSize="27">z</text><text x="364" y="38" fontSize="20">z</text></g>}
+    {mood === "think" && <g className="zn-q"><circle cx="340" cy="76" r="30" fill="#fff" stroke="#e5e5e5" strokeWidth="3" /><text x="340" y="88" textAnchor="middle" fontSize="38" fontWeight="900" fill="#1CB0F6" fontFamily="system-ui, sans-serif">?</text></g>}
+    {joy && <g className="zn-confetti">{[[34, 90, "#FF4B91"], [356, 110, "#1CB0F6"], [20, 220, "#58CC02"], [376, 240, "#FFC800"], [100, 20, "#FFC800"], [300, 14, "#FF4B91"]].map(([x, y, c], i) => (<rect key={i} x={x as number} y={y as number} width="11" height="19" rx="3" fill={c as string} style={{ animationDelay: `${i * 0.18}s` }} transform={`rotate(${i * 37} ${x} ${y})`} />))}</g>}
     {burst > 0 && <g key={burst} className="zn-burst" aria-hidden>
       {[[-100, -30, "✦", "#FFC800"], [100, -50, "✦", "#FFC800"], [0, -120, "♥", "#FF4B91"], [-70, -100, "✦", "#fff"], [76, -104, "♥", "#FF4B91"]].map(([dx, dy, ch, c], i) => (<text key={i} x="200" y="170" fontSize={i % 2 ? 30 : 38} fill={c as string} textAnchor="middle" style={{ ["--dx" as string]: `${dx}px`, ["--dy" as string]: `${dy}px`, animationDelay: `${i * 0.05}s` }}>{ch}</text>))}
     </g>}
@@ -208,6 +177,8 @@ const CSS = `
 @keyframes znAntR{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-7deg)}}
 .zn .zn-sweep{animation:znSweep 6.5s ease-in-out 1.5s infinite}
 @keyframes znSweep{0%{transform:translateX(0)}22%,100%{transform:translateX(560px)}}
+.zn .zn-footL,.zn .zn-footR{animation:znFoot 2.6s ease-in-out infinite}.zn .zn-footR{animation-delay:.2s}
+@keyframes znFoot{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
 .zn .zn-ball{transform-box:fill-box;transform-origin:center;animation:znBall 2.4s ease-in-out infinite}
 @keyframes znBall{0%,100%{transform:translate(0,0)}50%{transform:translate(2px,-3px)}}
 .zn .zn-eyes{transform-box:fill-box;transform-origin:center 60%;transition:transform .08s}
