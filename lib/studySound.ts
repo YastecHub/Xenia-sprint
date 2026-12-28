@@ -4,7 +4,7 @@ import { startAmbient, stopAmbient } from "@/lib/ambient";
 import { getVol } from "@/lib/prefs";
 
 export const SOUNDS = [
-  { id: "off", name: "Off" }, { id: "calm", name: "Calm pads" }, { id: "rain", name: "Rain" }, { id: "ocean", name: "Ocean waves" },
+  { id: "off", name: "Off" }, { id: "pop", name: "Xenia pop" }, { id: "calm", name: "Calm pads" }, { id: "rain", name: "Rain" }, { id: "ocean", name: "Ocean waves" },
   { id: "focus", name: "Focus hum" }, { id: "wind", name: "Soft wind" }, { id: "night", name: "Night crickets" },
 ] as const;
 export type SoundId = (typeof SOUNDS)[number]["id"];
@@ -33,16 +33,23 @@ function make(id: SoundId) {
       for (let k = 0; k < 3; k++) { og.gain.setValueAtTime(0.0001, now + k * 0.09); og.gain.linearRampToValueAtTime(0.03, now + k * 0.09 + 0.02); og.gain.linearRampToValueAtTime(0.0001, now + k * 0.09 + 0.06); } o.start(now); o.stop(now + 0.4); }, 900); stopFns.push(() => clearInterval(t)); }
 }
 
+let popAudio: HTMLAudioElement | null = null;
+const popVol = () => Math.max(0, Math.min(1, 0.6 * getVol("xs-vol-music")));
 export function playSound(id: SoundId) {
   teardown(); active = id; setSoundPref(id);
   if (id === "off") return;
+  if (id === "pop") {
+    if (typeof window === "undefined") return;
+    try { popAudio ??= Object.assign(new Audio("/meet/music.mp3"), { loop: true }); popAudio.volume = popVol(); if (!held) void popAudio.play().catch(() => { /* waits for a tap */ }); } catch { /* audio unavailable */ }
+    return;
+  }
   if (id === "calm") { if (!held) startAmbient(true); return; }
   if (typeof window === "undefined") return;
   const C = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext; if (!C) return;
   try { ctx ??= new C(); if (ctx.state === "suspended") void ctx.resume(); out = ctx.createGain(); out.gain.value = 0.0001; out.connect(ctx.destination); make(id); if (!held) out.gain.setTargetAtTime(0.7 * Math.max(0.02, getVol("xs-vol-music")), ctx.currentTime, 0.8); } catch { /* audio unavailable */ }
 }
 function teardown() {
-  stopAmbient();
+  stopAmbient(); try { popAudio?.pause(); } catch { /* ignore */ }
   if (out && ctx) { out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25); }
   const fns = stopFns, o = out; stopFns = []; out = null;
   setTimeout(() => { fns.forEach((f) => f()); try { o?.disconnect(); } catch { /* done */ } }, 600);
@@ -53,12 +60,13 @@ export const currentSound = () => active;
 /** Called while a video or audio element plays: mute the study sound; bring it back when they all stop. */
 export function holdForMedia(on: boolean) {
   held = on;
+  if (active === "pop" && popAudio) { if (on) popAudio.pause(); else void popAudio.play().catch(() => {}); return; }
   if (active === "calm") { if (on) stopAmbient(); else startAmbient(true); return; }
   if (out && ctx) out.gain.setTargetAtTime(on ? 0.0001 : 0.7 * Math.max(0.02, getVol("xs-vol-music")), ctx.currentTime, 0.3);
 }
 
 /** Apply the music volume to the study sound that is playing now. */
-export function applyStudyVolume() { if (out && ctx && !held) out.gain.setTargetAtTime(0.7 * Math.max(0.02, getVol("xs-vol-music")), ctx.currentTime, 0.1); }
+export function applyStudyVolume() { if (popAudio) popAudio.volume = popVol(); if (out && ctx && !held) out.gain.setTargetAtTime(0.7 * Math.max(0.02, getVol("xs-vol-music")), ctx.currentTime, 0.1); }
 
 /** Background music: one master switch (off by default) and a chosen type. On = plays on every screen. */
 const BG = "xs-bgmusic", BGT = "xs-bgmusic-type";
