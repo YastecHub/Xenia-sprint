@@ -1988,3 +1988,26 @@ html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: non
 .sv-card-text small { font-size: .72rem; font-weight: 600; color: var(--color-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sv-box { margin: 0 auto; width: 100%; max-width: 300px; }
 .reel-admin { align-self: center; text-align: center; }
+
+/* Offer screen: Zen dances on the gift; opening it lifts the lid and shows the price. */
+.promo-art { position: relative; width: min(64vw, 15rem); padding-top: 44px; }
+.promo-zen { position: absolute; left: 50%; top: -10px; transform: translateX(-50%); z-index: 2; transition: top .5s cubic-bezier(.3,1.5,.5,1); }
+.promo-art.opened .promo-zen { top: 18px; }
+.promo-lid { transition: transform .55s cubic-bezier(.3,1.4,.5,1), opacity .4s ease .15s; transform-origin: 120px 100px; transform-box: view-box; }
+.promo-gift.is-open .promo-lid { transform: translate(34px, -78px) rotate(22deg); opacity: 0; }
+.promo-coins { opacity: 0; transform: translateY(26px); transition: transform .5s cubic-bezier(.3,1.6,.5,1) .15s, opacity .3s ease .15s; }
+.promo-gift.is-open .promo-coins { opacity: 1; transform: none; }
+.promo-gift { animation: none; }
+.promo-art:not(.opened) .promo-gift { animation: promo-shake 2.2s ease-in-out infinite; }
+.promo-burst { position: absolute; left: 50%; top: 56%; width: 0; height: 0; z-index: 3; pointer-events: none; }
+.promo-burst i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 3px; background: var(--c); opacity: 0; animation: promo-pop .9s ease-out forwards; transform: rotate(var(--a)); }
+@keyframes promo-pop { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(.6); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-120px) scale(1); } }
+.promo-title { font-size: 1.9rem; margin: .8rem 0 .1rem; }
+.promo-sub { font-size: 1rem; }
+.promo-price { margin: .6rem 0 .3rem; display: flex; align-items: baseline; justify-content: center; gap: .8rem; }
+.promo-price s { font-size: 1.3rem; font-weight: 800; color: #999; }
+.promo-price b { font-size: 3.4rem; line-height: 1; font-weight: 900; color: #111; }
+.promo-reveal { animation: promofade .45s ease both; }
+.promo-reveal .promo-sub { max-width: 19rem; margin: 0 auto; }
+.promo-wrap, .promo-wrap button, .promo-fab, .promo-fab-tag { font-family: var(--font-nunito), "Nunito", var(--font-sans), system-ui, sans-serif; }
+.promo-chip { display: inline-block; margin: 0 0 .5rem; padding: .25rem .7rem; border-radius: 999px; background: #F1F1F1; color: #444; font-size: .8rem; font-weight: 800; }
