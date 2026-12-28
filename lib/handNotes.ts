@@ -160,19 +160,23 @@ export async function handPdf(d: HandData): Promise<Uint8Array> {
   y -= 18; if (hero) figure(hero, "", 210);
   box("The big idea", first, TINT[3], 22);
   const terms = items.filter((x) => x.t).slice(0, 6);
-  if (terms.length >= 3 || pics.length) sheet(); // otherwise the page would be left blank
-  if (terms.length >= 3) map(terms);
-  if (pics.length) { heading("See it"); pics.forEach((x) => figure(x.pic, x.caption)); }
+  if (terms.length >= 3) { sheet(); map(terms); }
   sheet();
+  // Pictures sit between the notes, not in a block of their own.
+  const queue = pics.slice();
+  const show = () => { const x = queue.shift(); if (x) figure(x.pic, x.caption, 290); };
+  show();
   rest.forEach((t) => para(t));
   let n = 0;
   groups.forEach((g, gi) => {
     heading(gi === 0 && /key points/i.test(g.h) ? "Get these first" : /more key points/i.test(g.h) ? "Go a step deeper" : g.h);
-    g.text.forEach((t) => para(t));
-    g.items.forEach((i, k) => { if (gi === 0 && i.t) box(i.t, i.d, TINT[k % 4]); else point(++n, i.t, i.d); });
+    g.text.forEach((t, k) => { para(t); if (k % 4 === 3) show(); });
+    g.items.forEach((i, k) => { if (gi === 0 && i.t) box(i.t, i.d, TINT[k % 4]); else point(++n, i.t, i.d); if (k % 4 === 3) show(); });
     const c = g.items.filter((i) => i.t);
     if (c.length > 2) box("Stop and think", `Cover the page. Can you explain "${c[c.length - 1].t}" to a friend in one breath?`, TINT[3]);
+    show();
   });
+  while (queue.length) show();
 
   if (more.length) {
     heading("Ask yourself");
