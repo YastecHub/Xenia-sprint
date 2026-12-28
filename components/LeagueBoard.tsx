@@ -7,7 +7,7 @@ import { Icon } from "@/components/Icons";
 import { LEAGUES, leagueTarget } from "@/lib/league";
 import { MonthLeft } from "@/components/MonthLeft";
 import { LeagueShield } from "@/components/LeagueShield";
-import { PaidTag } from "@/components/PaidTag";
+import { PlanBadge, SeenTag } from "@/components/PaidTag";
 import { Avatar } from "@/components/Avatar";
 import { StatusAvatar, StatusSheet } from "@/components/StatusBadge";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -60,9 +60,9 @@ export function LeagueBoard() {
       <Link href={x.is_me || !x.username ? "/profile" : `/u/${x.username}`} className="flex items-center gap-2.5 rounded-2xl px-3 py-2" style={x.is_me ? { background: "color-mix(in srgb, var(--color-info) 16%, transparent)", boxShadow: "inset 0 0 0 2px color-mix(in srgb, var(--color-info) 45%, transparent)" } : undefined}>
         <span className="grid w-9 shrink-0 place-items-center">{x.rank <= 3 && x.xp > 0 ? <Medal rank={x.rank} /> : <span className="font-black text-muted">{x.rank}</span>}</span>
         <Avatar avatar={x.avatar} name={x.name} size={44} plain />
-        <span className="min-w-0 flex-1"><span className="flex min-w-0 items-center gap-1.5"><span className="truncate font-black">{x.name}{x.is_me ? " (you)" : ""}</span>{x.hidden && <span className="shrink-0 rounded-md border border-line bg-snow px-1.5 text-[10px] font-black uppercase leading-4 text-muted">Hidden</span>}</span>{<span className="flex min-w-0 items-center gap-1.5"><PaidTag username={x.username} name={x.name} />{x.school && <span className="block min-w-0 truncate text-[11px] font-bold text-muted">{x.school}</span>}</span>}</span>
+        <span className="min-w-0 flex-1"><span className="flex min-w-0 items-center gap-1.5"><span className="truncate font-black">{x.name}{x.is_me ? " (you)" : ""}</span>{x.hidden && <span className="shrink-0 rounded-md border border-line bg-snow px-1.5 text-[10px] font-black uppercase leading-4 text-muted">Hidden</span>}</span>{x.school && <span className="block truncate text-[11px] font-bold text-muted">{x.school}</span>}</span>
         <LeagueShield league={LEAGUES[x.tier] ?? LEAGUES[0]} size={28} label={`${(LEAGUES[x.tier] ?? LEAGUES[0]).name} league`} />
-        <span className="w-20 shrink-0 text-right"><span className="block font-black tabular-nums">{x.score != null ? Math.round(x.score) : x.xp} XP</span>{x.score != null && Math.round(x.score) > x.xp && <span className="block text-[11px] font-bold text-ok-dark tabular-nums">+{Math.round(x.score) - x.xp} bonus</span>}</span>
+        <span className="w-20 shrink-0 text-right"><span className="block"><PlanBadge username={x.username} name={x.name} /></span><span className="block font-black tabular-nums">{x.score != null ? Math.round(x.score) : x.xp} XP</span>{x.score != null && Math.round(x.score) > x.xp && <span className="block text-[11px] font-bold text-ok-dark tabular-nums">+{Math.round(x.score) - x.xp} bonus</span>}<span className="block"><SeenTag username={x.username} name={x.name} /></span></span>
       </Link></li>))}</ol>
     {race.length === 0 && <p className="text-center font-bold text-muted py-6">No learners to show yet.</p>}
   </section>);
@@ -88,8 +88,8 @@ export function LeagueBoard() {
         <div id={r.is_me ? "lb-me" : undefined} className="flex items-center gap-3 px-3 py-2.5 rounded-2xl cursor-pointer active:scale-[.99] transition-transform" onClick={() => router.push(r.is_me ? "/profile" : `/u/${r.username}`)} role="link" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter") router.push(r.is_me ? "/profile" : `/u/${r.username}`); }} aria-label={`Open ${r.is_me ? "your" : r.name + "'s"} profile`} style={r.is_me ? { background: "color-mix(in srgb, var(--color-info) 16%, transparent)", boxShadow: "inset 0 0 0 2px color-mix(in srgb, var(--color-info) 45%, transparent)" } : undefined}>
           <span className="w-9 grid place-items-center shrink-0">{r.rank <= 3 ? <Medal rank={r.rank} /> : <span className={`font-black ${!top && r.xp >= me.target ? "text-ok" : "text-muted"}`}>{r.rank}</span>}</span>
           {r.is_me ? <button type="button" onClick={(e) => { e.stopPropagation(); setPick(true); }} aria-label="Set your status" className="rounded-full active:scale-95 transition-transform"><StatusAvatar avatar={r.avatar} name={r.name} status={r.status} size={48} mine /></button> : <StatusAvatar avatar={r.avatar} name={r.name} status={r.status} size={48} />}
-          <span className="flex-1 min-w-0"><span className="flex min-w-0 items-center gap-1.5"><span className="truncate font-black">{r.name}{r.is_me ? " (you)" : ""}</span>{r.hidden && <span className="shrink-0 rounded-md border border-line bg-snow px-1.5 text-[10px] font-black uppercase leading-4 text-muted">Hidden</span>}</span><span className="flex min-w-0 items-center gap-1.5"><PaidTag username={r.username} name={r.name} />{r.school && <span className="block min-w-0 truncate text-[11px] font-bold leading-tight text-muted">{r.school}</span>}</span></span>
-          <span className="shrink-0 text-right"><span className="block font-black tabular-nums text-muted">{r.xp} XP</span>{r.username && speeds[r.username] != null && <span className="block text-[11px] font-bold text-muted tabular-nums">{speeds[r.username]}s avg</span>}</span>
+          <span className="flex-1 min-w-0"><span className="flex min-w-0 items-center gap-1.5"><span className="truncate font-black">{r.name}{r.is_me ? " (you)" : ""}</span>{r.hidden && <span className="shrink-0 rounded-md border border-line bg-snow px-1.5 text-[10px] font-black uppercase leading-4 text-muted">Hidden</span>}</span>{r.school && <span className="block truncate text-[11px] font-bold leading-tight text-muted">{r.school}</span>}</span>
+          <span className="shrink-0 text-right"><span className="block"><PlanBadge username={r.username} name={r.name} /></span><span className="block font-black tabular-nums text-muted">{r.xp} XP</span><span className="block"><SeenTag username={r.username} name={r.name} /></span>{r.username && speeds[r.username] != null && <span className="block text-[11px] font-bold text-muted tabular-nums">{speeds[r.username]}s avg</span>}</span>
         </div></li>))}
     </ol>
     {n === 0 && <p className="text-center font-bold text-muted py-6">No one in your league has earned XP yet this week.</p>}
