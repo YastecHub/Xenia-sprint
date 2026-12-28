@@ -151,7 +151,7 @@ export function Flashcards({ cards, xpRef }: { cards: Card[]; xpRef?: string }) 
   </div>);
 }
 
-export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks = {}, cards = [], onChecks }: { lessonId: string; sections: Sec[]; done: string[]; ticks?: Record<string, boolean>; cards?: Card[]; onChecks?: (left: number) => void }) {
+export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks = {}, cards = [], onChecks, topic = "" }: { lessonId: string; topic?: string; sections: Sec[]; done: string[]; ticks?: Record<string, boolean>; cards?: Card[]; onChecks?: (left: number) => void }) {
   const [open, setOpen] = useState<string | null>(sections[0]?.id ?? null);
   const [done, setDone] = useState<Set<string>>(new Set(doneIds));
   const [practice, setPractice] = useState<string | null>(null);
@@ -193,14 +193,14 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
     {sections.map((s, n) => { const isOpen = open === s.id; const d = done.has(s.id); return (
       <section key={s.id} id={`sec-${s.id}`} className="sec" style={{ scrollMarginTop: 80 }}>
         <button type="button" className="sec-h" aria-expanded={isOpen} onClick={() => openSec(s.id)}>
-          <SectionThumb title={s.title} body={s.body} color={SEC_COLORS[n % SEC_COLORS.length]} n={n + 1} done={d} />
+          <SectionThumb title={s.title} topic={topic} body={s.body} color={SEC_COLORS[n % SEC_COLORS.length]} n={n + 1} done={d} />
           <span className="flex-1 min-w-0"><span className="block text-lg leading-tight">{s.title}</span>
             <span className="sec-chip">{SRC[s.source]}</span>{s.status && s.status !== "published" && <span className="sec-chip ml-1 !bg-gold-soft !text-gold-deep">Draft preview</span>}</span>
           <span className="text-muted font-black" aria-hidden>{isOpen ? "▲" : "▼"}</span></button>
         {isOpen && <div className="px-4 pb-4 space-y-4">
           {(() => { const [lead, rest] = splitLead(s.body); const [art, words] = splitArt(lead); return (<>
             {art && <Md text={art} />}
-            <SectionPicture title={s.title} body={s.masked ? "" : rest} color={SEC_COLORS[n % SEC_COLORS.length]} />
+            <SectionPicture title={s.title} topic={topic} body={s.masked ? "" : rest} color={SEC_COLORS[n % SEC_COLORS.length]} />
             {words && <Md text={words} />}
             {!s.masked && rest.trim() && <SectionMap title={s.title} body={rest} before={sections[n - 1]?.title} next={sections[n + 1]?.title} />}
             <Md text={rest} />

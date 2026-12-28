@@ -280,7 +280,7 @@ export function LessonFlow({ lessonId, title, body, objectives, sourceRef, isSam
       <div className="flex items-center gap-3"><Mascot name={pickChar("id]/runner.tsx2")} size={84} /><div><div className="text-xs font-black uppercase tracking-widest text-muted">Lesson</div><h1 className="text-2xl leading-tight">{title}</h1></div></div>
       {isSample && <Notice>Sample content: unverified demonstration material, not official CCMAS teaching.</Notice>}
       {objectives.length > 0 && <div className="rounded-2xl bg-info-soft p-4"><div className="font-black text-info-dark mb-1">You will learn</div><ul className="list-disc pl-5 text-sm font-bold space-y-0.5">{objectives.map((o) => <li key={o}>{o}</li>)}</ul></div>}
-      {sections && sections.length > 0 ? <Sections lessonId={lessonId} sections={sections} done={sectionsDone ?? []} ticks={ticks} cards={cards} onChecks={setChecksLeft} /> : <Md text={body} />}
+      {sections && sections.length > 0 ? <Sections lessonId={lessonId} topic={title} sections={sections} done={sectionsDone ?? []} ticks={ticks} cards={cards} onChecks={setChecksLeft} /> : <Md text={body} />}
       {sourceRef && !/AI-written/i.test(sourceRef) && <p className="text-xs text-muted">Source: {sourceRef}</p>}
       {error && <Notice kind="bad">{/foreign key|violates|constraint/i.test(error) ? "Something went wrong saving your quiz. Please press Continue again." : error}</Notice>}
     </div>

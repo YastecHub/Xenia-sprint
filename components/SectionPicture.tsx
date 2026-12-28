@@ -11,9 +11,9 @@ export function Pic({ name }: { name: string }) {
 }
 
 /** Small preview on a closed section: its artwork when there is some, else its main drawing. */
-export function SectionThumb({ title, body, color, n, done }: { title: string; body: string; color: string; n: number; done: boolean }) {
+export function SectionThumb({ title, topic = "", body, color, n, done }: { title: string; topic?: string; body: string; color: string; n: number; done: boolean }) {
   const art = artOf(body);
-  const icon = useMemo(() => heroIcon(title, body), [title, body]);
+  const icon = useMemo(() => heroIcon(title, body, topic), [title, body, topic]);
   return (<span className="sthumb" style={{ background: art ? "#fff" : color, borderColor: color }}>
     {/* eslint-disable-next-line @next/next/no-img-element */}
     {art ? <img src={art} alt="" loading="lazy" decoding="async" /> : <Pic name={icon} />}
@@ -22,8 +22,8 @@ export function SectionThumb({ title, body, color, n, done }: { title: string; b
 }
 
 /** The picture shown before a section's words: one big drawing, then its ideas as small drawings. */
-export function SectionPicture({ title, body, color }: { title: string; body: string; color: string }) {
-  const hero = useMemo(() => heroIcon(title, body), [title, body]);
+export function SectionPicture({ title, topic = "", body, color }: { title: string; topic?: string; body: string; color: string }) {
+  const hero = useMemo(() => heroIcon(title, body, topic), [title, body, topic]);
   const parts = useMemo(() => tiles(body, hero), [body, hero]);
   return (
     <figure className="spic" aria-label={`Picture of ${title}`} style={{ ["--c" as string]: color }}>

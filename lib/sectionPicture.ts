@@ -5,11 +5,13 @@ import { sectionMap, clip } from "./sectionMap";
 const RULES = (rules as string[][]).map(([p, icon]) => ({ re: new RegExp(`\\b(${p})`, "i"), all: new RegExp(`\\b(${p})`, "gi"), icon: icon.replace(":", "-") }));
 export const FALLBACK = "mdi-book-open-page-variant";
 
-export const iconFor = (text: string): string | null => RULES.find((r) => r.re.test(text))?.icon ?? null;
+/** Drops lead-ins like "Case review:", "Clinical:" or "9.2" so the real subject decides the drawing. */
+const clean = (t: string) => t.replace(/^\s*[\d.]+\s+/, "").replace(/^(case (review|set|study)?|clinical|key (points|highlights)|worked examples?|revision)\s*[:\-\u2013]\s*/i, "");
+export const iconFor = (text: string): string | null => { const t = clean(text); return RULES.find((r) => r.re.test(t))?.icon ?? null; };
 
 /** The main drawing of a section: from its title, else from whatever its notes talk about most. */
-export function heroIcon(title: string, body = ""): string {
-  const own = iconFor(title);
+export function heroIcon(title: string, body = "", topic = ""): string {
+  const own = iconFor(title) ?? iconFor(topic);
   if (own) return own;
   let best = FALLBACK, most = 0;
   const text = body.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/^>.*$/gm, "");
