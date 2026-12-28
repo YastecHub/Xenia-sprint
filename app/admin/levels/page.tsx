@@ -29,6 +29,22 @@ async function load() {
   revalidatePath("/", "layout");
   back(problem);
 }
+/** Publishes every module of one level, one after another, so a new level does not have to be published module by module. */
+async function publishAll(form: FormData) {
+  "use server";
+  const { sb } = await requireUser();
+  const level = String(form.get("level"));
+  const { error } = await sb.rpc("set_track", { p_track: level });
+  if (error) back(error.message);
+  const { data: mods, error: listError } = await sb.from("modules").select("id,code,course:courses!inner(track)").eq("course.track", level).neq("status", "archived").order("code");
+  if (listError) back(listError.message);
+  let problem: string | null = null;
+  for (const m of mods ?? []) {
+    const { error: e } = await sb.rpc("publish_module", { p_module: m.id });
+    if (e) { problem = `${m.code}: ${e.message}`; break; }
+  }
+  revalidatePath("/", "layout"); back(problem);
+}
 async function add(form: FormData) {
   "use server";
   const { sb } = await requireUser();
@@ -65,6 +81,10 @@ export default async function Levels({ searchParams }: { searchParams: Promise<{
           <button className="adm-btn" name="to" value="learn">See it as a learner</button>
           {me?.track === l.id && <span className="self-center text-xs font-black text-muted">You are on this level</span>}
         </form>
+        {l.id !== "mbbs" && l.id !== "jupeb" && !l.open && <details><summary className="cursor-pointer text-sm font-black">Publish all its subjects</summary>
+          <form action={publishAll} className="mt-2 space-y-2"><input type="hidden" name="level" value={l.id} />
+            <p className="text-sm font-bold text-muted">Publishes every draft lesson and question on this level. It can take a few minutes, so stay on this page. Press it again if it stops.</p>
+            <button className="adm-btn">Yes, publish everything</button></form></details>}
         {l.id !== "mbbs" && <details><summary className="cursor-pointer text-sm font-black">{l.open ? "Hide from learners" : "Open to everyone"}</summary>
           <form action={setOpen} className="mt-2 space-y-2"><input type="hidden" name="level" value={l.id} /><input type="hidden" name="open" value={l.open ? "0" : "1"} />
             <p className="text-sm font-bold text-muted">{l.open ? "Learners will no longer be able to pick this level." : "Every learner will be able to pick this level. Check its lessons first."}</p>
