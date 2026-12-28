@@ -27,7 +27,7 @@ export function SeenTag({ username, name }: { username?: string | null; name?: s
   const hit = usePaid(username, name);
   if (!hit?.seen) return null;
   const t = `Last online ${new Date(hit.seen).toLocaleString("en-GB")}`;
-  if (Date.now() - new Date(hit.seen).getTime() < 3 * 60000) return <span className="inline-flex items-center gap-1 rounded-full px-2 text-[10px] font-black uppercase leading-4 text-white" style={{ background: "#58CC02" }} title={t}><span className="size-1.5 rounded-full bg-white" />Online now</span>;
+  if (Date.now() - new Date(hit.seen).getTime() < 3 * 60000) return <span className="inline-flex items-center gap-1 text-[11px] font-black" style={{ color: "#1E9E4B", textShadow: "0 0 8px rgba(88,204,2,.75)" }} title={t}><span className="size-2 rounded-full" style={{ background: "#58CC02", boxShadow: "0 0 6px #58CC02" }} />Online now</span>;
   return <span className="text-[11px] font-black text-muted tabular-nums" title={t}>{ago(hit.seen)}</span>;
 }
 
