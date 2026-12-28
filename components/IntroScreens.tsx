@@ -6,7 +6,8 @@ import { Icon, type IconName } from "@/components/Icons";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useGate } from "@/lib/promptGate";
 import { Bee, type BeePose } from "@/components/Bee";
-import { Char, CHAR_LABEL, UNIQUE_CHARS } from "@/components/Chars";
+import { Char } from "@/components/Chars";
+import { CHAR_LABEL, UNIQUE_CHARS } from "@/lib/charData";
 
 const KEY = "xs-intro-5"; // change the number to show a new set to everyone again
 const OLD = "xs-intro-4"; const OLD3 = "xs-intro-3"; const OLD2 = "xs-intro-2"; // saw the set before Zen: only Meet Zen

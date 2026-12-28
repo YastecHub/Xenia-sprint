@@ -1,21 +1,7 @@
 "use client";
 // The Xenia Sprint cast: friendly characters in the same glossy style as Zen the bee. Keys are the old character names, kept so saved profile pictures still work.
-export type VecChar = "beaker" | "capsule" | "cranio" | "femo" | "flexo" | "germina" | "heartley" | "helix" | "lungo" | "mito" | "nephra" | "neura" | "optic" | "scopey" | "stetho";
-export const VEC_NAMES: VecChar[] = ["beaker", "capsule", "cranio", "femo", "flexo", "germina", "heartley", "helix", "lungo", "mito", "nephra", "neura", "optic", "scopey", "stetho"];
-
-type Art = { id: string; label: string; w: number; h: number };
-const A = (id: string, label: string, w: number, h = 560): Art => ({ id, label, w, h });
-const BEAR = A("bear", "Bruno the bear", 356), CAT = A("cat", "Mimi the cat", 338), BUNNY = A("bunny", "Poppy the bunny", 379), PANDA = A("panda", "Panko the panda", 323),
-  FROG = A("frog", "Fenn the frog", 315), PENGUIN = A("penguin", "Pebble the penguin", 329), FOX = A("fox", "Rusty the fox", 312), LION = A("lion", "Leo the lion", 274),
-  GIRL = A("girl", "Amina", 256), PIG = A("pig", "Rosie the pig", 317), KOALA = A("koala", "Kiko the koala", 411), RACCOON = A("raccoon", "Bandit the raccoon", 358);
-const ART: Record<VecChar, Art> = {
-  beaker: BEAR, capsule: CAT, cranio: BUNNY, femo: PANDA, flexo: FROG, germina: PENGUIN, heartley: FOX, helix: LION, lungo: PIG, mito: KOALA, nephra: RACCOON, neura: GIRL,
-  // The last three keys reuse a character, so the cast has twelve distinct faces.
-  optic: BEAR, scopey: CAT, stetho: PANDA,
-};
-/** One key per distinct character: use this when picking a random face. */
-export const UNIQUE_CHARS: VecChar[] = ["beaker", "capsule", "cranio", "femo", "flexo", "germina", "heartley", "helix", "lungo", "mito", "nephra", "neura"];
-export const CHAR_LABEL: Record<VecChar, string> = Object.fromEntries(VEC_NAMES.map((k) => [k, ART[k].label])) as Record<VecChar, string>;
+import { ART, BEAR, type VecChar } from "@/lib/charData";
+export type { VecChar };
 
 const CSS = `
 @keyframes ch-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
