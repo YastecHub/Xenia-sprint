@@ -14,13 +14,8 @@ export function SectionMap({ title, body, before, next }: { title: string; body:
   const all = open.length === groups.length;
   return (
     <figure className="smap" aria-label={`Picture of ${title}`}>
-      <ol className="smap-steps">
-        <li><i aria-hidden /><small>Before</small><span>{before ?? "Start of the lesson"}</span></li>
-        <li className="now"><i aria-hidden /><small>You are here</small><span>{title}</span></li>
-        <li><i aria-hidden /><small>Next</small><span>{next ?? "Check yourself"}</span></li>
-      </ol>
       {groups.length > 0 && <>
-        <div className="smap-bar"><b>In this section</b>{groups.length > 1 && <button type="button" onClick={() => setOpen(all ? [] : groups.map((_, i) => i))}>{all ? "Close all" : "Open all"}</button>}</div>
+        <div className="smap-bar" style={{ marginTop: 0 }}><b>In this section</b>{groups.length > 1 && <button type="button" onClick={() => setOpen(all ? [] : groups.map((_, i) => i))}>{all ? "Close all" : "Open all"}</button>}</div>
         {groups.map((g, i) => {
           const on = open.includes(i);
           return (

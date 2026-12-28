@@ -1794,7 +1794,7 @@ html[data-noanim="1"] .st-flip, html[data-noanim="1"] .st-dance, html[data-noani
 html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: none !important; }
 
 /* The picture of a section: path strip, title, colour key and labelled branches. */
-.smap { margin: .25rem 0; border: 2px solid var(--color-line); border-radius: 22px; padding: .75rem; background: var(--color-snow); }
+.smap { margin: .25rem 0; border: 0; border-radius: 0; padding: 0; background: transparent; }
 .smap ul, .smap ol { list-style: none; margin: 0; padding: 0; }
 .smap-steps { position: relative; display: grid; gap: .35rem; padding-left: .2rem; }
 .smap-steps::before { content: ""; position: absolute; left: .62rem; top: .9rem; bottom: .9rem; width: 3px; border-radius: 3px; background: var(--color-line); }
@@ -1946,3 +1946,16 @@ html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: non
 .sv-range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: #FFC800; border: 3px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
 .sv-range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #FFC800; border: 3px solid #fff; }
 .sv-fail { text-align: center; font-weight: 800; color: var(--color-muted); padding: 1rem; }
+
+/* Shorts: light and quiet. No box, no hint text, a thin slim bar. */
+.sv-box { border: 0; background: transparent; border-radius: 14px; }
+.sv-stage { border-radius: 14px; overflow: hidden; }
+.sv-bar { background: transparent; padding: .35rem 0 0; gap: .5rem; }
+.sv-btn { width: 32px; height: 32px; background: transparent; color: var(--color-muted); }
+.sv-btn svg { width: 20px; height: 20px; }
+.sv-hint { display: none; }
+.sv-time { font-size: .68rem; }
+.sv-range::-webkit-slider-runnable-track { height: 4px; }
+.sv-range::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: -5px; border-width: 2px; }
+.sv-big { width: 56px; height: 56px; background: rgba(0,0,0,.45); }
+.reel-admin { font-size: .62rem; opacity: .7; }
