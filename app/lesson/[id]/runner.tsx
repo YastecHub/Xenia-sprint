@@ -421,7 +421,7 @@ export function LessonFlow({ retLesson, lessonId, title, body, objectives, sourc
       <div className="text-center space-y-3 pop" role="status">
         <Bee pose={!out ? "congrats" : perfect ? "congrats" : out.score / out.total >= 0.5 ? "celebrate" : "encourage"} size={170} />
         <h1 className="text-3xl">{out?.clinical ? (bossLost ? "Clinical level not cleared" : "Clinical level cleared!") : bossLost ? (out?.boss ? "Boss still standing!" : "Not passed yet") : bossWon ? "Boss defeated!" : !out ? "Lesson complete!" : perfect ? "Perfect score!" : out.score / out.total >= 0.5 ? "Nice work!" : "Keep going!"}</h1>
-        {out && <p className="text-muted font-bold">{out.score}/{out.total} correct first time · 70% needed to pass</p>}
+        {out && <p className="text-muted font-bold">{out.score}/{out.total} correct first time{out.clinical || out.boss ? " · 70% needed to pass" : ""}</p>}
         {bossLost && <p className="text-sm font-bold text-bad-dark">{out?.boss || out?.clinical ? "Revise the last five lessons and try again. " : "Read the lesson again and try again. "}You need 70% to unlock what comes next.</p>}
         <div className="grid grid-cols-2 gap-3 max-w-sm mx-auto">
           <div className="rounded-2xl border-2 border-gold bg-gold-soft p-3"><div className="text-[11px] font-black uppercase tracking-widest text-gold-deep">XP earned</div><div className="text-2xl font-black flex items-center justify-center gap-1 text-gold-deep"><Icon name="bolt" size={24} />{gained}</div></div>
