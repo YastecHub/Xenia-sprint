@@ -4,7 +4,8 @@ import { usePathname } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { Avatar } from "@/components/Avatar";
 import { Gem, Gold } from "@/components/Currency";
-import { Icon, type IconName } from "@/components/Icons";
+import { type IconName } from "@/components/Icons";
+import { AwardIcon } from "@/components/AwardIcon";
 
 export type Winner = { place: number; name: string; avatar: string | null; xp: number; days: number; coins: number; gems: number; is_me: boolean; school?: string | null; reward?: "days" | "discount"; naira?: number | null };
 export type Award = { award: string; name: string; avatar: string | null; value: number; is_me: boolean; school?: string | null };
@@ -40,9 +41,9 @@ export function WinnersView({ data, onDone, done = "CONTINUE" }: { data: Winners
       <span className="min-w-0 flex-1"><span className="block truncate font-black">{w.is_me ? "You" : w.name}</span><span className="block text-xs font-bold text-muted">{prizeText(w)}</span></span>
       <span className="inline-flex items-center gap-1 text-sm font-black"><Gold size={20} />{w.coins}</span><span className="inline-flex items-center gap-1 text-sm font-black"><Gem size={20} />{w.gems}</span></li>))}</ul>
     {!!data.awards?.length && <section className="space-y-2" aria-label="Award winners"><h2 className="text-lg font-black">Award winners</h2>
-      <ul className="grid grid-cols-2 gap-2">{data.awards.map((w) => { const [title, icon, fmt] = AWARD[w.award] ?? [w.award, "trophy" as IconName, String]; return (
+      <ul className="grid grid-cols-2 gap-2">{data.awards.map((w) => { const [title, , fmt] = AWARD[w.award] ?? [w.award, "trophy" as IconName, String]; return (
         <li key={w.award} className={`grid justify-items-center gap-1 rounded-2xl border-2 border-b-4 bg-paper p-3 ${w.is_me ? "border-gold" : "border-line"}`}>
-          <span className="inline-flex items-center gap-1 text-[11px] font-black uppercase text-gold-deep"><Icon name={icon} size={14} />{title}</span>
+          <span className="inline-flex items-center gap-1 text-[11px] font-black uppercase text-gold-deep"><AwardIcon award={w.award} size={22} />{title}</span>
           <Avatar avatar={w.avatar} name={w.name} size={56} plain />
           <span className="w-full truncate text-sm font-black">{w.is_me ? "You" : w.name}</span><span className="text-xs font-bold text-muted">{fmt(Number(w.value))}</span></li>); })}</ul></section>}
     <p className="text-sm font-bold text-muted">{data.preview ? "This is only a preview. No prizes have been added." : me || data.awards?.some((a) => a.is_me) ? "Your prizes have been added to your account." : "Win a place or an award this month to be here."}</p>
