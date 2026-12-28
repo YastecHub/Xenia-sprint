@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
-type Offer = { show: boolean; price?: number; normal?: number; days_left?: number };
+type Offer = { show: boolean; price?: number; normal?: number; days_left?: number; referred?: boolean };
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 const SKIP_AFTER = 4; // seconds before Skip appears
 
@@ -80,7 +80,7 @@ export function PromoPopup() {
         <div className="promo-art"><Gift /></div>
         <p className="promo-kicker">A bonus, only once</p>
         <h2 className="promo-title">Pay {naira(offer.price)} instead of {naira(offer.normal)}</h2>
-        <p className="promo-sub">Your first month costs {naira(offer.price)} if you pay before your free period ends{days > 0 ? `, which is ${days} day${days === 1 ? "" : "s"} from now` : ""}. You will not see this offer again.</p>
+        <p className="promo-sub">Your first month costs {naira(offer.price)} if you pay before your free period ends{days > 0 ? `, which is ${days} day${days === 1 ? "" : "s"} from now` : ""}. {offer.referred ? " This already includes your extra 20% off for joining with a friend's code." : ""} You will not see this offer again.</p>
         {err && <p className="promo-err" role="alert">{err}</p>}
       </div>
       <div className="promo-foot">

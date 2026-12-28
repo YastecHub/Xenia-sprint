@@ -35,3 +35,26 @@ create or replace function public._deal_naira(p_user uuid, p_plan text) returns 
   from (select _plan_naira(p_plan, _class_rate(p_user)) k) b,
        (select min(discount_naira) n from month_prizes where user_id = p_user and reward = 'discount' and used_at is null) d) x $$;
 revoke execute on function public._promo_price(uuid) from public, anon, authenticated;
+
+-- Referred learners (a friend's code, not yet paid) get a further 20% off the offer: N640 normal rate, N512 class rate.
+create or replace function public._promo_base(p_user uuid) returns integer language sql stable security definer set search_path to 'public' as $$
+  select round((case when _class_rate(p_user) then 640 else 800 end)
+    * (case when exists (select 1 from referrals where referee = p_user and paid_at is null) then 0.8 else 1 end))::int $$;
+create or replace function public._promo_price(p_user uuid) returns integer language sql stable security definer set search_path to 'public' as $$
+  select case when exists (select 1 from promo_seen where user_id = p_user and promo = 'welcome_pay')
+               and not exists (select 1 from sub_payments where user_id = p_user and status = 'completed')
+               and _trial_end(p_user) > now()
+         then _promo_base(p_user) end $$;
+create or replace function public.promo_offer() returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
+declare uid uuid := auth.uid(); p jsonb; c boolean;
+begin
+  if uid is null then return jsonb_build_object('show', false); end if;
+  p := my_plan();
+  if p ->> 'state' <> 'trial' then return jsonb_build_object('show', false); end if;
+  if exists (select 1 from promo_seen where user_id = uid and promo = 'welcome_pay') then return jsonb_build_object('show', false); end if;
+  if exists (select 1 from sub_payments where user_id = uid and status = 'completed') then return jsonb_build_object('show', false); end if;
+  c := _class_rate(uid);
+  return jsonb_build_object('show', true, 'price', _promo_base(uid), 'normal', _plan_naira('bronze', c), 'days_left', (p ->> 'days_left')::int,
+    'referred', exists (select 1 from referrals where referee = uid and paid_at is null));
+end $$;
+revoke execute on function public._promo_base(uuid), public._promo_price(uuid) from public, anon, authenticated;
