@@ -1,3 +1,4 @@
+import { bankVideos } from "@/lib/videoBank";
 import { textbooksHidden, HELD_BOOKS } from "@/lib/textbookLock";
 import Link from "next/link";
 import { STUDY_PLAN } from "@/lib/studyPlan";
@@ -64,6 +65,10 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
     }
     for (const [n, v] of ((s.videos as Vid[]) ?? []).entries()) upsert({ key: `video-${v.id}`, seq: (s.position as number) * 100 + n, kind: "video", title: v.title, id: v.id, topic: l.title as string, sort: l.position as number, where: l.title as string, channel: v.channel, fallback: fb(l.thumb as string | null, l.title as string) });
   }
+  // Lessons with no video of their own list the ones found for them.
+  const filmed = new Set([...map.values()].filter((i) => i.kind === "video").map((i) => i.topic));
+  for (const l of lessons ?? []) if (!filmed.has(l.title as string))
+    for (const [n, v] of bankVideos(code, l.title as string).entries()) upsert({ key: `video-${v.id}`, seq: n, kind: "video", title: v.title, id: v.id, topic: l.title as string, sort: l.position as number, where: l.title as string, channel: v.channel, fallback: fb(l.thumb as string | null, l.title as string) });
   const KEY = OWN_KEY;
   // Match a slide to the lesson it is about by its words, so it never lands under an unrelated lesson.
   const byWords = (title: string) => { for (const re of Object.values(KEY)) if (re.test(title)) { const l = (lessons ?? []).find((x) => re.test(x.title as string) && (!/bone/i.test(x.title as string) || re.source.includes("bone") || /clavicle|scapula|humer/.test(re.source))); if (l) return l; } return undefined; };

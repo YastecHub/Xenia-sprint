@@ -7,6 +7,7 @@ import { HELD_BOOKS } from "@/lib/textbookLock";
 import { BOOKS } from "@/lib/ownSlides";
 import { loadGlossary, linker } from "@/lib/termLinks";
 import { studyFor, spreadVideos, type Study } from "@/lib/attach";
+import { withBank } from "@/lib/videoBank";
 import type { QuizState } from "../../(app)/actions";
 
 export default async function LessonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ from?: string; ret?: string }> }) {
@@ -57,7 +58,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const withNotes = sections.map((x, i) => ({ ...x, slides: studyFor(code, lesson.title, titles, i, (x.slides as Study[] | null) ?? [], blocked).map((y) => ({ ...y, art, mc: code ?? "" })) }));
   // Free mode: only the first slide and first video of the module play here; no textbooks. The rest show as padlocks with no names.
   // Textbook cards are not shown inside sections: the owner is writing the textbooks.
-  let shown = withNotes.map((x) => ({ ...x, slides: x.slides.filter((y) => y.kind !== "textbook" && !(y as { x?: string }).x && !HELD_BOOKS.has(y.id)) }));
+  let shown = withBank(withNotes, code, lesson.title).map((x) => ({ ...x, slides: x.slides.filter((y) => y.kind !== "textbook" && !(y as { x?: string }).x && !HELD_BOOKS.has(y.id)) }));
   if ((await sb.rpc("has_access")).data === false) {
     const open = new Set(((await sb.rpc("free_open_ids")).data as string[] | null) ?? []);
     shown = shown.map((x) => {
