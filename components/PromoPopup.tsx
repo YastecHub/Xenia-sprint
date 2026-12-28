@@ -44,6 +44,7 @@ export function PromoPopup() {
   useEffect(() => {
     let live = true;
     const t = setTimeout(async () => {
+      if (document.documentElement.hasAttribute("data-play")) return; // no payments in the Play Store app
       const sb = supabaseBrowser();
       if (new URLSearchParams(location.search).get("promo") === "preview") { setOffer({ show: true, price: 800, normal: 1600, days_left: 3 }); return; } // owner preview: nothing is saved
       const { data } = await sb.rpc("promo_offer");
@@ -65,6 +66,7 @@ export function PromoPopup() {
   if (!offer?.show || !offer.price || !offer.normal) return null;
   const pay = async () => {
     setBusy(true); setErr("");
+    await supabaseBrowser().rpc("promo_mark_seen"); // the offer price only applies once it is recorded as seen
     const r = await fetch("/api/pay/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: "bronze", auto: false }) }).catch(() => null);
     const j = r ? ((await r.json().catch(() => null)) as { url?: string; error?: string } | null) : null;
     if (j?.url) { location.href = j.url; return; }
