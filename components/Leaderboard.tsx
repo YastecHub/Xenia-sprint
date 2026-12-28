@@ -45,6 +45,16 @@ export function Leaderboard({ totalXp, idle = 0, courses, modules, initial }: { 
   const mods = modules.filter((m) => m.course_id === sel.course);
   const maxXp = Math.max(1, ...rows.map((r) => r.xp));
   const me = rows.find((r) => r.is_me);
+  // A compass: points to where you are on the board, and takes you there.
+  const meRef = useRef<HTMLLIElement | null>(null);
+  const [dir, setDir] = useState<"up" | "down" | "here">("here");
+  const [flash, setFlash] = useState(false);
+  useEffect(() => {
+    const el = meRef.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => setDir(e.isIntersecting ? "here" : e.boundingClientRect.top < 0 ? "up" : "down"), { threshold: 0.6 });
+    io.observe(el); return () => io.disconnect();
+  }, [rows]);
+  const findMe = () => { meRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); setFlash(true); setTimeout(() => setFlash(false), 1400); };
   const short = (t: string) => t.replace(/^(\w{4}).*/, "$1");
 
   return (
@@ -68,7 +78,7 @@ export function Leaderboard({ totalXp, idle = 0, courses, modules, initial }: { 
         ) : (<>
           <ol className="space-y-2.5" aria-label="Rankings">
             {rows.map((r) => (
-              <li key={r.rank} className={`lb-row ${r.is_me ? "me" : ""}`}>
+              <li key={r.rank} ref={r.is_me ? meRef : undefined} className={`lb-row ${r.is_me ? "me" : ""} ${r.is_me && flash ? "lb-flash" : ""}`}>
                 <span className="lb-rank-slot">{r.rank <= 3 ? <Medal rank={r.rank} /> : <span className="lb-rank">{r.rank}</span>}</span>
                 <Avatar avatar={r.avatar} name={r.display_name} size={46} live={r.is_me} />
                 <span className="flex-1 min-w-0">
@@ -80,6 +90,9 @@ export function Leaderboard({ totalXp, idle = 0, courses, modules, initial }: { 
           </ol>
         </>)}
       </div>
+      {me && <button type="button" className="lb-find" onClick={findMe} aria-label={`Find yourself on the board, you are number ${me.rank}`}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ transform: dir === "up" ? "rotate(180deg)" : undefined, opacity: dir === "here" ? 0.45 : 1 }}>{dir === "here" ? <circle cx="12" cy="12" r="5" /> : <path d="M12 5v14M6 13l6 6 6-6" />}</svg>
+        <span>{dir === "here" ? `You: #${me.rank}` : `Find me: #${me.rank}`}</span></button>}
       <details className="card text-sm"><summary className="font-black cursor-pointer">How ranking works</summary>
         <p className="mt-2 font-semibold">Ranked by XP. Ties are broken by quiz accuracy, then by who reached their XP first. XP rewards learning; it is not an exam score. You can hide yourself from boards in Profile.</p></details>
     </div>);
