@@ -5,16 +5,18 @@ import { lessonJpeg, readPrivate } from "@/lib/assets";
 /** Hand-written style notes on tall pages with large writing, built from a section's text and flashcards. */
 export type HandData = { module: string; lesson: string; title: string; body: string; summary: string; cards: { front: string; back: string }[]; hero?: string; pictures?: { name: string; caption: string }[] };
 
-const MAP: Record<string, string> = { "\u2192": "->", "\u2190": "<-", "\u2194": "<->", "\u21cc": "<->", "\u2191": "up ", "\u2193": "down ", "\u03bc": "µ", "\u03b1": "alpha", "\u03b2": "beta", "\u03b3": "gamma", "\u03b4": "delta", "\u0394": "Delta", "\u2265": ">=", "\u2264": "<=", "\u2212": "-", "\u2248": "about ", "\u03ba": "kappa", "\u03c9": "omega", "\u03c4": "tau", "\u03c3": "sigma", "\u03c0": "pi", "\u2080": "0", "\u2081": "1", "\u2082": "2", "\u2083": "3", "\u2084": "4", "\u2085": "5", "\u2086": "6", "\u207a": "+", "\u207b": "-" };
+const MAP: Record<string, string> = { "\u222b": "integral ", "\u221a": "sqrt", "\u03b8": "theta", "\u03bb": "lambda", "\u03c1": "rho", "\u03c6": "phi", "\u03a6": "Phi", "\u03b5": "epsilon", "\u03b7": "eta", "\u03bd": "nu", "\u03a9": "ohm", "\u03a3": "sum ", "\u2211": "sum ", "\u221e": "infinity", "\u2260": "!=", "\u221d": "proportional to ", "\u2202": "d", "\u2261": "=", "\u2208": " in ", "\u222a": " union ", "\u2229": " intersect ", "\u2282": " subset of ", "\u2205": "empty set", "\u21d2": "=>", "\u2074": "^4", "\u2075": "^5", "\u2076": "^6", "\u2077": "^7", "\u2078": "^8", "\u2079": "^9", "\u2070": "^0", "\u207f": "^n", "\u2087": "7", "\u2088": "8", "\u2089": "9", "\u2192": "->", "\u2190": "<-", "\u2194": "<->", "\u21cc": "<->", "\u2191": "up ", "\u2193": "down ", "\u03bc": "µ", "\u03b1": "alpha", "\u03b2": "beta", "\u03b3": "gamma", "\u03b4": "delta", "\u0394": "Delta", "\u2265": ">=", "\u2264": "<=", "\u2212": "-", "\u2248": "about ", "\u03ba": "kappa", "\u03c9": "omega", "\u03c4": "tau", "\u03c3": "sigma", "\u03c0": "pi", "\u2080": "0", "\u2081": "1", "\u2082": "2", "\u2083": "3", "\u2084": "4", "\u2085": "5", "\u2086": "6", "\u207a": "+", "\u207b": "-" };
 const clean = (s: string) => (s || "").replace(/[^\x20-\x7e\xa0-\xff\u2013\u2014\u2018\u2019\u201c\u201d\u2022\u2026]/g, (c) => MAP[c] ?? "").replace(/\*\*|__|`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ").trim();
-const cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+// Only an ordinary opening word is capitalised, so formulas such as "uv", "ln|x|" or "x^2" keep their letters.
+const MATHS = /^(sin|cos|tan|sec|cot|csc|log|exp|arcsin|arccos|arctan|sinh|cosh|tanh|lim)\b/;
+const cap = (s: string) => (/^[a-z]{3,}(?=[\s,.;:]|$)/.test(s) && !MATHS.test(s) ? s[0].toUpperCase() + s.slice(1) : s);
 const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
 
 type Item = { t: string; d: string };
 function parse(body: string) {
   const intro: string[] = []; const groups: { h: string; items: Item[]; text: string[] }[] = [];
   for (const raw of (body || "").replace(/\r/g, "").split("\n")) {
-    const l = raw.trim(); if (!l) continue;
+    const l = raw.trim().replace(/^>\s*/, ""); if (!l) continue;
     if (l.startsWith("#")) { groups.push({ h: clean(l.replace(/^#+\s*/, "")), items: [], text: [] }); continue; }
     const g = groups[groups.length - 1];
     const b = l.match(/^(?:[-*•]|\d+[.)])\s+(.*)$/);
