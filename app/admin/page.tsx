@@ -36,7 +36,7 @@ export default async function Admin() {
       </div>
     </Block>
 
-    <Block title="Money and referrals" href="/admin/referrals" link="All referral details">
+    <Block title="Money and referrals" href="/admin/subscriptions" link="Full subscription report">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Subscriptions paid" value={money.sub_paid ?? 0} /><Stat label="Received, all time" value={naira(money.sub_kobo ?? 0)} />
         <Stat label="Received, 30 days" value={naira(money.sub_30d_kobo ?? 0)} /><Stat label="Quiz accuracy" value={s.quiz_accuracy_pct != null ? `${s.quiz_accuracy_pct}%` : "–"} />
@@ -55,7 +55,7 @@ export default async function Admin() {
 
     <Block title="Go to">
       <div className="grid grid-cols-2 gap-2 md:grid-cols-4 text-sm font-black">
-        {[["/admin/content", "Modules and lessons"], ["/admin/review", "Review queue"], ["/admin/people", "Learners and invites"], ["/admin/referrals", "Referrals"], ["/admin/wallet", "Wallet"], ["/admin/purchases", "Purchases"], ["/admin/reports", "Reports"], ["/admin/settings", "Settings"]].map(([h, l]) =>
+        {[["/admin/content", "Modules and lessons"], ["/admin/review", "Review queue"], ["/admin/people", "Learners and invites"], ["/admin/subscriptions", "Subscriptions"], ["/admin/wallet", "Wallet"], ["/admin/purchases", "Purchases"], ["/admin/reports", "Reports"], ["/admin/settings", "Settings"]].map(([h, l]) =>
           <Link key={h} href={h} className="rounded-2xl border-2 border-b-4 border-line px-3 py-3 text-center">{l}</Link>)}
       </div>
     </Block>
