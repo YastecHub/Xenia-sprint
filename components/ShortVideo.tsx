@@ -79,7 +79,7 @@ export function ShortVideo({ id, title, adminOnly = false }: { id: string; title
   const cancel = () => { const g = gest.current; if (g.t) clearTimeout(g.t); if (g.hold) { g.hold = false; setFast(false); rate(1); } };
   const mute = () => { const p = player.current; if (!p || !ready) return; if (p.isMuted()) { p.unMute(); setMuted(false); } else { p.mute(); setMuted(true); } };
   return (<figure className="sv" ref={box}>
-    {adminOnly && <figcaption className="reel-admin">Only you can see this</figcaption>}
+    <figcaption className="reel-admin">Short explainer{adminOnly ? " · only you can see this" : ""}</figcaption>
     {failed
       ? <p className="sv-fail">This video could not be played. Check your connection.</p>
       : (<div className="sv-box">

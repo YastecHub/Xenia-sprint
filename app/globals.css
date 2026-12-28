@@ -1959,3 +1959,22 @@ html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: non
 .sv-range::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: -5px; border-width: 2px; }
 .sv-big { width: 56px; height: 56px; background: rgba(0,0,0,.45); }
 .reel-admin { font-size: .62rem; opacity: .7; }
+
+/* Calmer section pictures and notes: small, flat, no glow. */
+.spic { margin: 0 0 .75rem; border-radius: 16px; border: 1px solid var(--color-line); background: transparent; padding: .7rem .6rem .6rem; text-align: left; }
+.spic-hero { display: inline-grid; vertical-align: middle; margin-right: .6rem; }
+.spic-hero > span { width: 2.6rem; height: 2.6rem; box-shadow: none; }
+.spic-hero .pic { width: 1.6rem; height: 1.6rem; }
+.spic figcaption { display: inline; vertical-align: middle; font-size: .95rem; font-weight: 800; }
+.spic-grid { gap: .4rem; margin-top: .65rem !important; }
+.spic-dot { width: 2.1rem; height: 2.1rem; }
+.spic-dot .pic { width: 1.35rem; height: 1.35rem; }
+.spic-dot b { width: 1rem; height: 1rem; font-size: .58rem; right: -.35rem; top: -.35rem; }
+.spic-grid li > button { padding: .45rem .3rem; gap: .25rem; border-width: 1px; border-radius: 12px; }
+.spic-grid strong { font-size: .68rem; -webkit-line-clamp: 2; }
+.spic-grid small { font-size: .62rem; }
+.prose-lesson blockquote:not([class*="bq-"]), .sec blockquote:not([class*="bq-"]) { border-left: 3px solid var(--color-line); padding: .1rem 0 .1rem .85rem; background: transparent; border-radius: 0; color: var(--color-muted); font-weight: 600; font-size: .95rem; line-height: 1.55; }
+.prose-lesson blockquote:not([class*="bq-"]) strong, .sec blockquote:not([class*="bq-"]) strong { color: var(--color-ink); font-weight: 800; }
+.sv-box { max-width: 250px; margin: 0; }
+.reel-admin { margin: 0 0 .3rem; font-size: .68rem; font-weight: 800; letter-spacing: .04em; text-transform: none; color: var(--color-muted); opacity: 1; }
+.sv { margin: .5rem 0; }
