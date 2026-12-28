@@ -1,3 +1,4 @@
+import { NOTE_FIGURES } from "@/lib/noteFigures";
 import { bankVideos } from "@/lib/videoBank";
 import { classFiles } from "@/lib/classFiles";
 import { textbooksHidden, HELD_BOOKS } from "@/lib/textbookLock";
@@ -65,12 +66,18 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
   let sets = 0;
   // 100 level reads from the class slides and past questions on the Drive; only a few handwritten notes sit beside them.
   const hundred = (((await sb.rpc("my_track")).data as string) ?? "") === "100l";
-  const firstNotes = hundred ? (lessons ?? []).flatMap((l) => {
-    const s = (secs ?? []).filter((s) => s.lesson_id === l.id).flatMap((s) => (s.slides as Slide[]) ?? []).find((x) => x.id.startsWith("own-auto-"));
-    return s ? [s.id] : [];
-  }) : [];
-  const FEW = 6;
-  const few = new Set(firstNotes.length <= FEW ? firstNotes : Array.from({ length: FEW }, (_, i) => firstNotes[Math.floor((i * firstNotes.length) / FEW)]));
+  // One handwritten note for each topic that has class slides or drawn figures, taken from a section that shows a picture.
+  const pictured = new Set<string>();
+  if (hundred) for (const r of (await sb.from("lesson_sections").select("lesson_id,position").in("lesson_id", ids).like("body", "%](/media/%")).data ?? []) pictured.add(`${r.lesson_id}|${r.position}`);
+  const slideTopics = new Set((extra ?? []).filter((e) => e.kind === "slides").map((e) => (e.topic as string).toLowerCase()));
+  const few = new Set(!hundred ? [] : (lessons ?? []).flatMap((l) => {
+    const figured = !!NOTE_FIGURES[`${code}|${l.title}`];
+    if (!figured && !slideTopics.has((l.title as string).toLowerCase())) return [];
+    const mine = (secs ?? []).filter((s) => s.lesson_id === l.id).sort((a, b) => (a.position as number) - (b.position as number));
+    const from = figured ? mine : mine.filter((s) => pictured.has(`${l.id}|${s.position}`));
+    const note = from.flatMap((s) => (s.slides as Slide[]) ?? []).find((x) => x.id.startsWith("own-auto-"));
+    return note ? [note.id] : [];
+  }));
   for (const s of [...(secs ?? [])].sort((a, b) => lp(a) - lp(b) || (a.position as number) - (b.position as number))) {
     const l = les.get(s.lesson_id as string); if (!l) continue;
     for (const x of (s.slides as Slide[]) ?? []) {

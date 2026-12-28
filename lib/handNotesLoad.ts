@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { OWN_DECKS } from "@/lib/ownSlides";
 import type { HandData } from "@/lib/handNotes";
 import { splitBody } from "@/lib/splitBody";
+import { NOTE_FIGURES } from "@/lib/noteFigures";
 
 type Row = { id: string; lesson_id: string; title: string; body: string | null; summary: string | null; lessons: { title: string; thumb: string | null; modules: { code: string } } };
 const COLS = "id,lesson_id,title,body,summary,lessons!inner(title,thumb,modules!inner(code))";
@@ -20,10 +21,11 @@ async function shape(sb: SupabaseClient, s: Row): Promise<HandData> {
   const about = words(`${s.title} ${s.body ?? ""}`);
   const drawn = ((dc ?? []) as { title: string; labeled: string }[]).map((x) => ({ x, n: [...words(x.title)].filter((w) => about.has(w)).length }))
     .sort((a, b) => b.n - a.n).filter((r, i) => r.n > 0 || i < 1).slice(0, 3).map((r) => ({ name: r.x.labeled, caption: r.x.title }));
-  const seen = new Set(drawn.map((p) => p.name));
+  const made = NOTE_FIGURES[`${s.lessons.modules.code}|${s.lessons.title}`] ?? [];
+  const seen = new Set([...made, ...drawn].map((p) => p.name));
   const fromCards = cards.filter((c) => c.image && !PLAIN.test(c.image) && !seen.has(c.image) && seen.add(c.image)).slice(0, 3)
     .map((c) => ({ name: c.image as string, caption: c.back.length <= 70 ? c.back : c.front.length <= 70 ? c.front : "" }));
-  return { module: s.lessons.modules.code, lesson: s.lessons.title, title: s.title, body: s.body ?? "", summary: s.summary ?? "", cards, hero: s.lessons.thumb ?? undefined, pictures: [...drawn, ...fromCards] };
+  return { module: s.lessons.modules.code, lesson: s.lessons.title, title: s.title, body: s.body ?? "", summary: s.summary ?? "", cards, hero: s.lessons.thumb ?? undefined, pictures: [...made, ...drawn, ...fromCards] };
 }
 
 /** The figures written into a section's text. */

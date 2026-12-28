@@ -148,8 +148,8 @@ export async function handPdf(d: HandData): Promise<Uint8Array> {
     });
     y -= 16;
   };
-  const pics: { pic: PDFImage; caption: string }[] = [];
-  for (const x of d.pictures ?? []) { const pic = await picture(doc, x.name); if (pic) pics.push({ pic, caption: x.caption }); }
+  const pics: { pic: PDFImage; caption: string; max: number }[] = [];
+  for (const x of d.pictures ?? []) { const pic = await picture(doc, x.name); if (pic) pics.push({ pic, caption: x.caption, max: x.name.startsWith("nf-") ? 620 : 290 }); } // drawn structures and diagrams need the room to stay readable
 
   // Cover
   sheet();
@@ -164,7 +164,7 @@ export async function handPdf(d: HandData): Promise<Uint8Array> {
   sheet();
   // Pictures sit between the notes, not in a block of their own.
   const queue = pics.slice();
-  const show = () => { const x = queue.shift(); if (x) figure(x.pic, x.caption, 290); };
+  const show = () => { const x = queue.shift(); if (x) figure(x.pic, x.caption, x.max); };
   show();
   rest.forEach((t) => para(t));
   let n = 0;
