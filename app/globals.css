@@ -2021,3 +2021,5 @@ html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: non
 /* The slide reader's tools sit above the full screen reader. */
 .bk-rail.pdf-rail { z-index: 75; margin-top: env(safe-area-inset-top, 0px); }
 .pdf-rail .bk-rail-menu { max-height: calc(100dvh - 160px); }
+.bk-rail.pdf-rail { transition: opacity .25s; }
+.bk-rail.pdf-rail[data-hidden="1"] { opacity: 0; pointer-events: none; }

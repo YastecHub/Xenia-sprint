@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { SoundSheet } from "@/components/StudySound";
-import { BackButton } from "@/components/BackButton";
+import { useRouter } from "next/navigation";
 import { PdfQuizSheet } from "@/components/PdfQuizSheet";
 import { createPortal } from "react-dom";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -183,6 +183,7 @@ export async function findPages(d: any, words: string[], on: (p: number) => void
   return list.length ? list : null;
 }
 export function PdfReader({ id, start, hidden, label, fallback, extract, back, foot }: { back?: string; foot?: React.ReactNode; id: string; start?: number; hidden: number[]; label: string; fallback: React.ReactNode; extract?: { words: string[]; name: string; pages?: [number, number] } }) {
+  const router = useRouter();
   const [range, setRange] = useState<number[] | null>(null);
   const [pagesOpen, setPagesOpen] = useState(false); const [pf, setPf] = useState(""), [pt, setPt] = useState("");
   const [missing, setMissing] = useState(false);
@@ -203,10 +204,11 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
   const [railOpen, setRailOpen] = useState(false);
   const [railPos, setRailPos] = useState<{ y: number; side: "l" | "r"; x?: number }>({ y: 120, side: "r" });
   useEffect(() => { try { const v = JSON.parse(localStorage.getItem("xs-rail-pdf") ?? "null"); if (v && typeof v.y === "number") setRailPos({ y: Math.max(12, Math.min(window.innerHeight - 90, v.y)), side: v.side === "l" ? "l" : "r" }); } catch { /* none */ } }, []);
+  const showTabRef = useRef(() => {});
   const rd = useRef<{ sx: number; sy: number; ox: number; oy: number; moved: boolean } | null>(null);
   const railDown = (e: React.PointerEvent<HTMLElement>) => { const b = e.currentTarget.getBoundingClientRect(); e.currentTarget.setPointerCapture(e.pointerId); rd.current = { sx: e.clientX, sy: e.clientY, ox: b.left, oy: b.top, moved: false }; };
   const railMove = (e: React.PointerEvent<HTMLElement>) => { const d = rd.current; if (!d) return; if (!d.moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 8) return; d.moved = true; setRailPos((p) => ({ ...p, x: Math.max(0, Math.min(window.innerWidth - 44, d.ox + e.clientX - d.sx)), y: Math.max(12, Math.min(window.innerHeight - 90, d.oy + e.clientY - d.sy)) })); };
-  const railUp = () => { const d = rd.current; rd.current = null; if (!d) return; if (!d.moved) { setRailOpen((v) => !v); return; } setRailPos((p) => { const n = { y: p.y, side: ((p.x ?? 0) + 22 < window.innerWidth / 2 ? "l" : "r") as "l" | "r" }; try { localStorage.setItem("xs-rail-pdf", JSON.stringify(n)); } catch { /* ignore */ } return n; }); };
+  const railUp = () => { const d = rd.current; rd.current = null; if (!d) return; showTabRef.current(); if (!d.moved) { setRailOpen((v) => !v); return; } setRailPos((p) => { const n = { y: p.y, side: ((p.x ?? 0) + 22 < window.innerWidth / 2 ? "l" : "r") as "l" | "r" }; try { localStorage.setItem("xs-rail-pdf", JSON.stringify(n)); } catch { /* ignore */ } return n; }); };
   const [toc, setToc] = useState<Toc[] | null>(null);
   const [showToc, setShowToc] = useState(false);
   const [tq, setTq] = useState("");
@@ -294,6 +296,18 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
     return () => { document.removeEventListener("scroll", f, true); window.removeEventListener("resize", f); if (raf) cancelAnimationFrame(raf); };
   }, [mode, vis]);
 
+  // The tools tab is out of the way while reading: it shows on a scroll or a tap and fades once movement stops.
+  const [tabOn, setTabOn] = useState(true); const tabT = useRef<any>(null);
+  const showTab = useCallback(() => { setTabOn(true); clearTimeout(tabT.current); tabT.current = setTimeout(() => setTabOn(false), 1800); }, []);
+  useEffect(() => {
+    const f = (e: Event) => { if (e.target instanceof Element && e.target.closest(".pdf-rail")) return; setRailOpen(false); showTab(); };
+    const ev = ["scroll", "touchmove", "wheel"];
+    ev.forEach((n) => document.addEventListener(n, f, { passive: true, capture: true }));
+    return () => { ev.forEach((n) => document.removeEventListener(n, f, true)); clearTimeout(tabT.current); };
+  }, [showTab]);
+  showTabRef.current = showTab;
+  // It is shown for a moment when the pages first appear, so it is easy to find.
+  useEffect(() => { if (doc) showTab(); }, [doc, showTab]);
   // Show the page pill on every scroll or swipe, anywhere on the screen, and hide it 1.2 s after movement stops.
   useEffect(() => {
     const show = () => { setPill(true); clearTimeout(pillT.current); pillT.current = setTimeout(() => setPill(false), 1200); };
@@ -418,10 +432,9 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
   const desk = typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches && aw >= 700;
   const width = Math.round((desk ? Math.min(aw, asp > 1 ? ah * asp : 760) : mode === "page" && !landscape ? Math.min(aw, ah * asp) : aw) * zoom);
   const n = vis[cur];
-  const rail = (<div className="bk-rail pdf-rail" data-open={railOpen ? "1" : undefined} data-side={railPos.side} style={railPos.x !== undefined ? { left: railPos.x, top: railPos.y, right: "auto", alignItems: "flex-start" } : railPos.side === "l" ? { left: 0, right: "auto", top: railPos.y, alignItems: "flex-start" } : { top: railPos.y }} onClick={(e) => e.stopPropagation()}>
+  const rail = (<div className="bk-rail pdf-rail" data-hidden={doc && !tabOn && !railOpen && railPos.x === undefined ? "1" : undefined} data-open={railOpen ? "1" : undefined} data-side={railPos.side} style={railPos.x !== undefined ? { left: railPos.x, top: railPos.y, right: "auto", alignItems: "flex-start" } : railPos.side === "l" ? { left: 0, right: "auto", top: railPos.y, alignItems: "flex-start" } : { top: railPos.y }} onClick={(e) => e.stopPropagation()}>
     <button type="button" className="bk-rail-tab" aria-label={railOpen ? "Hide tools" : "Show tools"} aria-expanded={railOpen} onPointerDown={railDown} onPointerMove={railMove} onPointerUp={railUp} style={{ touchAction: "none", borderRadius: 14, borderRight: "2px solid var(--color-line)" }}><Ic d={railOpen ? D.close : D.tools} /></button>
     {railOpen && <div className="bk-rail-menu" role="toolbar" aria-label="Reading tools">
-      <BackButton fallback={back} />
       <IB label="More" d="M5 12h.01M12 12h.01M19 12h.01" onClick={() => setMoreOpen(true)} on={moreOpen} />
       <IB label="Contents" d={D.list} onClick={() => setShowToc(true)} disabled={!doc} />
       <IB label="Quiz me on this" d="M13 2 4 14h7l-1 8 9-12h-7z" onClick={() => setQuiz(true)} disabled={!doc} />
@@ -436,6 +449,7 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
           ...(themed ? [{ k: "dk", l: dk ? "Show original page colours" : "Dark pages", d: "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z", on: dk, f: () => { const v = !dk; setDk(v); try { localStorage.setItem("xs-pdfdark", v ? "1" : "0"); } catch {} document.documentElement.toggleAttribute("data-pdf-dark", v); } }] : []),
           { k: "rot", l: rot || locked.current ? "Back to auto-rotate" : "Turn the page sideways", d: D.rotate, on: rot || locked.current, f: () => { if (rot) { setRot(false); return; } if (window.innerWidth > window.innerHeight) { if (locked.current) { unlockLandscape(); } return; } void lockLandscape().then((ok) => { if (!ok) setRot(true); }); } },
           { k: "music", l: "Study music and sounds", d: D.music, on: false, f: () => setSoundOpen(true) },
+          { k: "close", l: "Close and go back", d: D.close, on: false, f: () => router.push(back ?? "/library") },
         ]).map((r) => (<button key={r.k} type="button" onClick={() => { r.f(); setMoreOpen(false); }} className="flex w-full items-center gap-3 rounded-2xl px-3 min-h-14 text-left font-black active:bg-snow"><span className="grid size-10 place-items-center rounded-xl bg-snow border-2 border-line text-ink"><Ic d={r.d} /></span><span className="flex-1">{r.l}</span>{r.on && <span className="size-2.5 rounded-full" style={{ background: "var(--color-ok)" }} aria-hidden />}</button>))}
       </div></div>}
     {pagesOpen && doc && createPortal(<div className="fixed inset-0 z-[150] flex items-end justify-center bg-black/50 sm:items-center" onClick={() => setPagesOpen(false)}>
@@ -447,7 +461,7 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
           <button type="button" onClick={() => { setRange(null); setCur(0); setPagesOpen(false); }} className="rounded-2xl px-4 min-h-12 font-black border-2 border-line">Whole book</button></div>); })()}
       </div></div>, document.body)}
     <div className="relative flex-1 min-h-0">
-      <div ref={scroller} data-scroller="1" data-noswipe={mode === "page" || zoom > 1.05 ? "1" : undefined} className={`absolute inset-0 overflow-auto bg-line ${id.startsWith("own-") ? "pdf-own" : ""} `} style={{ overflowAnchor: "none", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch", touchAction: turned ? "none" : "pan-x pan-y", paddingBottom: "env(safe-area-inset-bottom)" }} onTouchStart={onTS} onTouchMove={onTM} onTouchEnd={onTE} onClick={() => setRailOpen(false)} aria-label={label}>
+      <div ref={scroller} data-scroller="1" data-noswipe={mode === "page" || zoom > 1.05 ? "1" : undefined} className={`absolute inset-0 overflow-auto bg-line ${id.startsWith("own-") ? "pdf-own" : ""} `} style={{ overflowAnchor: "none", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch", touchAction: turned ? "none" : "pan-x pan-y", paddingBottom: "env(safe-area-inset-bottom)" }} onTouchStart={onTS} onTouchMove={onTM} onTouchEnd={onTE} onClick={() => { setRailOpen(false); showTab(); }} aria-label={label}>
         {!doc && (() => { const pc = prog && prog.total ? Math.min(99, Math.round((prog.loaded / prog.total) * 100)) : null; const el = Math.max(1, ((now || Date.now()) - t0.current) / 1000); const left = prog && prog.total && prog.loaded > 0 ? Math.max(1, Math.round((el * (prog.total - prog.loaded)) / prog.loaded)) : null; return (<div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-10">
           <div className="font-black text-muted">{scan !== null ? `Finding the pages in ${extract?.name ?? "the book"}` : "Opening"}</div>
           <div className="w-full max-w-xs h-3 rounded-full bg-paper border-2 border-line overflow-hidden">{pc != null ? <div className="h-full bg-[#7c3aed] transition-all" style={{ width: `${pc}%` }} /> : <div className="h-full w-1/3 bg-[#7c3aed] rounded-full animate-pulse" />}</div>
