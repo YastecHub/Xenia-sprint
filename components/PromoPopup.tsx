@@ -78,6 +78,17 @@ export function PromoPopup() {
     return () => { live = false; clearTimeout(t); stop(); };
   }, []);
 
+  // A friend's code used while the gift is on screen changes the price: look again when the learner moves around or comes back to the app.
+  useEffect(() => {
+    if (!offer?.show || new URLSearchParams(location.search).get("promo") === "preview") return;
+    let live = true;
+    const look = async () => { const { data } = await supabaseBrowser().rpc("promo_offer"); const o = data as Offer | null; if (live && o?.show && o.price !== offer.price) setOffer((cur) => (cur ? { ...cur, ...o } : cur)); };
+    void look();
+    const onVis = () => { if (document.visibilityState === "visible") void look(); };
+    document.addEventListener("visibilitychange", onVis);
+    return () => { live = false; document.removeEventListener("visibilitychange", onVis); };
+  }, [path, offer?.show, offer?.price]);
+
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = "hidden";

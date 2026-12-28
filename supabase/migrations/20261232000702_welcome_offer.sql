@@ -87,3 +87,10 @@ begin
   return jsonb_build_object('show', true, 'price', _promo_base(uid), 'normal', _plan_naira('bronze', c), 'days_left', (p ->> 'days_left')::int,
     'referred', false, 'seen', exists (select 1 from promo_seen where user_id = uid and promo = 'welcome_pay'));
 end $$;
+
+-- Class rate: N640, and N512 once a friend's code is used. Everyone else stays at N800. A code can be used at any time, once.
+create or replace function public._promo_base(p_user uuid) returns integer language sql stable security definer set search_path to 'public' as $$
+  select case when _class_rate(p_user) then
+    case when exists (select 1 from referrals where referee = p_user and paid_at is null) then 512 else 640 end
+  else 800 end $$;
+-- (promo_offer, invite_accept and my_referrals were updated in the database in the same step; see invite_accept: no 7-day window.)
