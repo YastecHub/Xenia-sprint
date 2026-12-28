@@ -1824,7 +1824,7 @@ html[data-noanim="1"] .bee-wv-a, html[data-noanim="1"] .bee-wv-b, html[data-noan
 .sthumb > img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 13px; }
 .sthumb > b { position: absolute; left: -.4rem; top: -.4rem; min-width: 1.35rem; height: 1.35rem; padding: 0 .25rem; display: grid; place-items: center; border-radius: 999px; background: #111; color: #fff; border: 2px solid #fff; font-size: .7rem; font-weight: 900; }
 .sthumb > b.done { background: #58A700; }
-.spic { margin: 0; border-radius: 22px; border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--color-paper)); padding: 1.1rem .7rem .8rem; text-align: center; }
+.spic { margin: 0 0 1rem; border-radius: 22px; border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--color-paper)); padding: 1.1rem .7rem .8rem; text-align: center; }
 .spic-hero { display: grid; place-items: center; }
 .spic-hero > span { width: 9rem; height: 9rem; border-radius: 999px; display: grid; place-items: center; background: var(--c); color: #fff; box-shadow: 0 0 0 10px color-mix(in srgb, var(--c) 25%, transparent), 0 0 0 20px color-mix(in srgb, var(--c) 12%, transparent); margin: 12px 0 24px; }
 .spic-hero .pic { width: 6rem; height: 6rem; }
