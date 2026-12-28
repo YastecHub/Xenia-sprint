@@ -1785,9 +1785,9 @@ html[data-noanim="1"] .bee-wing, html[data-noanim="1"] .bee-lid { animation: non
 html[data-noanim="1"] .st-flip, html[data-noanim="1"] .st-dance, html[data-noanim="1"] .st-turn, html[data-noanim="1"] .st-scoot, html[data-noanim="1"] .st-shake, html[data-noanim="1"] .st-jacks { animation: none !important; }
 .bee-fx.st-flip, .bee-fx.st-dance, .bee-fx.st-turn, .bee-fx.st-scoot, .bee-fx.st-shake, .bee-fx.st-jacks { transform-origin: 50% 62%; }
 
-/* Zen's wave: the arm is its own layer and swings from the shoulder, slowly and smoothly, so nothing ghosts or flickers. */
-@keyframes beeArm { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(12deg); } }
-.bee-arm { transform-origin: 29.8% 44.7%; animation: beeArm 1s cubic-bezier(.45,0,.55,1) infinite; will-change: transform; pointer-events: none; }
+/* Zen's wave: the glove is its own layer and turns at the wrist, so no part of Zen is ever cut, slowly and smoothly, so nothing ghosts or flickers. */
+@keyframes beeArm { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(12deg); } }
+.bee-arm { transform-origin: 18% 29%; animation: beeArm 1s cubic-bezier(.45,0,.55,1) infinite; will-change: transform; pointer-events: none; }
 @keyframes st-point { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.07) rotate(-2deg); } 30%, 80% { transform: scale(1.04) rotate(2deg); } }
 .st-point { animation: st-point 2.2s ease-in-out; }
 @media (prefers-reduced-motion: reduce) { .bee-arm, .st-point { animation: none !important; } }

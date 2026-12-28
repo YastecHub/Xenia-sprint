@@ -40,8 +40,8 @@ export function Bee({ pose = "welcome", size = 96, label, still = false }: { pos
         <img key={s} src={`/mascot/${pose}-w${s}.webp`} alt="" aria-hidden draggable={false} className={`bee-wing bee-wing-${s}`} style={{ position: "absolute", left: 0, top: 0, width: W, height: size, transformOrigin: `${wing[s][0] * 100}% ${wing[s][1] * 100}%` }} />
       ))}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={pointing ? "/mascot/pointer.webp" : flip ? "/mascot/wave-base.webp" : `/mascot/${pose}${wing && !still ? "-b" : ""}.webp`} alt={label ?? ALT[pose]} width={W} height={size} className="shrink-0 object-contain" style={{ position: "relative", display: "block", height: size, width: W }} draggable={false} />
-      {flip && /* eslint-disable-next-line @next/next/no-img-element */ <img src="/mascot/wave-arm.webp" alt="" aria-hidden draggable={false} className="bee-arm" style={{ position: "absolute", left: 0, top: 0, width: W, height: size, objectFit: "contain" }} />}
+      <img src={pointing ? "/mascot/pointer.webp" : flip ? "/mascot/wave-body.webp" : `/mascot/${pose}${wing && !still ? "-b" : ""}.webp`} alt={label ?? ALT[pose]} width={W} height={size} className="shrink-0 object-contain" style={{ position: "relative", display: "block", height: size, width: W }} draggable={false} />
+      {flip && /* eslint-disable-next-line @next/next/no-img-element */ <img src="/mascot/wave-hand.webp" alt="" aria-hidden draggable={false} className="bee-arm" style={{ position: "absolute", left: 0, top: 0, width: W, height: size, objectFit: "contain" }} />}
       {!still && eyes.map(([x, y, rx, ry, col], i) => (
         <span key={i} aria-hidden className="bee-lid" style={{ left: `${(x - rx * 1.1) * 100}%`, top: `${(y - ry * 1.1) * 100}%`, width: `${rx * 2.2 * 100}%`, height: `${ry * 2.2 * 100}%`, background: `linear-gradient(transparent 58%, rgba(40,25,10,.6) 61%, rgba(40,25,10,.6) 67%, transparent 70%), radial-gradient(ellipse at 50% 50%, ${col} 0, ${col} 66%, transparent 98%)` }} />
       ))}

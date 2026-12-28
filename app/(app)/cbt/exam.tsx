@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
-type Mod = { id: string; code: string; title: string };
+type Mod = { id: string; code: string; title: string; cover: string };
 type Q = { id: string; stem: string; options: { id: string; text: string }[] };
 type Mark = { id: string; correct: string; why: string | null };
 const SIZES = [20, 40, 60];
@@ -21,6 +21,14 @@ export function Exam({ modules }: { modules: Mod[] }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const ends = useRef(0);
+  const [picking, setPicking] = useState(false);
+  const chosen = modules.find((m) => m.id === mod);
+  useEffect(() => {
+    if (!picking) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setPicking(false); };
+    document.addEventListener("keydown", esc); document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", esc); document.body.style.overflow = ""; };
+  }, [picking]);
 
   const start = async () => {
     setBusy(true); setError("");
@@ -57,14 +65,38 @@ export function Exam({ modules }: { modules: Mod[] }) {
 
   if (!paper) return (
     <div className="max-w-xl mx-auto space-y-4">
-      <div><h1 className="text-2xl">CBT mock exam</h1><p className="text-sm text-muted">A timed test from one course. You see your score and the answers at the end.</p></div>
-      {!modules.length ? <p className="card text-center font-bold text-muted">Enrol in a subject to take a mock exam.</p> : <div className="card space-y-3">
-        <label className="block font-black">Course
-          <select className="input mt-1" value={mod} onChange={(e) => setMod(e.target.value)}>{modules.map((m) => <option key={m.id} value={m.id}>{m.code ? `${m.code}: ` : ""}{m.title}</option>)}</select></label>
-        <div className="seg" role="radiogroup" aria-label="Number of questions">{SIZES.map((n) => <button key={n} type="button" role="radio" aria-checked={size === n} className={size === n ? "on" : ""} onClick={() => setSize(n)}>{n}</button>)}</div>
-        <p className="text-sm font-bold text-muted">Time: up to {clock(size * PER_QUESTION)}</p>
+      <div><h1 className="text-2xl">CBT mock exam</h1><p className="text-sm font-semibold text-muted">A timed test from one course. You see your score and the answers at the end.</p></div>
+      {!chosen ? <p className="card text-center font-bold text-muted">Enrol in a subject to take a mock exam.</p> : <>
+        <button type="button" aria-haspopup="dialog" onClick={() => setPicking(true)} className="relative block w-full overflow-hidden rounded-3xl border-2 border-b-4 border-line text-left active:translate-y-px">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={chosen.cover} alt="" className="h-52 w-full object-cover" />
+          <span aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(transparent 25%, rgba(0,0,0,.82))" }} />
+          <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1.5 text-xs font-black text-white">Change course</span>
+          <span className="absolute inset-x-4 bottom-3 text-white">{chosen.code && <span className="block text-xs font-black uppercase tracking-widest" style={{ color: "#FFC800" }}>{chosen.code}</span>}<span className="block text-xl font-black leading-tight">{chosen.title}</span></span>
+        </button>
+        <div>
+          <p className="mb-2 px-1 text-sm font-black uppercase tracking-wide text-muted">How many questions</p>
+          <div className="grid grid-cols-3 gap-2.5" role="radiogroup" aria-label="Number of questions">{SIZES.map((n, k) => { const on = size === n; return (
+            <button key={n} type="button" role="radio" aria-checked={on} onClick={() => setSize(n)} className="rounded-2xl border-2 border-b-4 px-1 py-3 text-center active:translate-y-px" style={{ borderColor: on ? "#FFC800" : "var(--color-line)", background: on ? "color-mix(in srgb, #FFC800 16%, var(--color-paper))" : "var(--color-paper)" }}>
+              <span className="block text-3xl font-black leading-none">{n}</span>
+              <span className="mt-1 block text-xs font-black">{["Quick", "Standard", "Full paper"][k]}</span>
+              <span className="block text-xs font-semibold text-muted">{Math.round((n * PER_QUESTION) / 60)} min</span>
+            </button>); })}</div>
+        </div>
         {error && <p role="alert" className="font-bold text-bad">{error}</p>}
-        <button type="button" className="btn btn-gold w-full" disabled={busy || !mod} onClick={start}>{busy ? "Setting your paper" : "Start exam"}</button>
+        <button type="button" className="btn btn-gold w-full !min-h-14 text-lg" style={{ color: "#3a2a00" }} disabled={busy} onClick={start}>{busy ? "Setting your paper" : "Start exam"}</button>
+        <p className="text-center text-sm font-bold text-muted">{size} questions in {clock(size * PER_QUESTION)}. Move back and forth, then submit.</p>
+      </>}
+      {picking && <div className="confirm-back" onClick={() => setPicking(false)}>
+        <div role="dialog" aria-modal="true" aria-label="Choose a course" onClick={(e) => e.stopPropagation()} className="mx-auto flex max-h-[80dvh] w-full max-w-xl flex-col rounded-t-3xl bg-paper p-4" style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}>
+          <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-black">Choose a course</h2><button type="button" className="font-black text-info" onClick={() => setPicking(false)}>Close</button></div>
+          <ul className="min-h-0 space-y-2.5 overflow-y-auto">{modules.map((m) => { const on = m.id === mod; return (
+            <li key={m.id}><button type="button" aria-pressed={on} onClick={() => { setMod(m.id); setPicking(false); setError(""); }} className="flex w-full items-center gap-3 rounded-2xl border-2 border-b-4 p-2.5 text-left" style={{ borderColor: on ? "#FFC800" : "var(--color-line)", background: on ? "color-mix(in srgb, #FFC800 14%, var(--color-paper))" : "var(--color-paper)" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={m.cover} alt="" className="size-16 shrink-0 rounded-xl object-cover" />
+              <span className="min-w-0 flex-1"><span className="block font-black leading-tight">{m.title}</span><span className="block text-xs font-semibold text-muted">{m.code}</span></span>
+            </button></li>); })}</ul>
+        </div>
       </div>}
     </div>);
 
