@@ -13,7 +13,7 @@ import { themeFor } from "@/lib/theme";
 import { getMeta, startSync, jobState, subscribeJob, loadQuestions, loadLessons, loadSections, loadCards, loadDiagrams, type OMeta, type OQ, type OLesson, type OSection, type OCard, type ODia } from "@/lib/offline";
 
 type View = "home" | "blitz" | "play" | "cards" | "deck" | "notes" | "read";
-const kindOf = (t: string) => (/^Clinical Level/i.test(t) ? "clinical" : /^Final Boss/i.test(t) ? "boss" : "lesson");
+const kindOf = (t: string) => (/^(Clinical Level|Test \d)/.test(t) ? "clinical" : /^Final Boss/i.test(t) ? "boss" : "lesson");
 const clean = (t: string) => t.replace(/^(Clinical Level|Final Boss):\s*/, "");
 const COUNTS = [10, 20, 30, 50];
 

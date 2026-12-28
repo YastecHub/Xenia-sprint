@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { requireUser, getStats } from "@/lib/session";
 import { loadLearn, nextLesson } from "@/lib/learn";
+import { isCheck, isTest } from "@/lib/mapKind";
 import { enrolAction } from "../actions";
 import { Bee } from "@/components/Bee";
 import { Mascot, pickChar } from "@/components/Mascot";
@@ -34,10 +35,13 @@ const PALETTE = [
 ];
 /** Sections of up to six lessons; a clinical level closes a section. */
 function sectionsOf(titles: string[]) {
-  const isClin = (t: string) => t.startsWith("Clinical Level");
+  const isClin = isCheck;
   // Units of four to five lessons. A clinical level closes a unit once it holds four lessons; a clinical level straight after another joins that unit.
   let starts: number[] = []; let size = 0, closedByClin = false;
-  titles.forEach((t, i) => {
+  // Maps with tests simply start a new unit after each test.
+  const tested = titles.some(isTest);
+  if (tested) titles.forEach((_, i) => { if (i === 0 || isTest(titles[i - 1])) starts.push(i); });
+  else titles.forEach((t, i) => {
     if (i === 0 || (size > 0 && !(closedByClin && isClin(t)) && (closedByClin || size >= 6 || (size >= 5 && !isClin(t))))) { starts.push(i); size = 0; closedByClin = false; }
     size++;
     if (isClin(t) && size >= 4) closedByClin = true;
@@ -117,13 +121,13 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
               <div className="track">
                 {(() => {
                   const ls = activeMod.lessons; const { secOf, starts } = sectionsOf(ls.map((x) => x.title));
-                  const secs = starts.map((st, k) => { const first = ls.slice(st).find((x) => !x.title.startsWith("Clinical Level")) ?? ls[st]; const c = PALETTE[k % PALETTE.length]; return { id: `sec-${k}`, label: `Unit ${k + 1}`, title: first.title, ...c, top: ls.slice(0, st).length * ROW + k * GAP }; });
+                  const secs = starts.map((st, k) => { const first = ls.slice(st).find((x) => !isCheck(x.title)) ?? ls[st]; const c = PALETTE[k % PALETTE.length]; return { id: `sec-${k}`, label: `Unit ${k + 1}`, title: first.title, ...c, top: ls.slice(0, st).length * ROW + k * GAP }; });
                   return <UnitBanner secs={secs} right={<Fabs code={activeMod.code} />} />;
                 })()}
                 <div id="track-inner" className="track-inner" style={{ height: activeMod.lessons.length * ROW - 28 + (sectionsOf(activeMod.lessons.map((x) => x.title)).starts.length) * GAP }}>
                   {(() => {
                     const ls = activeMod.lessons; const { starts } = sectionsOf(ls.map((x) => x.title));
-                    return starts.map((st, k) => { const first = ls.slice(st).find((x) => !x.title.startsWith("Clinical Level")) ?? ls[st]; const c = PALETTE[k % PALETTE.length];
+                    return starts.map((st, k) => { const first = ls.slice(st).find((x) => !isCheck(x.title)) ?? ls[st]; const c = PALETTE[k % PALETTE.length];
                       return <div key={k} id={`sec-${k}`} className="sec-div" style={{ top: st * ROW + k * GAP + 6, color: c.d }}><span className="sec-line" style={{ background: c.t }} /><span className="sec-name">{first.title}</span><span className="sec-line" style={{ background: c.t }} />{k > 0 && !doneIds.has(first.id) && !!first.prerequisite_lesson_id && !doneIds.has(first.prerequisite_lesson_id) && <Link href={`/jump/${first.id}`} className="jump-here" aria-label={`Jump to ${first.title}. A strict test.`}>JUMP HERE?</Link>}</div>; });
                   })()}
                   {activeMod.lessons.length > 0 && (() => {
@@ -145,8 +149,8 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
                   {next && <JumpToNow id={`node-${next.id}`} />}
                   {activeMod.lessons.map((l, i) => {
                     const secOfAll = sectionsOf(activeMod.lessons.map((x) => x.title)).secOf;
-                    const clin = l.title.startsWith("Clinical Level");
-                    const num = activeMod.lessons.slice(0, i + 1).filter((x) => !x.title.startsWith("Clinical Level")).length;
+                    const clin = isCheck(l.title);
+                    const num = activeMod.lessons.slice(0, i + 1).filter((x) => !isCheck(x.title)).length;
                     const paid = !!open && !open.has(l.id);
                     const done = doneIds.has(l.id), locked = paid || (!!l.prerequisite_lesson_id && !doneIds.has(l.prerequisite_lesson_id)), current = !paid && next?.id === l.id;
                     const off = OFFSETS[i % OFFSETS.length];
@@ -175,9 +179,10 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
                               <span className="np-badge" aria-hidden><Icon name={locked ? "lock" : done ? "check" : clin ? "admin" : boss ? "trophy" : current ? "star" : "book"} size={16} /></span>
                               {boss && <BossTrophy id={l.id} />}
                             </>);
-                            if (clin) { let a = i; while (a > 0 && !activeMod.lessons[a - 1].title.startsWith("Clinical Level")) a--; const grp = activeMod.lessons.slice(a, i); const rem = grp.filter((x) => !doneIds.has(x.id)).length;
-                              const cbody = done ? "Clinical level complete" : locked ? `Finish ${rem} more lesson${rem === 1 ? "" : "s"} above to unlock this clinical level.` : `Patient cases that test the last ${grp.length} lesson${grp.length === 1 ? "" : "s"}. Take it when you are ready.`;
-                              return (<NodeStart href={`/lesson/${l.id}`} label={`${label}. Clinical quiz`} className={`clin-node ${done ? "is-done" : locked ? "is-locked" : "is-open"}`} title={l.title} no={num} total={0} xp={15} state={locked ? "locked" : done ? "done" : "open"} off={off} body={cbody} noCta>
+                            if (clin) { let a = i; while (a > 0 && !isCheck(activeMod.lessons[a - 1].title)) a--; const grp = activeMod.lessons.slice(a, i); const rem = grp.filter((x) => !doneIds.has(x.id)).length;
+                              const test = isTest(l.title);
+                              const cbody = done ? (test ? "Test passed" : "Clinical level complete") : locked ? `Finish ${rem} more lesson${rem === 1 ? "" : "s"} above to unlock this ${test ? "test" : "clinical level"}.` : test ? `Questions from the last ${grp.length} lessons. You need 70% to pass.` : `Patient cases that test the last ${grp.length} lesson${grp.length === 1 ? "" : "s"}. Take it when you are ready.`;
+                              return (<NodeStart href={`/lesson/${l.id}`} label={`${label}. ${test ? "Test" : "Clinical quiz"}`} className={`clin-node ${done ? "is-done" : locked ? "is-locked" : "is-open"}`} title={l.title} no={num} total={0} xp={15} state={locked ? "locked" : done ? "done" : "open"} off={off} body={cbody} noCta>
                               <svg className="clin-flag" viewBox="0 0 48 56" aria-hidden><defs>
                                 <linearGradient id={`cg-${l.id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF1A8" /><stop offset=".45" stopColor="#FFC93C" /><stop offset="1" stopColor="#C98A00" /></linearGradient>
                                 <linearGradient id={`ci-${l.id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--t-hi, #B07CFF)" /><stop offset="1" stopColor="var(--t-d, #6A3DE0)" /></linearGradient></defs>
@@ -187,7 +192,7 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
                               <span className="clin-medal">{done ? <span className="np-tick" aria-hidden><Icon name="check" size={46} /></span> : <ClinicalArt src={moduleCover(activeMod.code, course.slug)} />}</span>
                               {locked && <span className="clin-lock" aria-hidden><Icon name="lock" size={15} /></span>}
                             </NodeStart>); }
-                            return <NodeStart href={`/lesson/${l.id}`} label={locked ? (boss ? `${label}. Locked until you finish the lessons above` : `${label}. You can read the notes, but the quiz unlocks after the previous lesson`) : label} body={boss && locked ? "Finish the lessons and clinical levels above to unlock the Final Boss." : undefined} noCta={boss} className={`node node-pic ${cls}`} title={l.title} no={num} total={activeMod.lessons.filter((x) => !x.title.startsWith("Clinical Level")).length} xp={15} state={locked ? "locked" : done ? "done" : "open"} off={off}>{inner}</NodeStart>;
+                            return <NodeStart href={`/lesson/${l.id}`} label={locked ? (boss ? `${label}. Locked until you finish the lessons above` : `${label}. You can read the notes, but the quiz unlocks after the previous lesson`) : label} body={boss && locked ? `Finish the lessons and ${activeMod.lessons.some((x) => isTest(x.title)) ? "tests" : "clinical levels"} above to unlock the Final Boss.` : undefined} noCta={boss} className={`node node-pic ${cls}`} title={l.title} no={num} total={activeMod.lessons.filter((x) => !isCheck(x.title)).length} xp={15} state={locked ? "locked" : done ? "done" : "open"} off={off}>{inner}</NodeStart>;
                           })()}
                         </div>
                         <span className="node-label">{l.title}</span>

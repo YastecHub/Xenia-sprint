@@ -62,7 +62,7 @@ export function BlitzBuilder({ code, title, lessons, exam = false }: { code: str
     const d = data as { ok: boolean; code?: string; why?: string } | null; setLiveBusy(false);
     if (d?.ok && d.code) router.push(`/lobby/${d.code}`); else setLiveMsg(d?.why === "slow" ? "You have made a lot of rooms. Try again later." : "Could not make the room.");
   };
-  const kindLabel = (l: BlitzLesson) => (l.kind === "clinical" ? "Clinical level" : l.kind === "boss" ? "Final boss" : "");
+  const kindLabel = (l: BlitzLesson) => (l.kind === "clinical" ? (/^Test \d/.test(l.title) ? "Test" : "Clinical level") : l.kind === "boss" ? "Final boss" : "");
 
   return (<div className="bz">
     {saved && <section className="bz-card" aria-label="Unfinished Blitz">

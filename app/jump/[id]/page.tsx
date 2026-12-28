@@ -10,7 +10,7 @@ export default async function JumpPage({ params }: { params: Promise<{ id: strin
   const { data: t } = await sb.from("lessons").select("id,title,module_id,position").eq("id", id).maybeSingle();
   if (!t) notFound();
   const [{ data: before }, { data: done }] = await Promise.all([
-    sb.from("lessons").select("id,position").eq("module_id", t.module_id).lt("position", t.position).order("position"),
+    sb.from("lessons").select("id,position").eq("module_id", t.module_id).eq("on_map", true).lt("position", t.position).order("position"),
     sb.from("lesson_progress").select("lesson_id").eq("user_id", user.id),
   ]);
   const have = new Set((done ?? []).map((r) => r.lesson_id as string));

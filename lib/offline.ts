@@ -82,7 +82,7 @@ export async function syncOffline(onProgress?: (p: Progress) => void): Promise<S
   const late = new Promise<never>((_, no) => setTimeout(() => no(new Error("no connection")), 25000));   // a dead network must not leave "Checking" on screen for ever
   const [{ data: mods, error: e1 }, { data: ls, error: e2 }, man] = await Promise.race([late, Promise.all([
     sb.from("modules").select("id,code,title,position,course:courses(slug,position)").order("position"),
-    sb.from("lessons").select("id,module_id,title,position").eq("status", "published").order("position"),
+    sb.from("lessons").select("id,module_id,title,position").eq("status", "published").eq("on_map", true).order("position"),
     sb.rpc("offline_manifest"),
   ])]);
   if (e1 || e2 || !mods || !ls) throw new Error(`course list: ${e1?.message ?? e2?.message ?? "empty"}`);

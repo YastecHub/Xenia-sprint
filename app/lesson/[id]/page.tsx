@@ -1,3 +1,4 @@
+import { isCheck, isTest } from "@/lib/mapKind";
 import { isFreeNote } from "@/lib/freeNotes";
 import { notFound, redirect } from "next/navigation";
 import { requireUser, getHearts } from "@/lib/session";
@@ -29,8 +30,8 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
     sb.from("check_progress").select("ticks").eq("user_id", user.id).eq("lesson_id", id).maybeSingle(),
     sb.from("flashcards").select("id,front,back,image,image_back,section_id").eq("lesson_id", id).eq("hidden", false).order("position"),
   ]);
-  const { data: sibs } = await sb.from("lessons").select("id,title").eq("module_id", lesson.module_id).order("position");
-  const sibIds = (sibs ?? []).filter((r) => !r.title.startsWith("Clinical Level")).map((r) => r.id);
+  const { data: sibs } = await sb.from("lessons").select("id,title").eq("module_id", lesson.module_id).eq("on_map", true).order("position");
+  const sibIds = (sibs ?? []).filter((r) => !isCheck(r.title)).map((r) => r.id);
   const lessonNo = Math.max(1, sibIds.indexOf(lesson.id) + 1), lessonTotal = Math.max(sibIds.length, lessonNo);
   const course = (mod as unknown as { courses: { slug: string; title: string } } | null)?.courses;
 
@@ -66,6 +67,6 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
       return { ...x, slides, videos, masked: true, locked: x.slides.length - slides.length + x.videos.length - videos.length };
     });
   }
-  return <LessonFlow retLesson={ret ? { id: ret.id as string, title: ret.title as string } : null} firstTrial={(tried ?? 0) === 0} cards={cardRows ?? []} lessonNo={lessonNo} lessonTotal={lessonTotal} lockedBy={lockedBy} sections={shown as never} sectionsDone={(sprog ?? []).map((r) => r.section_id)} lessonId={lesson.id} title={lesson.title} body={lesson.body || (lesson.title.startsWith("Clinical Level") ? "**This is a clinical level.** It tests the last five lessons with clinical cases only: injuries, signs, nerve and vessel damage and what you would do. You need 70 percent to pass and unlock the next lessons. Revise the lessons before you start." : lesson.title.startsWith("Final Boss") ? "**This is the final boss.** It mixes everything in this module, including clinical cases. You need 70 percent to pass." : "Add approved class content here.")} objectives={lesson.objectives ?? []}
+  return <LessonFlow retLesson={ret ? { id: ret.id as string, title: ret.title as string } : null} firstTrial={(tried ?? 0) === 0} cards={cardRows ?? []} lessonNo={lessonNo} lessonTotal={lessonTotal} lockedBy={lockedBy} sections={shown as never} sectionsDone={(sprog ?? []).map((r) => r.section_id)} lessonId={lesson.id} title={lesson.title} body={lesson.body || (isTest(lesson.title) ? "**This is a test.** It asks questions from the lessons before it. You need 70% to pass." : lesson.title.startsWith("Clinical Level") ? "**This is a clinical level.** It tests the last five lessons with clinical cases only: injuries, signs, nerve and vessel damage and what you would do. You need 70 percent to pass and unlock the next lessons. Revise the lessons before you start." : lesson.title.startsWith("Final Boss") ? "**This is the final boss.** It mixes everything in this module, including clinical cases. You need 70 percent to pass." : "Add approved class content here.")} objectives={lesson.objectives ?? []}
     sourceRef={lesson.source_ref} isSample={lesson.is_sample} courseSlug={course?.slug ?? null} backHref={backTo ?? (course ? `/learn?c=${course.slug}&m=${lesson.module_id}&l=${lesson.id}` : "/learn")} questions={questions} saved={(qstate as QuizState | null) ?? null} ticks={(chk?.ticks as Record<string, boolean> | undefined) ?? {}} alreadyDone={!!done} hearts={hearts.hearts} nextIn={hearts.next_in} />;
 }

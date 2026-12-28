@@ -160,7 +160,7 @@ function Thumb({ it }: { it: LibItem }) {
   </span>);
 }
 
-export function LibraryView({ booksLocked, items: all, code, title = "", diagrams = [], done: doneProp = [] }: { booksLocked?: boolean; items: LibItem[]; code: string; title?: string; diagrams?: DiagramGroup[]; done?: string[] }) {
+export function LibraryView({ booksLocked, items: all, code, title = "", diagrams = [], done: doneProp = [], separate = false }: { separate?: boolean; booksLocked?: boolean; items: LibItem[]; code: string; title?: string; diagrams?: DiagramGroup[]; done?: string[] }) {
   // Ticks: tap the circle on a card when you have watched, read or finished it. Videos tick themselves when they end.
   // Ticks are also kept on this device, so they survive leaving the page even before the server copy comes back.
   const lk = `xs-libdone:${code}`;
@@ -231,6 +231,15 @@ export function LibraryView({ booksLocked, items: all, code, title = "", diagram
     if (tab === "video") for (const x of all) x.list.sort((a, b) => a.sort - b.sort || (a.seq ?? 1e6) - (b.seq ?? 1e6) || vlevel(a.title) - vlevel(b.title) || a.title.localeCompare(b.title));
     else if (tab === "textbook" && code.startsWith("BCH")) for (const x of all) x.list.sort((a, b) => a.sort - b.sort);
     else if (tab !== "textbook") for (const x of all) x.list.sort((a, b) => Number(!!a.x) - Number(!!b.x) || rank(a.title) - rank(b.title) || a.sort - b.sort || a.title.localeCompare(b.title));
+    // 100 level: one dropdown a topic, handwritten notes first; study plans, practicals and past questions each keep their own.
+    if (separate && tab !== "diagrams") {
+      const plans = /course outline|study plan|online class/i, hands = /practical|assignment/i, asked = /past question|compilation/i;
+      const place = (t: string) => (asked.test(t) ? 3 : plans.test(t) ? 2 : hands.test(t) ? 1 : 0);
+      const hand = (i: LibItem) => (i.blurb === "Handwritten notes" ? 0 : 1);
+      return [...by.values()].sort((a, b) => place(a.head) - place(b.head) || a.min - b.min || a.head.localeCompare(b.head))
+        .map((x) => ({ ...x, head: plans.test(x.head) ? "Online classes and study plans" : asked.test(x.head) ? "Past questions" : x.head, list: tab === "slides" ? [...x.list].sort((a, b) => hand(a) - hand(b)) : x.list }))
+        .reduce<{ head: string; list: LibItem[]; min: number }[]>((out, x) => { const same = out.find((o) => o.head === x.head); if (same) same.list.push(...x.list); else out.push(x); return out; }, []);
+    }
     // Never leave a dropdown with fewer than three (videos, slides, notes, textbooks). Neighbouring topics (already in learning order) are joined until each holds three or more.
     if (tab !== "diagrams") {
       const out: { head: string; list: LibItem[]; min: number; heads: string[] }[] = [];
@@ -245,7 +254,7 @@ export function LibraryView({ booksLocked, items: all, code, title = "", diagram
       return out.map((x) => ({ head: x.heads.length === 1 ? x.heads[0] : x.heads.length === 2 ? `${x.heads[0]} and ${x.heads[1]}` : `${x.heads[0]} to ${x.heads[x.heads.length - 1]}`, list: x.list, min: x.min }));
     }
     return all;
-  }, [shown, q, tab]);
+  }, [shown, q, tab, separate]);
   // Hand the video player the exact order shown on screen, so Next and Previous follow the library.
   useEffect(() => { if (tab !== "video") return; try { sessionStorage.setItem("vorder", JSON.stringify(groups.flatMap((g) => g.list.map((i) => i.id)))); } catch {} }, [groups, tab]);
   const [openTopic, setOpenTopic] = useState<string | null>(null);

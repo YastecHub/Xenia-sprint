@@ -23,7 +23,7 @@ export default async function BlitzAll({ searchParams }: { searchParams: Promise
     for (const l of (ls ?? []).filter((x) => x.module_id === m.id)) {
       const c = cm.get(l.id);
       if (!c || c.total <= 0) continue;
-      lessons.push({ id: l.id, title: l.title, position: l.position, group: m.code, slug: (m.course as unknown as { slug?: string } | null)?.slug, groupTitle: m.title, kind: (/^Clinical Level/i.test(l.title) ? "clinical" : /^Final Boss/i.test(l.title) ? "boss" : "lesson") as BlitzLesson["kind"], easy: c.easy, medium: c.medium, hard: c.hard, diagrams: c.diagrams, clinical: c.clinical, total: c.total, qt: qtm.get(l.id) });
+      lessons.push({ id: l.id, title: l.title, position: l.position, group: m.code, slug: (m.course as unknown as { slug?: string } | null)?.slug, groupTitle: m.title, kind: (/^(Clinical Level|Test \d)/.test(l.title) ? "clinical" : /^Final Boss/i.test(l.title) ? "boss" : "lesson") as BlitzLesson["kind"], easy: c.easy, medium: c.medium, hard: c.hard, diagrams: c.diagrams, clinical: c.clinical, total: c.total, qt: qtm.get(l.id) });
     }
   }
   if (exam) {
