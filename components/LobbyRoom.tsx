@@ -1,5 +1,5 @@
 "use client";
-import { LobbyChat, type ChatLine } from "@/components/LobbyChat";
+import { LobbyChat, AFTER_QUICK, type ChatLine } from "@/components/LobbyChat";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -179,6 +179,7 @@ export function LobbyRoom({ code }: { code: string }) {
       {s.teams && <ul className="space-y-2">{s.teams.map((t, i) => <li key={t.team} className="flex items-center gap-3 rounded-2xl border-2 border-line bg-paper px-4 py-3" style={i === 0 ? { borderColor: "var(--color-gold)" } : undefined}><span className="w-5 font-black text-muted">{i + 1}</span><span className="min-w-0 flex-1 truncate font-black">{t.team}<span className="ml-2 text-xs font-bold text-muted">{t.members} {t.members === 1 ? "player" : "players"}</span></span><span className="font-black tabular-nums">{s.game === "team_battle" ? t.total : t.avg}</span></li>)}</ul>}{s.prize && (<div className="rounded-3xl border-2 border-b-4 p-4 space-y-3" style={{ borderColor: "var(--color-gold)", background: "color-mix(in srgb, var(--color-gold) 12%, var(--color-paper))" }}><p className="text-center font-black">Your prizes</p><div className="grid grid-cols-3 gap-2 text-center font-black"><div className="rounded-2xl bg-paper p-2"><div className="text-xl tabular-nums">+{s.prize.xp}</div><div className="text-xs text-muted">XP</div></div><div className="rounded-2xl bg-paper p-2"><div className="flex items-center justify-center gap-1 text-xl tabular-nums"><Gold size={20} />+{s.prize.gold}</div><div className="text-xs text-muted">Coins</div></div><div className="rounded-2xl bg-paper p-2"><div className="flex items-center justify-center gap-1 text-xl tabular-nums"><Gem size={20} />+{s.prize.gems}</div><div className="text-xs text-muted">Diamonds</div></div></div><p className="text-center text-xs font-bold text-muted">{s.prize.correct} of {s.prize.answered} right{s.prize.streak >= 3 ? ` · best run ${s.prize.streak} in a row` : ""}</p></div>)}{!s.prize && <p className="text-center text-sm font-semibold text-muted">Answer the questions to earn prizes.</p>}
       <h2 className="text-lg font-black">Everyone</h2>{roster}
       {s.format !== "solo" && canRun ? <button type="button" onClick={again} className="btn btn-gold w-full">Play again in this lobby</button> : s.format !== "solo" ? <p className="text-center font-bold text-muted">The host can start another round. This lobby stays open.</p> : null}
+      {s.format !== "solo" && <LobbyChat lines={x?.chat ?? []} me={s.me} say={say} quick={AFTER_QUICK} />}
       <Link href="/lobby" className="btn w-full">{s.format === "solo" ? "Play again" : "Back to lobbies"}</Link></div>);
   }
 
