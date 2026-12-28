@@ -10,6 +10,7 @@ import { handPdf, type HandData } from "@/lib/handNotes";
 import { loadSection, loadDeck } from "@/lib/handNotesLoad";
 import { hasConverted } from "@/lib/driveProbe";
 import { CONV_IDS } from "@/lib/convIds";
+import { CLASS_IDS } from "@/lib/classFiles";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -71,7 +72,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     sb.from("library_items").select("drive_id").eq("drive_id", id).limit(1),
     sb.from("lesson_sections").select("id").contains("slides", JSON.stringify([{ id }])).limit(1),
   ]);
-  if (!a.data?.length && !b.data?.length) return new Response("Not found", { status: 404 });
+  if (!CLASS_IDS.has(id) && !a.data?.length && !b.data?.length) return new Response("Not found", { status: 404 });
   if (CONV_IDS.has(id)) {
     // Too many to pack into this function, so they are read from the site itself (the proxy asks for a plan there too).
     const range = req.headers.get("range");

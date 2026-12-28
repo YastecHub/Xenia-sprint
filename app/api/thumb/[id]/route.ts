@@ -1,3 +1,4 @@
+import { CLASS_IDS } from "@/lib/classFiles";
 import { HIDDEN } from "@/lib/driveProbe";
 import { supabaseServer } from "@/lib/supabase/server";
 import { textbookLocked } from "@/lib/textbookLock";
@@ -47,7 +48,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     sb.from("library_items").select("drive_id").eq("drive_id", id).limit(1),
     sb.from("lesson_sections").select("id").contains("slides", JSON.stringify([{ id }])).limit(1),
   ]);
-  if (!a.data?.length && !b.data?.length) return new Response("Not found", { status: 404 });
+  if (!CLASS_IDS.has(id) && !a.data?.length && !b.data?.length) return new Response("Not found", { status: 404 });
   if (id.startsWith("jd-")) {
     const pic = await readPrivate(`jdeck/${id}.webp`).catch(() => null);
     return pic ? new Response(new Uint8Array(pic), { headers: { "Content-Type": "image/webp", "Cache-Control": "private, max-age=604800" } }) : new Response("Not found", { status: 404 });

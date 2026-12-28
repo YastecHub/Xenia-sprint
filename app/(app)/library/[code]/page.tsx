@@ -1,4 +1,5 @@
 import { bankVideos } from "@/lib/videoBank";
+import { classFiles } from "@/lib/classFiles";
 import { textbooksHidden, HELD_BOOKS } from "@/lib/textbookLock";
 import Link from "next/link";
 import { STUDY_PLAN } from "@/lib/studyPlan";
@@ -27,7 +28,7 @@ const LESSON_ART: Record<string, string> = { ...LESSON_ART_NEW, ...LESSON_ART_BA
 export default async function ModuleLibrary({ params }: { params: Promise<{ code: string }> }) {
   const code = decodeURIComponent((await params).code);
   const { sb, user } = await requireUser();
-  const { data: mod } = await sb.from("modules").select("id,code,title").eq("code", code).maybeSingle();
+  const { data: mod } = await sb.from("modules").select("id,code,title,course:courses!inner(track)").eq("code", code).eq("course.track", ((await sb.rpc("my_track")).data as string) ?? "mbbs").maybeSingle();
   if (!mod) notFound();
   const noBooks = await textbooksHidden(sb);
   if ((await sb.rpc("has_access")).data === false) {
@@ -72,7 +73,7 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
   const KEY = OWN_KEY;
   // Match a slide to the lesson it is about by its words, so it never lands under an unrelated lesson.
   const byWords = (title: string) => { for (const re of Object.values(KEY)) if (re.test(title)) { const l = (lessons ?? []).find((x) => re.test(x.title as string) && (!/bone/i.test(x.title as string) || re.source.includes("bone") || /clavicle|scapula|humer/.test(re.source))); if (l) return l; } return undefined; };
-  for (const e of extra ?? []) {
+  for (const e of [...(extra ?? []), ...classFiles(((await sb.rpc("my_track")).data as string) ?? "mbbs", code)]) {
     const k = `${e.kind}-${e.drive_id}`;
     if (e.kind === "textbook" && /^Harper: .*(newer|older) edition$/i.test(e.title as string)) continue; // duplicate Harper entries are hidden
     if (e.kind === "textbook") { const it = upsert({ key: k, kind: "textbook", title: e.title as string, id: e.drive_id as string, topic: "Textbooks", sort: 0, where: "", blurb: e.blurb as string, fallback: fb(null) }); it.blurb = it.blurb ?? (e.blurb as string); it.title = e.title as string; it.sort = e.sort as number; }

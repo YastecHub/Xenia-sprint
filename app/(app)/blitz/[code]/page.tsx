@@ -10,7 +10,7 @@ export const metadata = { title: "Blitz" };
 export default async function BlitzPage({ params }: { params: Promise<{ code: string }> }) {
   const code = decodeURIComponent((await params).code);
   const { sb } = await requireUser();
-  const { data: mod } = await sb.from("modules").select("id,code,title,course:courses(slug)").eq("code", code).maybeSingle();
+  const { data: mod } = await sb.from("modules").select("id,code,title,course:courses!inner(slug,track)").eq("code", code).eq("course.track", ((await sb.rpc("my_track")).data as string) ?? "mbbs").maybeSingle();
   if (!mod) notFound();
   const [{ data: ls }, { data: cs }, { data: tc }] = await Promise.all([
     sb.from("lessons").select("id,title,position").eq("module_id", mod.id).eq("status", "published").order("position"),
