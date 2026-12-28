@@ -17,7 +17,9 @@ export function PaidTag({ username, name }: { username?: string | null; name?: s
   const until = hit.until ? new Date(hit.until).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
   return (<>
     {hit.plan && <span title={`Paid: ${plan?.name ?? hit.plan} until ${until}`} className="shrink-0 inline-flex items-center rounded-md px-1.5 text-[10px] font-black uppercase leading-4" style={{ background: `linear-gradient(135deg, ${plan?.c1 ?? "#FFE68A"}, ${plan?.c2 ?? "#F2B800"})`, color: "#111" }}>{plan?.name ?? hit.plan}</span>}
-    {hit.seen && <span className="shrink-0 text-[11px] font-black text-muted tabular-nums" title={`Last online ${new Date(hit.seen).toLocaleString("en-GB")}`}>{ago(hit.seen)}</span>}
+    {hit.seen && (Date.now() - new Date(hit.seen).getTime() < 3 * 60000
+      ? <span className="shrink-0 inline-flex items-center gap-1 rounded-full px-2 text-[10px] font-black uppercase leading-4 text-white" style={{ background: "#58CC02" }} title={`Last online ${new Date(hit.seen).toLocaleString("en-GB")}`}><span className="size-1.5 rounded-full bg-white" />Online now</span>
+      : <span className="shrink-0 text-[11px] font-black text-muted tabular-nums" title={`Last online ${new Date(hit.seen).toLocaleString("en-GB")}`}>{ago(hit.seen)}</span>)}
   </>);
 }
 
