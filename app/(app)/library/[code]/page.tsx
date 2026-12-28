@@ -1,4 +1,4 @@
-import { textbooksHidden } from "@/lib/textbookLock";
+import { textbooksHidden, HELD_BOOKS } from "@/lib/textbookLock";
 import Link from "next/link";
 import { STUDY_PLAN } from "@/lib/studyPlan";
 import { notFound } from "next/navigation";
@@ -92,6 +92,7 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
     map.set(`slides-${o.id}`, { key: `slides-${o.id}`, kind: "slides", title: o.title, id: o.id, topic: home ? (home.title as string) : o.topic, sort: home ? (home.position as number) + 0.7 + (oi++) * 0.001 : o.sort, where: "", blurb: o.sub, fallback: fb(home ? (home.thumb as string | null) : null, home ? (home.title as string) : o.topic) });
   }
   for (const [k, v] of [...map]) if (DEAD_TITLE.test(v.title)) map.delete(k);
+  for (const [k, v] of [...map]) if (v.kind === "slides" && HELD_BOOKS.has(v.id)) map.delete(k);
   // Anything a learner could not open is left out.
   const blocked = await blockedIds([...map.values()].filter((i) => i.kind !== "video" && !i.id.startsWith("own-")).map((i) => i.id));
   for (const [k, v] of [...map]) if (v.kind !== "video" && !v.id.startsWith("own-") && blocked.has(v.id)) map.delete(k);

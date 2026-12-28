@@ -9,7 +9,10 @@ export async function textbooksHidden(sb: SupabaseClient) {
   return TEXTBOOKS_LOCKED && (await sb.rpc("is_admin")).data !== true;
 }
 
-const KNOWN = new Set<string>([...Object.values(BOOKS).flat().map((b) => b.id), ...Object.values(HISTO_BOOKS).map((b) => b.id), ...Object.keys(BOOK_PAGES)]);
+/** Published textbooks that were filed as slides. They are held back everywhere a slide can appear. */
+export const HELD_BOOKS = new Set<string>(["1Ij3shDBeFTMjKBSje65Ypr3B4ZUpKHRz", "1EPLu8O9EPwiCYW3ljopSW_CjgqD1HNkS"]);
+
+const KNOWN = new Set<string>([...Object.values(BOOKS).flat().map((b) => b.id), ...Object.values(HISTO_BOOKS).map((b) => b.id), ...Object.keys(BOOK_PAGES), ...HELD_BOOKS]);
 for (const [from, to] of Object.entries(DRIVE_COPIES)) if (KNOWN.has(from)) KNOWN.add(to);
 
 /** True when this file is a textbook and this user may not open it. */
