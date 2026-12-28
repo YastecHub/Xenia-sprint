@@ -1,3 +1,4 @@
+import { TermLink } from "@/components/TermLink";
 export function ProgressBar({ value, max = 100, label, themed }: { value: number; max?: number; label: string; themed?: boolean }) {
   const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
   return (
@@ -23,8 +24,10 @@ export function Md({ text }: { text: string }) {
   // Small, safe markdown renderer: headings, bullet/numbered lists, tables, quotes, rules, bold/italic/code.
   // No raw HTML is ever rendered (everything is built as React nodes).
   const inline = (s: string): React.ReactNode[] =>
-    s.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`)/g).map((p, i) => {
-      if (p.startsWith("**") && p.endsWith("**") && p.length > 4) return <strong key={i}>{p.slice(2, -2)}</strong>;
+    s.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`|\[[^\]]+\]\(#t:[0-9a-f-]{36}\))/gi).map((p, i) => {
+      const tl = /^\[([^\]]+)\]\(#t:([0-9a-f-]{36})\)$/i.exec(p);
+      if (tl) return <TermLink key={i} id={tl[2]}>{tl[1]}</TermLink>;
+      if (p.startsWith("**") && p.endsWith("**") && p.length > 4) return <strong key={i}>{inline(p.slice(2, -2))}</strong>;
       if (p.startsWith("`") && p.endsWith("`") && p.length > 2) return <code key={i}>{p.slice(1, -1)}</code>;
       if (p.startsWith("*") && p.endsWith("*") && p.length > 2) return <em key={i}>{p.slice(1, -1)}</em>;
       return p;

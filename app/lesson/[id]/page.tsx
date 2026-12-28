@@ -4,11 +4,13 @@ import { requireUser, getHearts } from "@/lib/session";
 import { LessonFlow } from "./runner";
 import { blockedIds } from "@/lib/driveProbe";
 import { BOOKS } from "@/lib/ownSlides";
+import { loadGlossary, linker } from "@/lib/termLinks";
 import { studyFor, spreadVideos, type Study } from "@/lib/attach";
 import type { QuizState } from "../../(app)/actions";
 
-export default async function LessonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ from?: string }> }) {
+export default async function LessonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ from?: string; ret?: string }> }) {
   const { id } = await params;
+  const retId = (await searchParams).ret; 
   const from = (await searchParams).from; const backTo = typeof from === "string" && /^\/(plan|library|learn|blitz|flashcards)(\/|\?|$)/.test(from) ? from : null;
   const { sb, user } = await requireUser();
   const { data: lesson } = await sb.from("lessons").select("id,title,body,objectives,source_ref,is_sample,module_id,prerequisite_lesson_id,thumb").eq("id", id).maybeSingle();
@@ -38,7 +40,10 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const hearts = await getHearts();
   const { count: tried } = await sb.from("quiz_attempts").select("id", { count: "exact", head: true }).eq("user_id", user.id).eq("lesson_id", id);
   const questions = (qs ?? []).map((q) => ({ id: q.id, stem: q.stem, image: q.image, kind: q.kind, qtype: q.qtype, payload: q.payload, time_limit: q.time_limit, model3d: q.model3d as { key: string; focus?: string[] } | null, options: [...(q.question_options ?? [])].sort((a, b) => a.position - b.position) }));
-  const sections = spreadVideos((secs ?? []).map((x) => ({ ...x, videos: (x.videos as { id: string; title: string; channel?: string }[]) ?? [], checks: (x.checks as string[]) ?? [],
+  const family = ["anatomy", "physiology", "biochemistry", "jupeb-biology", "l100-biology", "l100-zoology", "l100-pharmacy"].includes(course?.slug ?? "") ? "bio" : (course?.slug ?? "");
+  const link = linker(await loadGlossary(sb as never).catch(() => []), family, id);
+  const ret = retId && /^[0-9a-f-]{36}$/i.test(retId) && retId !== id ? (await sb.from("lessons").select("id,title").eq("id", retId).maybeSingle()).data : null;
+  const sections = spreadVideos((secs ?? []).map((x) => ({ ...x, body: link(String(x.body ?? "")), videos: (x.videos as { id: string; title: string; channel?: string }[]) ?? [], checks: (x.checks as string[]) ?? [],
     models: (x.models as { key: string; focus?: string[]; caption?: string }[]) ?? [], questions: (qs ?? []).filter((q) => q.section_id === x.id && !q.model3d).map((q) => ({ id: q.id, stem: q.stem, image: q.image, kind: q.kind, qtype: q.qtype, payload: q.payload, options: [...(q.question_options ?? [])].sort((a, b) => a.position - b.position) })),
     more: (qs ?? []).filter((q) => q.section_id !== x.id && !q.model3d).map((q) => ({ id: q.id, stem: q.stem, image: q.image, kind: q.kind, qtype: q.qtype, payload: q.payload, options: [...(q.question_options ?? [])].sort((a, b) => a.position - b.position) })) })));
   // Sections show only slides a learner can open, and carry the handwritten notes that match them.
@@ -59,6 +64,6 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
       return { ...x, slides, videos, masked: true, locked: x.slides.length - slides.length + x.videos.length - videos.length };
     });
   }
-  return <LessonFlow firstTrial={(tried ?? 0) === 0} cards={cardRows ?? []} lessonNo={lessonNo} lessonTotal={lessonTotal} lockedBy={lockedBy} sections={shown as never} sectionsDone={(sprog ?? []).map((r) => r.section_id)} lessonId={lesson.id} title={lesson.title} body={lesson.body || (lesson.title.startsWith("Clinical Level") ? "**This is a clinical level.** It tests the last five lessons with clinical cases only: injuries, signs, nerve and vessel damage and what you would do. You need 70 percent to pass and unlock the next lessons. Revise the lessons before you start." : lesson.title.startsWith("Final Boss") ? "**This is the final boss.** It mixes everything in this module, including clinical cases. You need 70 percent to pass." : "Add approved class content here.")} objectives={lesson.objectives ?? []}
+  return <LessonFlow retLesson={ret ? { id: ret.id as string, title: ret.title as string } : null} firstTrial={(tried ?? 0) === 0} cards={cardRows ?? []} lessonNo={lessonNo} lessonTotal={lessonTotal} lockedBy={lockedBy} sections={shown as never} sectionsDone={(sprog ?? []).map((r) => r.section_id)} lessonId={lesson.id} title={lesson.title} body={lesson.body || (lesson.title.startsWith("Clinical Level") ? "**This is a clinical level.** It tests the last five lessons with clinical cases only: injuries, signs, nerve and vessel damage and what you would do. You need 70 percent to pass and unlock the next lessons. Revise the lessons before you start." : lesson.title.startsWith("Final Boss") ? "**This is the final boss.** It mixes everything in this module, including clinical cases. You need 70 percent to pass." : "Add approved class content here.")} objectives={lesson.objectives ?? []}
     sourceRef={lesson.source_ref} isSample={lesson.is_sample} courseSlug={course?.slug ?? null} backHref={backTo ?? (course ? `/learn?c=${course.slug}&m=${lesson.module_id}&l=${lesson.id}` : "/learn")} questions={questions} saved={(qstate as QuizState | null) ?? null} ticks={(chk?.ticks as Record<string, boolean> | undefined) ?? {}} alreadyDone={!!done} hearts={hearts.hearts} nextIn={hearts.next_in} />;
 }

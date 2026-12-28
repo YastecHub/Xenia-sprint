@@ -1856,3 +1856,18 @@ html[data-noanim="1"] .bee-wv-a, html[data-noanim="1"] .bee-wv-b, html[data-noan
 .spic-detail p { margin: .35rem 0 0; font-size: .85rem; font-weight: 600; line-height: 1.45; white-space: pre-line; color: var(--color-ink); }
 @keyframes spic-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .spic-grid li { border: 0; background: none; display: block; }
+
+/* Key words in the notes that open a quick read of the section that teaches them. */
+.term-link { display: inline; padding: 0 .05em; font: inherit; color: var(--color-info, #1CB0F6); background: none; border: 0; border-bottom: 2px dotted currentColor; cursor: pointer; font-weight: inherit; }
+.term-link:active { opacity: .6; }
+.term-wrap { position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; animation: term-fade .15s ease-out; }
+.term-sheet { width: 100%; max-width: 42rem; max-height: 82vh; overflow-y: auto; background: var(--color-paper); color: var(--color-ink); border-radius: 24px 24px 0 0; padding: .6rem 1.1rem calc(1rem + env(safe-area-inset-bottom)); animation: term-up .22s ease-out; border-top: 3px solid var(--color-line); }
+.term-grab { display: block; width: 2.6rem; height: .3rem; border-radius: 9px; background: var(--color-line); margin: 0 auto .8rem; }
+.term-kicker { font-size: .68rem; font-weight: 900; text-transform: uppercase; letter-spacing: .09em; color: var(--color-muted); }
+.term-title { margin: .2rem 0 .5rem; font-size: 1.3rem; font-weight: 900; line-height: 1.2; }
+.term-body { font-size: .95rem; line-height: 1.55; }
+.term-wait { padding: 1.4rem 0; text-align: center; font-weight: 800; color: var(--color-muted); }
+.term-actions { position: sticky; bottom: 0; display: flex; gap: .6rem; padding-top: .8rem; background: var(--color-paper); }
+.term-back { display: block; max-width: 42rem; margin: .5rem auto 0; padding: .55rem 1rem; font-weight: 900; font-size: .85rem; color: var(--color-info, #1CB0F6); }
+@keyframes term-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes term-fade { from { opacity: 0; } to { opacity: 1; } }
