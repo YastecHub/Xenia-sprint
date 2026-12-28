@@ -59,11 +59,20 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
   // Teaching order: by lesson, then by section. A video used twice belongs to the first place it is taught.
   const lp = (s: { lesson_id: unknown }) => (les.get(s.lesson_id as string)?.position as number | undefined) ?? 0;
   let sets = 0;
+  // 100 level reads from the class slides and past questions on the Drive; only a few handwritten notes sit beside them.
+  const hundred = (((await sb.rpc("my_track")).data as string) ?? "") === "100l";
+  const firstNotes = hundred ? (lessons ?? []).filter((l) => !/^Past questions/i.test(l.title as string)).flatMap((l) => {
+    const s = (secs ?? []).filter((s) => s.lesson_id === l.id).flatMap((s) => (s.slides as Slide[]) ?? []).find((x) => x.id.startsWith("own-auto-"));
+    return s ? [s.id] : [];
+  }) : [];
+  const FEW = 6;
+  const few = new Set(firstNotes.length <= FEW ? firstNotes : Array.from({ length: FEW }, (_, i) => firstNotes[Math.floor((i * firstNotes.length) / FEW)]));
   for (const s of [...(secs ?? [])].sort((a, b) => lp(a) - lp(b) || (a.position as number) - (b.position as number))) {
     const l = les.get(s.lesson_id as string); if (!l) continue;
     for (const x of (s.slides as Slide[]) ?? []) {
       const kind = x.kind === "textbook" ? "textbook" : "slides";
       // Notes made from a section read like the other handwritten notes; those made from past questions share one group at the end.
+      if (hundred && x.id.startsWith("own-auto-") && !few.has(x.id)) continue;
       const made = x.id.startsWith("own-auto-"), asked = made && /^Past questions/i.test(l.title as string);
       const it = upsert({ key: `${kind}-${x.id}`, kind, title: asked ? `Questions and answers, set ${++sets}` : made ? x.title.replace(/^Written notes:\s*/, "") : x.title, id: x.id, topic: l.title as string, sort: asked ? 2100 + sets / 10000 : l.position as number, where: l.title as string, blurb: made ? "Handwritten notes" : undefined, fallback: fb(l.thumb as string | null, l.title as string) });
       if (kind === "textbook" && x.page) { it.pages = [...(it.pages ?? []), { label: l.title as string, page: x.page }]; it.topic = "Textbooks"; it.sort = 0; }

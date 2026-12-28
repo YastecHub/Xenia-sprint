@@ -11,6 +11,8 @@ import { loadSection, loadDeck } from "@/lib/handNotesLoad";
 import { hasConverted } from "@/lib/driveProbe";
 import { CONV_IDS } from "@/lib/convIds";
 import { CLASS_IDS } from "@/lib/classFiles";
+import { PHOTO_SETS } from "@/lib/photoSets";
+import { photoPdf } from "@/lib/photoPdf";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -73,6 +75,11 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     sb.from("lesson_sections").select("id").contains("slides", JSON.stringify([{ id }])).limit(1),
   ]);
   if (!CLASS_IDS.has(id) && !a.data?.length && !b.data?.length) return new Response("Not found", { status: 404 });
+  if (PHOTO_SETS[id]) {
+    const made = await photoPdf(PHOTO_SETS[id]);
+    if (!made) return new Response("Unavailable", { status: 415 });
+    return new Response(Buffer.from(made), { headers: { "Content-Type": "application/pdf", "Cache-Control": "private, max-age=3600", "Content-Disposition": "inline" } });
+  }
   if (CONV_IDS.has(id)) {
     // Too many to pack into this function, so they are read from the site itself (the proxy asks for a plan there too).
     const range = req.headers.get("range");
