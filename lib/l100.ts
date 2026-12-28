@@ -1,4 +1,5 @@
 import data from "./l100.json";
+import pics from "./l100Pics.json";
 
 /** 100 level extras: a plain-words introduction for each lesson, and a video and a Short for each section. */
 type L = [string, [string, string][], string[]];
@@ -39,15 +40,20 @@ const ART: [RegExp, string, string][] = [
   [/body fluid|water balance|homeostasis/i, "ill-66c63a7a-l", "Body water shown as three containers"],
 ];
 
-type Sec = { title: string; body: string; videos: { id: string; title: string; channel?: string }[] };
+const PICS = pics as unknown as Record<string, [string, string]>;
+
+type Sec = { id?: string; title: string; body: string; videos: { id: string; title: string; channel?: string }[] };
 
 /** Fills a 100 level section with its video, its Short and, where one fits, a picture. */
 export function l100Section<T extends Sec>(x: T, code: string, lesson: string, open: boolean, used: Set<string>): T {
   const s = D.sections[`${code}|${lesson.toLowerCase()}|${x.title.toLowerCase()}`];
   let body = x.body;
-  if (!/!\[[^\]]*\]\(/.test(body) && /^(BIO|ZOO|PCY)/.test(code)) {
+  const own = String(x.id ?? "").slice(0, 13);
+  const put = (pic: string) => { const at = body.indexOf("## "); body = at < 0 ? `${body}\n\n${pic}` : `${body.slice(0, at)}${pic}\n\n${body.slice(at)}`; };
+  if (!/!\[[^\]]*\]\(/.test(body) && PICS[own]) put(`![${x.title.replace(/[\[\]()"]/g, "")}](/media/lx-${own}${PICS[own][1] ? ` "${PICS[own][1]}"` : ""})`);
+  else if (!/!\[[^\]]*\]\(/.test(body) && /^(BIO|ZOO|PCY)/.test(code)) {
     const a = ART.find(([re, id]) => re.test(x.title) && !used.has(id));
-    if (a) { used.add(a[1]); const at = body.indexOf("## "); const pic = `![${a[2]}](/media/${a[1]} "${a[2]}.")\n\n`; body = at < 0 ? `${body}\n\n${pic}` : body.slice(0, at) + pic + body.slice(at); }
+    if (a) { used.add(a[1]); put(`![${a[2]}](/media/${a[1]} "${a[2]}.")`); }
   }
   if (open && s?.[1] && !body.includes("@[short")) body = `${body}\n\n@[short](https://www.youtube.com/shorts/${s[1][0]} "${s[1][1].replace(/["()]/g, "")}")`;
   return { ...x, body, videos: x.videos.length ? x.videos : vids(s) };
