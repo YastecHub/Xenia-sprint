@@ -1,6 +1,7 @@
 "use client";
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { StudySound } from "@/components/StudySound";
+import { SoundSheet } from "@/components/StudySound";
+import { BackButton } from "@/components/BackButton";
 import { PdfQuizSheet } from "@/components/PdfQuizSheet";
 import { createPortal } from "react-dom";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -134,7 +135,7 @@ const IB = ({ label, onClick, disabled, on, d, dark }: { label: string; onClick:
 const D = {
   scroll: "M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4", page: "M7 3h8l4 4v14H7zM15 3v4h4",
   minus: "M5 12h14", plus: "M12 5v14M5 12h14", list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
-  full: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", close: "M6 6l12 12M18 6 6 18", rotate: "M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5", prev: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7",
+  tools: "M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4", music: "M9 18V5l11-2v13M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM20 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z", close: "M6 6l12 12M18 6 6 18", rotate: "M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5", prev: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7",
 };
 /** Finds the pages of a book that are about the given words: first from its bookmarks, then from its text. */
 const GENERIC = new Set("system systems control controls component components regulation regulate body concept concepts introduction overview function functions basic basics general type types role roles patient patients disease diseases clinical level levels part parts process processes mechanism mechanisms the and of in to for with from its their".split(" "));
@@ -181,7 +182,7 @@ export async function findPages(d: any, words: string[], on: (p: number) => void
   let list = [...out].sort((a, b) => a - b); if (list.length > 40) list = list.sort((a, b) => sc[b] - sc[a]).slice(0, 40).sort((a, b) => a - b);
   return list.length ? list : null;
 }
-export function PdfReader({ id, start, hidden, label, fallback, extract }: { id: string; start?: number; hidden: number[]; label: string; fallback: React.ReactNode; extract?: { words: string[]; name: string; pages?: [number, number] } }) {
+export function PdfReader({ id, start, hidden, label, fallback, extract, back, foot }: { back?: string; foot?: React.ReactNode; id: string; start?: number; hidden: number[]; label: string; fallback: React.ReactNode; extract?: { words: string[]; name: string; pages?: [number, number] } }) {
   const [range, setRange] = useState<number[] | null>(null);
   const [pagesOpen, setPagesOpen] = useState(false); const [pf, setPf] = useState(""), [pt, setPt] = useState("");
   const [missing, setMissing] = useState(false);
@@ -195,9 +196,17 @@ export function PdfReader({ id, start, hidden, label, fallback, extract }: { id:
   const ready = useRef(false);
   const [mode, setMode] = useState<"page" | "scroll">("scroll");
   const [zoom, setZoom] = useState(1);
-  const [full, setFull] = useState(false);
-  // A flick to the next file in full screen opens that file in full screen too.
-  useEffect(() => { try { if (sessionStorage.getItem("xs-full") === "1") { sessionStorage.removeItem("xs-full"); setFull(true); } } catch { /* none */ } }, []);
+  const full = true; // the reader always fills the screen; its tools float at the side
+  const [mounted, setMounted] = useState(false); useEffect(() => setMounted(true), []);
+  const [soundOpen, setSoundOpen] = useState(false);
+  // The tools tab slides along either side of the screen and tucks half into the edge, like the notes tools. Its place is remembered.
+  const [railOpen, setRailOpen] = useState(false);
+  const [railPos, setRailPos] = useState<{ y: number; side: "l" | "r"; x?: number }>({ y: 120, side: "r" });
+  useEffect(() => { try { const v = JSON.parse(localStorage.getItem("xs-rail-pdf") ?? "null"); if (v && typeof v.y === "number") setRailPos({ y: Math.max(12, Math.min(window.innerHeight - 90, v.y)), side: v.side === "l" ? "l" : "r" }); } catch { /* none */ } }, []);
+  const rd = useRef<{ sx: number; sy: number; ox: number; oy: number; moved: boolean } | null>(null);
+  const railDown = (e: React.PointerEvent<HTMLElement>) => { const b = e.currentTarget.getBoundingClientRect(); e.currentTarget.setPointerCapture(e.pointerId); rd.current = { sx: e.clientX, sy: e.clientY, ox: b.left, oy: b.top, moved: false }; };
+  const railMove = (e: React.PointerEvent<HTMLElement>) => { const d = rd.current; if (!d) return; if (!d.moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 8) return; d.moved = true; setRailPos((p) => ({ ...p, x: Math.max(0, Math.min(window.innerWidth - 44, d.ox + e.clientX - d.sx)), y: Math.max(12, Math.min(window.innerHeight - 90, d.oy + e.clientY - d.sy)) })); };
+  const railUp = () => { const d = rd.current; rd.current = null; if (!d) return; if (!d.moved) { setRailOpen((v) => !v); return; } setRailPos((p) => { const n = { y: p.y, side: ((p.x ?? 0) + 22 < window.innerWidth / 2 ? "l" : "r") as "l" | "r" }; try { localStorage.setItem("xs-rail-pdf", JSON.stringify(n)); } catch { /* ignore */ } return n; }); };
   const [toc, setToc] = useState<Toc[] | null>(null);
   const [showToc, setShowToc] = useState(false);
   const [tq, setTq] = useState("");
@@ -211,8 +220,6 @@ export function PdfReader({ id, start, hidden, label, fallback, extract }: { id:
   const vp = useScreen();
   // A phone already held sideways needs no turning: drop the forced rotation so the page is never cut off.
   useEffect(() => { const f = () => { if (window.innerWidth > window.innerHeight) setRot(false); }; window.addEventListener("resize", f); window.addEventListener("orientationchange", f); return () => { window.removeEventListener("resize", f); window.removeEventListener("orientationchange", f); }; }, []);
-  const [show, setShow] = useState(true);
-  const hideT = useRef<any>(null);
   const [pill, setPill] = useState(false);
   const pillT = useRef<any>(null);
   const first = useRef(true);
@@ -265,7 +272,7 @@ export function PdfReader({ id, start, hidden, label, fallback, extract }: { id:
   // Open a slide at the page it was linked to (scroll mode).
   const started = useRef(false);
   useEffect(() => { if (started.current || !doc || !vis.length || mode !== "scroll") return; started.current = true; const i = begin ? vis.findIndex((n) => n >= begin) : -1; if (i >= 0) { setTimeout(() => go(i), 200); setTimeout(() => { ready.current = true; }, 900); } else ready.current = true; }, [doc, vis, begin, mode, go]);
-  useEffect(() => { const k = (e: KeyboardEvent) => { if (mode !== "page") return; if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") go(cur + 1); if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") go(cur - 1); if (e.key === "Escape") setFull(false); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [cur, go, mode]);
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (mode !== "page") return; if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") go(cur + 1); if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") go(cur - 1); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [cur, go, mode]);
   // Track the page in view while scrolling.
   useEffect(() => {
     if (mode !== "scroll" || !scroller.current) return;
@@ -322,40 +329,22 @@ export function PdfReader({ id, start, hidden, label, fallback, extract }: { id:
     try { let d = t.dest; if (typeof d === "string") d = await doc.getDestination(d); if (!d) return; const idx = typeof d[0] === "object" ? await doc.getPageIndex(d[0]) : d[0]; const i = vis.findIndex((n) => n >= idx + 1); if (i >= 0) { setShowToc(false); setTimeout(() => go(i), 50); } } catch { /* ignore */ }
   }
   // Full screen is a page-level overlay (portalled to <body> so no parent transform can trap it).
-  useEffect(() => { if (!full) return; const o = document.body.style.overflow; document.body.style.overflow = "hidden"; return () => { document.body.style.overflow = o; }; }, [full]);
-  // Phones turned sideways: the page would be squeezed into a narrow column and cut off, so the reader takes the whole screen instead.
-  const autoFull = useRef(false); const userOff = useRef(false);
-  useEffect(() => {
-    const f = () => {
-      const land = window.innerWidth > window.innerHeight && window.innerHeight <= 560;
-      if (!land) userOff.current = false;
-      if (land && !full && !userOff.current) { autoFull.current = true; setRot(false); setFull(true); }
-      else if (!land && full && autoFull.current) { autoFull.current = false; setRot(false); setFull(false); }
-    };
-    f(); window.addEventListener("resize", f); window.addEventListener("orientationchange", f);
-    return () => { window.removeEventListener("resize", f); window.removeEventListener("orientationchange", f); };
-  }, [full]);
+  useEffect(() => { if (err || missing) return; const o = document.body.style.overflow; document.body.style.overflow = "hidden"; return () => { document.body.style.overflow = o; }; }, [err, missing]);
   // Android Chrome can really turn the screen: ask for browser full screen and lock it to landscape. Where that is refused (iPhone), the page is turned by CSS instead.
   const locked = useRef(false);
   const lockLandscape = async () => {
     try {
-      const el = wrap.current ?? document.documentElement;
+      const el = document.documentElement;
       if (!document.fullscreenElement && el.requestFullscreen) await el.requestFullscreen({ navigationUI: "hide" });
       await (screen.orientation as unknown as { lock: (o: string) => Promise<void> }).lock("landscape");
       locked.current = true; return true;
     } catch { return false; }
   };
   // Follow the phone's own auto-rotate: never leave an old orientation lock on while a book or slides are open.
-  useEffect(() => { try { (screen.orientation as unknown as { unlock?: () => void })?.unlock?.(); } catch { /* not supported */ } }, [full]);
+  useEffect(() => { try { (screen.orientation as unknown as { unlock?: () => void })?.unlock?.(); } catch { /* not supported */ } }, []);
   const unlockLandscape = () => { if (!locked.current && !document.fullscreenElement) return; try { (screen.orientation as unknown as { unlock?: () => void }).unlock?.(); } catch { /* ignore */ } locked.current = false; if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); };
   useEffect(() => () => { try { (screen.orientation as unknown as { unlock?: () => void }).unlock?.(); if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); } catch { /* ignore */ } }, []);
-  useEffect(() => { const f = () => { if (!document.fullscreenElement && (locked.current || full)) { locked.current = false; try { (screen.orientation as unknown as { unlock?: () => void }).unlock?.(); } catch { /* ignore */ } userOff.current = true; setRot(false); setFull(false); } }; document.addEventListener("fullscreenchange", f); return () => document.removeEventListener("fullscreenchange", f); }, [full]);
-  function toggleFull() {
-    if (full) { userOff.current = true; unlockLandscape(); setRot(false); setFull(false); return; }
-    // Full screen keeps whatever way the phone is held (no forced landscape); the phone's auto-rotate does the turning. The Rotate button is the only manual turn.
-    setRot(false); peek(); setFull(true);
-    try { const el = wrap.current ?? document.documentElement; if (!document.fullscreenElement && el.requestFullscreen) void el.requestFullscreen({ navigationUI: "hide" }).catch(() => {}); } catch { /* not supported */ }
-  }
+  useEffect(() => { const f = () => { if (!document.fullscreenElement && locked.current) { locked.current = false; try { (screen.orientation as unknown as { unlock?: () => void }).unlock?.(); } catch { /* ignore */ } setRot(false); } }; document.addEventListener("fullscreenchange", f); return () => document.removeEventListener("fullscreenchange", f); }, []);
   // Pinch to zoom: the page follows the fingers with a CSS transform, and is sharpened once on release.
   const content = useRef<HTMLDivElement>(null);
   const pinch = useRef<{ d: number; z: number; fx: number; fy: number; mx: number; my: number; s: number } | null>(null); const sx = useRef<number | null>(null);
@@ -413,14 +402,14 @@ export function PdfReader({ id, start, hidden, label, fallback, extract }: { id:
     sx.current = null;
   };
 
-  const [dk, setDk] = useState(true);   // dark pages: on by default in the dark and black themes
+  const [dk, setDk] = useState(false);   // pages keep their own light colours unless the learner asks for dark pages
   const [themed, setThemed] = useState(false);
-  useEffect(() => { try { const v = localStorage.getItem("xs-pdfdark") !== "0"; setDk(v); document.documentElement.toggleAttribute("data-pdf-orig", !v); setThemed(!!document.documentElement.dataset.theme); } catch {} return () => document.documentElement.removeAttribute("data-pdf-orig"); }, []);
+  useEffect(() => { try { const v = localStorage.getItem("xs-pdfdark") === "1"; setDk(v); document.documentElement.toggleAttribute("data-pdf-dark", v); const t = document.documentElement.dataset.theme; setThemed(t === "dark" || t === "black"); } catch {} return () => document.documentElement.removeAttribute("data-pdf-dark"); }, []);
   const [quiz, setQuiz] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   if (err) return <>{fallback}</>;
   if (missing) return <div className="rounded-2xl border-2 border-line bg-snow p-6 text-center space-y-2"><p className="font-black text-lg">These pages are not in {extract?.name ?? "this book"}</p><p className="text-sm text-muted">The book has no section on this topic.</p></div>;
-  const pad = full ? 0 : 16;
+  const pad = 0;
   // Full screen: trust the real window size, so a turn to landscape never leaves a half-width page.
   const bw = box.w, bh = box.h;   // the real size of the page area, measured, so it can never disagree with what is on screen
   const aw = Math.max(200, bw - pad), ah = Math.max(200, bh - pad);
@@ -429,20 +418,24 @@ export function PdfReader({ id, start, hidden, label, fallback, extract }: { id:
   const desk = typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches && aw >= 700;
   const width = Math.round((desk ? Math.min(aw, asp > 1 ? ah * asp : 760) : mode === "page" && !landscape ? Math.min(aw, ah * asp) : aw) * zoom);
   const n = vis[cur];
-  const peek = () => { setShow(true); clearTimeout(hideT.current); hideT.current = setTimeout(() => setShow(false), 3000); };
-  const tools = (dark: boolean) => (<>
-    <IB dark={dark} label="More" d="M5 12h.01M12 12h.01M19 12h.01" onClick={() => setMoreOpen(true)} on={moreOpen} />
-    <IB dark={dark} label="Quiz me on this" d="M13 2 4 14h7l-1 8 9-12h-7z" onClick={() => setQuiz(true)} disabled={!doc} />
-    <IB dark={dark} label="Contents" d={D.list} onClick={() => setShowToc(true)} disabled={!doc} />
-    <StudySound className={dark ? "!bg-paper/15 !text-white" : "!bg-paper border-2 border-line !text-ink"} />
-  </>);
-  const ui = (<div ref={wrap} data-rot={full && rot ? "1" : undefined} className={full ? "fixed z-[70] flex flex-col reader-full" : "flex flex-col"} style={full ? (rot ? { top: 0, left: "100vw", width: "100dvh", height: "100vw", transform: "rotate(90deg)", transformOrigin: "top left" } : { top: 0, left: 0, right: 0, bottom: 0, width: "100%", height: "100%", overflow: "hidden", paddingTop: "env(safe-area-inset-top, 0px)" }) : { height: "calc(100dvh - 12rem)", minHeight: 420 }}>
+  const rail = (<div className="bk-rail pdf-rail" data-open={railOpen ? "1" : undefined} data-side={railPos.side} style={railPos.x !== undefined ? { left: railPos.x, top: railPos.y, right: "auto", alignItems: "flex-start" } : railPos.side === "l" ? { left: 0, right: "auto", top: railPos.y, alignItems: "flex-start" } : { top: railPos.y }} onClick={(e) => e.stopPropagation()}>
+    <button type="button" className="bk-rail-tab" aria-label={railOpen ? "Hide tools" : "Show tools"} aria-expanded={railOpen} onPointerDown={railDown} onPointerMove={railMove} onPointerUp={railUp} style={{ touchAction: "none", borderRadius: 14, borderRight: "2px solid var(--color-line)" }}><Ic d={railOpen ? D.close : D.tools} /></button>
+    {railOpen && <div className="bk-rail-menu" role="toolbar" aria-label="Reading tools">
+      <BackButton fallback={back} />
+      <IB label="More" d="M5 12h.01M12 12h.01M19 12h.01" onClick={() => setMoreOpen(true)} on={moreOpen} />
+      <IB label="Contents" d={D.list} onClick={() => setShowToc(true)} disabled={!doc} />
+      <IB label="Quiz me on this" d="M13 2 4 14h7l-1 8 9-12h-7z" onClick={() => setQuiz(true)} disabled={!doc} />
+    </div>}
+  </div>);
+  const ui = (<div ref={wrap} data-rot={rot ? "1" : undefined} className="fixed z-[70] flex flex-col reader-full" style={rot ? { top: 0, left: "100vw", width: "100dvh", height: "100vw", transform: "rotate(90deg)", transformOrigin: "top left" } : { top: 0, left: 0, right: 0, bottom: 0, width: "100%", height: "100%", overflow: "hidden", paddingTop: "env(safe-area-inset-top, 0px)" }}>
     {moreOpen && <div className="fixed inset-0 z-[150] flex items-end justify-center bg-black/50 sm:items-center" onClick={() => setMoreOpen(false)}>
       <div className="w-full max-w-sm rounded-t-3xl sm:rounded-3xl bg-paper text-ink border-2 border-line p-2" style={{ paddingBottom: "max(.5rem, env(safe-area-inset-bottom))" }} onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Reading options">
+        {extract && range && <p className="px-3 pt-2 text-xs font-black text-muted">{range.length === 1 ? `Page ${range[0]}` : `Pages ${range[0]} to ${range[range.length - 1]}`}</p>}
         {([
           { k: "mode", l: mode === "page" ? "Scroll through pages" : "One page at a time", d: mode === "page" ? D.scroll : D.page, on: false, f: () => { const m = mode === "page" ? "scroll" : "page"; setMode(m); if (m === "scroll") setTimeout(() => go(cur), 60); } },
-          ...(themed ? [{ k: "dk", l: dk ? "Show original page colours" : "Dark pages", d: "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z", on: dk, f: () => { const v = !dk; setDk(v); try { localStorage.setItem("xs-pdfdark", v ? "1" : "0"); } catch {} document.documentElement.toggleAttribute("data-pdf-orig", !v); } }] : []),
-          ...(full ? [{ k: "rot", l: rot || locked.current ? "Back to auto-rotate" : "Turn the page sideways", d: D.rotate, on: rot || locked.current, f: () => { if (rot) { setRot(false); return; } if (window.innerWidth > window.innerHeight) { if (locked.current) { unlockLandscape(); } return; } void lockLandscape().then((ok) => { if (!ok) setRot(true); }); } }] : []),
+          ...(themed ? [{ k: "dk", l: dk ? "Show original page colours" : "Dark pages", d: "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z", on: dk, f: () => { const v = !dk; setDk(v); try { localStorage.setItem("xs-pdfdark", v ? "1" : "0"); } catch {} document.documentElement.toggleAttribute("data-pdf-dark", v); } }] : []),
+          { k: "rot", l: rot || locked.current ? "Back to auto-rotate" : "Turn the page sideways", d: D.rotate, on: rot || locked.current, f: () => { if (rot) { setRot(false); return; } if (window.innerWidth > window.innerHeight) { if (locked.current) { unlockLandscape(); } return; } void lockLandscape().then((ok) => { if (!ok) setRot(true); }); } },
+          { k: "music", l: "Study music and sounds", d: D.music, on: false, f: () => setSoundOpen(true) },
         ]).map((r) => (<button key={r.k} type="button" onClick={() => { r.f(); setMoreOpen(false); }} className="flex w-full items-center gap-3 rounded-2xl px-3 min-h-14 text-left font-black active:bg-snow"><span className="grid size-10 place-items-center rounded-xl bg-snow border-2 border-line text-ink"><Ic d={r.d} /></span><span className="flex-1">{r.l}</span>{r.on && <span className="size-2.5 rounded-full" style={{ background: "var(--color-ok)" }} aria-hidden />}</button>))}
       </div></div>}
     {pagesOpen && doc && createPortal(<div className="fixed inset-0 z-[150] flex items-end justify-center bg-black/50 sm:items-center" onClick={() => setPagesOpen(false)}>
@@ -453,9 +446,8 @@ export function PdfReader({ id, start, hidden, label, fallback, extract }: { id:
           <button type="button" disabled={!ok} onClick={() => { setRange(Array.from({ length: b - a + 1 }, (_, i) => a + i)); setCur(0); setPagesOpen(false); setTimeout(() => go(0), 50); }} className="flex-1 rounded-2xl min-h-12 font-black text-white disabled:opacity-40" style={{ background: "#7c3aed" }}>{ok ? `Show ${b - a + 1} page${b === a ? "" : "s"}` : "Check the numbers"}</button>
           <button type="button" onClick={() => { setRange(null); setCur(0); setPagesOpen(false); }} className="rounded-2xl px-4 min-h-12 font-black border-2 border-line">Whole book</button></div>); })()}
       </div></div>, document.body)}
-    {!full && <div className="flex items-center gap-1.5 pb-2.5 overflow-x-auto">{tools(false)}<span className="flex-1" />{extract && range && <span className="shrink-0 rounded-full bg-snow border-2 border-line px-3 py-1 text-xs font-black text-muted">{range.length === 1 ? `Page ${range[0]}` : `Pages ${range[0]} to ${range[range.length - 1]}`}</span>}<IB label="Full screen" d={D.full} onClick={toggleFull} /></div>}
     <div className="relative flex-1 min-h-0">
-      <div ref={scroller} data-scroller="1" data-noswipe={mode === "page" || zoom > 1.05 ? "1" : undefined} className={`absolute inset-0 overflow-auto bg-line ${id.startsWith("own-") ? "pdf-own" : ""} ${full ? "" : "rounded-2xl"}`} style={{ overflowAnchor: "none", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch", touchAction: turned ? "none" : (mode === "scroll" && zoom <= 1.05 && !full) ? "pan-y" : "pan-x pan-y", padding: full ? 0 : 8, paddingTop: full ? 0 : 8, paddingBottom: full ? "env(safe-area-inset-bottom)" : 8 }} onTouchStart={onTS} onTouchMove={onTM} onTouchEnd={onTE} onClick={() => { if (full) { if (show) setShow(false); else peek(); } }} aria-label={label}>
+      <div ref={scroller} data-scroller="1" data-noswipe={mode === "page" || zoom > 1.05 ? "1" : undefined} className={`absolute inset-0 overflow-auto bg-line ${id.startsWith("own-") ? "pdf-own" : ""} `} style={{ overflowAnchor: "none", overscrollBehavior: "contain", WebkitOverflowScrolling: "touch", touchAction: turned ? "none" : "pan-x pan-y", paddingBottom: "env(safe-area-inset-bottom)" }} onTouchStart={onTS} onTouchMove={onTM} onTouchEnd={onTE} onClick={() => setRailOpen(false)} aria-label={label}>
         {!doc && (() => { const pc = prog && prog.total ? Math.min(99, Math.round((prog.loaded / prog.total) * 100)) : null; const el = Math.max(1, ((now || Date.now()) - t0.current) / 1000); const left = prog && prog.total && prog.loaded > 0 ? Math.max(1, Math.round((el * (prog.total - prog.loaded)) / prog.loaded)) : null; return (<div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-10">
           <div className="font-black text-muted">{scan !== null ? `Finding the pages in ${extract?.name ?? "the book"}` : "Opening"}</div>
           <div className="w-full max-w-xs h-3 rounded-full bg-paper border-2 border-line overflow-hidden">{pc != null ? <div className="h-full bg-[#7c3aed] transition-all" style={{ width: `${pc}%` }} /> : <div className="h-full w-1/3 bg-[#7c3aed] rounded-full animate-pulse" />}</div>
@@ -466,15 +458,13 @@ export function PdfReader({ id, start, hidden, label, fallback, extract }: { id:
         {doc && mode === "scroll" && vis.map((p) => <Pg key={`${p}-${width}`} doc={doc} n={p} width={width} asp={asp} eager={Math.abs(p - (n ?? 1)) < 3} />)}
         </div>
       </div>
-      {doc && <div className="pointer-events-none fixed left-1/2 -translate-x-1/2 z-[90] rounded-full bg-black/75 text-white text-sm font-black px-4 py-1.5 transition-opacity duration-300 whitespace-nowrap" style={{ bottom: full ? 16 : "calc(env(safe-area-inset-bottom) + 84px)", opacity: pill ? 1 : 0 }}>{extract && vis[cur] ? `Page ${vis[cur]} · ${cur + 1} of ${vis.length}` : `Page ${vis[cur] ?? cur + 1} of ${doc.numPages}`}</div>}
+      {doc && <div className="pointer-events-none fixed left-1/2 -translate-x-1/2 z-[90] rounded-full bg-black/75 text-white text-sm font-black px-4 py-1.5 transition-opacity duration-300 whitespace-nowrap" style={{ bottom: 16, opacity: pill ? 1 : 0 }}>{extract && vis[cur] ? `Page ${vis[cur]} · ${cur + 1} of ${vis.length}` : `Page ${vis[cur] ?? cur + 1} of ${doc.numPages}`}</div>}
       {doc && mode === "page" && <>
         <button type="button" aria-label="Previous page" disabled={cur <= 0} onClick={(e) => { e.stopPropagation(); go(cur - 1); }} className="absolute left-3 h-11 w-11 rounded-full bg-black/45 text-white flex items-center justify-center active:scale-95 disabled:opacity-30" style={{ bottom: 12 }}><Ic d={D.prev} /></button>
         <button type="button" aria-label="Next page" disabled={cur >= vis.length - 1} onClick={(e) => { e.stopPropagation(); go(cur + 1); }} className="absolute right-3 h-11 w-11 rounded-full bg-black/45 text-white flex items-center justify-center active:scale-95 disabled:opacity-30" style={{ bottom: 12 }}><Ic d={D.next} /></button>
       </>}
-      {full && <div className="absolute left-0 right-0 top-0 flex items-center gap-1.5 p-2 transition-opacity overflow-x-auto" style={{ background: "linear-gradient(to bottom, rgba(0,0,0,.7), rgba(0,0,0,0))", paddingTop: 6, ...(rot ? { paddingLeft: "calc(env(safe-area-inset-top, 0px) + 56px)", paddingRight: 30, paddingTop: 14 } : {}), opacity: show ? 1 : 0, pointerEvents: show ? "auto" : "none" }} onClick={(e) => e.stopPropagation()}>
-        {tools(true)}<span className="flex-1" /><IB dark label="Exit full screen" d={D.close} onClick={toggleFull} />
-      </div>}
     </div>
+    {foot && <div className="bg-paper p-2" style={{ paddingBottom: "max(.5rem, env(safe-area-inset-bottom))" }}>{foot}</div>}
     {showToc && <div className="fixed inset-0 z-[80] bg-black/50 flex items-end sm:items-center justify-center" onClick={() => setShowToc(false)}>
       <div className="bg-paper w-full max-w-md max-h-[75dvh] rounded-t-3xl sm:rounded-3xl p-4 overflow-auto" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center mb-2"><h2 className="text-lg font-black flex-1">Contents</h2><IB label="Close" d={D.close} onClick={() => setShowToc(false)} /></div>
@@ -495,5 +485,5 @@ export function PdfReader({ id, start, hidden, label, fallback, extract }: { id:
     </div>}
   </div>);
   const sheet = quiz && doc && typeof document !== "undefined" ? <PdfQuizSheet doc={doc as never} pages={vis} cur={cur} label={label} onClose={() => setQuiz(false)} /> : null;
-  return <>{full && typeof document !== "undefined" ? createPortal(ui, document.body) : ui}{sheet}</>;
+  return <>{mounted && createPortal(<>{ui}{rail}</>, document.body)}{soundOpen && <SoundSheet onClose={() => setSoundOpen(false)} />}{sheet}</>;
 }

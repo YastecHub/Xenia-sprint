@@ -1241,9 +1241,9 @@ html[data-noanim="1"] .mx { animation: none !important; }
 .admin-exit { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px 8px 8px; border-radius: 999px; border: 2px solid var(--color-line); font-weight: 900; font-size: .85rem; color: var(--color-ink); white-space: nowrap; }
 
 /* Reader pages follow the theme: in dark and black the white paper is inverted so it does not glare. */
-html[data-theme="dark"]:not([data-pdf-orig]) .pdf-pg, html[data-theme="black"]:not([data-pdf-orig]) .pdf-pg { background: #15171f !important; box-shadow: none !important; }
-html[data-theme="dark"]:not([data-pdf-orig]) .pdf-pg canvas, html[data-theme="black"]:not([data-pdf-orig]) .pdf-pg canvas { filter: invert(.9) hue-rotate(180deg) brightness(.95); }
-html[data-theme="black"]:not([data-pdf-orig]) .pdf-pg { background: #000 !important; }
+html[data-theme="dark"][data-pdf-dark] .pdf-pg, html[data-theme="black"][data-pdf-dark] .pdf-pg { background: #15171f !important; box-shadow: none !important; }
+html[data-theme="dark"][data-pdf-dark] .pdf-pg canvas, html[data-theme="black"][data-pdf-dark] .pdf-pg canvas { filter: invert(.9) hue-rotate(180deg) brightness(.95); }
+html[data-theme="black"][data-pdf-dark] .pdf-pg { background: #000 !important; }
 
 /* The lesson card grows out of its node with a small spring, and shrinks back into it. */
 .node-pop.pop-in { animation: popin .42s cubic-bezier(.2,.9,.25,1.25) both; }
@@ -1261,8 +1261,8 @@ html[data-theme="dark"] img.inv-dark, html[data-theme="black"] img.inv-dark { fi
 
 
 /* Handwritten study notes keep their own colours in dark mode, only dimmed: inverting made the photos and diagrams look wrong. */
-html[data-theme="dark"]:not([data-pdf-orig]) .pdf-own .pdf-pg, html[data-theme="black"]:not([data-pdf-orig]) .pdf-own .pdf-pg { background: #fffdf5 !important; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08) !important; }
-html[data-theme="dark"]:not([data-pdf-orig]) .pdf-own .pdf-pg canvas, html[data-theme="black"]:not([data-pdf-orig]) .pdf-own .pdf-pg canvas { filter: brightness(.78) contrast(1.04) saturate(.95); }
+html[data-theme="dark"][data-pdf-dark] .pdf-own .pdf-pg, html[data-theme="black"][data-pdf-dark] .pdf-own .pdf-pg { background: #fffdf5 !important; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08) !important; }
+html[data-theme="dark"][data-pdf-dark] .pdf-own .pdf-pg canvas, html[data-theme="black"][data-pdf-dark] .pdf-own .pdf-pg canvas { filter: brightness(.78) contrast(1.04) saturate(.95); }
 
 /* Reader surround follows the theme; the full-screen reader is always dark. */
 .reader-full { background: #101114; }
@@ -1274,7 +1274,7 @@ html[data-theme="black"] [data-scroller] { background: #000; }
 
 /* photos on reader pages keep their real colours in dark mode */
 .pdf-keep { filter: none !important; }
-html[data-pdf-orig] .pdf-keep { display: none; }
+html:not([data-pdf-dark]) .pdf-keep { display: none; }
 
 /* Anatomy module covers: a cut-out picture on a plain theme backdrop (no glow). */
 :root { --hero-bg: linear-gradient(135deg, #D6CBFA 0%, #A796EE 100%); }
@@ -2017,3 +2017,7 @@ html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: non
 .sv-box.sv-full .sv-stage { aspect-ratio: auto; flex: 1; min-height: 0; border-radius: 0; }
 .sv-box.sv-full .sv-bar { padding: .4rem .9rem; }
 .sv-box.sv-full .sv-hint { display: none; }
+
+/* The slide reader's tools sit above the full screen reader. */
+.bk-rail.pdf-rail { z-index: 75; margin-top: env(safe-area-inset-top, 0px); }
+.pdf-rail .bk-rail-menu { max-height: calc(100dvh - 160px); }

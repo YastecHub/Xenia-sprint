@@ -34,23 +34,27 @@ export function StudySoundKeeper() {
   return null;
 }
 
+/** The list of background sounds and the volume. Opened by the speaker button, or from a menu of the screen's own. */
+export function SoundSheet({ onClose, onPick }: { onClose: () => void; onPick?: (id: SoundId) => void }) {
+  const [cur, setCur] = useState<SoundId>(() => currentSound()); const [vol, setV] = useState(() => Math.round(getVol("xs-vol-music") * 100));
+  const pick = (id: SoundId) => { setCur(id); onPick?.(id); if (id === "off") { setBg(false); markManual(null); stopSound(); } else { if (bgOn()) setBg(true, id); else markManual(window.location.pathname); playSound(id); } onClose(); };
+  return createPortal(<div className="confirm-back" role="dialog" aria-modal="true" aria-label="Study sounds" onClick={onClose}>
+    <div className="confirm-sheet" onClick={(e) => e.stopPropagation()} style={{ justifyItems: "stretch", textAlign: "left" }}>
+      <h2 className="text-xl text-center">Study sounds</h2>
+      <ul className="grid gap-2">{SOUNDS.map((s) => (<li key={s.id}><button type="button" onClick={() => pick(s.id)} className="w-full flex items-center justify-between rounded-2xl border-2 px-4 min-h-12 font-black" style={{ borderColor: cur === s.id ? "var(--color-info)" : "var(--color-line)", background: cur === s.id ? "color-mix(in srgb, var(--color-info) 12%, var(--color-paper))" : "var(--color-paper)", color: "var(--color-ink)" }}>{s.name}{cur === s.id && <span className="text-info">On</span>}</button></li>))}</ul>
+      <div className="grid gap-1"><div className="flex items-center justify-between text-sm font-black"><span>Volume</span><span className="text-muted">{vol}%</span></div>
+        <input type="range" min={0} max={100} step={5} value={vol} aria-label="Music volume" onChange={(e) => { const n = Number(e.target.value); setV(n); setVol("xs-vol-music", n / 100); applyStudyVolume(); applyMusicVolume(); }} className="w-full" /></div>
+      <button type="button" onClick={onClose} className="w-full min-h-12 font-black text-muted">Close</button>
+    </div></div>, document.body);
+}
+
 /** Speaker button for lessons, quizzes and cards: pick a background sound or switch it off. It pauses while a video plays. */
 export function StudySound({ className = "" }: { className?: string }) {
-  const [open, setOpen] = useState(false); const [cur, setCur] = useState<SoundId>("off"); const [mounted, setMounted] = useState(false);
-  const playing = useRef(new Set<EventTarget>());
-  const [vol, setV] = useState(100);
-  useEffect(() => { setMounted(true); setCur(currentSound()); setV(Math.round(getVol("xs-vol-music") * 100)); }, []);
-  // The sound keeps playing when this button remounts (e.g. a slide goes full screen) until the person switches it off.
-  const pick = (id: SoundId) => { setCur(id); if (id === "off") { setBg(false); markManual(null); stopSound(); } else { if (bgOn()) setBg(true, id); else markManual(window.location.pathname); playSound(id); } setOpen(false); };
+  const [open, setOpen] = useState(false); const [cur, setCur] = useState<SoundId>("off");
+  // The sound keeps playing when this button remounts until the person switches it off.
+  useEffect(() => { setCur(currentSound()); }, []);
   return (<>
     <button type="button" onClick={() => setOpen(true)} aria-label={cur === "off" ? "Study sounds, off" : "Study sounds, on"} className={`grid size-10 place-items-center rounded-full shrink-0 ${cur === "off" ? "text-muted" : "text-info"} ${className}`}><Note on={cur !== "off"} /></button>
-    {mounted && open && createPortal(<div className="confirm-back" role="dialog" aria-modal="true" aria-label="Study sounds" onClick={() => setOpen(false)}>
-      <div className="confirm-sheet" onClick={(e) => e.stopPropagation()} style={{ justifyItems: "stretch", textAlign: "left" }}>
-        <h2 className="text-xl text-center">Study sounds</h2>
-        <ul className="grid gap-2">{SOUNDS.map((s) => (<li key={s.id}><button type="button" onClick={() => pick(s.id)} className="w-full flex items-center justify-between rounded-2xl border-2 px-4 min-h-12 font-black" style={{ borderColor: cur === s.id ? "var(--color-info)" : "var(--color-line)", background: cur === s.id ? "color-mix(in srgb, var(--color-info) 12%, var(--color-paper))" : "var(--color-paper)", color: "var(--color-ink)" }}>{s.name}{cur === s.id && <span className="text-info">On</span>}</button></li>))}</ul>
-        <div className="grid gap-1"><div className="flex items-center justify-between text-sm font-black"><span>Volume</span><span className="text-muted">{vol}%</span></div>
-          <input type="range" min={0} max={100} step={5} value={vol} aria-label="Music volume" onChange={(e) => { const n = Number(e.target.value); setV(n); setVol("xs-vol-music", n / 100); applyStudyVolume(); applyMusicVolume(); }} className="w-full" /></div>
-        <button type="button" onClick={() => setOpen(false)} className="w-full min-h-12 font-black text-muted">Close</button>
-      </div></div>, document.body)}
+    {open && <SoundSheet onClose={() => setOpen(false)} onPick={setCur} />}
   </>);
 }
