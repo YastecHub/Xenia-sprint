@@ -11,7 +11,8 @@ function item(raw: string): MapItem {
   const bold = /^\*\*(.+?)\*\*\s*[:\-–]?\s*(.*)$/.exec(t);
   if (bold && plain(bold[1]).length <= 70) {
     // "**Guyon's canal**, also called ..." is a sentence, so keep it whole instead of starting a note with a comma.
-    const sentence = /^[,;]|^[a-z]/.test(bold[2].trim()) && !/^[a-z]+:/.test(bold[2].trim());
+    const rest = t.replace(/^\*\*(.+?)\*\*/, ""); // raw text right after the bold part
+    const sentence = /^\s*[,;]/.test(rest) || /^ [a-z]/.test(rest);
     return { label: plain(bold[1]).replace(/[:.]$/, ""), note: sentence ? plain(t) : plain(bold[2]) };
   }
   const p = plain(t);
