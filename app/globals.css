@@ -1785,14 +1785,13 @@ html[data-noanim="1"] .bee-wing, html[data-noanim="1"] .bee-lid { animation: non
 html[data-noanim="1"] .st-flip, html[data-noanim="1"] .st-dance, html[data-noanim="1"] .st-turn, html[data-noanim="1"] .st-scoot, html[data-noanim="1"] .st-shake, html[data-noanim="1"] .st-jacks { animation: none !important; }
 .bee-fx.st-flip, .bee-fx.st-dance, .bee-fx.st-turn, .bee-fx.st-scoot, .bee-fx.st-shake, .bee-fx.st-jacks { transform-origin: 50% 62%; }
 
-/* Smooth wave: the first pose always shows, the second fades in and out on an eased curve, so the hand glides between the two positions. */
-@keyframes beeWvB { 0% { opacity: 0; } 100% { opacity: 1; } }
-.bee-wv-a { animation: none; opacity: 1; }
-.bee-wv-b { animation: beeWvB .55s cubic-bezier(.45,0,.55,1) infinite alternate; }
+/* Zen's wave: the arm is its own layer and swings from the shoulder, slowly and smoothly, so nothing ghosts or flickers. */
+@keyframes beeArm { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(10deg); } }
+.bee-arm { transform-origin: 29.8% 44.7%; animation: beeArm 1.9s cubic-bezier(.45,0,.55,1) infinite; will-change: transform; pointer-events: none; }
 @keyframes st-point { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.07) rotate(-2deg); } 30%, 80% { transform: scale(1.04) rotate(2deg); } }
 .st-point { animation: st-point 2.2s ease-in-out; }
-@media (prefers-reduced-motion: reduce) { .bee-wv-a, .bee-wv-b, .st-point { animation: none !important; } .bee-wv-b { display: none; } }
-html[data-noanim="1"] .bee-wv-a, html[data-noanim="1"] .bee-wv-b, html[data-noanim="1"] .st-point { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .bee-arm, .st-point { animation: none !important; } }
+html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: none !important; }
 
 /* The picture of a section: path strip, title, colour key and labelled branches. */
 .smap { margin: .25rem 0; border: 2px solid var(--color-line); border-radius: 22px; padding: .75rem; background: var(--color-snow); }
