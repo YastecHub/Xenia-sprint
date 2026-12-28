@@ -9,6 +9,7 @@ import { BOOKS } from "@/lib/ownSlides";
 import { loadGlossary, linker } from "@/lib/termLinks";
 import { studyFor, spreadVideos, type Study } from "@/lib/attach";
 import { withBank } from "@/lib/videoBank";
+import { l100Lesson, l100Section } from "@/lib/l100";
 import type { QuizState } from "../../(app)/actions";
 
 export default async function LessonPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ from?: string; ret?: string }> }) {
@@ -59,14 +60,18 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const withNotes = sections.map((x, i) => ({ ...x, slides: studyFor(code, lesson.title, titles, i, (x.slides as Study[] | null) ?? [], blocked).map((y) => ({ ...y, art, mc: code ?? "" })) }));
   // Free mode: only the first slide and first video of the module play here; no textbooks. The rest show as padlocks with no names.
   // Textbook cards are not shown inside sections: the owner is writing the textbooks.
-  let shown = withBank(withNotes, code, lesson.title).map((x) => ({ ...x, slides: x.slides.filter((y) => y.kind !== "textbook" && !(y as { x?: string }).x && !HELD_BOOKS.has(y.id)) }));
-  if ((await sb.rpc("has_access")).data === false) {
+  const paid = (await sb.rpc("has_access")).data !== false;
+  const used = new Set<string>();
+  const extra = l100Lesson(code, lesson.title);
+  const filled = extra ? withNotes.map((x) => l100Section(x, code!, lesson.title, paid, used)) : withNotes;
+  let shown = withBank(filled, code, lesson.title).map((x) => ({ ...x, slides: x.slides.filter((y) => y.kind !== "textbook" && !(y as { x?: string }).x && !HELD_BOOKS.has(y.id)) }));
+  if (!paid) {
     const open = new Set(((await sb.rpc("free_open_ids")).data as string[] | null) ?? []);
     shown = shown.map((x) => {
       const slides = x.slides.filter((y) => y.kind !== "textbook" && !HELD_BOOKS.has(y.id) && isFreeNote(y.id)).map((y) => ({ ...y, title: y.id.startsWith("own-") ? "Handwritten notes" : "Slides", note: undefined })), videos = x.videos.filter((v) => open.has(v.id)).map((v) => ({ id: v.id, title: "Video" }));
       return { ...x, slides, videos, masked: true, locked: x.slides.length - slides.length + x.videos.length - videos.length };
     });
   }
-  return <LessonFlow retLesson={ret ? { id: ret.id as string, title: ret.title as string } : null} firstTrial={(tried ?? 0) === 0} cards={cardRows ?? []} lessonNo={lessonNo} lessonTotal={lessonTotal} lockedBy={lockedBy} sections={shown as never} sectionsDone={(sprog ?? []).map((r) => r.section_id)} lessonId={lesson.id} title={lesson.title} body={lesson.body || (isTest(lesson.title) ? "**This is a test.** It asks questions from the lessons before it. You need 70% to pass." : lesson.title.startsWith("Clinical Level") ? "**This is a clinical level.** It tests the last five lessons with clinical cases only: injuries, signs, nerve and vessel damage and what you would do. You need 70 percent to pass and unlock the next lessons. Revise the lessons before you start." : lesson.title.startsWith("Final Boss") ? "**This is the final boss.** It mixes everything in this module, including clinical cases. You need 70 percent to pass." : "Add approved class content here.")} objectives={lesson.objectives ?? []}
+  return <LessonFlow retLesson={ret ? { id: ret.id as string, title: ret.title as string } : null} firstTrial={(tried ?? 0) === 0} cards={cardRows ?? []} lessonNo={lessonNo} lessonTotal={lessonTotal} lockedBy={lockedBy} sections={shown as never} sectionsDone={(sprog ?? []).map((r) => r.section_id)} lessonId={lesson.id} title={lesson.title} body={lesson.body || (isTest(lesson.title) ? "**This is a test.** It asks questions from the lessons before it. You need 70% to pass." : lesson.title.startsWith("Clinical Level") ? "**This is a clinical level.** It tests the last five lessons with clinical cases only: injuries, signs, nerve and vessel damage and what you would do. You need 70 percent to pass and unlock the next lessons. Revise the lessons before you start." : lesson.title.startsWith("Final Boss") ? "**This is the final boss.** It mixes everything in this module, including clinical cases. You need 70 percent to pass." : "Add approved class content here.")} intro={extra ? { overview: extra.overview, concepts: extra.concepts } : null} objectives={lesson.objectives?.length ? lesson.objectives : extra?.objectives ?? []}
     sourceRef={lesson.source_ref} isSample={lesson.is_sample} courseSlug={course?.slug ?? null} backHref={backTo ?? (course ? `/learn?c=${course.slug}&m=${lesson.module_id}&l=${lesson.id}` : "/learn")} questions={questions} saved={(qstate as QuizState | null) ?? null} ticks={(chk?.ticks as Record<string, boolean> | undefined) ?? {}} alreadyDone={!!done} hearts={hearts.hearts} nextIn={hearts.next_in} />;
 }

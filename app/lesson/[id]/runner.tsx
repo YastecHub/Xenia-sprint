@@ -1,4 +1,6 @@
 "use client";
+import { Pic } from "@/components/SectionPicture";
+import { iconFor, TILE_FALLBACK } from "@/lib/sectionPicture";
 import { NoteClipper } from "@/components/NoteClipper";
 import { StudySound } from "@/components/StudySound";
 import { cheerFor } from "@/lib/cheer";
@@ -30,11 +32,26 @@ import { Countdown } from "@/components/HeartsPill";
 type Q = { id: string; stem: string; image?: string | null; kind?: string; qtype?: string; payload?: XPayload | null; time_limit?: number; model3d?: { key: string; focus?: string[] } | null; options: { id: string; text: string }[] };
 type Result = { question_id: string; chosen: string | null; is_correct: boolean; correct_option_id: string; explanation: string };
 type Out = { score: number; total: number; xp_awarded: number; results: Result[]; passed?: boolean; boss?: boolean; clinical?: boolean; unlocked?: { id: string; title: string } | null; xp_today?: number; xp_cap?: number; first_trial?: boolean; speed_xp?: number; streak_xp?: number };
-type Props = { retLesson?: { id: string; title: string } | null; lessonId: string; title: string; body: string; objectives: string[]; sourceRef: string | null; isSample: boolean; backHref: string; courseSlug: string | null; questions: Q[]; alreadyDone: boolean; hearts: number; nextIn: number; sections?: Sec[]; sectionsDone?: string[]; lockedBy?: string | null; saved: QuizState | null; lessonNo?: number; lessonTotal?: number; firstTrial?: boolean; ticks?: Record<string, boolean>; cards?: { id: string; front: string; back: string; image?: string | null }[] };
+type Props = { intro?: { overview: string; concepts: [string, string][] } | null; retLesson?: { id: string; title: string } | null; lessonId: string; title: string; body: string; objectives: string[]; sourceRef: string | null; isSample: boolean; backHref: string; courseSlug: string | null; questions: Q[]; alreadyDone: boolean; hearts: number; nextIn: number; sections?: Sec[]; sectionsDone?: string[]; lockedBy?: string | null; saved: QuizState | null; lessonNo?: number; lessonTotal?: number; firstTrial?: boolean; ticks?: Record<string, boolean>; cards?: { id: string; front: string; back: string; image?: string | null }[] };
 
 const shuffle = <T,>(a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
-export function LessonFlow({ retLesson, lessonId, title, body, objectives, sourceRef, isSample, backHref, courseSlug, questions, alreadyDone, hearts, nextIn, sections, sectionsDone, lockedBy, saved, ticks, lessonNo, lessonTotal, cards, firstTrial = true }: Props) {
+const TONES = ["#1CB0F6", "#CE82FF", "#FF9600", "#00B894"];
+
+/** Before the detail: what the lesson is about, and its main words explained in plain language, each with a picture. */
+function ConceptIntro({ overview, concepts }: { overview: string; concepts: [string, string][] }) {
+  return (<section className="space-y-3" aria-label="Introduction">
+    <div className="card"><h2 className="text-xs font-black uppercase tracking-widest text-muted">Introduction</h2><p className="mt-1 font-bold">{overview}</p></div>
+    <h2 className="px-1 text-sm font-black uppercase tracking-wide text-muted">Concepts you will meet</h2>
+    <ul className="grid gap-2.5 sm:grid-cols-2">{concepts.map(([term, meaning], i) => (
+      <li key={term} className="flex items-center gap-3 rounded-2xl border-2 p-3" style={{ borderColor: TONES[i % 4], background: `color-mix(in srgb, ${TONES[i % 4]} 9%, var(--color-paper))` }}>
+        <span className="grid size-12 shrink-0 place-items-center rounded-full text-2xl text-white" style={{ background: TONES[i % 4] }}><Pic name={iconFor(term) ?? iconFor(meaning) ?? TILE_FALLBACK} /></span>
+        <span className="min-w-0"><span className="block font-black leading-tight">{term}</span><span className="block text-sm font-semibold text-muted">{meaning}</span></span>
+      </li>))}</ul>
+  </section>);
+}
+
+export function LessonFlow({ intro, retLesson, lessonId, title, body, objectives, sourceRef, isSample, backHref, courseSlug, questions, alreadyDone, hearts, nextIn, sections, sectionsDone, lockedBy, saved, ticks, lessonNo, lessonTotal, cards, firstTrial = true }: Props) {
   const [outFold, setOutFold] = useState(false);
   const [lockFold, setLockFold] = useState(true); const [quizFold, setQuizFold] = useState(false); const [reviewMode, setReviewMode] = useState(false);
   useEffect(() => { try { setReviewMode(new URLSearchParams(window.location.search).get("review") === "1"); } catch { /* ignore */ } }, []);
@@ -280,6 +297,7 @@ export function LessonFlow({ retLesson, lessonId, title, body, objectives, sourc
     <div data-clip className="max-w-2xl mx-auto px-4 pt-5 pb-32 space-y-4">
       <div className="flex items-center gap-3"><Mascot name={pickChar("id]/runner.tsx2")} size={84} /><div><div className="text-xs font-black uppercase tracking-widest text-muted">Lesson</div><h1 className="text-2xl leading-tight">{title}</h1></div></div>
       {isSample && <Notice>Sample content: unverified demonstration material, not official CCMAS teaching.</Notice>}
+      {intro && <ConceptIntro {...intro} />}
       {objectives.length > 0 && <div className="rounded-2xl bg-info-soft p-4"><div className="font-black text-info-dark mb-1">You will learn</div><ul className="list-disc pl-5 text-sm font-bold space-y-0.5">{objectives.map((o) => <li key={o}>{o}</li>)}</ul></div>}
       {sections && sections.length > 0 ? <Sections lessonId={lessonId} topic={title} sections={sections} done={sectionsDone ?? []} ticks={ticks} cards={cards} onChecks={setChecksLeft} /> : <Md text={body} />}
       {sourceRef && !/AI-written/i.test(sourceRef) && <p className="text-xs text-muted">Source: {sourceRef}</p>}
