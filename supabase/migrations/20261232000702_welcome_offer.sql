@@ -72,3 +72,18 @@ begin
     'referred', exists (select 1 from referrals where referee = uid and paid_at is null),
     'seen', exists (select 1 from promo_seen where user_id = uid and promo = 'welcome_pay'));
 end $$;
+
+-- Final rule: a friend's code does not lower the offer further. N800 for everyone, N640 at the class rate.
+create or replace function public._promo_base(p_user uuid) returns integer language sql stable security definer set search_path to 'public' as $$
+  select case when _class_rate(p_user) then 640 else 800 end $$;
+create or replace function public.promo_offer() returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
+declare uid uuid := auth.uid(); p jsonb; c boolean;
+begin
+  if uid is null then return jsonb_build_object('show', false); end if;
+  p := my_plan();
+  if p ->> 'state' <> 'trial' then return jsonb_build_object('show', false); end if;
+  if exists (select 1 from sub_payments where user_id = uid and status = 'completed') then return jsonb_build_object('show', false); end if;
+  c := _class_rate(uid);
+  return jsonb_build_object('show', true, 'price', _promo_base(uid), 'normal', _plan_naira('bronze', c), 'days_left', (p ->> 'days_left')::int,
+    'referred', false, 'seen', exists (select 1 from promo_seen where user_id = uid and promo = 'welcome_pay'));
+end $$;
