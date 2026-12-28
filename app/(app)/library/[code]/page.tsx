@@ -57,11 +57,14 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
   const upsert = (it: LibItem) => { const ex = map.get(it.key); if (!ex) { map.set(it.key, it); return it; } if (!ex.where.includes(it.where)) ex.where += (ex.where ? "; " : "") + it.where; return ex; };
   // Teaching order: by lesson, then by section. A video used twice belongs to the first place it is taught.
   const lp = (s: { lesson_id: unknown }) => (les.get(s.lesson_id as string)?.position as number | undefined) ?? 0;
+  let sets = 0;
   for (const s of [...(secs ?? [])].sort((a, b) => lp(a) - lp(b) || (a.position as number) - (b.position as number))) {
     const l = les.get(s.lesson_id as string); if (!l) continue;
     for (const x of (s.slides as Slide[]) ?? []) {
       const kind = x.kind === "textbook" ? "textbook" : "slides";
-      const it = upsert({ key: `${kind}-${x.id}`, kind, title: x.title, id: x.id, topic: l.title as string, sort: l.position as number, where: l.title as string, fallback: fb(l.thumb as string | null, l.title as string) });
+      // Notes made from a section read like the other handwritten notes; those made from past questions share one group at the end.
+      const made = x.id.startsWith("own-auto-"), asked = made && /^Past questions/i.test(l.title as string);
+      const it = upsert({ key: `${kind}-${x.id}`, kind, title: asked ? `Questions and answers, set ${++sets}` : made ? x.title.replace(/^Written notes:\s*/, "") : x.title, id: x.id, topic: l.title as string, sort: asked ? 2100 + sets / 10000 : l.position as number, where: l.title as string, blurb: made ? "Handwritten notes" : undefined, fallback: fb(l.thumb as string | null, l.title as string) });
       if (kind === "textbook" && x.page) { it.pages = [...(it.pages ?? []), { label: l.title as string, page: x.page }]; it.topic = "Textbooks"; it.sort = 0; }
     }
     for (const [n, v] of ((s.videos as Vid[]) ?? []).entries()) upsert({ key: `video-${v.id}`, seq: (s.position as number) * 100 + n, kind: "video", title: v.title, id: v.id, topic: l.title as string, sort: l.position as number, where: l.title as string, channel: v.channel, fallback: fb(l.thumb as string | null, l.title as string) });
