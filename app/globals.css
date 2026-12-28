@@ -1911,3 +1911,5 @@ html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: non
 .promo-fab-tag { background: #FFC800; color: #111; font-weight: 900; font-size: 11px; line-height: 1; padding: 3px 7px; border-radius: 999px; box-shadow: 0 2px 0 #D9A600; }
 @media (prefers-reduced-motion: reduce) { .promo-fab:not(.drag) .promo-fab-art { animation: none; } }
 .promo-fab .promo-gift { animation: none; }
+
+.promo-note { margin: .9rem 0 0; padding: .7rem .9rem; border-radius: 14px; background: #FFF6CC; border: 2px solid #FFC800; font-size: .92rem; line-height: 1.4; font-weight: 600; color: #111; }

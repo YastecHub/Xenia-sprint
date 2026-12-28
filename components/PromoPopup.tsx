@@ -120,6 +120,7 @@ export function PromoPopup() {
         <p className="promo-kicker">A bonus while your free period lasts</p>
         <h2 className="promo-title">Pay {naira(offer.price)} instead of {naira(offer.normal)}</h2>
         <p className="promo-sub">Your first month costs {naira(offer.price)} if you pay before your free period ends{days > 0 ? `, which is ${days} day${days === 1 ? "" : "s"} from now` : ""}.{offer.referred ? " This already includes your extra 20% off for joining with a friend's code." : ""} The gift stays on your screen until then.</p>
+        <p className="promo-note"><b>Your paid month starts counting when your free trial ends</b>, not today. Paying now does not use up your free days.</p>
         {err && <p className="promo-err" role="alert">{err}</p>}
       </div>
       <div className="promo-foot">
