@@ -198,7 +198,8 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
             <span className="sec-chip">{SRC[s.source]}</span>{s.status && s.status !== "published" && <span className="sec-chip ml-1 !bg-gold-soft !text-gold-deep">Draft preview</span>}</span>
           <span className="text-muted font-black" aria-hidden>{isOpen ? "▲" : "▼"}</span></button>
         {isOpen && <div className="px-4 pb-4 space-y-4">
-          {(() => { const [lead, rest] = splitLead(s.body); const [art, words] = splitArt(lead); return (<>
+          {(() => { const sh = s.body.split("\n").filter((l) => /^@\[short(-admin)?\]/.test(l.trim())).join("\n\n"); const [lead, rest] = splitLead(s.body.split("\n").filter((l) => !/^@\[short(-admin)?\]/.test(l.trim())).join("\n")); const [art, words] = splitArt(lead); return (<>
+            {sh && <Md text={sh} />}
             {art && <Md text={art} />}
             <SectionPicture title={s.title} topic={topic} body={s.masked ? "" : rest} color={SEC_COLORS[n % SEC_COLORS.length]} />
             {words && <Md text={words} />}

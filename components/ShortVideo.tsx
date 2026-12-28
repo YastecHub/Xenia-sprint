@@ -19,6 +19,9 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).
 export function ShortVideo({ id, title, adminOnly = false }: { id: string; title?: string; adminOnly?: boolean }) {
   const [ok, setOk] = useState(!adminOnly);
   const [on, setOn] = useState(false);
+  const [fast, setFast] = useState(false);
+  const box = useRef<HTMLElement>(null);
+  const gest = useRef<{ t?: ReturnType<typeof setTimeout>; hold: boolean; last: number; lastSide: number; tap?: ReturnType<typeof setTimeout> }>({ hold: false, last: 0, lastSide: 0 });
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [ended, setEnded] = useState(false);
@@ -31,6 +34,13 @@ export function ShortVideo({ id, title, adminOnly = false }: { id: string; title
   useEffect(() => { if (!adminOnly) return; let live = true; void isAdmin().then((a) => { if (live) setOk(a); }); return () => { live = false; }; }, [adminOnly]);
 
   useEffect(() => {
+    if (!ok || on || !box.current) return;
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setOn(true); io.disconnect(); } }, { rootMargin: "300px" });
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, [ok, on]);
+
+  useEffect(() => {
     if (!on || !holder.current) return;
     let dead = false; let tick: ReturnType<typeof setInterval> | undefined;
     const mount = document.createElement("div"); holder.current.appendChild(mount);
@@ -38,9 +48,9 @@ export function ShortVideo({ id, title, adminOnly = false }: { id: string; title
       if (dead) return;
       player.current = new YT.Player(mount, {
         host: "https://www.youtube-nocookie.com", videoId: id, width: "100%", height: "100%",
-        playerVars: { controls: 0, modestbranding: 1, rel: 0, playsinline: 1, fs: 0, iv_load_policy: 3, disablekb: 1, autoplay: 1, origin: location.origin },
+        playerVars: { controls: 0, modestbranding: 1, rel: 0, playsinline: 1, fs: 0, iv_load_policy: 3, disablekb: 1, autoplay: 0, origin: location.origin },
         events: {
-          onReady: (e: any) => { setReady(true); setDur(e.target.getDuration() || 0); try { e.target.playVideo(); } catch { /* needs a tap */ } },
+          onReady: (e: any) => { setReady(true); setDur(e.target.getDuration() || 0); },
           onStateChange: (e: any) => { const s = e.data; setPlaying(s === 1); setEnded(s === 0); if (s === 1) setDur(e.target.getDuration() || 0); },
           onError: () => setFailed(true),
         },
@@ -53,24 +63,43 @@ export function ShortVideo({ id, title, adminOnly = false }: { id: string; title
   if (!ok) return null;
   const toggle = () => { const p = player.current; if (!p || !ready) return; if (ended) { p.seekTo(0, true); p.playVideo(); return; } playing ? p.pauseVideo() : p.playVideo(); };
   const seek = (v: number) => { const p = player.current; if (!p || !ready) return; p.seekTo(v, true); setCur(v); };
+  const rate = (r: number) => { try { player.current?.setPlaybackRate?.(r); } catch { /* not ready */ } };
+  const down = (side: number) => {
+    const g = gest.current; g.hold = false; if (g.t) clearTimeout(g.t);
+    g.t = setTimeout(() => { g.hold = true; setFast(true); rate(2); if (!playing) player.current?.playVideo?.(); }, 380);
+    g.lastSide = side;
+  };
+  const up = (side: number) => {
+    const g = gest.current; if (g.t) clearTimeout(g.t);
+    if (g.hold) { g.hold = false; setFast(false); rate(1); return; }
+    const now = Date.now();
+    if (now - g.last < 300 && g.lastSide === side) { if (g.tap) clearTimeout(g.tap); g.last = 0; seek(Math.max(0, Math.min(dur, cur + (side > 0 ? 5 : -5)))); return; }
+    g.last = now; if (g.tap) clearTimeout(g.tap); g.tap = setTimeout(toggle, 300);
+  };
+  const cancel = () => { const g = gest.current; if (g.t) clearTimeout(g.t); if (g.hold) { g.hold = false; setFast(false); rate(1); } };
   const mute = () => { const p = player.current; if (!p || !ready) return; if (p.isMuted()) { p.unMute(); setMuted(false); } else { p.mute(); setMuted(true); } };
-  return (<figure className="sv">
+  return (<figure className="sv" ref={box}>
     {adminOnly && <figcaption className="reel-admin">Only you can see this</figcaption>}
-    {!on
-      ? <button type="button" className="reel-play" onClick={() => setOn(true)} aria-label={`Watch the short video${title ? `: ${title}` : ""}`}>
-          <span className="reel-icon" aria-hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></span>
-          <span className="reel-text"><b>{title || "Watch the short video"}</b><small>A quick explainer. Tap to play. Needs internet.</small></span>
-        </button>
-      : failed
-        ? <p className="sv-fail">This video could not be played. Check your connection.</p>
-        : (<div className="sv-box">
-            <div className="sv-stage"><div ref={holder} className="sv-frame" /><button type="button" className="sv-hit" onClick={toggle} aria-label={playing ? "Pause" : "Play"}>{!playing && ready && <span className="sv-big" aria-hidden><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d={ended ? "M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" : "M8 5v14l11-7z"} /></svg></span>}</button></div>
-            <div className="sv-bar">
-              <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className="sv-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d={playing ? "M6 5h4v14H6zM14 5h4v14h-4z" : "M8 5v14l11-7z"} /></svg></button>
-              <input type="range" className="sv-range" min={0} max={dur || 1} step={0.1} value={Math.min(cur, dur || 1)} onChange={(e) => seek(Number(e.target.value))} aria-label="Seek" style={{ ["--p" as string]: `${dur ? (cur / dur) * 100 : 0}%` }} />
-              <span className="sv-time">{mmss(cur)} / {mmss(dur)}</span>
-              <button type="button" onClick={mute} aria-label={muted ? "Unmute" : "Mute"} className="sv-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9z" />{muted ? <path d="M16 9l5 5m0-5l-5 5" stroke="currentColor" strokeWidth="2" fill="none" /> : <path d="M15 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12" stroke="currentColor" strokeWidth="2" fill="none" />}</svg></button>
+    {failed
+      ? <p className="sv-fail">This video could not be played. Check your connection.</p>
+      : (<div className="sv-box">
+          <div className="sv-stage">
+            <div ref={holder} className="sv-frame" />
+            {!ready && <div className="sv-load" aria-hidden>{title || "Short video"}</div>}
+            <div className="sv-hit" onContextMenu={(e) => e.preventDefault()}>
+              <button type="button" className="sv-zone" aria-label="Back 5 seconds, double tap" onPointerDown={() => down(-1)} onPointerUp={() => up(-1)} onPointerLeave={cancel} onPointerCancel={cancel} />
+              <button type="button" className="sv-zone" aria-label={playing ? "Pause. Hold to play faster" : "Play. Hold to play faster"} onPointerDown={() => down(1)} onPointerUp={() => up(1)} onPointerLeave={cancel} onPointerCancel={cancel} />
+              {!playing && ready && !fast && <span className="sv-big" aria-hidden><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d={ended ? "M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" : "M8 5v14l11-7z"} /></svg></span>}
+              {fast && <span className="sv-fast" aria-hidden>2x</span>}
             </div>
-          </div>)}
+          </div>
+          <div className="sv-bar">
+            <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className="sv-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d={playing ? "M6 5h4v14H6zM14 5h4v14h-4z" : "M8 5v14l11-7z"} /></svg></button>
+            <input type="range" className="sv-range" min={0} max={dur || 1} step={0.1} value={Math.min(cur, dur || 1)} onChange={(e) => seek(Number(e.target.value))} aria-label="Seek" style={{ ["--p" as string]: `${dur ? (cur / dur) * 100 : 0}%` }} />
+            <span className="sv-time">{mmss(cur)} / {mmss(dur)}</span>
+            <button type="button" onClick={mute} aria-label={muted ? "Unmute" : "Mute"} className="sv-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9z" />{muted ? <path d="M16 9l5 5m0-5l-5 5" stroke="currentColor" strokeWidth="2" fill="none" /> : <path d="M15 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12" stroke="currentColor" strokeWidth="2" fill="none" />}</svg></button>
+          </div>
+          <p className="sv-hint">Hold to fast forward. Double tap the left or right to skip 5 seconds.</p>
+        </div>)}
   </figure>);
 }
