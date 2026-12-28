@@ -1,18 +1,33 @@
 "use client";
-import { Zen, type ZenMood } from "@/components/Zen";
-// Zen, the Xenia Sprint bee. Every old pose name now maps to a mood of the animated vector character in Zen.tsx.
-export type BeePose = "hero" | "welcome" | "celebrate" | "congrats" | "study" | "encourage" | "sleep" | "laptop" | "heart" | "doctor" | "grad" | "sprint" | "jog" | "cool" | "back" | "pack" | "shield" | "cheer" | "point";
+import { useEffect, useState } from "react";
+// Zen, the Xenia Sprint bee mascot, as 3D artwork. Every pose is a transparent cut-out; the bee gently bobs.
+export type BeePose = "hero" | "welcome" | "celebrate" | "congrats" | "study" | "encourage" | "sleep" | "laptop" | "heart" | "doctor" | "grad" | "sprint" | "jog" | "cool" | "back" | "pack" | "shield" | "cheer" | "point" | "think" | "wave";
+const SIZES: Record<BeePose, [number, number]> = {"hero": [236, 289], "welcome": [266, 287], "celebrate": [248, 286], "congrats": [245, 289], "study": [236, 289], "encourage": [658, 800], "sleep": [800, 790], "laptop": [245, 235], "heart": [213, 250], "doctor": [230, 250], "grad": [225, 250], "sprint": [239, 250], "jog": [221, 250], "cool": [213, 250], "back": [227, 235], "pack": [209, 235], "shield": [227, 235], "cheer": [224, 235], "point": [214, 235], "think": [665, 800], "wave": [675, 800]};
 const ALT: Record<BeePose, string> = {
   hero: "Zen the Xenia bee giving a thumbs up", welcome: "Zen the Xenia bee pointing the way", celebrate: "Zen cheering with arms up", congrats: "Zen holding a trophy",
   study: "Zen reading a book", encourage: "Zen thinking, encouraging you to try again", sleep: "Zen asleep", laptop: "Zen studying on a laptop", heart: "Zen holding a heart",
   doctor: "Zen dressed as a doctor", grad: "Zen graduating", sprint: "Zen sprinting", jog: "Zen running", cool: "Zen in sunglasses", back: "Zen from behind", pack: "Zen with a backpack",
-  shield: "Zen with a shield", cheer: "Zen jumping with joy", point: "Zen pointing",
+  shield: "Zen with a shield", think: "Zen thinking with a question mark", wave: "Zen waving hello", cheer: "Zen jumping with joy", point: "Zen pointing",
 };
-const MOOD: Record<BeePose, ZenMood> = { hero: "happy", welcome: "happy", celebrate: "cheer", congrats: "cheer", study: "happy", encourage: "think", sleep: "sleep", laptop: "happy", heart: "happy", doctor: "happy", grad: "cheer", sprint: "cheer", jog: "cheer", cool: "happy", back: "happy", pack: "happy", shield: "happy", cheer: "cheer", point: "happy" };
+/** Poses that jump or run get a livelier motion than the calm bob. */
+const LIVE: Partial<Record<BeePose, string>> = { celebrate: "mx-jump", cheer: "mx-jump", sprint: "mx-run", jog: "mx-run", sleep: "mx-sleep", congrats: "mx-pride" };
 
-/** `size` is the rendered height in px. */
+/** `size` is the rendered height in px. Zen breathes, wiggles now and then, and jumps with sparkles when tapped. */
 export function Bee({ pose = "welcome", size = 96, label, still = false }: { pose?: BeePose; size?: number; label?: string; still?: boolean }) {
-  const mood = MOOD[pose] ?? "happy";
-  const w = Math.round(size / 1.1);
-  return <span className="inline-block shrink-0 align-middle" style={{ height: size, width: w }}><Zen mood={mood} size={w} wave={mood === "happy" && pose !== "back"} interactive={!still && size >= 56} still={still} label={label ?? ALT[pose]} /></span>;
+  const [w, h] = SIZES[pose] ?? SIZES.welcome;
+  const [fx, setFx] = useState<"" | "mx-wig" | "mx-tap">("");
+  const [pop, setPop] = useState(0);
+  useEffect(() => {
+    if (still) return;
+    let t: ReturnType<typeof setTimeout>;
+    const next = () => { t = setTimeout(() => { setFx((f) => (f === "mx-tap" ? f : "mx-wig")); setTimeout(() => setFx((f) => (f === "mx-wig" ? "" : f)), 1000); next(); }, 5000 + Math.random() * 5000); };
+    next(); return () => clearTimeout(t);
+  }, [still]);
+  const tap = () => { if (still) return; setFx("mx-tap"); setPop((n) => n + 1); setTimeout(() => setFx(""), 800); };
+  const W = Math.round((size * w) / h);
+  return (<span className={`bee-fx ${fx}`} onClick={tap} style={{ width: W, height: size }}>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={`/mascot/${pose}.webp`} alt={label ?? ALT[pose]} width={W} height={size} className={`shrink-0 object-contain ${still ? "" : `mx ${LIVE[pose] ?? "mx-bob"}`}`} style={{ height: size, width: "auto" }} draggable={false} />
+    {pop > 0 && <span key={pop} className="bee-sp" aria-hidden><i>✦</i><i>✦</i><i>✦</i></span>}
+  </span>);
 }

@@ -1,12 +1,13 @@
 import { Bee, type BeePose } from "@/components/Bee";
 import { CHAR_NAMES } from "@/components/Mascot";
-import { Zen, type ZenMood } from "@/components/Zen";
 import { Char, type VecChar } from "@/components/Chars";
 
-const faceMood = (p: string): ZenMood => (p === "celebrate" || p === "congrats" || p === "sprint" ? "cheer" : p === "encourage" ? "think" : "happy");
-/** Just the face, still and centred, like Duolingo's profile picture. */
+/** Just the face, still and centred, like Duolingo's profile picture: the head of the bee artwork, cropped. */
 function FaceArt({ pose, size }: { pose: string; size: number }) {
-  return (CHAR_NAMES as string[]).includes(pose) && pose !== "blitz" ? <Char name={pose as VecChar} size={size} face label="" /> : <Zen mood={faceMood(pose)} size={size} face label="" />;
+  if ((CHAR_NAMES as string[]).includes(pose) && pose !== "blitz") return <Char name={pose as VecChar} size={size} face label="" />;
+  const f = pose === "encourage" ? "encourage" : pose === "celebrate" || pose === "congrats" || pose === "sprint" ? "wave" : pose === "study" ? "think" : "hero";
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={`/mascot/face-${f}.webp`} alt="" draggable={false} width={size} height={size} style={{ width: size, height: size, objectFit: "contain", pointerEvents: "none" }} />;
 }
 
 export const AVATAR_POSES: BeePose[] = ["welcome", "study", "celebrate", "encourage", "congrats", "sprint"];

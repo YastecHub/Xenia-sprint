@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { sfx } from "@/lib/sfx";
 import { Icon } from "@/components/Icons";
-import { Zen } from "@/components/Zen";
+import { Bee } from "@/components/Bee";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
 type Pop = { id: number; amount: number; label: string };
@@ -62,7 +62,7 @@ export function XpToast() {
 @media (prefers-reduced-motion:reduce){.xpt,.xpt-b,.xpt-s{animation:none}}`}</style>
     {pops.map((p) => (<div key={p.id} className="xpt relative overflow-hidden rounded-2xl border-2 border-b-4 border-gold bg-gold-soft px-6 py-3 text-center text-gold-deep shadow-lg" style={{ minWidth: 180, maxWidth: "min(20rem, 92vw)" }}>
       <span className="xpt-s" aria-hidden />
-      {p.amount ? <div className="flex items-center justify-center gap-3"><Zen mood="cheer" size={52} interactive={false} /><div><div className="flex items-center justify-center gap-1 text-3xl font-black"><span className="xpt-b"><Icon name="bolt" size={28} /></span>+{p.amount} XP</div><div className="text-xs font-black uppercase tracking-widest">{p.label}</div></div></div>
+      {p.amount ? <div className="flex items-center justify-center gap-3"><Bee pose="cheer" size={56} still /><div><div className="flex items-center justify-center gap-1 text-3xl font-black"><span className="xpt-b"><Icon name="bolt" size={28} /></span>+{p.amount} XP</div><div className="text-xs font-black uppercase tracking-widest">{p.label}</div></div></div>
         : <div className="text-sm font-black leading-snug">{p.label}</div>}</div>))}
   </div>);
 }

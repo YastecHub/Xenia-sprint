@@ -5,7 +5,7 @@ import { Gem } from "@/components/Currency";
 import { Icon, type IconName } from "@/components/Icons";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useGate } from "@/lib/promptGate";
-import { Zen } from "@/components/Zen";
+import { Bee, type BeePose } from "@/components/Bee";
 import { Char, type VecChar } from "@/components/Chars";
 
 const KEY = "xs-intro-4"; // change the number to show a new set to everyone again
@@ -15,7 +15,7 @@ const STUDY: [IconName | "play", string, string, number][] = [["book", "--color-
 const SHOP: [IconName, string, string, number][] = [["heart", "--color-bad", "Refill hearts", 10], ["bolt", "--color-gold", "Double XP", 20], ["fire", "--color-info", "Streak freeze", 15], ["cards", "--color-info", "Extra Match round", 5]];
 
 function Art({ src }: { src: string }) {
-  return <div className="mx-auto w-fit"><Zen mood={src === "celebrate" ? "cheer" : "happy"} size={140} /></div>;
+  return <div className="mx-auto w-fit"><Bee pose={src as BeePose} size={150} /></div>;
 }
 
 /** Three announcements, shown once on this device when the app is opened. */
@@ -46,7 +46,7 @@ export function IntroScreens() {
     <div className="flex justify-end p-3"><button type="button" aria-label="Close" onClick={close} className="grid size-10 place-items-center rounded-full bg-snow text-muted"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
     <div ref={row} onScroll={(e) => setPage(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))} className="flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto" style={{ scrollbarWidth: "none" }}>
       <section className={slide}><div className="mx-auto max-w-sm space-y-3">
-        <Zen mood="happy" size={230} />
+        <Art src="wave" />
         <h2 className="text-3xl font-black leading-tight">Meet Zen</h2>
         <p className="font-semibold text-muted">Zen is the Xenia Sprint bee. Zen cheers you on, celebrates your wins and keeps you company all the way to the exam.</p>
         <p className="pt-1 text-xs font-black uppercase tracking-widest text-muted">And meet the crew</p>
