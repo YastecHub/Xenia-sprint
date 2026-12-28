@@ -1871,3 +1871,6 @@ html[data-noanim="1"] .bee-wv-a, html[data-noanim="1"] .bee-wv-b, html[data-noan
 .term-back { display: block; max-width: 42rem; margin: .5rem auto 0; padding: .55rem 1rem; font-weight: 900; font-size: .85rem; color: var(--color-info, #1CB0F6); }
 @keyframes term-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes term-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Mascots stand still: no idle bobbing, swaying, hopping or shaking. They blink, and react only when tapped or celebrating. */
+.mascot img, .mascot-decor img, .lp-stage img, .lp-one-bee img, .avatar-bee, .mascot-bob, .mx-bob, .mx-sway, .mx-hop, .xs-bob, .cu-hop, .cu-float { animation: none !important; }

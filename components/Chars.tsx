@@ -5,7 +5,7 @@ import { ART, BEAR, EYES, type VecChar } from "@/lib/charData";
 import { speakCrew } from "@/lib/crewVoice";
 
 const POINTERS = ["bear", "cat", "bunny", "panda", "frog", "penguin", "girl", "fox"];
-const STUNTS = ["st-point", "st-dance", "st-shake", "st-jacks"];
+const STUNTS = ["st-point"];
 const DUR: Record<string, number> = { "st-point": 2200, "st-flip": 1100, "st-dance": 2200, "st-turn": 1100, "st-scoot": 2400, "st-shake": 1000, "st-jacks": 1600 };
 export type { VecChar };
 
@@ -29,7 +29,7 @@ export function Char({ name, size = 96, still = false, label, motion, face = fal
   const w = Math.round((size * a.w) / a.h);
   const [stunt, setStunt] = useState("");
   const busy = useRef(false);
-  const play = () => { if (busy.current) return; const pool = POINTERS.includes(a.id) ? STUNTS : STUNTS.slice(1); const s = pool[Math.floor(Math.random() * pool.length)]; busy.current = true; setStunt(s); setTimeout(() => { setStunt(""); busy.current = false; }, DUR[s] + 80); };
+  const play = () => { if (busy.current) return; if (!POINTERS.includes(a.id)) return; const pool = STUNTS; const s = pool[Math.floor(Math.random() * pool.length)]; busy.current = true; setStunt(s); setTimeout(() => { setStunt(""); busy.current = false; }, DUR[s] + 80); };
   useEffect(() => {
     if (still || face || size < 70) return;
     let t: ReturnType<typeof setTimeout>;
