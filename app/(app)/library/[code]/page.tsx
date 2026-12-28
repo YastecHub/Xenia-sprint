@@ -27,7 +27,7 @@ const LESSON_ART_NEW: Record<string, string> = {"Valvular heart disease and murm
 const LESSON_ART: Record<string, string> = { ...LESSON_ART_NEW, ...LESSON_ART_BASE, ...LESSON_ART_201, ...LESSON_ART_201B };
 export default async function ModuleLibrary({ params }: { params: Promise<{ code: string }> }) {
   const code = decodeURIComponent((await params).code);
-  const { sb, user } = await requireUser();
+  const { sb, user, isStaff } = await requireUser();
   const { data: mod } = await sb.from("modules").select("id,code,title,course:courses!inner(track)").eq("code", code).eq("course.track", ((await sb.rpc("my_track")).data as string) ?? "mbbs").maybeSingle();
   if (!mod) notFound();
   const noBooks = await textbooksHidden(sb);
@@ -35,7 +35,8 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
     const { data: free } = await sb.rpc("free_library", { p_code: code });
     return <FreeLibrary code={code} title={mod.title as string} data={free as FreeData | null} books={0} booksLocked={noBooks} note={freeNote(code)} />;
   }
-  const { data: lessons } = await sb.from("lessons").select("id,title,position,thumb").eq("module_id", mod.id).eq("status", "published").order("position");
+  // Staff preview a level's drafts here before publishing it; learners only ever get published lessons.
+  const { data: lessons } = await sb.from("lessons").select("id,title,position,thumb").eq("module_id", mod.id).in("status", isStaff ? ["published", "draft"] : ["published"]).order("position");
   const ids = (lessons ?? []).map((l) => l.id as string);
   const [{ data: secs }, { data: extra }] = await Promise.all([
     sb.from("lesson_sections").select("lesson_id,position,title,slides,videos").in("lesson_id", ids).order("position"),
