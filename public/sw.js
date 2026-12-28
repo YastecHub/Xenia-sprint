@@ -1,6 +1,6 @@
 // Service worker: installable app + offline practice. Pages, scripts, pictures and downloaded books are kept for offline use;
 // scores, XP and the map always go to the network. Lessons and questions for offline practice live in IndexedDB (lib/offline.ts).
-const CACHE = "xenia-offline-v20", PAGES = "xs-pages-v1", MEDIA = "xs-media-v1";
+const CACHE = "xenia-offline-v21", PAGES = "xs-pages-v1", MEDIA = "xs-media-v1";
 const FILES = "xs-files-v1", CHUNKS = "xs-chunks-v1";
 // Scripts, styles and fonts live in a cache that survives version bumps: saved pages keep pointing at the hashed files they were built with.
 const ASSETS = "xs-assets-v1";
@@ -77,7 +77,7 @@ self.addEventListener("push", (e) => {
   try { d = e.data ? e.data.json() : {}; } catch {}
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((cs) => {
     if (d.tag !== "daily" && cs.some((c) => c.visibilityState === "visible")) return;   // the app is open: it shows its own banner
-    return self.registration.showNotification(d.title || "Xenia Sprint", { body: d.body || "", icon: "/icons/icon-192.png", badge: "/icons/favicon-64.png", data: { url: d.url || "/learn" }, tag: d.tag || ("n-" + Date.now()) });
+    return self.registration.showNotification(d.title || "Xenia Sprint", { body: d.body || "", ...(d.image ? { image: d.image } : {}), icon: "/icons/icon-192.png", badge: "/icons/favicon-64.png", data: { url: d.url || "/learn" }, tag: d.tag || ("n-" + Date.now()) });
   }));
 });
 self.addEventListener("notificationclick", (e) => {

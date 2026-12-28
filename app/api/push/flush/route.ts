@@ -2,7 +2,7 @@ import * as webpush from "web-push";
 import { createClient } from "@supabase/supabase-js";
 
 export const dynamic = "force-dynamic";
-type Row = { nid: string; title: string; body: string | null; link: string; endpoint: string; p256dh: string; auth: string };
+type Row = { nid: string; title: string; body: string | null; link: string; image: string | null; endpoint: string; p256dh: string; auth: string };
 let last = 0;
 
 /** Sends a phone push for every notification that has not gone out yet. Any signed-in app instance pokes this every few seconds; it does nothing when the queue is empty. */
@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   await sb.rpc("push_mark", { p_secret: secret });
   let sent = 0;
   for (const r of data as Row[]) {
-    try { await webpush.sendNotification({ endpoint: r.endpoint, keys: { p256dh: r.p256dh, auth: r.auth } }, JSON.stringify({ title: r.title, body: r.body ?? "", url: r.link })); sent++; }
+    try { await webpush.sendNotification({ endpoint: r.endpoint, keys: { p256dh: r.p256dh, auth: r.auth } }, JSON.stringify({ title: r.title, body: r.body ?? "", url: r.link, ...(r.image ? { image: new URL(r.image, req.url).origin + r.image } : {}) })); sent++; }
     catch (e) { const code = (e as { statusCode?: number }).statusCode; if (code === 404 || code === 410) await sb.rpc("push_drop", { p_secret: secret, p_endpoint: r.endpoint }); }
   }
   return Response.json({ sent });
