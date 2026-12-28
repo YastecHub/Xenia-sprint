@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { BEE_EYES, BEE_WINGS } from "@/lib/beeData";
+import { speakCrew } from "@/lib/crewVoice";
 // Zen, the Xenia Sprint bee mascot, as 3D artwork. Every pose is a transparent cut-out; the bee gently bobs.
 export type BeePose = "hero" | "welcome" | "celebrate" | "congrats" | "study" | "encourage" | "sleep" | "laptop" | "heart" | "doctor" | "grad" | "sprint" | "jog" | "cool" | "back" | "pack" | "shield" | "cheer" | "point" | "think" | "wave" | "pointer";
 const SIZES: Record<BeePose, [number, number]> = { "pointer": [681, 800],"hero": [236, 289], "welcome": [266, 287], "celebrate": [248, 286], "congrats": [245, 289], "study": [236, 289], "encourage": [658, 800], "sleep": [800, 790], "laptop": [245, 235], "heart": [213, 250], "doctor": [230, 250], "grad": [225, 250], "sprint": [239, 250], "jog": [221, 250], "cool": [213, 250], "back": [227, 235], "pack": [209, 235], "shield": [227, 235], "cheer": [224, 235], "point": [214, 235], "think": [665, 800], "wave": [675, 800]};
@@ -29,7 +30,7 @@ export function Bee({ pose = "welcome", size = 96, label, still = false }: { pos
     }, 5000 + Math.random() * 6000); };
     next(); return () => clearTimeout(t);
   }, [still]);
-  const tap = () => { if (still) return; setFx("mx-tap"); setPop((n) => n + 1); setTimeout(() => setFx(""), 800); };
+  const tap = () => { if (still) return; if (size >= 110) speakCrew("zen"); setFx("mx-tap"); setPop((n) => n + 1); setTimeout(() => setFx(""), 800); };
   const W = Math.round((size * w) / h);
   const flip = pose === "wave" && !still;                      // two hand positions swapped, so the hand really waves
   const pointing = fx === "st-point" && !still && size >= 90;     // now and then Zen points and winks

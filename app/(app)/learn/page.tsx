@@ -20,7 +20,7 @@ import { themeFor } from "@/lib/theme";
 import { moduleCover } from "@/lib/moduleArt";
 import { ClinicalArt, BossArt, BossTrophy } from "@/components/ClinicalArt";
 import { BonusChar } from "@/components/BonusChar";
-import { PICK_NAMES as CHAR_NAMES } from "@/components/Mascot";
+import { LIVELY_NAMES as CHAR_NAMES } from "@/components/Mascot";
 
 export const metadata = { title: "Learn" };
 const OFFSETS = [0, 62, 92, 62, 0, -62, -92, -62];
@@ -203,7 +203,7 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
                           const loc = i - sts[secOfAll[i]];
                           const u0 = activeMod.lessons[sts[secOfAll[i]]]; const unitOpen = !u0.prerequisite_lesson_id || doneIds.has(u0.prerequisite_lesson_id);
                           if (clin || boss || !unitOpen || (loc !== 1 && loc !== 3) || i >= activeMod.lessons.length - 1) return null;
-                          const ch = CHAR_NAMES.filter((n) => n !== "blitz")[(secOfAll[i] * 2 + (loc === 3 ? 1 : 0) + activeMod.code.length) % (CHAR_NAMES.length - 1)];
+                          const ch = CHAR_NAMES[(secOfAll[i] * 2 + (loc === 3 ? 1 : 0) + activeMod.code.length) % CHAR_NAMES.length];
                           const onLeft = off > 0 ? true : off < 0 ? false : (secOfAll[i] * 2 + (loc === 3 ? 1 : 0)) % 2 === 0;
                           // Sits on the side away from the path, in the gap below the lesson label, never over the text.
                           if (loc === 1) { const right = off >= 0; return <span className="decor" style={{ left: (right ? 246 : 0) - off, top: -104 }}><BonusChar id={`${activeMod.id}-${i}`} lessonId={l.id} char={ch} side={right ? "r" : "l"} /></span>; }

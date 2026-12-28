@@ -1694,7 +1694,7 @@ html[data-theme="dark"] .bk-page .note-body mark, html[data-theme="black"] .bk-p
 /* Opening screen */
 html[data-seen] .xs-splash { display: none; }
 html:not([data-seen]):not([data-done]) { background: #FFC800; }
-.xs-bob { animation: xs-bob .9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.xs-bob { animation: xs-bob .9s ease-in-out infinite alternate; }
 @keyframes xs-bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
 .xs-splash { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; background: #FFC800; animation: xs-splash-out .4s 2s ease-in forwards; }
 @keyframes xs-splash-out { to { opacity: 0; visibility: hidden; } }

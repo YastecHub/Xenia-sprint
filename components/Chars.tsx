@@ -2,6 +2,7 @@
 // The Xenia Sprint cast: friendly characters in the same glossy style as Zen the bee. Keys are the old character names, kept so saved profile pictures still work.
 import { useEffect, useRef, useState } from "react";
 import { ART, BEAR, EYES, type VecChar } from "@/lib/charData";
+import { speakCrew } from "@/lib/crewVoice";
 
 const POINTERS = ["bear", "cat", "bunny", "panda", "frog", "penguin", "girl", "fox"];
 const STUNTS = ["st-point", "st-flip", "st-dance", "st-turn", "st-scoot", "st-shake", "st-jacks"];
@@ -48,7 +49,7 @@ export function Char({ name, size = 96, still = false, label, motion, face = fal
       <style>{CSS}</style>
       <span className={`ch-st ${stunt}`} style={{ width: w, height: size }}>
       <span className={cls} style={{ position: "relative", width: w, height: size }}
-        onClick={still ? undefined : play}>
+        onClick={still ? undefined : () => { play(); speakCrew(a.id); }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`/mascot/cast/${a.id}${pointing ? "-point" : ""}.webp`} alt={alt} draggable={false} style={pointing ? { height: size, width: "auto", maxWidth: "none", display: "block", position: "absolute", left: "50%", bottom: 0, transform: "translateX(-50%)" } : { width: w, height: size, display: "block" }} />
         {eyes.map(([x, y, rx, ry, col], i) => (

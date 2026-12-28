@@ -18,3 +18,6 @@ export const ART: Record<VecChar, Art> = {
 export const UNIQUE_CHARS: VecChar[] = ["beaker", "capsule", "cranio", "femo", "flexo", "germina", "heartley", "helix", "lungo", "mito", "nephra", "neura"];
 export const CHAR_LABEL: Record<VecChar, string> = Object.fromEntries(VEC_NAMES.map((k) => [k, ART[k].label])) as Record<VecChar, string>;
 
+
+/** The characters with the most motion (they point and wink, or jump). Random picks across the app come from this list. */
+export const LIVELY: VecChar[] = ["beaker", "capsule", "cranio", "femo", "flexo", "germina", "heartley", "neura", "lungo"];
