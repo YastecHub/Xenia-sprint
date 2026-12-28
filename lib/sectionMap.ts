@@ -64,3 +64,9 @@ export function splitLead(body: string): [string, string] {
   while (i < lines.length && (!lines[i].trim() || /^(>\s*\*\*Build up|!\[)/.test(lines[i].trim()))) i++;
   return [lines.slice(0, i).join("\n").trim(), lines.slice(i).join("\n")];
 }
+
+/** Separates the artwork lines from the rest of the opening, so pictures can be shown before any words. */
+export function splitArt(lead: string): [string, string] {
+  const lines = lead.split("\n");
+  return [lines.filter((l) => l.trim().startsWith("![")).join("\n\n"), lines.filter((l) => !l.trim().startsWith("![")).join("\n").trim()];
+}

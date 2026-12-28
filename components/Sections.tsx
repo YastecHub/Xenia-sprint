@@ -9,7 +9,8 @@ import { Swipe } from "@/components/Swipe";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Md } from "@/components/ui";
 import { SectionMap } from "@/components/SectionMap";
-import { splitLead } from "@/lib/sectionMap";
+import { splitArt, splitLead } from "@/lib/sectionMap";
+import { SectionPicture, SectionThumb } from "@/components/SectionPicture";
 import { Model3D } from "@/components/Model3D";
 import { sfx } from "@/lib/sfx";
 import { VideoFrame, warmVideo } from "@/components/VideoFrame";
@@ -192,13 +193,15 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
     {sections.map((s, n) => { const isOpen = open === s.id; const d = done.has(s.id); return (
       <section key={s.id} id={`sec-${s.id}`} className="sec" style={{ scrollMarginTop: 80 }}>
         <button type="button" className="sec-h" aria-expanded={isOpen} onClick={() => openSec(s.id)}>
-          <span className={`sec-n ${d ? "done" : ""}`} style={d ? undefined : { background: SEC_COLORS[n % SEC_COLORS.length], borderColor: SEC_COLORS[n % SEC_COLORS.length], color: "#fff" }}>{d ? "✓" : n + 1}</span>
+          <SectionThumb title={s.title} body={s.body} color={SEC_COLORS[n % SEC_COLORS.length]} n={n + 1} done={d} />
           <span className="flex-1 min-w-0"><span className="block text-lg leading-tight">{s.title}</span>
             <span className="sec-chip">{SRC[s.source]}</span>{s.status && s.status !== "published" && <span className="sec-chip ml-1 !bg-gold-soft !text-gold-deep">Draft preview</span>}</span>
           <span className="text-muted font-black" aria-hidden>{isOpen ? "▲" : "▼"}</span></button>
         {isOpen && <div className="px-4 pb-4 space-y-4">
-          {(() => { const [lead, rest] = splitLead(s.body); return (<>
-            {lead && <Md text={lead} />}
+          {(() => { const [lead, rest] = splitLead(s.body); const [art, words] = splitArt(lead); return (<>
+            {art && <Md text={art} />}
+            <SectionPicture title={s.title} body={s.masked ? "" : rest} color={SEC_COLORS[n % SEC_COLORS.length]} />
+            {words && <Md text={words} />}
             {!s.masked && rest.trim() && <SectionMap title={s.title} body={rest} before={sections[n - 1]?.title} next={sections[n + 1]?.title} />}
             <Md text={rest} />
           </>); })()}
