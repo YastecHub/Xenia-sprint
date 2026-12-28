@@ -15,7 +15,7 @@ const STUDY: [IconName | "play", string, string, number][] = [["book", "--color-
 
 /** Opening tour: everyone meets the whole crew, one by one, with their own voice and the music. Skip appears after five. */
 export function IntroScreens() {
-  const [open, setOpen] = useState(false); const [step, setStep] = useState(0); const [moodI, setMoodI] = useState(0);
+  const [open, setOpen] = useState(false); const [step, setStep] = useState(0); const [best, setBest] = useState(0); const [moodI, setMoodI] = useState(0);
   const [earned, setEarned] = useState(0);
   const music = useRef<HTMLAudioElement | null>(null);
   const g = useGate(); const tour = g.tour || g.party;   // waits for the tour and the celebration
@@ -41,12 +41,12 @@ export function IntroScreens() {
   const close = () => { try { localStorage.setItem(KEY, "1"); } catch { /* ignore */ } music.current?.pause(); stopCrew(); setOpen(false); };
   const duck = (low: boolean) => { if (music.current) music.current.volume = low ? 0.12 : 0.32; };
   const say = (id: string) => { duck(true); speakCrew(id, { force: true, onEnd: () => duck(false) }); };
-  const go = (n: number) => { setStep(n); const c = n >= 1 && n <= total ? CREW[n - 1] : null; if (c) say(c.id); else { stopCrew(); duck(false); } };
+  const go = (n: number) => { setStep(n); setBest((x) => Math.max(x, n)); const c = n >= 1 && n <= total ? CREW[n - 1] : null; if (c) say(c.id); else { stopCrew(); duck(false); } };
   const start = () => {
     try { const m = new Audio("/meet/music.mp3"); m.loop = true; m.volume = 0.32; music.current = m; void m.play().catch(() => {}); } catch { /* sound is optional */ }
     go(1);
   };
-  const met = Math.min(Math.max(step, 0), total);
+  const met = Math.min(Math.max(best, step, 0), total);
   const canSkip = met >= SKIP_AFTER;
   const mood = who ? MOODS[who.plan[moodI % who.plan.length]] : MOODS.happy;
   const last = step > total;
@@ -87,6 +87,7 @@ export function IntroScreens() {
       {step === 0 ? <button type="button" className="btn btn-theme w-full" onClick={start}>MEET THE CREW</button>
         : last ? <button type="button" className="btn btn-theme w-full" onClick={close}>START LEARNING</button>
         : <button type="button" className="btn btn-theme w-full" onClick={() => go(step + 1)}>{step < total ? "NEXT" : "FINISH"}</button>}
+      {step > 1 && <button type="button" onClick={() => go(step - 1)} className="mt-2 w-full py-2 text-sm font-black text-muted">{last ? "BACK TO THE CREW" : "BACK"}</button>}
     </div>
   </div>);
 }
