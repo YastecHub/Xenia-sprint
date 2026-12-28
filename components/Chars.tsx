@@ -5,7 +5,7 @@ import { ART, BEAR, EYES, type VecChar } from "@/lib/charData";
 import { speakCrew } from "@/lib/crewVoice";
 
 const POINTERS = ["bear", "cat", "bunny", "panda", "frog", "penguin", "girl", "fox"];
-const STUNTS = ["st-point", "st-flip", "st-dance", "st-turn", "st-scoot", "st-shake", "st-jacks"];
+const STUNTS = ["st-point", "st-dance", "st-shake", "st-jacks"];
 const DUR: Record<string, number> = { "st-point": 2200, "st-flip": 1100, "st-dance": 2200, "st-turn": 1100, "st-scoot": 2400, "st-shake": 1000, "st-jacks": 1600 };
 export type { VecChar };
 

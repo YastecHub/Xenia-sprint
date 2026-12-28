@@ -14,7 +14,7 @@ const ALT: Record<BeePose, string> = {
 /** Poses that jump or run get a livelier motion than the calm bob. */
 const LIVE: Partial<Record<BeePose, string>> = { celebrate: "mx-jump", cheer: "mx-jump", sprint: "mx-run", jog: "mx-run", sleep: "mx-sleep", congrats: "mx-pride" };
 
-const STUNTS = ["st-point", "st-flip", "st-dance", "st-turn", "st-scoot", "st-shake", "st-jacks"];
+const STUNTS = ["st-point", "st-dance", "st-shake", "st-jacks"];
 const DUR: Record<string, number> = { "st-point": 2200, "mx-wig": 1000, "st-flip": 1100, "st-dance": 2200, "st-turn": 1100, "st-scoot": 2400, "st-shake": 1000, "st-jacks": 1600 };
 /** `size` is the rendered height in px. Zen breathes, wiggles now and then, and jumps with sparkles when tapped. */
 export function Bee({ pose = "welcome", size = 96, label, still = false }: { pose?: BeePose; size?: number; label?: string; still?: boolean }) {

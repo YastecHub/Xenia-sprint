@@ -26,10 +26,9 @@ export const CREW_CSS = `
 @keyframes mo-dance{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-9%) rotate(-8deg) translateY(-6%)}40%{transform:translateX(0) rotate(0)}60%{transform:translateX(9%) rotate(8deg) translateY(-6%)}80%{transform:translateX(0) rotate(0)}}
 @keyframes mo-victory{0%,100%{transform:translateY(0) scale(1)}25%{transform:translateY(-22%) scale(1.06) rotate(-4deg)}50%{transform:translateY(0) scale(.96,1.04)}75%{transform:translateY(-22%) scale(1.06) rotate(4deg)}}
 @keyframes mo-point{0%,100%{transform:scale(1)}30%{transform:scale(1.06) rotate(-2deg)}60%{transform:scale(1.05) rotate(2deg)}}
-@keyframes mo-spin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
 .mo-hop{animation:mo-hop 1.3s ease-in-out infinite}.mo-jacks{animation:mo-jacks .9s ease-in-out infinite}.mo-proud{animation:mo-proud 1.8s ease-in-out infinite}.mo-shy{animation:mo-shy 2.2s ease-in-out infinite}
 .mo-sleep{animation:mo-sleep 3.2s ease-in-out infinite}.mo-curious{animation:mo-curious 2.2s ease-in-out infinite}.mo-dance{animation:mo-dance 1s ease-in-out infinite}.mo-victory{animation:mo-victory 1s ease-in-out infinite}
-.mo-point{animation:mo-point 1.6s ease-in-out infinite}.mo-spin{animation:mo-spin 1.6s ease-in-out infinite}
+.mo-point{animation:mo-point 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.cs-stage [class^=mo-],.cs-z,.cs-cf{animation:none!important}}
 html[data-noanim="1"] .cs-stage [class^=mo-],html[data-noanim="1"] .cs-cf,html[data-noanim="1"] .cs-z{animation:none!important}
 `;

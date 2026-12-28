@@ -10,7 +10,7 @@ export const MOODS: Record<string, Mood> = {
   dance: { key: "dance", label: "Dancing", say: "Streak saved. Time to dance!", anim: "mo-dance" },
   victory: { key: "victory", label: "Victory", say: "Level cleared!", anim: "mo-victory" },
   point: { key: "point", label: "Pointing", say: "Your turn. Try this one!", anim: "mo-point" },
-  spin: { key: "spin", label: "Playful", say: "Whee!", anim: "mo-spin" },
+  spin: { key: "spin", label: "Playful", say: "Whee!", anim: "mo-hop" },
 };
 /** Characters that have a pointing-and-winking picture. */
 export const POINTERS = ["bear", "cat", "bunny", "panda", "frog", "penguin", "girl", "fox"];

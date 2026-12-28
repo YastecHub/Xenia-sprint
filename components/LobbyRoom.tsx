@@ -67,9 +67,10 @@ export function LobbyRoom({ code }: { code: string }) {
   useEffect(() => {
     const live = ph === "countdown" || ph === "q" || ph === "reveal";
     if (live && mu) { startGameMusic(); const again = () => startGameMusic(); window.addEventListener("pointerdown", again, { once: true }); return () => { window.removeEventListener("pointerdown", again); }; }
-    stopGameMusic();
+    if (!(ph === "lobby" && mu && !localStorage.getItem("xs-lobby-track"))) stopGameMusic();
   }, [ph, mu]);
   useEffect(() => {
+    if (ph === "lobby" && mu && !localStorage.getItem("xs-lobby-track")) { startGameMusic(); const again = () => startGameMusic(); window.addEventListener("pointerdown", again, { once: true }); return () => { window.removeEventListener("pointerdown", again); stopGameMusic(); }; }
     if (ph === "lobby" && mu) { playTrack(getTrack("xs-lobby-track")); const again = () => playTrack(getTrack("xs-lobby-track")); window.addEventListener("pointerdown", again, { once: true }); return () => { window.removeEventListener("pointerdown", again); stopTrack(); }; }
     stopTrack();
   }, [ph, mu]);

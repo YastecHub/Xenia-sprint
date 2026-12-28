@@ -27,7 +27,7 @@ function bell(c: AudioContext, notes: number[]) {
   o.connect(g).connect(master!); o.start(t); o.stop(t + 2.5);
 }
 /** Apply a new music volume at once to whatever is playing. */
-export function applyMusicVolume() { if (!ctx) return; const v = getVol("xs-vol-music"), t = ctx.currentTime; try { if (master && timer) { master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(Math.max(0.0001, 0.9 * v), t, 0.1); } if (gMaster && gTimer) { gMaster.gain.cancelScheduledValues(t); gMaster.gain.setTargetAtTime(Math.max(0.0001, 0.55 * v), t, 0.1); } } catch { /* ignore */ } }
+export function applyMusicVolume() { if (popEl) popEl.volume = Math.max(0, Math.min(1, 0.55 * getVol("xs-vol-music"))); if (!ctx) return; const v = getVol("xs-vol-music"), t = ctx.currentTime; try { if (master && timer) { master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(Math.max(0.0001, 0.9 * v), t, 0.1); } if (gMaster && gTimer) { gMaster.gain.cancelScheduledValues(t); gMaster.gain.setTargetAtTime(Math.max(0.0001, 0.55 * v), t, 0.1); } } catch { /* ignore */ } }
 export function startAmbient(force = false) {
   if ((!force && !musicOn()) || typeof window === "undefined" || timer) return;
   const C = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext; if (!C) return;
@@ -61,22 +61,14 @@ function gNote(c: AudioContext, f: number, t: number, dur: number, type: Oscilla
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(gMaster!); o.start(t); o.stop(t + dur + 0.03);
 }
+let popEl: HTMLAudioElement | null = null;
+/** The Xenia pop track: the default music for lobbies and games. A looping file, volume follows the music setting. */
 export function startGameMusic() {
-  if (!musicOn() || typeof window === "undefined" || gTimer) return;
-  const C = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext; if (!C) return;
+  if (!musicOn() || typeof window === "undefined") return;
   try {
-    ctx ??= new C(); if (ctx.state === "suspended") void ctx.resume();
-    if (!gMaster) { gMaster = ctx.createGain(); gMaster.gain.value = 0.0001; const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2400; gMaster.connect(lp).connect(ctx.destination); }
-    gMaster.gain.cancelScheduledValues(ctx.currentTime); gMaster.gain.setTargetAtTime(Math.max(0.0001, 0.55 * getVol("xs-vol-music")), ctx.currentTime, 0.4);
-    gTimer = setInterval(() => {
-      if (!ctx || !gMaster) return; const t = ctx.currentTime + 0.04, k = gStep++, bar = Math.floor(k / 2) % 8;
-      if (k % 2 === 0) gNote(ctx, G_BASS[bar], t, 0.36, "triangle", 0.16);
-      gNote(ctx, G_ARP[bar][k % 3] * (k % 4 === 3 ? 2 : 1), t, 0.16, "square", 0.028);
-      if (k % 2 === 1) gNote(ctx, 6000, t, 0.03, "square", 0.01);
-    }, 250);
+    if (!popEl) { popEl = new Audio("/meet/music.mp3"); popEl.loop = true; }
+    popEl.volume = Math.max(0, Math.min(1, 0.55 * getVol("xs-vol-music")));
+    if (popEl.paused) void popEl.play().catch(() => { /* waits for a tap */ });
   } catch { /* audio unavailable */ }
 }
-export function stopGameMusic() {
-  if (gTimer) { clearInterval(gTimer); gTimer = null; }
-  if (ctx && gMaster) { const t = ctx.currentTime; gMaster.gain.cancelScheduledValues(t); gMaster.gain.setTargetAtTime(0.0001, t, 0.15); }
-}
+export function stopGameMusic() { try { popEl?.pause(); } catch { /* ignore */ } }
