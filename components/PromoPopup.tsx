@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { gate } from "@/lib/promptGate";
 
-type Offer = { show: boolean; price?: number; normal?: number; days_left?: number; referred?: boolean };
+type Offer = { show: boolean; price?: number; normal?: number; days_left?: number; referred?: boolean; seen?: boolean };
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 const SKIP_AFTER = 4; // seconds before Skip appears
 
@@ -35,27 +36,39 @@ function Gift() {
   );
 }
 
-/** One-time bonus on opening the app, for learners still in the free period: pay the first month for less. */
+const POS = "xs-gift-pos";
+const QUIET = ["/lesson", "/lobby", "/cbt", "/match", "/germ-patrol", "/plans", "/quiz"];   // never on top of a quiz or the payment page
+
+/** The offer for learners in their free period: opens by itself once, then a small gift stays on screen, shaking, until the free period ends or they pay. Drag it anywhere; tap it to open the offer. */
 export function PromoPopup() {
+  const path = usePathname();
   const [offer, setOffer] = useState<Offer | null>(null);
+  const [open, setOpen] = useState(false);
+  const [auto, setAuto] = useState(false);
   const [left, setLeft] = useState(SKIP_AFTER);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
+  const [drag, setDrag] = useState(false);
+  const d = useRef<{ dx: number; dy: number; sx: number; sy: number; moved: boolean } | null>(null);
 
   useEffect(() => {
     let live = true; let stop = () => {};
     const t = setTimeout(async () => {
       if (document.documentElement.hasAttribute("data-play")) return; // no payments in the Play Store app
       const sb = supabaseBrowser();
-      if (new URLSearchParams(location.search).get("promo") === "preview") { setOffer({ show: true, price: 800, normal: 1600, days_left: 3 }); return; } // owner preview: nothing is saved
+      if (new URLSearchParams(location.search).get("promo") === "preview") { setOffer({ show: true, price: 800, normal: 1600, days_left: 3, seen: true }); return; } // owner preview: nothing is saved
       const { data } = await sb.rpc("promo_offer");
       const o = data as Offer | null;
       if (!live || !o?.show) return;
-      // New learners meet the tour and the crew first: wait until nothing else covers the screen, then show the offer.
+      setOffer(o);
+      void sb.rpc("promo_mark_seen"); // the offer price holds from the moment it has been shown
+      if (o.seen) return;
+      // First time only: new learners meet the tour and the crew first, then the offer opens by itself.
       const tryShow = () => {
         const g = gate.get();
         if (g.tour || g.party || g.push || document.querySelector('[aria-modal="true"]')) return false;
-        setOffer(o); void sb.rpc("promo_mark_seen"); // it shows only this once
+        setAuto(true); setLeft(SKIP_AFTER); setOpen(true);
         return true;
       };
       if (tryShow()) return;
@@ -66,38 +79,53 @@ export function PromoPopup() {
   }, []);
 
   useEffect(() => {
-    if (!offer) return;
+    if (!open) return;
     document.body.style.overflow = "hidden";
-    const id = setInterval(() => setLeft((n) => Math.max(0, n - 1)), 1000);
-    return () => { clearInterval(id); document.body.style.overflow = ""; };
-  }, [offer]);
+    const id = auto ? setInterval(() => setLeft((n) => Math.max(0, n - 1)), 1000) : undefined;
+    return () => { if (id) clearInterval(id); document.body.style.overflow = ""; };
+  }, [open, auto]);
+
+  useEffect(() => {
+    try { const s = JSON.parse(localStorage.getItem(POS) ?? "null"); if (s && typeof s.x === "number") { setPos({ x: s.x, y: s.y }); return; } } catch { /* default */ }
+    setPos({ x: window.innerWidth - 84, y: 150 });
+  }, []);
 
   if (!offer?.show || !offer.price || !offer.normal) return null;
   const pay = async () => {
     setBusy(true); setErr("");
-    await supabaseBrowser().rpc("promo_mark_seen"); // the offer price only applies once it is recorded as seen
+    await supabaseBrowser().rpc("promo_mark_seen");
     const r = await fetch("/api/pay/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: "bronze", auto: false }) }).catch(() => null);
     const j = r ? ((await r.json().catch(() => null)) as { url?: string; error?: string } | null) : null;
     if (j?.url) { location.href = j.url; return; }
-    setBusy(false); setErr(j?.error ?? "Could not start the payment. Try again."); 
+    setBusy(false); setErr(j?.error ?? "Could not start the payment. Try again.");
   };
+  const clamp = (x: number, y: number) => ({ x: Math.min(window.innerWidth - 72, Math.max(4, x)), y: Math.min(window.innerHeight - 150, Math.max(60, y)) });
+  const down = (e: React.PointerEvent) => { if (!pos) return; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); d.current = { dx: e.clientX - pos.x, dy: e.clientY - pos.y, sx: e.clientX, sy: e.clientY, moved: false }; };
+  const move = (e: React.PointerEvent) => { const s = d.current; if (!s) return; if (!s.moved && Math.hypot(e.clientX - s.sx, e.clientY - s.sy) < 6) return; s.moved = true; setDrag(true); setPos(clamp(e.clientX - s.dx, e.clientY - s.dy)); };
+  const up = () => { const s = d.current; d.current = null; setDrag(false); if (!s) return; if (s.moved) { try { localStorage.setItem(POS, JSON.stringify(pos)); } catch { /* ignore */ } } else { setAuto(false); setErr(""); setOpen(true); } };
   const days = offer.days_left ?? 0;
-  return (
+  const quiet = QUIET.some((q) => path?.startsWith(q));
+  return (<>
+    {!open && !quiet && pos && (
+      <button type="button" aria-label={`Bonus offer: pay ${naira(offer.price)} for your first month`} className={`promo-fab ${drag ? "drag" : ""}`} style={{ left: pos.x, top: pos.y }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+        <span className="promo-fab-art"><Gift /></span><span className="promo-fab-tag">{naira(offer.price)}</span>
+      </button>)}
+    {open && (
     <div className="promo-wrap" role="dialog" aria-modal="true" aria-label="Bonus offer">
-      {left === 0
-        ? <button type="button" className="promo-skip" onClick={() => setOffer(null)}>Skip</button>
-        : <span className="promo-skip promo-wait" aria-live="polite">Skip in {left}</span>}
+      {auto && left > 0
+        ? <span className="promo-skip promo-wait" aria-live="polite">Skip in {left}</span>
+        : <button type="button" className="promo-skip" onClick={() => setOpen(false)}>{auto ? "Skip" : "Close"}</button>}
       <div className="promo-body">
         <div className="promo-art"><Gift /></div>
-        <p className="promo-kicker">A bonus, only once</p>
+        <p className="promo-kicker">A bonus while your free period lasts</p>
         <h2 className="promo-title">Pay {naira(offer.price)} instead of {naira(offer.normal)}</h2>
-        <p className="promo-sub">Your first month costs {naira(offer.price)} if you pay before your free period ends{days > 0 ? `, which is ${days} day${days === 1 ? "" : "s"} from now` : ""}. {offer.referred ? " This already includes your extra 20% off for joining with a friend's code." : ""} You will not see this offer again.</p>
+        <p className="promo-sub">Your first month costs {naira(offer.price)} if you pay before your free period ends{days > 0 ? `, which is ${days} day${days === 1 ? "" : "s"} from now` : ""}.{offer.referred ? " This already includes your extra 20% off for joining with a friend's code." : ""} The gift stays on your screen until then.</p>
         {err && <p className="promo-err" role="alert">{err}</p>}
       </div>
       <div className="promo-foot">
         <button type="button" className="promo-pay" disabled={busy} onClick={pay}>{busy ? "Opening payment…" : `Pay ${naira(offer.price)} now`}</button>
         <p className="promo-fine">Secure payment with Paystack. One month, no automatic renewal.</p>
       </div>
-    </div>
-  );
+    </div>)}
+  </>);
 }

@@ -58,3 +58,17 @@ begin
     'referred', exists (select 1 from referrals where referee = uid and paid_at is null));
 end $$;
 revoke execute on function public._promo_base(uuid), public._promo_price(uuid) from public, anon, authenticated;
+
+-- The offer now stays available (a floating gift) for the whole free period; "seen" tells the app whether to open it by itself.
+create or replace function public.promo_offer() returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
+declare uid uuid := auth.uid(); p jsonb; c boolean;
+begin
+  if uid is null then return jsonb_build_object('show', false); end if;
+  p := my_plan();
+  if p ->> 'state' <> 'trial' then return jsonb_build_object('show', false); end if;
+  if exists (select 1 from sub_payments where user_id = uid and status = 'completed') then return jsonb_build_object('show', false); end if;
+  c := _class_rate(uid);
+  return jsonb_build_object('show', true, 'price', _promo_base(uid), 'normal', _plan_naira('bronze', c), 'days_left', (p ->> 'days_left')::int,
+    'referred', exists (select 1 from referrals where referee = uid and paid_at is null),
+    'seen', exists (select 1 from promo_seen where user_id = uid and promo = 'welcome_pay'));
+end $$;

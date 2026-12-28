@@ -1902,3 +1902,12 @@ html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: non
 .promo-gift { transform-origin: 50% 92%; animation: promo-shake 2.2s ease-in-out infinite; }
 @keyframes promo-shake { 0%, 55%, 100% { transform: rotate(0) translateY(0); } 60% { transform: rotate(-7deg) translateY(-3px); } 66% { transform: rotate(7deg) translateY(-5px); } 72% { transform: rotate(-6deg) translateY(-3px); } 78% { transform: rotate(6deg) translateY(-2px); } 84% { transform: rotate(-3deg); } 90% { transform: rotate(2deg); } }
 @media (prefers-reduced-motion: reduce) { .promo-gift { animation: none; } }
+
+/* The floating gift: shakes in place, can be dragged anywhere, tap to open the offer. */
+.promo-fab { position: fixed; z-index: 95; width: 68px; display: grid; justify-items: center; gap: 2px; background: none; border: 0; padding: 0; touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 6px 10px rgba(0,0,0,.28)); }
+.promo-fab.drag { cursor: grabbing; transform: scale(1.12); }
+.promo-fab-art { width: 62px; height: 58px; display: block; }
+.promo-fab:not(.drag) .promo-fab-art { animation: promo-shake 2.2s ease-in-out infinite; transform-origin: 50% 90%; }
+.promo-fab-tag { background: #FFC800; color: #111; font-weight: 900; font-size: 11px; line-height: 1; padding: 3px 7px; border-radius: 999px; box-shadow: 0 2px 0 #D9A600; }
+@media (prefers-reduced-motion: reduce) { .promo-fab:not(.drag) .promo-fab-art { animation: none; } }
+.promo-fab .promo-gift { animation: none; }
