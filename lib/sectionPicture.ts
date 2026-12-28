@@ -3,6 +3,8 @@ import rules from "./pictureRules.json";
 import { sectionMap, clip } from "./sectionMap";
 
 const RULES = (rules as string[][]).map(([p, icon]) => ({ re: new RegExp(`\\b(${p})`, "i"), all: new RegExp(`\\b(${p})`, "gi"), icon: icon.replace(":", "-") }));
+/** A small key-point badge for ideas with no matching drawing, so tiles never all repeat the big picture. */
+export const TILE_FALLBACK = "mdi-check-decagram";
 export const FALLBACK = "mdi-book-open-page-variant";
 
 /** Drops lead-ins like "Case review:", "Clinical:" or "9.2" so the real subject decides the drawing. */
@@ -31,7 +33,7 @@ export function tiles(body: string, hero: string): Tile[] {
     : groups.flatMap((g) => g.items);
   return raw.slice(0, 6).map((x) => {
     const label = x.label.replace(/^[\divx]+(\.\d+)*[.)]?\s+/i, "");
-    return { label: clip(label, 34), value: x.note.length <= 24 ? x.note : "", icon: iconFor(label) ?? iconFor(x.note) ?? hero };
+    return { label: clip(label, 34), value: x.note.length <= 24 ? x.note : "", icon: iconFor(label) ?? iconFor(x.note) ?? TILE_FALLBACK };
   });
 }
 
