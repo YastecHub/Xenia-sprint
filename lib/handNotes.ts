@@ -16,7 +16,7 @@ type Item = { t: string; d: string };
 function parse(body: string) {
   const intro: string[] = []; const groups: { h: string; items: Item[]; text: string[] }[] = [];
   for (const raw of (body || "").replace(/\r/g, "").split("\n")) {
-    const l = raw.trim().replace(/^>\s*/, ""); if (!l) continue;
+    const l = raw.trim().replace(/^>\s*/, ""); if (!l || l.startsWith("![")) continue; // figures are drawn as pictures
     if (l.startsWith("#")) { groups.push({ h: clean(l.replace(/^#+\s*/, "")), items: [], text: [] }); continue; }
     const g = groups[groups.length - 1];
     const b = l.match(/^(?:[-*•]|\d+[.)])\s+(.*)$/);
@@ -77,7 +77,10 @@ export async function handPdf(d: HandData): Promise<Uint8Array> {
   const body = await doc.embedFont(hand, plain), title = await doc.embedFont(head, plain), img = await doc.embedPng(bee);
   const module_ = clean(d.module), lesson = clean(d.lesson), name = clean(d.title);
   const { intro, groups } = parse(d.body);
-  const first = intro.join(" ") || clean(d.summary) || `Key points on ${name}.`;
+  // A long opening would not fit one box on one page: only its first lines are boxed, the rest follows as text.
+  const long = intro.join(" ").length > 600;
+  const first = (long ? intro[0].slice(0, 600) : intro.join(" ")) || clean(d.summary) || `Key points on ${name}.`;
+  const rest = long ? [intro[0].slice(600), ...intro.slice(1)].filter(Boolean) : [];
   const items = groups.flatMap((g) => g.items);
   const more = extras(d.cards, items);
   let page!: PDFPage; let y = 0;
@@ -156,11 +159,12 @@ export async function handPdf(d: HandData): Promise<Uint8Array> {
   for (const l of wrap(name, title, 46, IN)) { page.drawRectangle({ x: M - 4, y: y - 45, width: title.widthOfTextAtSize(l, 46) + 10, height: 17, color: GOLD, opacity: 0.7 }); lines([l], M, 46, title, INK, 50); }
   y -= 18; if (hero) figure(hero, "", 210);
   box("The big idea", first, TINT[3], 22);
-  sheet();
   const terms = items.filter((x) => x.t).slice(0, 6);
+  if (terms.length >= 3 || pics.length) sheet(); // otherwise the page would be left blank
   if (terms.length >= 3) map(terms);
   if (pics.length) { heading("See it"); pics.forEach((x) => figure(x.pic, x.caption)); }
   sheet();
+  rest.forEach((t) => para(t));
   let n = 0;
   groups.forEach((g, gi) => {
     heading(gi === 0 && /key points/i.test(g.h) ? "Get these first" : /more key points/i.test(g.h) ? "Go a step deeper" : g.h);

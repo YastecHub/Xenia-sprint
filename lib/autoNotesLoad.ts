@@ -1,8 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { parseBody, type NoteData } from "@/lib/autoNotes";
 
-const UUID = /^own-auto-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
+// A long section is read as several sets: own-auto-<section>-2of3 is the second of three.
+const UUID = /^own-auto-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:-([1-9])of([1-9]))?$/;
 export const autoSectionId = (id: string) => UUID.exec(id)?.[1] ?? null;
+export const autoPart = (id: string): [number, number] => { const m = UUID.exec(id); return [Number(m?.[2] ?? 1), Number(m?.[3] ?? 1)]; };
 
 /** Reads a section the signed-in learner may see and shapes it into notes. */
 export async function loadNote(sb: SupabaseClient, sectionId: string): Promise<NoteData | null> {

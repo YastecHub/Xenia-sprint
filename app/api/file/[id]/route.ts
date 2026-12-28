@@ -5,7 +5,7 @@ import { supabaseServer } from "@/lib/supabase/server";
 import { textbookLocked } from "@/lib/textbookLock";
 import { readAsset } from "@/lib/assets";
 import { driveId } from "@/lib/driveCopies";
-import { autoSectionId } from "@/lib/autoNotesLoad";
+import { autoSectionId, autoPart } from "@/lib/autoNotesLoad";
 import { handPdf, type HandData } from "@/lib/handNotes";
 import { loadSection, loadDeck } from "@/lib/handNotesLoad";
 import { hasConverted } from "@/lib/driveProbe";
@@ -62,7 +62,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     return new Response(Buffer.from(await cut.save()), { headers: { "Content-Type": "application/pdf", "Cache-Control": "private, no-store", "Content-Disposition": "inline" } });
   }
   const auto = autoSectionId(id);
-  if (auto) { const note = await loadSection(sb, auto); if (!note) return new Response("Not found", { status: 404 }); return written(note); }
+  if (auto) { const note = await loadSection(sb, auto, autoPart(id)); if (!note) return new Response("Not found", { status: 404 }); return written(note); }
   if (id.startsWith("own-")) {
     const stored = new URL(`/own/${id.slice(4)}.pdf`, req.url);
     try { const note = await loadDeck(sb, id); if (note) return await written(note, stored, req.headers.get("cookie") ?? ""); } catch (e) { console.error("hand-notes", id, e); }

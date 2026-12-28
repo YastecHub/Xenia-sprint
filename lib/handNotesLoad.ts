@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { OWN_DECKS } from "@/lib/ownSlides";
 import type { HandData } from "@/lib/handNotes";
+import { splitBody } from "@/lib/splitBody";
 
 type Row = { id: string; lesson_id: string; title: string; body: string | null; summary: string | null; lessons: { title: string; thumb: string | null; modules: { code: string } } };
 const COLS = "id,lesson_id,title,body,summary,lessons!inner(title,thumb,modules!inner(code))";
@@ -25,9 +26,17 @@ async function shape(sb: SupabaseClient, s: Row): Promise<HandData> {
   return { module: s.lessons.modules.code, lesson: s.lessons.title, title: s.title, body: s.body ?? "", summary: s.summary ?? "", cards, hero: s.lessons.thumb ?? undefined, pictures: [...drawn, ...fromCards] };
 }
 
-export async function loadSection(sb: SupabaseClient, sectionId: string): Promise<HandData | null> {
+/** The figures written into a section's text. */
+const figures = (body: string) => [...body.matchAll(/!\[(?:Figure:\s*)?([^\]]*)\]\(\/media\/([a-z0-9-]+)\)/g)].map((m) => ({ name: m[2], caption: m[1] }));
+
+export async function loadSection(sb: SupabaseClient, sectionId: string, [k, n]: [number, number] = [1, 1]): Promise<HandData | null> {
   const { data } = await sb.from("lesson_sections").select(COLS).eq("id", sectionId).maybeSingle();
-  return data ? shape(sb, data as unknown as Row) : null;
+  if (!data) return null;
+  const d = await shape(sb, data as unknown as Row);
+  if (n < 2) return { ...d, pictures: [...figures(d.body), ...(d.pictures ?? [])].slice(0, 8) };
+  const body = splitBody(d.body, n)[k - 1] ?? "";
+  // Flashcard questions and the labelled diagrams close the last part, so nothing is shown twice.
+  return { ...d, title: `${d.title} (part ${k} of ${n})`, body, summary: k === 1 ? d.summary : "", cards: k === n ? d.cards : [], pictures: [...figures(body), ...(k === 1 ? d.pictures ?? [] : [])].slice(0, 8) };
 }
 
 /** The section a written deck was made from. Null keeps the ready-made file (PHS 201a decks come from class notes). */
