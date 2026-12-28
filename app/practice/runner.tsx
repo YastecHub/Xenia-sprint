@@ -2,7 +2,8 @@
 import { Mascot, pickChar } from "@/components/Mascot";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { practiceAnswerAction, type PracticeResult } from "../(app)/actions";
+import { practiceAnswerFast } from "@/lib/quizClient";
+import { type PracticeResult } from "../(app)/actions";
 import { sfx } from "@/lib/sfx";
 import { Bee } from "@/components/Bee";
 import { Icon } from "@/components/Icons";
@@ -62,7 +63,7 @@ export function PracticeFlow({ free = false, questions, hearts, progress }: { fr
   const check = async (timeout = false) => {
     if ((!chosen && !timeout) || busy) return;
     setBusy(true);
-    const r = await practiceAnswerAction(q.id, timeout ? null : chosen);
+    const r = await practiceAnswerFast(q.id, timeout ? null : chosen);
     setBusy(false);
     if (!r) { setIdx((i) => i + 1); setChosen(null); return; }
     setTimedOut(timeout); setFb(r); setPr(r.progress); setAsked(r.asked); setHl(r.hearts); window.dispatchEvent(new CustomEvent("xs-hearts", { detail: { hearts: r.hearts } })); setLog((l) => ({ ...l, [q.id]: { chosen: chosen ?? "", fb: r } }));

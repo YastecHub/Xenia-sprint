@@ -14,7 +14,8 @@ import { SectionPicture, SectionThumb } from "@/components/SectionPicture";
 import { Model3D } from "@/components/Model3D";
 import { sfx } from "@/lib/sfx";
 import { VideoFrame, warmVideo } from "@/components/VideoFrame";
-import { sectionCheckAction, gradeXAction, setSectionDoneAction, markLessonProgressAction, saveChecksAction, awardStudyAction, type Checked } from "@/app/(app)/actions";
+import { gradeXFast, sectionCheckFast } from "@/lib/quizClient";
+import { setSectionDoneAction, markLessonProgressAction, saveChecksAction, awardStudyAction, type Checked } from "@/app/(app)/actions";
 import { showXp, showXpNote } from "@/lib/xpToast";
 import { XAnswer, OptText } from "@/components/XQuestion";
 import { isX, xInit, xReady, xAnswerText } from "@/lib/xq";
@@ -99,8 +100,8 @@ export function Practice({ qs, extra = [], count = 20, xpRef }: { qs: SecQ[]; ex
   const ready = x ? xReady(q, val) : !!chosen;
   const check = async () => {
     if (!ready || busy) return; setBusy(true);
-    if (x) { const g = await gradeXAction(q.id, val); setBusy(false); if (!g) { setI(i + 1); return; } setFb({ correct: g.correct, correct_option_id: g.option, explanation: g.explanation, key: g.key }); if (g.correct) { setGood((n) => n + 1); sfx.correct(); } else sfx.wrong(); return; }
-    const r = await sectionCheckAction(q.id, chosen!); setBusy(false);
+    if (x) { const g = await gradeXFast(q.id, val); setBusy(false); if (!g) { setI(i + 1); return; } setFb({ correct: g.correct, correct_option_id: g.option, explanation: g.explanation, key: g.key }); if (g.correct) { setGood((n) => n + 1); sfx.correct(); } else sfx.wrong(); return; }
+    const r = await sectionCheckFast(q.id, chosen!); setBusy(false);
     if (!r) { setI(i + 1); setChosen(null); return; }
     setFb(r); if (r.correct) { setGood((g) => g + 1); sfx.correct(); } else sfx.wrong();
   };
