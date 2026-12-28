@@ -24,7 +24,7 @@ export function linker(rows: Gloss[], family: string, lessonId: string) {
     const seen = new Set<string>(); let n = 0; // each section links its own first few key words
     return body.split("\n").map((line) => {
       const t = line.trim();
-      if (n >= MAX || !t || /^(#{1,6}\s|>|!\[|\||-{3,}$|\*{3,}$)/.test(t)) return line;
+      if (n >= MAX || !t || /^(#{1,6}\s|>|!\[|@\[|\||-{3,}$|\*{3,}$)/.test(t)) return line;
       return line.replace(re, (m, term: string) => {
         const key = term.toLowerCase();
         if (n >= MAX || seen.has(key)) return m;

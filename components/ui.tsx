@@ -55,8 +55,8 @@ export function Md({ text }: { text: string }) {
       i++; continue;
     }
     // A short video between sections: a line like  @[reel](https://www.instagram.com/reel/XXXX/ "Title")
-    const rl = /^@\[reel\]\(https:\/\/(?:www\.)?instagram\.com\/reel\/([A-Za-z0-9_-]{5,20})\/?(?:\?[^\s)"]*)?(?:\s+"([^"]*)")?\)$/.exec(t);
-    if (rl) { out.push(<ReelEmbed key={out.length} id={rl[1]} title={rl[2]} />); i++; continue; }
+    const rl = /^@\[reel(-admin)?\]\(https:\/\/(?:www\.)?instagram\.com\/reel\/([A-Za-z0-9_-]{5,20})\/?(?:\?[^\s)"]*)?(?:\s+"([^"]*)")?\)$/.exec(t);
+    if (rl) { out.push(<ReelEmbed key={out.length} id={rl[2]} title={rl[3]} adminOnly={!!rl[1]} />); i++; continue; }
     if (/^(-{3,}|\*{3,})$/.test(t)) { out.push(<hr key={out.length} />); i++; continue; }
     if (t.startsWith("|") && i + 1 < lines.length && /^\|?\s*:?-{2,}/.test(lines[i + 1].trim())) {
       const head = cells(t); i += 2;
