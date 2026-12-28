@@ -1978,3 +1978,13 @@ html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: non
 .sv-box { max-width: 250px; margin: 0; }
 .reel-admin { margin: 0 0 .3rem; font-size: .68rem; font-weight: 800; letter-spacing: .04em; text-transform: none; color: var(--color-muted); opacity: 1; }
 .sv { margin: .5rem 0; }
+
+/* Short explainer: a quiet centred card that opens into a small centred player. */
+.sv { display: flex; flex-direction: column; align-items: center; }
+.sv-card { width: 100%; max-width: 360px; display: flex; align-items: center; gap: .7rem; padding: .6rem .8rem; border-radius: 14px; border: 1px solid var(--color-line); background: transparent; color: var(--color-ink); text-align: left; }
+.sv-card-icon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #FFC800; color: #111; }
+.sv-card-text { display: grid; gap: 1px; min-width: 0; }
+.sv-card-text b { font-size: .88rem; font-weight: 800; }
+.sv-card-text small { font-size: .72rem; font-weight: 600; color: var(--color-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sv-box { margin: 0 auto; width: 100%; max-width: 300px; }
+.reel-admin { align-self: center; text-align: center; }

@@ -34,13 +34,6 @@ export function ShortVideo({ id, title, adminOnly = false }: { id: string; title
   useEffect(() => { if (!adminOnly) return; let live = true; void isAdmin().then((a) => { if (live) setOk(a); }); return () => { live = false; }; }, [adminOnly]);
 
   useEffect(() => {
-    if (!ok || on || !box.current) return;
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setOn(true); io.disconnect(); } }, { rootMargin: "300px" });
-    io.observe(box.current);
-    return () => io.disconnect();
-  }, [ok, on]);
-
-  useEffect(() => {
     if (!on || !holder.current) return;
     let dead = false; let tick: ReturnType<typeof setInterval> | undefined;
     const mount = document.createElement("div"); holder.current.appendChild(mount);
@@ -48,9 +41,9 @@ export function ShortVideo({ id, title, adminOnly = false }: { id: string; title
       if (dead) return;
       player.current = new YT.Player(mount, {
         host: "https://www.youtube-nocookie.com", videoId: id, width: "100%", height: "100%",
-        playerVars: { controls: 0, modestbranding: 1, rel: 0, playsinline: 1, fs: 0, iv_load_policy: 3, disablekb: 1, autoplay: 0, origin: location.origin },
+        playerVars: { controls: 0, modestbranding: 1, rel: 0, playsinline: 1, fs: 0, iv_load_policy: 3, disablekb: 1, autoplay: 1, origin: location.origin },
         events: {
-          onReady: (e: any) => { setReady(true); setDur(e.target.getDuration() || 0); },
+          onReady: (e: any) => { setReady(true); setDur(e.target.getDuration() || 0); try { e.target.playVideo(); } catch { /* needs a tap */ } },
           onStateChange: (e: any) => { const s = e.data; setPlaying(s === 1); setEnded(s === 0); if (s === 1) setDur(e.target.getDuration() || 0); },
           onError: () => setFailed(true),
         },
@@ -79,6 +72,12 @@ export function ShortVideo({ id, title, adminOnly = false }: { id: string; title
   const cancel = () => { const g = gest.current; if (g.t) clearTimeout(g.t); if (g.hold) { g.hold = false; setFast(false); rate(1); } };
   const mute = () => { const p = player.current; if (!p || !ready) return; if (p.isMuted()) { p.unMute(); setMuted(false); } else { p.mute(); setMuted(true); } };
   return (<figure className="sv" ref={box}>
+    {!on
+      ? <button type="button" className="sv-card" onClick={() => setOn(true)} aria-label={`Watch the short explainer${title ? `: ${title}` : ""}`}>
+          <span className="sv-card-icon" aria-hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></span>
+          <span className="sv-card-text"><b>Short explainer</b><small>{title ? `${title} · ` : ""}About a minute{adminOnly ? " · only you can see this" : ""}</small></span>
+        </button>
+      : (<>
     <figcaption className="reel-admin">Short explainer{adminOnly ? " · only you can see this" : ""}</figcaption>
     {failed
       ? <p className="sv-fail">This video could not be played. Check your connection.</p>
@@ -101,5 +100,6 @@ export function ShortVideo({ id, title, adminOnly = false }: { id: string; title
           </div>
           <p className="sv-hint">Hold to fast forward. Double tap the left or right to skip 5 seconds.</p>
         </div>)}
+      </>)}
   </figure>);
 }
