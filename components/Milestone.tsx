@@ -20,6 +20,7 @@ export function Milestone() {
   useEffect(() => {
     let due = false;
     try { due = Date.now() < UNTIL && !localStorage.getItem(KEY); } catch { /* private window */ }
+    if (new URLSearchParams(location.search).get("party") === "preview") due = true;   // owner preview: nothing is saved as seen
     gate.set("party", due);   // the other announcements wait their turn
     if (!due || tour) return;
     const t = setTimeout(() => setOpen(true), 500);
@@ -39,7 +40,7 @@ export function Milestone() {
   }, [open]);
 
   if (!open || tour) return null;
-  const close = () => { try { localStorage.setItem(KEY, "1"); } catch { /* ignore */ } sfx.pop(); setOpen(false); gate.set("party", false); };
+  const close = () => { try { if (new URLSearchParams(location.search).get("party") !== "preview") localStorage.setItem(KEY, "1"); } catch { /* ignore */ } sfx.pop(); setOpen(false); gate.set("party", false); };
   const share = async () => {
     try { if (navigator.share) { await navigator.share({ text: NEWS }); return; } await navigator.clipboard.writeText(NEWS); setCopied(true); } catch { /* cancelled */ }
   };
