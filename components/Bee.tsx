@@ -13,15 +13,20 @@ const ALT: Record<BeePose, string> = {
 /** Poses that jump or run get a livelier motion than the calm bob. */
 const LIVE: Partial<Record<BeePose, string>> = { celebrate: "mx-jump", cheer: "mx-jump", sprint: "mx-run", jog: "mx-run", sleep: "mx-sleep", congrats: "mx-pride" };
 
+const STUNTS = ["st-flip", "st-dance", "st-turn", "st-scoot", "st-shake", "st-jacks"];
+const DUR: Record<string, number> = { "mx-wig": 1000, "st-flip": 1100, "st-dance": 2200, "st-turn": 1100, "st-scoot": 2400, "st-shake": 1000, "st-jacks": 1600 };
 /** `size` is the rendered height in px. Zen breathes, wiggles now and then, and jumps with sparkles when tapped. */
 export function Bee({ pose = "welcome", size = 96, label, still = false }: { pose?: BeePose; size?: number; label?: string; still?: boolean }) {
   const [w, h] = SIZES[pose] ?? SIZES.welcome;
-  const [fx, setFx] = useState<"" | "mx-wig" | "mx-tap">("");
+  const [fx, setFx] = useState<string>("");
   const [pop, setPop] = useState(0);
   useEffect(() => {
     if (still) return;
     let t: ReturnType<typeof setTimeout>;
-    const next = () => { t = setTimeout(() => { setFx((f) => (f === "mx-tap" ? f : "mx-wig")); setTimeout(() => setFx((f) => (f === "mx-wig" ? "" : f)), 1000); next(); }, 5000 + Math.random() * 5000); };
+    const next = () => { t = setTimeout(() => {
+      const pick = Math.random() < 0.5 ? "mx-wig" : STUNTS[Math.floor(Math.random() * STUNTS.length)];
+      setFx((f) => (f === "" ? pick : f)); setTimeout(() => setFx((f) => (f === "mx-tap" ? f : "")), DUR[pick] ?? 1000); next();
+    }, 5000 + Math.random() * 6000); };
     next(); return () => clearTimeout(t);
   }, [still]);
   const tap = () => { if (still) return; setFx("mx-tap"); setPop((n) => n + 1); setTimeout(() => setFx(""), 800); };

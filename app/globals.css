@@ -1766,3 +1766,21 @@ html.xs-away body { filter: blur(28px); }
 @keyframes beeSp { 0% { opacity: 0; transform: translateY(8px) scale(.4) rotate(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px) scale(1.2) rotate(120deg); } }
 @media (prefers-reduced-motion: reduce) { .mx-wig, .mx-tap, .bee-sp i, .bee-wing, .bee-lid { animation: none !important; } }
 html[data-noanim="1"] .bee-wing, html[data-noanim="1"] .bee-lid { animation: none !important; }
+
+/* Stunts for Zen and the cast: somersault, dance, turn, scoot, shake, jumping jacks */
+.ch-st{display:inline-block;transform-origin:50% 62%}
+@keyframes st-flip{0%{transform:translateY(0) rotate(0)}18%{transform:translateY(5%) rotate(0) scale(1.05,.94)}55%{transform:translateY(-34%) rotate(200deg)}85%{transform:translateY(-4%) rotate(350deg)}100%{transform:translateY(0) rotate(360deg)}}
+@keyframes st-dance{0%,100%{transform:translateX(0) rotate(0)}12%{transform:translate(-7%,-8%) rotate(-9deg)}25%{transform:translate(-7%,0) rotate(-9deg) scale(1.04,.96)}37%{transform:translate(0,-8%) rotate(0)}50%{transform:translate(7%,-8%) rotate(9deg)}62%{transform:translate(7%,0) rotate(9deg) scale(1.04,.96)}75%{transform:translate(0,-8%) rotate(0)}88%{transform:translate(-5%,-5%) rotate(-6deg)}}
+@keyframes st-turn{0%,100%{transform:scaleX(1)}40%,60%{transform:scaleX(-1)}}
+@keyframes st-scoot{0%{transform:translateX(0)}22%{transform:translateX(-24%) scaleX(-1)}50%{transform:translateX(-24%) scaleX(-1)}72%{transform:translateX(24%)}100%{transform:translateX(0)}}
+@keyframes st-shake{0%,100%{transform:rotate(0)}10%{transform:rotate(-12deg)}25%{transform:rotate(11deg)}40%{transform:rotate(-9deg)}55%{transform:rotate(8deg)}70%{transform:rotate(-5deg)}85%{transform:rotate(3deg)}}
+@keyframes st-jacks{0%,100%{transform:translateY(0) scale(1)}15%{transform:translateY(-14%) scale(1.06,.96)}30%{transform:translateY(0) scale(.97,1.04)}45%{transform:translateY(-14%) scale(1.06,.96)}60%{transform:translateY(0) scale(.97,1.04)}75%{transform:translateY(-14%)}}
+.st-flip{animation:st-flip 1.1s cubic-bezier(.3,.6,.4,1)}
+.st-dance{animation:st-dance 2.2s ease-in-out}
+.st-turn{animation:st-turn 1.1s ease-in-out}
+.st-scoot{animation:st-scoot 2.4s ease-in-out}
+.st-shake{animation:st-shake 1s ease-in-out}
+.st-jacks{animation:st-jacks 1.6s ease-in-out}
+@media (prefers-reduced-motion: reduce) { .st-flip, .st-dance, .st-turn, .st-scoot, .st-shake, .st-jacks { animation: none !important; } }
+html[data-noanim="1"] .st-flip, html[data-noanim="1"] .st-dance, html[data-noanim="1"] .st-turn, html[data-noanim="1"] .st-scoot, html[data-noanim="1"] .st-shake, html[data-noanim="1"] .st-jacks { animation: none !important; }
+.bee-fx.st-flip, .bee-fx.st-dance, .bee-fx.st-turn, .bee-fx.st-scoot, .bee-fx.st-shake, .bee-fx.st-jacks { transform-origin: 50% 62%; }
