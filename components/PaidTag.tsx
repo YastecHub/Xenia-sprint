@@ -15,5 +15,5 @@ export function PaidTag({ username, name }: { username?: string | null; name?: s
   if (!hit) return null;
   const plan = PLANS.find((p) => p.id === hit.plan);
   const until = new Date(hit.until).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-  return (<span title={`Paid: ${plan?.name ?? hit.plan} until ${until}`} className="shrink-0 inline-flex items-center gap-1 rounded-md px-1.5 text-[10px] font-black uppercase leading-4" style={{ background: `linear-gradient(135deg, ${plan?.c1 ?? "#FFE68A"}, ${plan?.c2 ?? "#F2B800"})`, color: "#111" }}>{plan?.name ?? hit.plan}<span style={{ opacity: .6 }}>to {until}</span></span>);
+  return (<span title={`Paid: ${plan?.name ?? hit.plan} until ${until}`} className="shrink-0 inline-flex items-center gap-1 rounded-md px-1.5 text-[10px] font-black uppercase leading-4" style={{ background: `linear-gradient(135deg, ${plan?.c1 ?? "#FFE68A"}, ${plan?.c2 ?? "#F2B800"})`, color: "#111" }}>{plan?.name ?? hit.plan}</span>);
 }

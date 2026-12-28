@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { sfx } from "@/lib/sfx";
 import { gate, useGate } from "@/lib/promptGate";
 
-const KEY = "xs-party-250";
+const KEY = "xs-party-250-white";   // new key: everyone sees the white design once, even if they closed the old black one
 const UNTIL = Date.parse("2027-01-31T23:59:59+01:00");   // old news after this
 const COLORS = ["#FFC800", "#FFE27A", "#1CB0F6", "#FF4B91", "#58CC02", "#CE82FF"];
 const BITS = Array.from({ length: 60 }, (_, i) => ({ left: (i * 41) % 100, delay: (i % 12) * 0.18, dur: 2.6 + (i % 5) * 0.45, c: COLORS[i % COLORS.length], w: 6 + (i % 4) * 2 }));

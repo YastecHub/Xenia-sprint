@@ -46,7 +46,7 @@ export function NotifyWatcher() {
     check(); flush(); renewPush().catch(() => {});
     const t = setInterval(() => { void check(); flush(); }, 90_000);   // each check costs the database, so keep it slow; xs-poke-notif still checks at once
     // Waiting in a lobby but elsewhere in the app: look often, so "Game starting" is seen in time.
-    const soon = setInterval(() => { try { if (sessionStorage.getItem("xs-lobby") && !location.pathname.startsWith("/lobby/")) void check(); } catch { /* ignore */ } }, 5000);
+    const soon = setInterval(() => { try { if (sessionStorage.getItem("xs-lobby")) void check(); } catch { /* ignore */ } }, 5000);
     let seenAt = Date.now();   // coming back to the app checks again, but not more than twice a minute
     const vis = () => { if (document.visibilityState === "visible" && Date.now() - seenAt > 30_000) { seenAt = Date.now(); void check(); flush(); } };
     document.addEventListener("visibilitychange", vis);

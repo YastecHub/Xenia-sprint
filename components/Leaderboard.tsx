@@ -83,7 +83,7 @@ export function Leaderboard({ totalXp, idle = 0, courses, modules, initial }: { 
                 <span className="lb-rank-slot">{r.rank <= 3 ? <Medal rank={r.rank} /> : <span className="lb-rank">{r.rank}</span>}</span>
                 <Avatar avatar={r.avatar} name={r.display_name} size={46} live={r.is_me} />
                 <span className="flex-1 min-w-0">
-                  <span className="flex min-w-0 items-center gap-1.5"><span className="truncate font-extrabold">{r.display_name}{r.is_me ? " (you)" : ""}</span><PaidTag name={r.display_name} /></span>
+                  <span className="block truncate font-extrabold">{r.display_name}{r.is_me ? " (you)" : ""}</span><PaidTag name={r.display_name} />
                   <span className="lb-bar" aria-hidden><span style={{ width: `${Math.max(6, (r.xp / maxXp) * 100)}%` }} /></span>
                 </span>
                 <span className="lb-xp">{r.xp}<small>XP</small></span>
