@@ -20,9 +20,8 @@ export function linker(rows: Gloss[], family: string, lessonId: string) {
   if (!mine.length) return (b: string) => b;
   const by = new Map(mine.map((r) => [r.term, r.section_id]));
   const re = new RegExp(`(?<![\\w-])(${[...by.keys()].sort((a, b) => b.length - a.length).map(esc).join("|")})(?:s|es)?(?![\\w-])`, "gi");
-  const seen = new Set<string>(); // a term is linked once per lesson, not in every section
   return (body: string): string => {
-    let n = 0;
+    const seen = new Set<string>(); let n = 0; // each section links its own first few key words
     return body.split("\n").map((line) => {
       const t = line.trim();
       if (n >= MAX || !t || /^(#{1,6}\s|>|!\[|\||-{3,}$|\*{3,}$)/.test(t)) return line;

@@ -1,5 +1,5 @@
 "use client";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
@@ -13,6 +13,11 @@ export function TermLink({ id, children }: { id: string; children: React.ReactNo
   const [busy, start] = useTransition();
   const path = usePathname();
   const here = /^\/lesson\/([0-9a-f-]{36})/i.exec(path ?? "")?.[1];
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow; document.body.style.overflow = "hidden"; // the page behind stays put while the sheet scrolls
+    return () => { document.body.style.overflow = prev; };
+  }, [open]);
   const show = () => { setOpen(true); if (!data) start(async () => setData(await peekTermAction(id))); };
   return (<>
     <button type="button" className="term-link" onClick={show}>{children}</button>
@@ -24,7 +29,7 @@ export function TermLink({ id, children }: { id: string; children: React.ReactNo
             <div className="term-kicker">Quick read{data.lesson ? ` · ${data.lesson}` : ""}</div>
             <h3 className="term-title">{data.title}</h3>
             <div className="term-body"><Md text={data.text} /></div>
-          </>) : <p className="term-wait">{data.reason === "locked" ? "This lesson is part of the full plan, so it is locked on your free plan." : "That section could not be found."}</p>}
+          </>) : <p className="term-wait">{data.reason === "locked" ? "This lesson is part of the full plan, so it is locked on your free plan." : "That part is not available to read yet. Carry on reading."}</p>}
           <div className="term-actions">
             <button type="button" className="btn btn-theme flex-1 !min-h-12" onClick={() => setOpen(false)}>Back to reading</button>
             {data?.ok && <Link className="btn flex-1 !min-h-12" href={`/lesson/${data.lessonId}${here ? `?ret=${here}` : ""}`}>Open the lesson</Link>}

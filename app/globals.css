@@ -1860,8 +1860,8 @@ html[data-noanim="1"] .bee-wv-a, html[data-noanim="1"] .bee-wv-b, html[data-noan
 /* Key words in the notes that open a quick read of the section that teaches them. */
 .term-link { display: inline; padding: 0 .05em; font: inherit; color: var(--color-info, #1CB0F6); background: none; border: 0; border-bottom: 2px dotted currentColor; cursor: pointer; font-weight: inherit; }
 .term-link:active { opacity: .6; }
-.term-wrap { position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; animation: term-fade .15s ease-out; }
-.term-sheet { width: 100%; max-width: 42rem; max-height: 82vh; overflow-y: auto; background: var(--color-paper); color: var(--color-ink); border-radius: 24px 24px 0 0; padding: .6rem 1.1rem calc(1rem + env(safe-area-inset-bottom)); animation: term-up .22s ease-out; border-top: 3px solid var(--color-line); }
+.term-wrap { overscroll-behavior: contain; touch-action: none; position: fixed; inset: 0; z-index: 400; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; animation: term-fade .15s ease-out; }
+.term-sheet { overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; width: 100%; max-width: 42rem; max-height: 82vh; overflow-y: auto; background: var(--color-paper); color: var(--color-ink); border-radius: 24px 24px 0 0; padding: .6rem 1.1rem calc(1rem + env(safe-area-inset-bottom)); animation: term-up .22s ease-out; border-top: 3px solid var(--color-line); }
 .term-grab { display: block; width: 2.6rem; height: .3rem; border-radius: 9px; background: var(--color-line); margin: 0 auto .8rem; }
 .term-kicker { font-size: .68rem; font-weight: 900; text-transform: uppercase; letter-spacing: .09em; color: var(--color-muted); }
 .term-title { margin: .2rem 0 .5rem; font-size: 1.3rem; font-weight: 900; line-height: 1.2; }
