@@ -8,6 +8,8 @@ import { FlagButton } from "@/components/FlagButton";
 import { Swipe } from "@/components/Swipe";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Md } from "@/components/ui";
+import { SectionMap } from "@/components/SectionMap";
+import { splitLead } from "@/lib/sectionMap";
 import { Model3D } from "@/components/Model3D";
 import { sfx } from "@/lib/sfx";
 import { VideoFrame, warmVideo } from "@/components/VideoFrame";
@@ -195,7 +197,11 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
             <span className="sec-chip">{SRC[s.source]}</span>{s.status && s.status !== "published" && <span className="sec-chip ml-1 !bg-gold-soft !text-gold-deep">Draft preview</span>}</span>
           <span className="text-muted font-black" aria-hidden>{isOpen ? "▲" : "▼"}</span></button>
         {isOpen && <div className="px-4 pb-4 space-y-4">
-          <Md text={s.body} />
+          {(() => { const [lead, rest] = splitLead(s.body); return (<>
+            {lead && <Md text={lead} />}
+            {!s.masked && rest.trim() && <SectionMap title={s.title} body={rest} before={sections[n - 1]?.title} next={sections[n + 1]?.title} />}
+            <Md text={rest} />
+          </>); })()}
           {(s.models ?? []).map((mm, k) => <Model3D key={k} modelKey={mm.key} focus={mm.focus} caption={mm.caption} />)}
           {s.videos.length > 0 && <div className="space-y-3"><div className="font-black text-lg">Watch to understand it better</div><SectionVideos vids={s.videos} lessonId={lessonId} /></div>}
           {!!s.locked && <Link data-noplay href="/plans" className="flex items-center gap-3 rounded-2xl border-2 border-line bg-snow p-3"><Padlock /><span className="min-w-0 flex-1 text-sm font-black">{s.locked} more {s.locked === 1 ? "item is" : "items are"} locked</span><span className="text-xs font-black text-info">SEE PLANS</span></Link>}

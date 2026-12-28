@@ -1,0 +1,66 @@
+// Turns a section's own notes into the data for its picture: colour-coded branches with labelled parts.
+// Nothing is invented: every label and description comes from the notes.
+export type MapItem = { label: string; note: string };
+export type MapGroup = { title: string; ordered: boolean; items: MapItem[]; more: number };
+
+const plain = (s: string) => s.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[*`]+/g, "").replace(/\s+/g, " ").trim();
+export const clip = (s: string, n: number) => (s.length <= n ? s : s.slice(0, n).replace(/[\s,;:(]+\S*$/, "") + "…");
+
+function item(raw: string): MapItem {
+  const t = raw.trim();
+  const bold = /^\*\*(.+?)\*\*\s*[:\-–]?\s*(.*)$/.exec(t);
+  if (bold && plain(bold[1]).length <= 70) return { label: plain(bold[1]).replace(/[:.]$/, ""), note: plain(bold[2]) };
+  const p = plain(t);
+  const colon = p.indexOf(": ");
+  if (colon > 1 && colon <= 60) return { label: p.slice(0, colon), note: p.slice(colon + 2) };
+  if (p.length <= 46) return { label: p.replace(/\.$/, ""), note: "" };
+  // Long sentence: name it by its first bold words, else by its opening clause.
+  const key = /\*\*(.+?)\*\*/.exec(t);
+  if (key && plain(key[1]).length <= 60) return { label: plain(key[1]).replace(/[:.]$/, ""), note: p };
+  const cut = p.slice(0, 48).replace(/\s+\S*$/, "");
+  return { label: cut + "…", note: p };
+}
+
+const cells = (l: string) => l.replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+
+export function sectionMap(body: string, maxGroups = 8, maxItems = 6): MapGroup[] {
+  type G = { title: string; ordered: boolean; items: MapItem[]; prose: string[] };
+  const groups: G[] = [];
+  let g: G = { title: "In short", ordered: false, items: [], prose: [] };
+  const push = () => { if (g.items.length || g.prose.length) groups.push(g); };
+  const lines = body.replace(/\r/g, "").split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i], t = line.trim();
+    if (!t || t.startsWith(">") || t.startsWith("![") || /^(-{3,}|\*{3,})$/.test(t)) continue;
+    const h = /^#{1,4}\s+(.*)$/.exec(t);
+    if (h) { push(); g = { title: plain(h[1]), ordered: false, items: [], prose: [] }; continue; }
+    if (t.startsWith("|") && i + 1 < lines.length && /^\|?\s*:?-{2,}/.test(lines[i + 1].trim())) {
+      const head = cells(t); i += 2;
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        const c = cells(lines[i].trim()); i++;
+        if (c[0]) g.items.push({ label: plain(c[0]), note: c.slice(1).map((v, k) => (v ? `${plain(head[k + 1] ?? "")}: ${plain(v)}` : "")).filter(Boolean).join("; ") });
+      }
+      i--; continue;
+    }
+    const b = /^(\s*)([-*•]|\d+[.)])\s+(.*)$/.exec(line);
+    if (b) {
+      if (b[1].length >= 2 && g.items.length) continue; // sub-points stay in the notes
+      if (/^\d/.test(b[2])) g.ordered = true;
+      g.items.push(item(b[3])); continue;
+    }
+    g.prose.push(t);
+  }
+  push();
+  // Branches written as paragraphs: one part per sentence.
+  for (const x of groups) if (!x.items.length) x.items = x.prose.join(" ").split(/(?<=[.!?])\s+(?=[A-Z*])/).filter((s) => plain(s).length > 12).slice(0, maxItems).map(item);
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  return groups.filter((x) => x.items.length).slice(0, maxGroups).map((x) => ({ title: x.title, ordered: x.ordered, items: x.items.slice(0, maxItems).map((y) => ({ label: cap(y.label), note: y.note })), more: Math.max(0, x.items.length - maxItems) }));
+}
+
+/** Splits off the opening lines (build-up note and artwork) so the picture can sit under them. */
+export function splitLead(body: string): [string, string] {
+  const lines = body.replace(/\r/g, "").split("\n");
+  let i = 0;
+  while (i < lines.length && (!lines[i].trim() || /^(>\s*\*\*Build up|!\[)/.test(lines[i].trim()))) i++;
+  return [lines.slice(0, i).join("\n").trim(), lines.slice(i).join("\n")];
+}
