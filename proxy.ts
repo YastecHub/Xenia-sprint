@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { withTimeout } from "@/lib/supabase/timeout";
 
 // Refreshes the auth session cookie and gates signed-in areas.
-const PUBLIC = ["/", "/.well-known", "/login", "/signup", "/forgot", "/reset", "/privacy", "/terms", "/delete-account", "/help", "/auth", "/offline", "/invite", "/api/cron", "/og", "/og-mascot", "/preview", "/xf"];
+const PUBLIC = ["/", "/.well-known", "/login", "/signup", "/forgot", "/reset", "/privacy", "/terms", "/delete-account", "/help", "/auth", "/offline", "/invite", "/api/cron", "/og", "/og-mascot", "/preview", "/xf", "/meet"];
 // /api/file checks the plan itself, because one short note per module is free. Lesson pictures are free; file covers are not.
 // Not /pdf/: that is the reader itself, which free accounts need for their pages.
 const PAID_FILES = ["/own/", "/conv/", "/media/sc-", "/media/jp-", "/api/thumb/"];
