@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HELD_BOOKS } from "@/lib/textbookLock";
 import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { requireUser, getStats } from "@/lib/session";
@@ -81,7 +82,7 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
     const { data: srows } = await sb.from("lesson_sections").select("lesson_id,position,slides").in("lesson_id", activeMod.lessons.map((l) => l.id)).order("position");
     for (const r of (srows ?? []) as { lesson_id: string; slides: { id?: string }[] | null }[]) {
       if (cover.has(r.lesson_id) || NO_SLIDE_COVER.has(r.lesson_id)) continue;
-      const id = (r.slides ?? []).map((x) => x?.id).find((x): x is string => !!x && !x.startsWith("own-") && !x.startsWith("https://"));
+      const id = (r.slides ?? []).map((x) => x?.id).find((x): x is string => !!x && !x.startsWith("own-") && !x.startsWith("https://") && !HELD_BOOKS.has(x));
       if (id) cover.set(r.lesson_id, id);
     }
   }

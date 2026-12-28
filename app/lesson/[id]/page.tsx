@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { requireUser, getHearts } from "@/lib/session";
 import { LessonFlow } from "./runner";
 import { blockedIds } from "@/lib/driveProbe";
+import { HELD_BOOKS } from "@/lib/textbookLock";
 import { BOOKS } from "@/lib/ownSlides";
 import { loadGlossary, linker } from "@/lib/termLinks";
 import { studyFor, spreadVideos, type Study } from "@/lib/attach";
@@ -56,11 +57,11 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const withNotes = sections.map((x, i) => ({ ...x, slides: studyFor(code, lesson.title, titles, i, (x.slides as Study[] | null) ?? [], blocked).map((y) => ({ ...y, art, mc: code ?? "" })) }));
   // Free mode: only the first slide and first video of the module play here; no textbooks. The rest show as padlocks with no names.
   // Textbook cards are not shown inside sections: the owner is writing the textbooks.
-  let shown = withNotes.map((x) => ({ ...x, slides: x.slides.filter((y) => y.kind !== "textbook" && !(y as { x?: string }).x) }));
+  let shown = withNotes.map((x) => ({ ...x, slides: x.slides.filter((y) => y.kind !== "textbook" && !(y as { x?: string }).x && !HELD_BOOKS.has(y.id)) }));
   if ((await sb.rpc("has_access")).data === false) {
     const open = new Set(((await sb.rpc("free_open_ids")).data as string[] | null) ?? []);
     shown = shown.map((x) => {
-      const slides = x.slides.filter((y) => y.kind !== "textbook" && isFreeNote(y.id)).map((y) => ({ ...y, title: y.id.startsWith("own-") ? "Handwritten notes" : "Slides", note: undefined })), videos = x.videos.filter((v) => open.has(v.id)).map((v) => ({ id: v.id, title: "Video" }));
+      const slides = x.slides.filter((y) => y.kind !== "textbook" && !HELD_BOOKS.has(y.id) && isFreeNote(y.id)).map((y) => ({ ...y, title: y.id.startsWith("own-") ? "Handwritten notes" : "Slides", note: undefined })), videos = x.videos.filter((v) => open.has(v.id)).map((v) => ({ id: v.id, title: "Video" }));
       return { ...x, slides, videos, masked: true, locked: x.slides.length - slides.length + x.videos.length - videos.length };
     });
   }

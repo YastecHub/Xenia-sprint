@@ -10,7 +10,20 @@ export async function textbooksHidden(sb: SupabaseClient) {
 }
 
 /** Published textbooks that were filed as slides. They are held back everywhere a slide can appear. */
-export const HELD_BOOKS = new Set<string>(["1Ij3shDBeFTMjKBSje65Ypr3B4ZUpKHRz", "1EPLu8O9EPwiCYW3ljopSW_CjgqD1HNkS"]);
+export const HELD_BOOKS = new Set<string>(["1Ij3shDBeFTMjKBSje65Ypr3B4ZUpKHRz", "1EPLu8O9EPwiCYW3ljopSW_CjgqD1HNkS",
+  // Book chapters, the maths manual and printed past-question books, found in a check of every slide file.
+  "1hHixa2uKHoqcH-ahyKULa0N2BtQM0SbK",
+  "15pTZV7D39yJV_ee7lJiS0ikiiiOHlIvf",
+  "1nc-uqGEti_AHaNJXe2pCnMQA7_8sIXhD",
+  "1yclXuEjYdReCR6QsBK8JG9KlsqDH4FSe",
+  "1jiaXot1PTyYPrkZ4WmBqgibumuuRDhs0",
+  "1ckHq3Pd5KFwxUCV2WgZ8a12UmLvElh1d",
+  "1aWUYj2bNVmhTJg6cYaS42M46lQaIiCzo",
+  "1guuxAYhvbQR0h4QbWEID0Xxb3TpnIL_l",
+  "1LBV14pz05Z8EvZIm7lxIgnGMidNvdbVY",
+  "15DN5ASTZCEmcPl3bPPCLSd9RM_k0sLZf",
+  "1HYdHa2AoxzbW6yG3Ud6k1iOo4JziMEWs",
+  "1ia8nZuML588lS606VyjpEqoqSvKkbyDT"]);
 
 const KNOWN = new Set<string>([...Object.values(BOOKS).flat().map((b) => b.id), ...Object.values(HISTO_BOOKS).map((b) => b.id), ...Object.keys(BOOK_PAGES), ...HELD_BOOKS]);
 for (const [from, to] of Object.entries(DRIVE_COPIES)) if (KNOWN.has(from)) KNOWN.add(to);
