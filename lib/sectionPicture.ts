@@ -21,7 +21,7 @@ export function heroIcon(title: string, body = "", topic = ""): string {
   return best;
 }
 
-export type Tile = { label: string; value: string; icon: string };
+export type Tile = { label: string; value: string; icon: string; detail: string };
 const GENERIC = /^(more )?(key points?|in short|summary|overview|core idea|introduction|notes?|details?)\b/i;
 
 /** Up to six small drawings, each with a very short label. */
@@ -29,11 +29,11 @@ export function tiles(body: string, hero: string): Tile[] {
   const groups = sectionMap(body);
   const named = groups.filter((g) => !GENERIC.test(g.title));
   const raw = named.length >= 3
-    ? named.map((g) => ({ label: g.title, note: "" }))
-    : groups.flatMap((g) => g.items);
+    ? named.map((g) => ({ label: g.title, note: "", detail: g.items.map((i) => i.label + (i.note ? `: ${i.note}` : "")).join("\n") }))
+    : groups.flatMap((g) => g.items.map((i) => ({ ...i, detail: i.note })));
   return raw.slice(0, 6).map((x) => {
     const label = x.label.replace(/^[\divx]+(\.\d+)*[.)]?\s+/i, "");
-    return { label: clip(label, 34), value: x.note.length <= 24 ? x.note : "", icon: iconFor(label) ?? iconFor(x.note) ?? TILE_FALLBACK };
+    return { label, value: x.note.length <= 24 ? x.note : "", detail: x.detail, icon: iconFor(label) ?? iconFor(x.note) ?? TILE_FALLBACK };
   });
 }
 

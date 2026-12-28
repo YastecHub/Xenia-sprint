@@ -9,7 +9,11 @@ export const clip = (s: string, n: number) => (s.length <= n ? s : s.slice(0, n)
 function item(raw: string): MapItem {
   const t = raw.trim();
   const bold = /^\*\*(.+?)\*\*\s*[:\-–]?\s*(.*)$/.exec(t);
-  if (bold && plain(bold[1]).length <= 70) return { label: plain(bold[1]).replace(/[:.]$/, ""), note: plain(bold[2]) };
+  if (bold && plain(bold[1]).length <= 70) {
+    // "**Guyon's canal**, also called ..." is a sentence, so keep it whole instead of starting a note with a comma.
+    const sentence = /^[,;]|^[a-z]/.test(bold[2].trim()) && !/^[a-z]+:/.test(bold[2].trim());
+    return { label: plain(bold[1]).replace(/[:.]$/, ""), note: sentence ? plain(t) : plain(bold[2]) };
+  }
   const p = plain(t);
   const colon = p.indexOf(": ");
   if (colon > 1 && colon <= 60) return { label: p.slice(0, colon), note: p.slice(colon + 2) };
@@ -17,8 +21,10 @@ function item(raw: string): MapItem {
   // Long sentence: name it by its first bold words, else by its opening clause.
   const key = /\*\*(.+?)\*\*/.exec(t);
   if (key && plain(key[1]).length <= 60) return { label: plain(key[1]).replace(/[:.]$/, ""), note: p };
-  const cut = p.slice(0, 48).replace(/\s+\S*$/, "");
-  return { label: cut + "…", note: p };
+  // Name it by its opening clause (up to a comma, bracket or "also"), never a cut-off sentence.
+  const clause = p.split(/[,;:(\u2013\u2014]| also | which | that | and /)[0].trim();
+  const label = clause.length >= 8 && clause.length <= 46 ? clause : p.split(" ").slice(0, 5).join(" ");
+  return { label: label.replace(/[.,;:]$/, ""), note: p };
 }
 
 const cells = (l: string) => l.replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
