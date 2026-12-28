@@ -1,4 +1,5 @@
 import { TermLink } from "@/components/TermLink";
+import { ReelEmbed } from "@/components/ReelEmbed";
 export function ProgressBar({ value, max = 100, label, themed }: { value: number; max?: number; label: string; themed?: boolean }) {
   const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
   return (
@@ -53,6 +54,9 @@ export function Md({ text }: { text: string }) {
       out.push(<figure key={out.length} className="fig"><img src={im[2]} alt={im[1]} loading="lazy" />{(im[3] || im[1]) && <figcaption>{im[3] || im[1]}</figcaption>}</figure>);
       i++; continue;
     }
+    // A short video between sections: a line like  @[reel](https://www.instagram.com/reel/XXXX/ "Title")
+    const rl = /^@\[reel\]\(https:\/\/(?:www\.)?instagram\.com\/reel\/([A-Za-z0-9_-]{5,20})\/?(?:\?[^\s)"]*)?(?:\s+"([^"]*)")?\)$/.exec(t);
+    if (rl) { out.push(<ReelEmbed key={out.length} id={rl[1]} title={rl[2]} />); i++; continue; }
     if (/^(-{3,}|\*{3,})$/.test(t)) { out.push(<hr key={out.length} />); i++; continue; }
     if (t.startsWith("|") && i + 1 < lines.length && /^\|?\s*:?-{2,}/.test(lines[i + 1].trim())) {
       const head = cells(t); i += 2;
