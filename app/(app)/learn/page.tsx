@@ -86,12 +86,14 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
       if (id) cover.set(r.lesson_id, id);
     }
   }
+  /* 100 level runs by semester, so "next" never jumps from a first semester course into a second semester one. */
+  const inSem = (m: { semester: number; lessons: unknown[] }) => !!m.lessons.length && (!course?.slug.startsWith("l100-") || m.semester === activeMod?.semester);
   const scoped = course && activeMod ? { ...course, modules: [activeMod] } : course;
   const next = scoped ? nextLesson(scoped, doneIds) : null;
   const sem = [1, 2, 3].includes(Number(sParam)) ? Number(sParam) : (activeMod?.semester ?? 1);
   const goal = s?.daily_goal ?? 1, today = s?.today_lessons ?? 0;
 
-  const upNextCard = (() => { if (!course || !activeMod || !activeMod.lessons.length) return null; const mods = course.modules.filter((m) => m.lessons.length); const at = mods.findIndex((m) => m.id === activeMod.id); const nm = at >= 0 ? mods[at + 1] : null; if (!nm) return null;
+  const upNextCard = (() => { if (!course || !activeMod || !activeMod.lessons.length) return null; const mods = course.modules.filter(inSem); const at = mods.findIndex((m) => m.id === activeMod.id); const nm = at >= 0 ? mods[at + 1] : null; if (!nm) return null;
     return (<div className="mx-4 mt-2 rounded-2xl border-2 border-line bg-white p-4 text-center space-y-1"><div className="text-xs font-black uppercase tracking-widest text-muted">Up next</div><div className="text-xl font-black">{nm.code}</div><p className="text-sm font-semibold text-muted">{nm.title}</p>
                   <JumpHere moduleId={nm.id} slug={course.slug} code={nm.code} /></div>); })();
   return (
@@ -215,11 +217,11 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
                   </ol>
                 </div>
               </div>
-              {(() => { const mods = course.modules.filter((m) => m.lessons.length); const at = mods.findIndex((m) => m.id === activeMod.id); const nm = at >= 0 ? mods[at + 1] : null; if (!activeMod.lessons.length) return null;
+              {(() => { const mods = course.modules.filter(inSem); const at = mods.findIndex((m) => m.id === activeMod.id); const nm = at >= 0 ? mods[at + 1] : null; if (!activeMod.lessons.length) return null;
                 if (!nm) {
                   const others = [
                     ...mods.filter((m) => m.id !== activeMod.id).map((m) => ({ m, slug: course.slug })),
-                    ...mine.filter((x) => x.id !== course.id).flatMap((x) => x.modules.filter((m) => m.lessons.length).map((m) => ({ m, slug: x.slug }))),
+                    ...mine.filter((x) => x.id !== course.id).flatMap((x) => x.modules.filter(inSem).map((m) => ({ m, slug: x.slug }))),
                   ].slice(0, 4);
                   if (!others.length) return null;
                   return (<div className="mx-4 mt-10 mb-4 rounded-2xl border-2 border-line p-4 space-y-3"><div className="text-center"><div className="text-xs font-black uppercase tracking-widest text-muted">Keep going</div><p className="text-sm font-semibold text-muted">You reached the end of {activeMod.code}. Jump to another module to keep your streak alive, or revisit one to revise.</p></div>

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
-export type Tile = { code: string; title: string; cover: string; pct: number };
+export type Tile = { code: string; title: string; cover: string; pct: number; sem?: number };
 export type Group = { id: string; title: string; tiles: Tile[] };
 
 const href = (code: string) => `/library/${encodeURIComponent(code)}`;
@@ -12,12 +12,15 @@ function Ring({ pct }: { pct: number }) {
 }
 
 /** Module picker for the Library: a Continue strip, filter chips and a two-column grid of cover tiles. Scales to many courses. */
-export function LibraryModules({ groups, recent }: { groups: Group[]; recent: string[] }) {
+export function LibraryModules({ groups: given, recent, bySemester }: { groups: Group[]; recent: string[]; bySemester?: boolean }) {
+  const [sem, setSem] = useState(1);
+  useEffect(() => { try { if (sessionStorage.getItem("xs-lib-sem") === "2") setSem(2); } catch { /* ignore */ } }, []);
+  const groups = useMemo(() => bySemester ? given.map((g) => ({ ...g, tiles: g.tiles.filter((t) => t.sem === sem) })).filter((g) => g.tiles.length > 0) : given, [given, bySemester, sem]);
   const [f, setF] = useState<string>("all");
   /* Coming back from a module must land on the tab you were on, so the choice is remembered. */
   useEffect(() => { try { const v = sessionStorage.getItem("xs-lib-tab"); if (v && (v === "all" || v === "progress" || groups.some((g) => g.id === v))) setF(v); } catch { /* ignore */ } }, [groups]);
   const pick = (v: string) => { setF(v); try { sessionStorage.setItem("xs-lib-tab", v); } catch { /* ignore */ } };
-  const all = useMemo(() => groups.flatMap((g) => g.tiles), [groups]);
+  const all = useMemo(() => given.flatMap((g) => g.tiles), [given]);
   const byCode = useMemo(() => new Map(all.map((t) => [t.code, t])), [all]);
   const cont = recent.map((c) => byCode.get(c)).filter((t): t is Tile => !!t).slice(0, 4);
   const showChips = all.length > 6 || groups.length > 1;
@@ -43,6 +46,8 @@ export function LibraryModules({ groups, recent }: { groups: Group[]; recent: st
               </Link>))}
           </div>
         </section>)}
+      {bySemester && (
+        <div className="seg" role="tablist" aria-label="Semester">{[1, 2].map((n) => <button key={n} type="button" role="tab" aria-selected={sem === n} className={sem === n ? "on" : ""} onClick={() => { setSem(n); try { sessionStorage.setItem("xs-lib-sem", String(n)); } catch { /* ignore */ } }}>{n === 1 ? "First" : "Second"} semester</button>)}</div>)}
       {showChips && (
         <div className="lib-chips" role="group" aria-label="Filter modules">
           {[{ id: "all", title: "All" }, ...groups.map((g) => ({ id: g.id, title: g.title })), { id: "progress", title: "In progress" }].map((c) => (

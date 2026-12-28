@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icons";
 import { moduleCover } from "@/lib/moduleArt";
 import { LibraryModules, type Group } from "@/components/LibraryModules";
 import { ProgressRing } from "@/components/ProgressRing";
+import { AREAS, areaOf, isHundred } from "@/lib/areas";
 import { LibraryTabs } from "@/components/LibraryTabs";
 import { preload } from "react-dom";
 import { QuizHub } from "@/components/QuizHub";
@@ -18,7 +19,7 @@ export default async function LibraryHome({ searchParams }: { searchParams: Prom
   if (tab === "quiz") return (<div className="space-y-4"><h1 className="text-2xl font-black">Library and Quiz</h1><LibraryTabs on="quiz" /><QuizHub /></div>);
   const [{ data: courses }, { data: mods }, { data: enr }] = await Promise.all([
     sb.from("courses").select("id,slug,title,description,position").order("position"),
-    sb.from("modules").select("id,course_id,code,title,position,status").order("position"),
+    sb.from("modules").select("id,course_id,code,title,position,status,semester").order("position"),
     sb.from("course_enrollments").select("course_id").eq("user_id", user.id),
   ]);
   const mine = new Set((enr ?? []).map((e) => e.course_id as string));
@@ -35,7 +36,10 @@ export default async function LibraryHome({ searchParams }: { searchParams: Prom
   const allT = codes.reduce((a, c) => a + totalOf(c), 0), allD = codes.reduce((a, c) => a + Math.min(doneBy.get(c) ?? 0, totalOf(c)), 0);
   const overall = allT ? Math.min(100, Math.round((allD / allT) * 100)) : 0;
   const recent: string[] = []; for (const r of pr ?? []) { const c = r.module_code as string | null; if (c && !recent.includes(c)) recent.push(c); }
-  const groups: Group[] = list.map((c) => ({ id: c.id as string, title: c.title as string, tiles: (mods ?? []).filter((m) => m.course_id === c.id && m.code && m.status !== "archived").map((m) => ({ code: m.code as string, title: m.title as string, cover: moduleCover(m.code as string, c.slug as string), pct: pct(m.code as string) })) })).filter((g) => g.tiles.length > 0);
+  const bySubject: Group[] = list.map((c) => ({ id: c.id as string, title: c.title as string, tiles: (mods ?? []).filter((m) => m.course_id === c.id && m.code && m.status !== "archived").map((m) => ({ code: m.code as string, title: m.title as string, cover: moduleCover(m.code as string, c.slug as string), pct: pct(m.code as string) })) })).filter((g) => g.tiles.length > 0);
+  const hundred = isHundred(list as { slug: string }[]);
+  const tiles = (mods ?? []).filter((m) => list.some((c) => c.id === m.course_id) && m.code && m.status !== "archived").map((m) => ({ code: m.code as string, title: m.title as string, sem: m.semester as number, cover: moduleCover(m.code as string, list.find((c) => c.id === m.course_id)!.slug as string), pct: pct(m.code as string) })).sort((a, b) => a.code.localeCompare(b.code));
+  const groups: Group[] = hundred ? AREAS.map((a) => ({ id: a, title: a, tiles: tiles.filter((t) => areaOf(t.code) === a) })).filter((g) => g.tiles.length > 0) : bySubject;
   const items: SItem[] = (li ?? []).map((e) => ({ kind: e.kind as SItem["kind"], title: e.title as string, id: e.drive_id as string, code: e.module_code as string, topic: (e.topic as string) ?? "" }));
   return (<>
     <div className="space-y-3"><header className="lib-top">
@@ -46,6 +50,6 @@ export default async function LibraryHome({ searchParams }: { searchParams: Prom
     <LibraryTabs on="library" />
     {list.length > 0 && <LibrarySearch items={items} />}</div>
     {list.length === 0 && <p className="card text-center font-bold text-muted">Enrol in a course to see its library.</p>}
-    {list.length > 0 && <LibraryModules groups={groups} recent={recent} />}
+    {list.length > 0 && <LibraryModules groups={groups} recent={recent} bySemester={hundred} />}
   </>);
 }

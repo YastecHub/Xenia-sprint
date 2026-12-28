@@ -16,7 +16,7 @@ import { MixDeck } from "@/components/MixDeck";
 import { libraryFlashAction, setLibraryDoneAction, saveLibraryTotalAction } from "@/app/(app)/actions";
 
 export type LibItem = { key: string; kind: "slides" | "textbook" | "video"; title: string; id: string; topic: string; sort: number; seq?: number; where: string; blurb?: string; channel?: string; art?: string; fallback?: string; cov?: string; tile?: string; x?: string; n?: string; r?: string; pages?: { label: string; page: number }[] };
-const TABS = [["slides", "Slides"], ["textbook", "Textbooks"], ["video", "Videos"], ["diagrams", "Cards"]] as const;
+const TABS = [["slides", "Slides"], ["video", "Videos"], ["diagrams", "Cards"]] as const;
 const href = (it: LibItem, code: string, page?: number) => it.id.startsWith("https://openstax.org/") ? `/read?u=${encodeURIComponent(it.id)}&b=${encodeURIComponent(`/library/${code}`)}` : /^https:\/\//.test(it.id) ? it.id : `/view?k=${it.x ? "textbook" : it.kind}${it.x ? `&x=${encodeURIComponent(it.x)}&n=${encodeURIComponent(it.n ?? "")}${it.r ? `&r=${it.r}` : ""}` : ""}&id=${encodeURIComponent(it.id)}${page ? `&p=${page}` : ""}&b=${encodeURIComponent(`/library/${code}`)}`;
 
 // Top label colours: a different one for each neighbouring tile so lessons are easy to tell apart (the rest of the tile keeps the subject colour).
@@ -276,7 +276,7 @@ export function LibraryView({ booksLocked, items: all, code, title = "", diagram
       <PracticeButton label={code} blitzHref={`/blitz/${encodeURIComponent(code)}`} flashHref={`/flashcards?m=${encodeURIComponent(code)}`} />
     </header>
     <div className={`lib-sticky ${hide ? "away" : ""}`}>
-      <div className="lib-tabs" role="tablist">{TABS.filter(([k]) => k !== "textbook" || counts.textbook > 0).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}<span>{counts[k]}</span></button>)}</div>
+      <div className="lib-tabs" role="tablist">{TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}<span>{counts[k]}</span></button>)}</div>
       <div className="relative">
         <input ref={inputRef} className="input lib-slim !pr-12 w-full" type="text" inputMode="search" enterKeyHint="search" autoComplete="off" placeholder={tab === "diagrams" ? "Search cards" : tab === "video" ? "Search videos" : tab === "textbook" ? "Search textbooks" : "Search slides"} value={q} onChange={(e) => setQ(e.target.value)} onFocus={() => { focused.current = true; }} onBlur={() => { focused.current = false; }} aria-label="Search the library" />
         {q && <button type="button" aria-label="Clear search" onClick={() => { setQ(""); inputRef.current?.focus(); }} className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-black/10 flex items-center justify-center text-ink"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" aria-hidden><path d="M5 5l14 14M19 5 5 19" /></svg></button>}

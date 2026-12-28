@@ -18,6 +18,6 @@ export async function TopCourse() {
   const mod = course.modules.find((m) => m.id === want) ?? course.modules.find((m) => nx && m.lessons.some((l) => l.id === nx.id)) ?? course.modules.find((m) => m.lessons.length);
   if (!mod) return null;
   const list = mine.some((x) => x.id === course.id) ? mine : [...mine, course];
-  const data = list.map((x) => ({ slug: x.slug, title: x.title, mods: x.modules.filter((m) => m.lessons.length).map((m) => ({ id: m.id, code: m.code, title: m.title, n: m.lessons.length, d: m.lessons.filter((l) => doneIds.has(l.id)).length, cover: moduleCover(m.code, x.slug) })) }));
+  const data = list.map((x) => ({ slug: x.slug, title: x.title, mods: x.modules.filter((m) => m.lessons.length).map((m) => ({ id: m.id, sem: m.semester, code: m.code, title: m.title, n: m.lessons.length, d: m.lessons.filter((l) => doneIds.has(l.id)).length, cover: moduleCover(m.code, x.slug) })) }));
   return <CourseSwitch pct={mod.lessons.length ? Math.round((mod.lessons.filter((l) => doneIds.has(l.id)).length / mod.lessons.length) * 100) : 0} code={mod.code} cover={moduleCover(mod.code, course.slug)} activeMod={mod.id} courses={data} />;
 }
