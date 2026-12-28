@@ -1,6 +1,6 @@
 "use client";
 import { StudySound } from "@/components/StudySound";
-import { FbMascot } from "@/components/Mascot";
+import { FbMascot, Mascot, pickChar } from "@/components/Mascot";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { sectionCheckAction, gradeXAction, legendaryChargeAction, legendaryRefillAction } from "../../actions";
@@ -138,7 +138,7 @@ export function PartQuiz({ exam = false, qs, count, title = "Quiz", timed = true
     {top}
     {broke && coinRun && (<div className="absolute inset-0 z-50 flex items-end bg-black/60" role="dialog" aria-modal="true" aria-label="Recharge coins">
       <div className="w-full bg-paper rounded-t-3xl border-t-2 border-line p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-4 max-w-2xl mx-auto">
-        <div className="flex items-center gap-3"><Bee pose="encourage" size={72} label="" /><div><h2 className="text-2xl leading-tight">Don&apos;t lose your progress</h2><p className="font-bold text-muted">Recharge to keep going!</p></div></div>
+        <div className="flex items-center gap-3"><Mascot name={pickChar("/quiz/quiz.tsx1")} size={72} label="" /><div><h2 className="text-2xl leading-tight">Don&apos;t lose your progress</h2><p className="font-bold text-muted">Recharge to keep going!</p></div></div>
         <div className="flex items-center justify-between rounded-2xl bg-snow px-4 py-2 text-sm font-black"><span className="inline-flex items-center gap-1.5"><Gold size={20} />{gold} coins</span><span className="inline-flex items-center gap-1.5"><Gem size={20} />{gems} diamonds</span></div>
         <button type="button" disabled={refilling} onClick={() => refill("full")} className="btn btn-theme w-full !min-h-14 !text-base flex items-center justify-between px-4"><span className="inline-flex items-center gap-2"><Gold size={22} />Refill 40 coins</span><span className="inline-flex items-center gap-1"><Gem size={20} />450</span></button>
         <button type="button" disabled={refilling} onClick={() => refill("small")} className="btn w-full !min-h-14 !text-base flex items-center justify-between px-4"><span className="inline-flex items-center gap-2"><Gold size={22} />Top up 20 coins</span><span className="inline-flex items-center gap-1"><Gem size={20} />300</span></button>

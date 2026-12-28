@@ -25,17 +25,17 @@ const Row = ({ p, sub }: { p: P; sub?: string }) => (
 
 type Cm = { id: string; parent: string | null; name: string; username: string; avatar: string | null; body: string; at: string; mine: boolean; likes: number; liked: boolean };
 const TIPS: { c: CharName; who: string; say: string }[] = [
-  { c: "blitz", who: "Blitz", say: "Ten calm minutes today beats a long cram on Sunday. Pick one lesson and finish it." },
-  { c: "neura", who: "Neura", say: "Say the answer out loud before you tap it. If you can explain it, you know it." },
-  { c: "mito", who: "Mito", say: "Streaks run on small wins. One lesson keeps yours alive." },
-  { c: "femo", who: "Femo", say: "Stuck on a bone? Open its diagram cards, then try the questions again." },
-  { c: "heartley", who: "Heartley", say: "Cheer on a classmate. A like takes one tap and means more than you think." },
-  { c: "cranio", who: "Cranio", say: "Sleep is revision too. Review once more tomorrow and it will stay." },
-  { c: "optic", who: "Optic", say: "Look at the picture first, then read the label. Your eyes remember shapes before words." },
-  { c: "lungo", who: "Lungo", say: "Breathe slowly before a quiz. A calm mind recalls faster than a rushed one." },
-  { c: "nephra", who: "Nephra", say: "Drink some water and take a short walk. Your memory works better when you do." },
-  { c: "stetho", who: "Stetho", say: "Wrong answers are useful. Read the explanation and you will not miss it again." },
-  { c: "blitz", who: "Blitz", say: "Beat your own record, not someone else's. Try for one more lesson than yesterday." },
+  { c: "blitz", who: "Zen", say: "Ten calm minutes today beats a long cram on Sunday. Pick one lesson and finish it." },
+  { c: "neura", who: "Amina", say: "Say the answer out loud before you tap it. If you can explain it, you know it." },
+  { c: "mito", who: "Kiko", say: "Streaks run on small wins. One lesson keeps yours alive." },
+  { c: "femo", who: "Panko", say: "Stuck on a bone? Open its diagram cards, then try the questions again." },
+  { c: "heartley", who: "Rusty", say: "Cheer on a classmate. A like takes one tap and means more than you think." },
+  { c: "cranio", who: "Poppy", say: "Sleep is revision too. Review once more tomorrow and it will stay." },
+  { c: "optic", who: "Bruno", say: "Look at the picture first, then read the label. Your eyes remember shapes before words." },
+  { c: "lungo", who: "Rosie", say: "Breathe slowly before a quiz. A calm mind recalls faster than a rushed one." },
+  { c: "nephra", who: "Bandit", say: "Drink some water and take a short walk. Your memory works better when you do." },
+  { c: "stetho", who: "Mimi", say: "Wrong answers are useful. Read the explanation and you will not miss it again." },
+  { c: "blitz", who: "Zen", say: "Beat your own record, not someone else's. Try for one more lesson than yesterday." },
   { c: "scopey", who: "Scopey", say: "Teach a friend one fact today. Explaining it is the fastest way to learn it." },
   { c: "flexo", who: "Flexo", say: "Plan tomorrow's lesson tonight. Starting is the hardest part, so make it easy." },
   { c: "germina", who: "Germina", say: "Mix old topics with new ones. Reviewing what you learned last week locks it in." },
@@ -227,7 +227,7 @@ export function FriendsClient({ me, suggestions, feed, following, followers, res
     {!res && <>
       <div className="flex gap-2" role="tablist">{(["feed", "following", "followers"] as const).map((k) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`px-4 py-2 rounded-full border-2 font-black text-sm capitalize ${tab === k ? "border-gold bg-gold-soft text-gold-deep" : "border-line text-muted"}`}>{k}{k === "following" ? ` ${following.length}` : k === "followers" ? ` ${followers.length}` : ""}</button>)}</div>
       {tab === "feed" && <FeedList items={feed} resume={resume} sug={suggestions.filter((p) => !gone.includes(p.id))} />}
-      {tab === "feed" && !feed.length && <div className="text-center space-y-3 py-6"><Bee pose="welcome" size={150} />
+      {tab === "feed" && !feed.length && <div className="text-center space-y-3 py-6"><Mascot name={pickChar("endsClient.tsx1")} size={150} />
         <h3 className="text-xl">Your feed is quiet</h3>
         <p className="text-sm font-semibold text-muted max-w-xs mx-auto">When people you follow finish lessons, keep streaks or win badges, it shows up here. Follow a few classmates to get it going.</p>
         <div className="flex justify-center gap-2"><button type="button" className="btn btn-gold" onClick={() => setTab("following")}>See who you follow</button></div></div>}

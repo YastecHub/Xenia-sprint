@@ -1,4 +1,5 @@
 "use client";
+import { Mascot, pickChar } from "@/components/Mascot";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
@@ -68,7 +69,7 @@ export function FriendStreakList({ list, username, name }: { list: FS[]; usernam
       </div></div>, document.body)}
     {lost && createPortal(<div className="fixed inset-0 z-[95] flex flex-col justify-end" role="dialog" aria-modal="true" aria-label="Friend Streak broken" style={{ background: "rgba(0,0,0,.55)" }} onClick={closeLost}>
       <div onClick={(e) => e.stopPropagation()} className="mx-auto w-full max-w-2xl bg-paper rounded-t-3xl px-5 pt-5 space-y-4 text-center" style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}>
-        <div className="grid place-items-center"><Bee pose="encourage" size={110} label="" /></div>
+        <div className="grid place-items-center"><Mascot name={pickChar("StreakList.tsx1")} size={110} label="" /></div>
         <h2 className="text-2xl leading-tight">Your Friend Streak with {lost.name} has been broken</h2>
         <p className="font-semibold text-muted">You kept it going for {lost.broken} days. Do your day together today and start a new one.</p>
         <button type="button" className="btn btn-theme w-full !min-h-14 !text-base" onClick={() => { closeLost(); router.push("/learn"); }}>START AGAIN</button>
@@ -76,7 +77,7 @@ export function FriendStreakList({ list, username, name }: { list: FS[]; usernam
       </div></div>, document.body)}
     {ask && createPortal(<div className="fixed inset-0 z-[95] flex flex-col justify-end" role="dialog" aria-modal="true" aria-label="Remove from Friend Streak" style={{ background: "rgba(0,0,0,.55)" }} onClick={() => setAsk(null)}>
       <div onClick={(e) => e.stopPropagation()} className="mx-auto w-full max-w-2xl bg-paper rounded-t-3xl px-5 pt-5 space-y-4 text-center" style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}>
-        <div className="grid place-items-center"><Bee pose="encourage" size={110} label="" /></div>
+        <div className="grid place-items-center"><Mascot name={pickChar("StreakList.tsx2")} size={110} label="" /></div>
         <h2 className="text-2xl leading-tight">{ask.streak > 0 ? `Wait! Removing ${ask.name} ends your ${ask.streak}-day Friend Streak` : `Remove ${ask.name}?`}</h2>
         <p className="font-semibold text-muted">{ask.streak > 0 ? "You built this streak together, and it cannot be brought back once it ends. Removing them also unfollows them. Stay friends to keep it going." : "This also unfollows them, and their lessons will leave your feed. You can follow again any time."}</p>
         <button type="button" className="btn btn-theme w-full !min-h-14 !text-base" onClick={() => setAsk(null)}>KEEP THE STREAK</button>

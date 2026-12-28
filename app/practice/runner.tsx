@@ -1,4 +1,5 @@
 "use client";
+import { Mascot, pickChar } from "@/components/Mascot";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { practiceAnswerAction, type PracticeResult } from "../(app)/actions";
@@ -46,17 +47,17 @@ export function PracticeFlow({ free = false, questions, hearts, progress }: { fr
     </div></header>);
   const footer = (c: React.ReactNode) => <div className="fixed bottom-0 inset-x-0 z-20 border-t-2 border-line bg-white"><div className="max-w-2xl mx-auto p-4 pb-[max(1rem,env(safe-area-inset-bottom))] flex gap-3 items-center">{c}</div></div>;
 
-  if (!free && hearts >= 5 && !won) return (<div className="themed">{bar}<div className="max-w-md mx-auto px-4 pt-6 text-center space-y-4 pb-36"><Bee pose="congrats" size={150} /><h1 className="text-3xl">Hearts are full</h1><p className="font-bold text-muted">You have all 5 hearts. Practice is here for when you run low.</p></div>{footer(<Link href="/learn" className="btn btn-theme w-full !min-h-14">Back to learning</Link>)}</div>);
+  if (!free && hearts >= 5 && !won) return (<div className="themed">{bar}<div className="max-w-md mx-auto px-4 pt-6 text-center space-y-4 pb-36"><Mascot name={pickChar("ice/runner.tsx1")} size={150} /><h1 className="text-3xl">Hearts are full</h1><p className="font-bold text-muted">You have all 5 hearts. Practice is here for when you run low.</p></div>{footer(<Link href="/learn" className="btn btn-theme w-full !min-h-14">Back to learning</Link>)}</div>);
 
-  if (won) return (<div className="themed">{bar}<div className="max-w-md mx-auto px-4 pt-6 text-center space-y-4 pb-36 pop"><Bee pose="congrats" size={170} /><h1 className="text-3xl">Heart earned!</h1>
+  if (won) return (<div className="themed">{bar}<div className="max-w-md mx-auto px-4 pt-6 text-center space-y-4 pb-36 pop"><Mascot name={pickChar("ice/runner.tsx2")} size={170} /><h1 className="text-3xl">Heart earned!</h1>
     <div className="flex justify-center gap-1.5">{[0, 1, 2, 3, 4].map((i) => <span key={i} className={`heart-slot ${i < hl ? "" : "empty"}`}><Icon name="heart" size={32} /></span>)}</div>
     <p className="font-bold text-muted">You got {pr} right. You now have {hl} of 5 hearts.</p></div>
     {footer(<>{hl < 5 && <button className="btn flex-1 !min-h-14" onClick={() => { setWon(false); setPr(0); setAsked(0); setTimedOut(false); setFb(null); setChosen(null); setIdx((i) => i + 1); }}>Practice more</button>}<Link href="/learn" className="btn btn-theme flex-1 !min-h-14">Continue</Link></>)}</div>);
 
-  if (lost) return (<div className="themed">{bar}<div className="max-w-md mx-auto px-4 pt-6 text-center space-y-4 pb-36 pop"><Bee pose="encourage" size={150} /><h1 className="text-3xl">Not this time</h1><p className="font-bold text-muted">You need {NEED} correct out of {ROUND} to earn a heart. Every question gets {SECS} seconds. Try a fresh round.</p></div>{footer(<><Link href="/learn" className="btn flex-1 !min-h-14">Back to learning</Link><button className="btn btn-theme flex-1 !min-h-14" onClick={() => window.location.reload()}>Try again</button></>)}</div>);
+  if (lost) return (<div className="themed">{bar}<div className="max-w-md mx-auto px-4 pt-6 text-center space-y-4 pb-36 pop"><Mascot name={pickChar("ice/runner.tsx3")} size={150} /><h1 className="text-3xl">Not this time</h1><p className="font-bold text-muted">You need {NEED} correct out of {ROUND} to earn a heart. Every question gets {SECS} seconds. Try a fresh round.</p></div>{footer(<><Link href="/learn" className="btn flex-1 !min-h-14">Back to learning</Link><button className="btn btn-theme flex-1 !min-h-14" onClick={() => window.location.reload()}>Try again</button></>)}</div>);
 
-  if (!q && free) return (<div className="themed">{bar}<div className="max-w-md mx-auto px-4 pt-6 text-center space-y-4 pb-36"><Bee pose="congrats" size={150} /><h1 className="text-3xl">That is today's 10</h1><p className="font-bold text-muted">10 new free questions open tomorrow.</p><Link data-noplay href="/plans" className="btn btn-theme w-full">SEE PLANS</Link><Link href="/learn" className="btn w-full">Back to lessons</Link></div></div>);
-  if (!q) return (<div className="themed">{bar}<div className="max-w-md mx-auto px-4 pt-6 text-center space-y-4 pb-36"><Bee pose="encourage" size={150} /><h1 className="text-3xl">No more questions right now</h1><p className="font-bold text-muted">You have used all the practice questions available. Come back later, or finish more lessons. Your round stands at {pr} correct out of {asked} answered.</p></div>{footer(<Link href="/learn" className="btn btn-theme w-full !min-h-14">Back to learning</Link>)}</div>);
+  if (!q && free) return (<div className="themed">{bar}<div className="max-w-md mx-auto px-4 pt-6 text-center space-y-4 pb-36"><Mascot name={pickChar("ice/runner.tsx4")} size={150} /><h1 className="text-3xl">That is today's 10</h1><p className="font-bold text-muted">10 new free questions open tomorrow.</p><Link data-noplay href="/plans" className="btn btn-theme w-full">SEE PLANS</Link><Link href="/learn" className="btn w-full">Back to lessons</Link></div></div>);
+  if (!q) return (<div className="themed">{bar}<div className="max-w-md mx-auto px-4 pt-6 text-center space-y-4 pb-36"><Mascot name={pickChar("ice/runner.tsx5")} size={150} /><h1 className="text-3xl">No more questions right now</h1><p className="font-bold text-muted">You have used all the practice questions available. Come back later, or finish more lessons. Your round stands at {pr} correct out of {asked} answered.</p></div>{footer(<Link href="/learn" className="btn btn-theme w-full !min-h-14">Back to learning</Link>)}</div>);
 
   const check = async (timeout = false) => {
     if ((!chosen && !timeout) || busy) return;

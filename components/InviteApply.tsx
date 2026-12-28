@@ -1,4 +1,5 @@
 "use client";
+import { Mascot, pickChar } from "@/components/Mascot";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -21,5 +22,5 @@ export function InviteApply() {
   if (!who) return null;
   return (<div className="fixed inset-x-0 z-[90] flex justify-center px-4 pointer-events-none" style={{ top: "calc(env(safe-area-inset-top, 0px) + 0.75rem)" }} role="status">
     <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border-2 border-line bg-paper shadow-lg px-4 py-2 max-w-sm" onClick={() => setWho(null)}>
-      <Bee pose="celebrate" size={44} label="" /><span className="font-black text-sm leading-snug">You and {who} are now friends. Practise on the same day to grow a Friend Streak.</span></div></div>);
+      <Mascot name={pickChar("nviteApply.tsx1")} size={44} label="" /><span className="font-black text-sm leading-snug">You and {who} are now friends. Practise on the same day to grow a Friend Streak.</span></div></div>);
 }

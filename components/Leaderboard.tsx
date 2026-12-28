@@ -1,4 +1,5 @@
 "use client";
+import { Mascot, pickChar } from "@/components/Mascot";
 import { useEffect, useRef, useState } from "react";
 import { Bee } from "@/components/Bee";
 import { Avatar } from "@/components/Avatar";
@@ -63,7 +64,7 @@ export function Leaderboard({ totalXp, idle = 0, courses, modules, initial }: { 
 
       <div className={busy ? "opacity-50 transition-opacity" : "transition-opacity"} aria-busy={busy}>
         {rows.length === 0 ? (
-          <section className="card text-center py-8 space-y-2"><Bee pose="sprint" size={110} /><p className="text-muted font-bold">No XP yet for this period. Be the first on the board!</p></section>
+          <section className="card text-center py-8 space-y-2"><Mascot name={pickChar("eaderboard.tsx1")} size={110} /><p className="text-muted font-bold">No XP yet for this period. Be the first on the board!</p></section>
         ) : (<>
           <ol className="space-y-2.5" aria-label="Rankings">
             {rows.map((r) => (

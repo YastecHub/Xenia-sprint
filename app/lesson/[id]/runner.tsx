@@ -4,7 +4,7 @@ import { StudySound } from "@/components/StudySound";
 import { cheerFor } from "@/lib/cheer";
 import { FlagButton } from "@/components/FlagButton";
 import { StreakTouch } from "@/components/StreakTouch";
-import { FbMascot, Mascot, PICK_NAMES as CHAR_NAMES } from "@/components/Mascot";
+import { FbMascot, Mascot, PICK_NAMES as CHAR_NAMES, pickChar } from "@/components/Mascot";
 import { ShareQuestion, ExplainAnswer, RowCelebration, QuizRules } from "@/components/AnswerExtras";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -244,7 +244,7 @@ export function LessonFlow({ lessonId, title, body, objectives, sourceRef, isSam
   const exitUi = exitSheet ? (
     <div className="fixed inset-0 z-[90] flex flex-col justify-end" role="dialog" aria-modal="true" aria-label="Leave quiz" style={{ background: "rgba(0,0,0,.55)" }} onClick={() => setExitSheet(false)}>
       <div className="mx-auto w-full max-w-2xl rounded-t-3xl bg-paper px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-4" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center gap-4"><Bee pose="encourage" size={96} /><div><div className="text-xl font-black">Wait, do not leave now</div><p className="text-sm font-bold text-muted mt-1">If you leave now you will be moved back 10 questions, and the next ones will be harder.</p></div></div>
+        <div className="flex items-center gap-4"><Mascot name={pickChar("id]/runner.tsx1")} size={96} /><div><div className="text-xl font-black">Wait, do not leave now</div><p className="text-sm font-bold text-muted mt-1">If you leave now you will be moved back 10 questions, and the next ones will be harder.</p></div></div>
         <button type="button" className="btn btn-theme w-full !min-h-14" onClick={keepLearning}>Keep learning</button>
         <button type="button" className="w-full rounded-xl border-2 border-line py-3 font-black text-bad-dark" onClick={quitQuiz}>Quit</button>
       </div></div>) : null;
@@ -277,7 +277,7 @@ export function LessonFlow({ lessonId, title, body, objectives, sourceRef, isSam
     {bar}
     <NoteClipper source={title} />
     <div data-clip className="max-w-2xl mx-auto px-4 pt-5 pb-32 space-y-4">
-      <div className="flex items-center gap-3"><Bee pose="study" size={84} /><div><div className="text-xs font-black uppercase tracking-widest text-muted">Lesson</div><h1 className="text-2xl leading-tight">{title}</h1></div></div>
+      <div className="flex items-center gap-3"><Mascot name={pickChar("id]/runner.tsx2")} size={84} /><div><div className="text-xs font-black uppercase tracking-widest text-muted">Lesson</div><h1 className="text-2xl leading-tight">{title}</h1></div></div>
       {isSample && <Notice>Sample content: unverified demonstration material, not official CCMAS teaching.</Notice>}
       {objectives.length > 0 && <div className="rounded-2xl bg-info-soft p-4"><div className="font-black text-info-dark mb-1">You will learn</div><ul className="list-disc pl-5 text-sm font-bold space-y-0.5">{objectives.map((o) => <li key={o}>{o}</li>)}</ul></div>}
       {sections && sections.length > 0 ? <Sections lessonId={lessonId} sections={sections} done={sectionsDone ?? []} ticks={ticks} cards={cards} onChecks={setChecksLeft} /> : <Md text={body} />}
@@ -377,7 +377,7 @@ export function LessonFlow({ lessonId, title, body, objectives, sourceRef, isSam
   if (stage === "out") return (<div className="themed" style={themeFor(courseSlug)}>
     {bar}
     <div className="max-w-md mx-auto px-4 pb-40 text-center space-y-4 pt-6">
-      <Bee pose="encourage" size={150} />
+      <Mascot name={pickChar("id]/runner.tsx3")} size={150} />
       <h1 className="text-3xl">Out of hearts</h1>
       <div className="flex justify-center gap-1.5">{[0, 1, 2, 3, 4].map((i) => <span key={i} className="heart-slot empty"><Icon name="heart" size={30} /></span>)}</div>
       <p className="font-bold text-muted">Next heart in <b className="text-ink"><Countdown secs={nx} /></b>. You get one back every 20 minutes, up to 5.</p>

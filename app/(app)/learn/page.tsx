@@ -5,7 +5,7 @@ import { requireUser, getStats } from "@/lib/session";
 import { loadLearn, nextLesson } from "@/lib/learn";
 import { enrolAction } from "../actions";
 import { Bee } from "@/components/Bee";
-import { Mascot } from "@/components/Mascot";
+import { Mascot, pickChar } from "@/components/Mascot";
 import { PdfCover } from "@/components/PdfCover";
 import { Icon } from "@/components/Icons";
 import { ChestButton } from "@/components/ChestButton";
@@ -99,12 +99,12 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
         {welcome && <Notice kind="ok">Welcome aboard, {profile.display_name}! Tap the glowing circle to start your first lesson.</Notice>}
 
         {!course && (
-          <div className="text-center space-y-4 py-10"><Bee pose="welcome" size={150} />
+          <div className="text-center space-y-4 py-10"><Mascot name={pickChar("learn/page.tsx1")} size={150} />
             <h1 className="text-2xl">Pick your first subject</h1><p className="text-muted">Choose what you want to study and your learning path appears here.</p>
             <Link href="/subjects" className="btn btn-gold">Choose subjects</Link></div>)}
 
         {course && (<>
-          {!activeMod && <div className="text-center space-y-3 py-10"><Bee pose="laptop" size={150} />
+          {!activeMod && <div className="text-center space-y-3 py-10"><Mascot name={pickChar("learn/page.tsx2")} size={150} />
             <h1 className="text-2xl">{course.title}</h1><p className="text-muted">Lessons for this subject are not ready yet. Check back soon, or open the picture at the top to switch subject.</p>
             <Link href="/subjects" className="btn">Add or change subjects</Link></div>}
 
@@ -225,10 +225,10 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
                     {others.map(({ m, slug }) => (<div key={m.id} className="flex items-center gap-3 rounded-xl border border-line p-3"><div className="min-w-0 flex-1"><div className="font-black">{m.code}</div><p className="truncate text-xs font-semibold text-muted">{m.title}</p></div><div className="w-28 shrink-0"><JumpHere moduleId={m.id} slug={slug} code={m.code} /></div></div>))}</div>);
                 }
                 return <div className="hidden lg:block">{upNextCard}</div>; })()}
-              {!activeMod.lessons.length && <div className="card text-center space-y-2"><Bee pose="study" size={110} /><p className="font-bold">Lessons for this module are coming soon.</p></div>}
+              {!activeMod.lessons.length && <div className="card text-center space-y-2"><Mascot name={pickChar("learn/page.tsx3")} size={110} /><p className="font-bold">Lessons for this module are coming soon.</p></div>}
             </section></>)}
-          {!course.modules.length && <div className="card text-center space-y-2"><Bee pose="study" size={110} /><p className="font-bold">No lessons here yet.</p><p className="text-sm text-muted">Approved class content will appear on this path.</p></div>}
-          {activeMod && activeMod.lessons.length > 0 && !next && <div className="card text-center space-y-2"><Bee pose="congrats" size={120} /><p className="font-black text-lg">Path complete!</p><p className="text-sm text-muted">New lessons will show up here as they are published.</p></div>}
+          {!course.modules.length && <div className="card text-center space-y-2"><Mascot name={pickChar("learn/page.tsx4")} size={110} /><p className="font-bold">No lessons here yet.</p><p className="text-sm text-muted">Approved class content will appear on this path.</p></div>}
+          {activeMod && activeMod.lessons.length > 0 && !next && <div className="card text-center space-y-2"><Mascot name={pickChar("learn/page.tsx5")} size={120} /><p className="font-black text-lg">Path complete!</p><p className="text-sm text-muted">New lessons will show up here as they are published.</p></div>}
         </>)}
       </div>
 

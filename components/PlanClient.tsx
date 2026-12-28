@@ -1,4 +1,5 @@
 "use client";
+import { Mascot, pickChar } from "@/components/Mascot";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
@@ -69,7 +70,7 @@ export function PlanClient({ plan, paid }: { plan: MyPlan; paid: string | null }
     </section>}
     {removing && createPortal(<div className="fixed inset-0 z-[95] flex flex-col justify-end" role="dialog" aria-modal="true" aria-label="Remove card" style={{ background: "rgba(0,0,0,.55)" }} onClick={() => setRemoving(false)}>
       <div onClick={(e) => e.stopPropagation()} className="mx-auto w-full max-w-2xl space-y-4 rounded-t-3xl bg-paper px-5 pt-5 text-center text-ink" style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}>
-        <div className="grid place-items-center"><Bee pose="encourage" size={110} label="" /></div>
+        <div className="grid place-items-center"><Mascot name={pickChar("PlanClient.tsx1")} size={110} label="" /></div>
         <h2 className="text-2xl leading-tight">Are you sure you want to remove your card?</h2>
         <p className="font-semibold text-muted">It is only used to renew your plan, so you are not locked out in the middle of studying. To stop automatic payments you can switch off Renew automatically and keep the card. We never see your PIN or full card number.</p>
         <button type="button" className="btn btn-theme w-full !min-h-14 !text-base" onClick={() => setRemoving(false)}>KEEP MY CARD</button>

@@ -1,4 +1,5 @@
 "use client";
+import { Mascot, pickChar } from "@/components/Mascot";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
@@ -36,7 +37,7 @@ export function DailyChest() {
   const done = () => { setW(null); router.refresh(); };
   return createPortal(<div className="fixed inset-0 z-[88] bg-paper flex flex-col" role="dialog" aria-modal="true" aria-label="Daily goal chest">
     <div className="flex-1 flex flex-col items-center justify-center gap-5 px-6 text-center">
-      <Bee pose="celebrate" size={110} label="" />
+      <Mascot name={pickChar("DailyChest.tsx1")} size={110} label="" />
       <h1 className="text-3xl">Daily goal complete</h1>
       <p className="font-bold text-muted">{w.lessons} lesson{w.lessons === 1 ? "" : "s"} today. {open ? "Here is your reward." : "Tap the chest to open it."}</p>
       <button type="button" onClick={tap} aria-label="Open the chest" className="active:scale-95 transition-transform"><Chest open={open} /></button>
