@@ -1,7 +1,7 @@
 import { AwardIcon } from "@/components/AwardIcon";
 import { Gem, Gold } from "@/components/Currency";
 
-/** The monthly awards beside the top 3. Cash: ₦1,000 each, ₦8,000 in all, so the month comes to ₦30,000. */
+/** The monthly awards beside the top 3. Cash differs per award, so no amount is shown here. */
 const AWARDS = [
   { key: "referrer", name: "Top Referrer", how: "Most friends in (3+ who finished a lesson) and the referral badge", xp: 150, coins: 15, gems: 3 },
   { key: "sharpshooter", name: "Sharpshooter", how: "Highest accuracy, 200+ questions", xp: 200, coins: 15, gems: 3 },
@@ -17,7 +17,7 @@ export function MoreAwards() {
   return (<section className="space-y-2" aria-label="Awards">
     <div className="flex items-baseline justify-between gap-2">
       <h2 className="text-xl font-black">8 more awards</h2>
-      <span className="text-xs font-black text-muted"><span data-noplay>₦1,000 + </span>3 free days each</span>
+      <span className="text-xs font-black text-muted">Plus 3 free days each</span>
     </div>
     <ul className="overflow-hidden rounded-2xl border-2 border-line divide-y-2 divide-line">{AWARDS.map((a) => (
       <li key={a.key} className="flex items-center gap-3 px-3 py-2">
