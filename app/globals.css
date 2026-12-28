@@ -1750,6 +1750,12 @@ html.xs-away body { filter: blur(28px); }
 /* Zeni comes alive: a wiggle now and then, and a squash-and-jump with sparkles when tapped */
 .bee-fx { display: inline-block; position: relative; flex-shrink: 0; transform-origin: 50% 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .bee-fx > img { display: block; }
+@keyframes beeFlapL { 0%,100% { transform: rotate(0) scaleX(1); } 50% { transform: rotate(-10deg) scaleX(.95); } }
+@keyframes beeFlapR { 0%,100% { transform: rotate(0) scaleX(1); } 50% { transform: rotate(10deg) scaleX(.95); } }
+.bee-wing { pointer-events: none; will-change: transform; }
+.bee-wing-l { animation: beeFlapL .4s ease-in-out infinite; } .bee-wing-r { animation: beeFlapR .4s ease-in-out infinite; }
+@keyframes beeBlink { 0%,90%,100% { transform: scaleY(0); } 93%,96% { transform: scaleY(1); } }
+.bee-lid { position: absolute; border-radius: 50%; transform-origin: 50% 0; transform: scaleY(0); animation: beeBlink 4.2s infinite; pointer-events: none; }
 .mx-wig { animation: beeWig .9s ease-in-out; }
 .mx-tap { animation: beeTap .75s cubic-bezier(.3,.8,.4,1); }
 @keyframes beeWig { 0%,100% { transform: rotate(0); } 15% { transform: rotate(-9deg) scale(1.03); } 35% { transform: rotate(8deg); } 55% { transform: rotate(-6deg); } 75% { transform: rotate(4deg); } }
@@ -1758,4 +1764,5 @@ html.xs-away body { filter: blur(28px); }
 .bee-sp i { position: absolute; font-style: normal; color: #FFC800; font-size: 18px; text-shadow: 0 0 6px #fff; opacity: 0; animation: beeSp .8s ease-out forwards; }
 .bee-sp i:nth-child(1) { left: 8%; top: 20%; } .bee-sp i:nth-child(2) { right: 6%; top: 10%; animation-delay: .08s; font-size: 24px; } .bee-sp i:nth-child(3) { left: 46%; top: -6%; animation-delay: .16s; font-size: 14px; }
 @keyframes beeSp { 0% { opacity: 0; transform: translateY(8px) scale(.4) rotate(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-26px) scale(1.2) rotate(120deg); } }
-@media (prefers-reduced-motion: reduce) { .mx-wig, .mx-tap, .bee-sp i { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .mx-wig, .mx-tap, .bee-sp i, .bee-wing, .bee-lid { animation: none !important; } }
+html[data-noanim="1"] .bee-wing, html[data-noanim="1"] .bee-lid { animation: none !important; }

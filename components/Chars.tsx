@@ -1,6 +1,6 @@
 "use client";
 // The Xenia Sprint cast: friendly characters in the same glossy style as Zen the bee. Keys are the old character names, kept so saved profile pictures still work.
-import { ART, BEAR, type VecChar } from "@/lib/charData";
+import { ART, BEAR, EYES, type VecChar } from "@/lib/charData";
 export type { VecChar };
 
 const CSS = `
@@ -11,7 +11,9 @@ const CSS = `
 .ch{display:inline-block;transform-origin:50% 100%;-webkit-tap-highlight-color:transparent;cursor:pointer;user-select:none}
 .ch-bob{animation:ch-bob 3.2s ease-in-out infinite}.ch-sway{animation:ch-sway 3.8s ease-in-out infinite}.ch-hop{animation:ch-hop 1.6s ease-in-out infinite}
 .ch-poppin{animation:ch-pop .5s ease-out}
-@media (prefers-reduced-motion:reduce){.ch-bob,.ch-sway,.ch-hop,.ch-poppin{animation:none}}
+@keyframes ch-blink{0%,90%,100%{transform:scaleY(0)}93%,96%{transform:scaleY(1)}}
+.ch-lid{position:absolute;transform-origin:50% 0;transform:scaleY(0);animation:ch-blink 4.6s infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.ch-bob,.ch-sway,.ch-hop,.ch-poppin,.ch-lid{animation:none}}
 `;
 
 export function Char({ name, size = 96, still = false, label, motion, face = false }: { name: VecChar; size?: number; still?: boolean; label?: string; motion?: "bob" | "sway" | "hop"; face?: boolean }) {
@@ -23,20 +25,19 @@ export function Char({ name, size = 96, still = false, label, motion, face = fal
   }
   const w = Math.round((size * a.w) / a.h);
   const cls = still ? "ch" : `ch ch-${motion ?? "bob"}`;
+  const eyes = still ? [] : EYES[a.id] ?? [];
+  const delay = ((a.id.charCodeAt(0) * 7) % 30) / 10;
   return (
     <>
       <style>{CSS}</style>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        className={cls}
-        src={`/mascot/cast/${a.id}.webp`}
-        alt={alt}
-        width={w}
-        height={size}
-        draggable={false}
-        style={{ width: w, height: size }}
-        onClick={still ? undefined : (e) => { const el = e.currentTarget; el.classList.remove("ch-poppin"); void el.offsetWidth; el.classList.add("ch-poppin"); }}
-      />
+      <span className={cls} style={{ position: "relative", width: w, height: size }}
+        onClick={still ? undefined : (e) => { const el = e.currentTarget; el.classList.remove("ch-poppin"); void el.offsetWidth; el.classList.add("ch-poppin"); }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/mascot/cast/${a.id}.webp`} alt={alt} width={w} height={size} draggable={false} style={{ width: w, height: size, display: "block" }} />
+        {eyes.map(([x, y, rx, ry, col], i) => (
+          <span key={i} aria-hidden className="ch-lid" style={{ left: `${(x - rx * 1.12) * 100}%`, top: `${(y - ry * 1.12) * 100}%`, width: `${rx * 2.24 * 100}%`, height: `${ry * 2.24 * 100}%`, background: `linear-gradient(transparent 60%, rgba(35,22,18,.6) 62%, rgba(35,22,18,.6) 67%, transparent 69%), radial-gradient(ellipse at 50% 50%, ${col} 0, ${col} 66%, transparent 98%)`, borderRadius: "50%", animationDelay: `${delay}s` }} />
+        ))}
+      </span>
     </>
   );
 }
