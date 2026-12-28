@@ -1,5 +1,6 @@
 import { TermLink } from "@/components/TermLink";
 import { ReelEmbed } from "@/components/ReelEmbed";
+import { ShortVideo } from "@/components/ShortVideo";
 export function ProgressBar({ value, max = 100, label, themed }: { value: number; max?: number; label: string; themed?: boolean }) {
   const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
   return (
@@ -57,6 +58,9 @@ export function Md({ text }: { text: string }) {
     // A short video between sections: a line like  @[reel](https://www.instagram.com/reel/XXXX/ "Title")
     const rl = /^@\[reel(-admin)?\]\(https:\/\/(?:www\.)?instagram\.com\/reel\/([A-Za-z0-9_-]{5,20})\/?(?:\?[^\s)"]*)?(?:\s+"([^"]*)")?\)$/.exec(t);
     if (rl) { out.push(<ReelEmbed key={out.length} id={rl[2]} title={rl[3]} adminOnly={!!rl[1]} />); i++; continue; }
+    // A YouTube Short with our own controls:  @[short](https://www.youtube.com/shorts/XXXXXXXXXXX "Title")   (@[short-admin] shows it to the super admin only)
+    const sh = /^@\[short(-admin)?\]\(https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)([A-Za-z0-9_-]{11})[^\s)"]*(?:\s+"([^"]*)")?\)$/.exec(t);
+    if (sh) { out.push(<ShortVideo key={out.length} id={sh[2]} title={sh[3]} adminOnly={!!sh[1]} />); i++; continue; }
     if (/^(-{3,}|\*{3,})$/.test(t)) { out.push(<hr key={out.length} />); i++; continue; }
     if (t.startsWith("|") && i + 1 < lines.length && /^\|?\s*:?-{2,}/.test(lines[i + 1].trim())) {
       const head = cells(t); i += 2;
