@@ -20,7 +20,7 @@ import { themeFor } from "@/lib/theme";
 import { moduleCover } from "@/lib/moduleArt";
 import { ClinicalArt, BossArt, BossTrophy } from "@/components/ClinicalArt";
 import { BonusChar } from "@/components/BonusChar";
-import { CHAR_NAMES } from "@/components/Mascot";
+import { PICK_NAMES as CHAR_NAMES } from "@/components/Mascot";
 
 export const metadata = { title: "Learn" };
 const OFFSETS = [0, 62, 92, 62, 0, -62, -92, -62];

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { createPortal } from "react-dom";
-import { Mascot, CHAR_NAMES, type CharName } from "@/components/Mascot";
+import { Mascot, PICK_NAMES, type CharName } from "@/components/Mascot";
 import { useRouter } from "next/navigation";
 import { Avatar } from "@/components/Avatar";
 import { SchoolPicker, schoolValue } from "@/components/SchoolPicker";
@@ -81,7 +81,7 @@ export function ClassManager({ d }: { d: Detail }) {
             <button type="button" className="w-full py-3 font-black text-muted" onClick={() => setLogoMenu(null)}>Close</button>
           </>) : (<>
             <h2 className="text-xl font-black">Choose a character</h2>
-            <div className="grid grid-cols-4 gap-3 py-2">{CHAR_NAMES.map((c) => <button key={c} type="button" aria-label={c} className="rounded-2xl border-2 border-line p-1.5 active:scale-95" style={{ background: "#ffffff" }} onClick={async () => { setLogoMenu(null); try { const url = await charDataUrl(c); run(() => classSetAvatarAction(d.id, url), "Class picture updated."); } catch { setMsg({ ok: false, t: "Could not use that character." }); } }}><Mascot name={c} size={64} /></button>)}</div>
+            <div className="grid grid-cols-4 gap-3 py-2">{PICK_NAMES.map((c) => <button key={c} type="button" aria-label={c} className="rounded-2xl border-2 border-line p-1.5 active:scale-95" style={{ background: "#ffffff" }} onClick={async () => { setLogoMenu(null); try { const url = await charDataUrl(c); run(() => classSetAvatarAction(d.id, url), "Class picture updated."); } catch { setMsg({ ok: false, t: "Could not use that character." }); } }}><Mascot name={c} size={64} /></button>)}</div>
             <button type="button" className="w-full py-3 font-black text-muted" onClick={() => setLogoMenu("menu")}>Back</button>
           </>)}
         </div></div>, document.body)}

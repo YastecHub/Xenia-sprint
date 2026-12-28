@@ -4,7 +4,7 @@ import { StudySound } from "@/components/StudySound";
 import { cheerFor } from "@/lib/cheer";
 import { FlagButton } from "@/components/FlagButton";
 import { StreakTouch } from "@/components/StreakTouch";
-import { FbMascot, Mascot, CHAR_NAMES } from "@/components/Mascot";
+import { FbMascot, Mascot, PICK_NAMES as CHAR_NAMES } from "@/components/Mascot";
 import { ShareQuestion, ExplainAnswer, RowCelebration, QuizRules } from "@/components/AnswerExtras";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
