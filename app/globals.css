@@ -2011,3 +2011,9 @@ html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: non
 .promo-reveal .promo-sub { max-width: 19rem; margin: 0 auto; }
 .promo-wrap, .promo-wrap button, .promo-fab, .promo-fab-tag { font-family: var(--font-nunito), "Nunito", var(--font-sans), system-ui, sans-serif; }
 .promo-chip { display: inline-block; margin: 0 0 .5rem; padding: .25rem .7rem; border-radius: 999px; background: #F1F1F1; color: #444; font-size: .8rem; font-weight: 800; }
+
+/* Short explainer, full screen (works on iPhone too: it fills the page instead of using the browser API). */
+.sv-box.sv-full { position: fixed; inset: 0; z-index: 700; max-width: none; width: 100%; margin: 0; border-radius: 0; background: #000; display: flex; flex-direction: column; justify-content: center; padding: max(.5rem, env(safe-area-inset-top)) 0 max(.5rem, env(safe-area-inset-bottom)); }
+.sv-box.sv-full .sv-stage { aspect-ratio: auto; flex: 1; min-height: 0; border-radius: 0; }
+.sv-box.sv-full .sv-bar { padding: .4rem .9rem; }
+.sv-box.sv-full .sv-hint { display: none; }

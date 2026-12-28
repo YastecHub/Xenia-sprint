@@ -166,10 +166,10 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
   const done = (pr ?? []).map((r) => r.item_key as string);
   return (<>
     {STUDY_PLAN[code] && <Link href={`/plan/${encodeURIComponent(code)}`} className="card mb-3 flex items-center justify-between font-black"><span>Week-by-week study plan</span><span className="text-info">Open ›</span></Link>}
-    {pastSets.length > 0 && <details className="card mb-3">
+    <LibraryView separate={hundred} booksLocked={noBooks} items={items.filter((i) => i.kind !== "textbook" && !i.x)} code={code} title={mod.title as string} diagrams={diagrams} done={done} />
+    {pastSets.length > 0 && <details className="card mt-3">
       <summary className="font-black cursor-pointer">Past question quizzes ({pastSets.length})</summary>
       <ul className="mt-2 divide-y divide-line">{pastSets.map((l) => <li key={l.id as string}><Link href={`/lesson/${l.id}`} className="flex items-center justify-between py-2.5 font-bold"><span>{l.title as string}</span><span className="text-info">Open ›</span></Link></li>)}</ul>
     </details>}
-    <LibraryView separate={hundred} booksLocked={noBooks} items={items.filter((i) => i.kind !== "textbook" && !i.x)} code={code} title={mod.title as string} diagrams={diagrams} done={done} />
   </>);
 }

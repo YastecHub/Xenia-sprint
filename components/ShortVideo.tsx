@@ -29,6 +29,7 @@ export function ShortVideo({ id, title, adminOnly = false }: { id: string; title
   const [cur, setCur] = useState(0);
   const [dur, setDur] = useState(0);
   const [failed, setFailed] = useState(false);
+  const [full, setFull] = useState(false);
   const holder = useRef<HTMLDivElement>(null);
   const player = useRef<any>(null);
   useEffect(() => { if (!adminOnly) return; let live = true; void isAdmin().then((a) => { if (live) setOk(a); }); return () => { live = false; }; }, [adminOnly]);
@@ -52,6 +53,14 @@ export function ShortVideo({ id, title, adminOnly = false }: { id: string; title
     }).catch(() => setFailed(true));
     return () => { dead = true; if (tick) clearInterval(tick); try { player.current?.destroy?.(); } catch { /* gone */ } player.current = null; };
   }, [on, id]);
+
+  useEffect(() => {
+    if (!full) return;
+    document.body.style.overflow = "hidden";
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") setFull(false); };
+    window.addEventListener("keydown", k);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", k); };
+  }, [full]);
 
   if (!ok) return null;
   const toggle = () => { const p = player.current; if (!p || !ready) return; if (ended) { p.seekTo(0, true); p.playVideo(); return; } playing ? p.pauseVideo() : p.playVideo(); };
@@ -81,7 +90,7 @@ export function ShortVideo({ id, title, adminOnly = false }: { id: string; title
     <figcaption className="reel-admin">Short explainer{adminOnly ? " · only you can see this" : ""}</figcaption>
     {failed
       ? <p className="sv-fail">This video could not be played. Check your connection.</p>
-      : (<div className="sv-box">
+      : (<div className={`sv-box ${full ? "sv-full" : ""}`}>
           <div className="sv-stage">
             <div ref={holder} className="sv-frame" />
             {!ready && <div className="sv-load" aria-hidden>{title || "Short video"}</div>}
@@ -97,6 +106,7 @@ export function ShortVideo({ id, title, adminOnly = false }: { id: string; title
             <input type="range" className="sv-range" min={0} max={dur || 1} step={0.1} value={Math.min(cur, dur || 1)} onChange={(e) => seek(Number(e.target.value))} aria-label="Seek" style={{ ["--p" as string]: `${dur ? (cur / dur) * 100 : 0}%` }} />
             <span className="sv-time">{mmss(cur)} / {mmss(dur)}</span>
             <button type="button" onClick={mute} aria-label={muted ? "Unmute" : "Mute"} className="sv-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9z" />{muted ? <path d="M16 9l5 5m0-5l-5 5" stroke="currentColor" strokeWidth="2" fill="none" /> : <path d="M15 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12" stroke="currentColor" strokeWidth="2" fill="none" />}</svg></button>
+            <button type="button" onClick={() => setFull((f) => !f)} aria-label={full ? "Exit full screen" : "Full screen"} className="sv-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d={full ? "M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z" : "M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"} /></svg></button>
           </div>
           <p className="sv-hint">Hold to fast forward. Double tap the left or right to skip 5 seconds.</p>
         </div>)}
