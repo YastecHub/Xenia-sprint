@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { gate } from "@/lib/promptGate";
 
 type Offer = { show: boolean; price?: number; normal?: number; days_left?: number; referred?: boolean };
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
@@ -42,7 +43,7 @@ export function PromoPopup() {
   const [err, setErr] = useState("");
 
   useEffect(() => {
-    let live = true;
+    let live = true; let stop = () => {};
     const t = setTimeout(async () => {
       if (document.documentElement.hasAttribute("data-play")) return; // no payments in the Play Store app
       const sb = supabaseBrowser();
@@ -50,10 +51,18 @@ export function PromoPopup() {
       const { data } = await sb.rpc("promo_offer");
       const o = data as Offer | null;
       if (!live || !o?.show) return;
-      setOffer(o);
-      void sb.rpc("promo_mark_seen"); // it shows only this once
+      // New learners meet the tour and the crew first: wait until nothing else covers the screen, then show the offer.
+      const tryShow = () => {
+        const g = gate.get();
+        if (g.tour || g.party || g.push || document.querySelector('[aria-modal="true"]')) return false;
+        setOffer(o); void sb.rpc("promo_mark_seen"); // it shows only this once
+        return true;
+      };
+      if (tryShow()) return;
+      const id = setInterval(() => { if (!live || tryShow()) clearInterval(id); }, 1500);
+      stop = () => clearInterval(id);
     }, 2500);
-    return () => { live = false; clearTimeout(t); };
+    return () => { live = false; clearTimeout(t); stop(); };
   }, []);
 
   useEffect(() => {
