@@ -5,7 +5,7 @@ import { Avatar } from "@/components/Avatar";
 import Link from "next/link";
 import { setRole, setUserStatus, removeFromClass, resetUserSafe } from "@/app/admin/actions";
 
-export type Person = { id: string; name: string; avatar: string | null; status: string; cohort: string | null; roles: string[]; me: boolean; username?: string | null; names?: string[]; school: string | null; classes: string[]; plan?: string | null; email?: string | null; phone?: string | null };
+export type Person = { id: string; name: string; avatar: string | null; status: string; cohort: string | null; roles: string[]; me: boolean; username?: string | null; names?: string[]; school: string | null; classes: string[]; plan?: string | null; email?: string | null; phone?: string | null; invited?: number; invitedPaid?: number };
 const ROLE_INFO: Record<string, string> = {
   editor: "Can write and edit lessons, notes, questions and flashcards.",
   moderator: "Can look at reports and flagged questions and mark them handled. Cannot change content or people.",
@@ -27,7 +27,7 @@ export function PeopleManager({ people, isSuper }: { people: Person[]; isSuper: 
       <li key={p.id}><button type="button" onClick={() => setOpen(p)} className="w-full flex items-center gap-3 px-4 py-3 text-left active:bg-snow">
         <Avatar avatar={p.avatar} name={p.name} size={44} />
         <span className="min-w-0 flex-1"><span className="block font-black truncate">{p.name}{p.me ? " (you)" : ""}</span>
-          <span className="block truncate text-xs font-bold text-muted">{[p.username && `@${p.username}`, p.phone].filter(Boolean).join(" · ")}</span>{!!p.names?.length && <span className="block truncate text-xs font-bold text-muted">Also: {p.names.join(", ")}</span>}{p.plan && <span className="block text-xs font-black text-gold-deep">{p.plan}</span>}<span className="flex flex-wrap gap-1 mt-0.5">{p.roles.length ? p.roles.map((r) => <span key={r} className="chip !text-[10px]">{label(r)}</span>) : <span className="text-xs font-bold text-muted">Student</span>}{p.cohort && <span className="chip !text-[10px]">{p.cohort}</span>}{p.status === "suspended" && <span className="chip !text-[10px] !bg-bad-soft !text-bad">suspended</span>}</span></span>
+          <span className="block truncate text-xs font-bold text-muted">{[p.username && `@${p.username}`, p.phone].filter(Boolean).join(" · ")}</span>{!!p.names?.length && <span className="block truncate text-xs font-bold text-muted">Also: {p.names.join(", ")}</span>}{p.plan && <span className="block text-xs font-black text-gold-deep">{p.plan}</span>}{!!p.invited && <span className="block text-xs font-black text-info">Invited {p.invited} friend{p.invited === 1 ? "" : "s"}{p.invitedPaid ? `, ${p.invitedPaid} paid` : ""}</span>}<span className="flex flex-wrap gap-1 mt-0.5">{p.roles.length ? p.roles.map((r) => <span key={r} className="chip !text-[10px]">{label(r)}</span>) : <span className="text-xs font-bold text-muted">Student</span>}{p.cohort && <span className="chip !text-[10px]">{p.cohort}</span>}{p.status === "suspended" && <span className="chip !text-[10px] !bg-bad-soft !text-bad">suspended</span>}</span></span>
         <span aria-hidden className="set-chev" />
       </button></li>))}
       {!list.length && <li className="p-4 text-sm font-bold text-muted">No one matches.</li>}</ul>
@@ -37,6 +37,7 @@ export function PeopleManager({ people, isSuper }: { people: Person[]; isSuper: 
         <dl className="rounded-2xl bg-snow px-4 py-2.5 text-sm">
           <div className="flex justify-between gap-4 py-1"><dt className="font-bold text-muted">Username</dt><dd className="min-w-0 text-right font-black break-all">{open.username ? `@${open.username}` : "None yet"}</dd></div>
           {!!open.names?.length && <div className="flex justify-between gap-4 py-1"><dt className="font-bold text-muted">Other names</dt><dd className="min-w-0 text-right font-black">{open.names.join(", ")}</dd></div>}
+          <div className="flex justify-between gap-4 py-1"><dt className="font-bold text-muted">Friends invited</dt><dd className="min-w-0 text-right font-black">{open.invited ?? 0}{open.invitedPaid ? ` (${open.invitedPaid} paid)` : ""}</dd></div>
           <div className="flex justify-between gap-4 py-1"><dt className="font-bold text-muted">Phone</dt><dd className="min-w-0 text-right font-black">{open.phone ? <a className="text-info" href={`tel:${open.phone}`}>{open.phone}</a> : "Not given yet"}</dd></div>
           <div className="flex justify-between gap-4 py-1"><dt className="font-bold text-muted">Email</dt><dd className="min-w-0 text-right font-black break-all">{open.email ? <a className="text-info" href={`mailto:${open.email}`}>{open.email}</a> : "None"}</dd></div>
           <div className="flex justify-between gap-4 py-1"><dt className="font-bold text-muted">School</dt><dd className="min-w-0 text-right font-black">{open.school ?? "No school selected yet"}</dd></div>

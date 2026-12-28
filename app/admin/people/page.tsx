@@ -20,6 +20,7 @@ export default async function People() {
     return `${what}${i.class ? " · class rate" : ""}${i.paid_naira ? ` · paid N${i.paid_naira.toLocaleString("en-GB")}` : ""}`;
   };
   const contacts = ((await sb.rpc("admin_contacts")).data ?? {}) as Record<string, { email: string | null; phone: string | null; names?: string[] }>;
+  const inv = ((await sb.rpc("admin_invite_counts")).data ?? {}) as Record<string, { invited: number; paid: number }>;
   const cohortName = new Map((cohorts ?? []).map((c) => [c.id as string, c.name as string]));
   return (<>
     <h1 className="text-2xl font-black">People &amp; invites</h1>
@@ -33,5 +34,5 @@ export default async function People() {
         {!invites?.length && <li className="py-2 text-muted">No invite codes yet.</li>}</ul></section>
     <section className="space-y-3"><h2 className="font-black">Users ({people?.length ?? 0})</h2>
       <p className="text-xs text-muted font-semibold">Tap a person to manage them. Admin and super-admin roles can only be granted by a super admin.</p>
-      <PeopleManager isSuper={isSuper} people={(people ?? []).map((p) => ({ id: p.id, plan: planText(plans[p.id as string]), username: (p.username as string | null) ?? null, names: (contacts[p.id as string]?.names ?? []).filter((n) => n !== p.display_name), email: contacts[p.id as string]?.email ?? null, phone: contacts[p.id as string]?.phone ?? null, name: p.display_name as string, avatar: (p as { avatar?: string | null }).avatar ?? null, status: p.status as string, cohort: cohortName.get(p.cohort_id as string) ?? null, roles: (roleRows ?? []).filter((r) => r.user_id === p.id).map((r) => r.role as string), me: p.id === user.id, school: ((p as { school?: string | null }).school ?? null), classes: Array.from(new Set([...(members ?? []).filter((m) => m.user_id === p.id).map((m) => cohortName.get(m.cohort_id as string)), cohortName.get(p.cohort_id as string)].filter(Boolean) as string[])) }))} /></section></>);
+      <PeopleManager isSuper={isSuper} people={(people ?? []).map((p) => ({ id: p.id, invited: inv[p.id as string]?.invited ?? 0, invitedPaid: inv[p.id as string]?.paid ?? 0, plan: planText(plans[p.id as string]), username: (p.username as string | null) ?? null, names: (contacts[p.id as string]?.names ?? []).filter((n) => n !== p.display_name), email: contacts[p.id as string]?.email ?? null, phone: contacts[p.id as string]?.phone ?? null, name: p.display_name as string, avatar: (p as { avatar?: string | null }).avatar ?? null, status: p.status as string, cohort: cohortName.get(p.cohort_id as string) ?? null, roles: (roleRows ?? []).filter((r) => r.user_id === p.id).map((r) => r.role as string), me: p.id === user.id, school: ((p as { school?: string | null }).school ?? null), classes: Array.from(new Set([...(members ?? []).filter((m) => m.user_id === p.id).map((m) => cohortName.get(m.cohort_id as string)), cohortName.get(p.cohort_id as string)].filter(Boolean) as string[])) }))} /></section></>);
 }
