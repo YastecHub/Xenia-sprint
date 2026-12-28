@@ -1897,3 +1897,8 @@ html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: non
 .promo-pay:disabled { opacity: .6; }
 .promo-fine { margin: .7rem 0 0; font-size: .75rem; font-weight: 700; color: #888; }
 @keyframes promo-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* The gift shakes now and then, like a present asking to be opened. */
+.promo-gift { transform-origin: 50% 92%; animation: promo-shake 2.2s ease-in-out infinite; }
+@keyframes promo-shake { 0%, 55%, 100% { transform: rotate(0) translateY(0); } 60% { transform: rotate(-7deg) translateY(-3px); } 66% { transform: rotate(7deg) translateY(-5px); } 72% { transform: rotate(-6deg) translateY(-3px); } 78% { transform: rotate(6deg) translateY(-2px); } 84% { transform: rotate(-3deg); } 90% { transform: rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .promo-gift { animation: none; } }

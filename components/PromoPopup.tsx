@@ -9,7 +9,7 @@ const SKIP_AFTER = 4; // seconds before Skip appears
 /** Gift picture on white: a box, a bow, coins and stars. */
 function Gift() {
   return (
-    <svg viewBox="0 0 240 220" width="100%" height="100%" role="img" aria-label="A gift box full of coins" style={{ maxHeight: 230 }}>
+    <svg className="promo-gift" viewBox="0 0 240 220" width="100%" height="100%" role="img" aria-label="A gift box full of coins" style={{ maxHeight: 230 }}>
       <ellipse cx="120" cy="204" rx="78" ry="9" fill="#000" opacity=".08" />
       {[[34, 40, 7], [208, 60, 6], [186, 22, 5], [52, 96, 5], [214, 118, 4]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill={["#FFC800", "#1CB0F6", "#FF4B4B", "#58CC02", "#CE82FF"][i]} />)}
       {[[70, 30], [172, 44], [28, 138]].map(([x, y], i) => <path key={i} d={`M${x} ${y - 9} L${x + 3} ${y - 3} L${x + 9} ${y} L${x + 3} ${y + 3} L${x} ${y + 9} L${x - 3} ${y + 3} L${x - 9} ${y} L${x - 3} ${y - 3}Z`} fill="#FFC800" />)}
@@ -45,6 +45,7 @@ export function PromoPopup() {
     let live = true;
     const t = setTimeout(async () => {
       const sb = supabaseBrowser();
+      if (new URLSearchParams(location.search).get("promo") === "preview") { setOffer({ show: true, price: 800, normal: 1600, days_left: 3 }); return; } // owner preview: nothing is saved
       const { data } = await sb.rpc("promo_offer");
       const o = data as Offer | null;
       if (!live || !o?.show) return;
