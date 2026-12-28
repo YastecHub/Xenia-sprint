@@ -41,7 +41,9 @@ export function CourseSwitch({ code, cover, courses, activeMod, pct }: { code: s
             <button key={c.slug} type="button" role="tab" aria-selected={on} onClick={() => setSel(c.slug)} className={`shrink-0 rounded-2xl border-2 border-b-4 px-4 py-2 text-left ${on ? "border-gold bg-gold-soft text-gold-deep" : "border-line bg-paper text-ink"}`}>
               <span className="block font-black leading-tight whitespace-nowrap">{c.title}</span><span className="block text-[11px] font-bold opacity-70 tabular-nums">{pc(d, n)}% · {c.mods.length} {c.mods.length === 1 ? "module" : "modules"}</span></button>); })}
         </div>}
-        {grids.map((g) => (<div key={g.key} className="space-y-2">
+        {/* 100 level: the three kinds of course sit under the semester, so the ones further down are not missed. */}
+        {hundred && <div className="grid grid-cols-3 gap-2" aria-label="Jump to a kind of course">{grids.map((g) => <button key={g.key} type="button" onClick={() => document.getElementById(`sw-${g.key}`)?.scrollIntoView({ behavior: "smooth", block: "start" })} className="rounded-2xl border-2 border-b-4 border-line bg-paper px-1 min-h-11 text-sm font-black text-ink active:border-gold">{g.key}</button>)}</div>}
+        {grids.map((g) => (<div key={g.key} id={`sw-${g.key}`} className="space-y-2 scroll-mt-3">
           {g.head && <h3 className="font-black">{g.head}</h3>}
           <div className="grid grid-cols-2 gap-3">
             {g.mods.map((m) => { const p = pc(m.d, m.n); return (
