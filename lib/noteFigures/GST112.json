@@ -14,5 +14,16 @@
  "GST 112|Gender and development": [{"name":"nf-gst112-gender","caption":"Sex, gender, equality and equity"},{"name":"nf-gst112-women","caption":"Nigerian women in history"}],
  "GST 112|Marriage systems": [{"name":"nf-gst112-marriage-forms","caption":"Customary, Islamic and statutory marriage"},{"name":"nf-gst112-marriage-steps","caption":"Steps in a traditional marriage"}],
  "GST 112|Festivals and tourism": [{"name":"nf-gst112-festivals","caption":"Some Nigerian festivals"},{"name":"nf-gst112-sites","caption":"Tourist sites and where they are"}],
- "GST 112|Languages of Nigeria": [{"name":"nf-gst112-families","caption":"Language families"},{"name":"nf-gst112-langjobs","caption":"What language does in society"}]
+ "GST 112|Languages of Nigeria": [{"name":"nf-gst112-families","caption":"Language families"},{"name":"nf-gst112-langjobs","caption":"What language does in society"}],
+ "GST 112|Military rule": [{"name":"nf-gst112-military","caption":"Military heads of state from 1966 to 1999"}],
+ "GST 112|Democracy and elections": [{"name":"nf-gst112-democracy","caption":"Principles of democracy"},{"name":"nf-gst112-demforms","caption":"Key terms in a democracy"}],
+ "GST 112|Environment and geography": [{"name":"nf-gst112-neighbours","caption":"Nigeria and its neighbours"},{"name":"nf-gst112-vegetation","caption":"Vegetation belts from north to south"}],
+ "GST 112|Health and traditional medicine": [{"name":"nf-gst112-healers","caption":"Kinds of traditional healer"},{"name":"nf-gst112-trad-med","caption":"Strengths and concerns of traditional care"}],
+ "GST 112|Education in Nigeria": [{"name":"nf-gst112-education","caption":"How education developed in Nigeria"}],
+ "GST 112|Nigeria and the world": [{"name":"nf-gst112-world","caption":"Nigeria in world and regional bodies"}],
+ "GST 112|Mass media and society": [{"name":"nf-gst112-media-types","caption":"Print, electronic and new media"},{"name":"nf-gst112-media-time","caption":"Milestones in Nigerian media"}],
+ "GST 112|Conflict and peace": [{"name":"nf-gst112-conflict","caption":"Four groups of causes of conflict"}],
+ "GST 112|Science, technology and culture": [{"name":"nf-gst112-techs","caption":"Indigenous science and technology"}],
+ "GST 112|Literature and the arts": [{"name":"nf-gst112-writers","caption":"Nigerian writers and their works"}],
+ "GST 112|Leadership and national development": [{"name":"nf-gst112-leadstyles","caption":"Styles of leadership"},{"name":"nf-gst112-leadqual","caption":"Qualities of a good leader"}]
 }
