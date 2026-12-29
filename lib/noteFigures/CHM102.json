@@ -660,5 +660,173 @@
       "name": "nf-chm102-hal-s4",
       "caption": "Polyhalogen compounds"
     }
+  ],
+  "CHM 102|Carbohydrate chemistry|Monosaccharide structure": [
+    {
+      "name": "nf-chm102-sugar-s1",
+      "caption": "Monosaccharide structure"
+    }
+  ],
+  "CHM 102|Carbohydrate chemistry|Di and polysaccharides": [
+    {
+      "name": "nf-chm102-sugar-s2",
+      "caption": "Di- and polysaccharides"
+    }
+  ],
+  "CHM 102|Carbohydrate chemistry|Tests for carbohydrates": [
+    {
+      "name": "nf-chm102-sugar-s3",
+      "caption": "Tests for carbohydrates"
+    }
+  ],
+  "CHM 102|Carbohydrate chemistry|Sugar reactions in the body": [
+    {
+      "name": "nf-chm102-sugar-s4",
+      "caption": "Sugar reactions in the body"
+    }
+  ],
+  "CHM 102|Lipids proteins and polymers chemistry|Fats oils and soaps": [
+    {
+      "name": "nf-chm102-lpp-s1",
+      "caption": "Fats, oils and soaps"
+    }
+  ],
+  "CHM 102|Lipids proteins and polymers chemistry|Amino acids and peptides chemistry": [
+    {
+      "name": "nf-chm102-lpp-s2",
+      "caption": "Amino acids and peptides"
+    }
+  ],
+  "CHM 102|Lipids proteins and polymers chemistry|Natural and synthetic polymers": [
+    {
+      "name": "nf-chm102-lpp-s3",
+      "caption": "Natural and synthetic polymers"
+    }
+  ],
+  "CHM 102|Lipids proteins and polymers chemistry|Protein structure chemistry": [
+    {
+      "name": "nf-chm102-lpp-s4",
+      "caption": "Protein structure chemistry"
+    }
+  ],
+  "CHM 102|Organic chemistry in industry and environment|Petrochemicals": [
+    {
+      "name": "nf-chm102-indo-s1",
+      "caption": "Petrochemicals"
+    }
+  ],
+  "CHM 102|Organic chemistry in industry and environment|Organic pollutants": [
+    {
+      "name": "nf-chm102-indo-s2",
+      "caption": "Organic pollutants"
+    }
+  ],
+  "CHM 102|Organic chemistry in industry and environment|Pharmaceutical chemistry basics": [
+    {
+      "name": "nf-chm102-indo-s3",
+      "caption": "Pharmaceutical chemistry basics"
+    }
+  ],
+  "CHM 102|Organic chemistry in industry and environment|Green organic synthesis": [
+    {
+      "name": "nf-chm102-indo-s4",
+      "caption": "Green organic synthesis"
+    }
+  ],
+  "CHM 102|Spectroscopy of organic compounds|Infrared spectroscopy": [
+    {
+      "name": "nf-chm102-spec-s1",
+      "caption": "Infrared spectroscopy"
+    }
+  ],
+  "CHM 102|Spectroscopy of organic compounds|NMR spectroscopy": [
+    {
+      "name": "nf-chm102-spec-s2",
+      "caption": "Proton NMR spectroscopy"
+    }
+  ],
+  "CHM 102|Spectroscopy of organic compounds|Mass spectrometry and UV": [
+    {
+      "name": "nf-chm102-spec-s3",
+      "caption": "Mass spectrometry and UV"
+    }
+  ],
+  "CHM 102|Spectroscopy of organic compounds|Combined structure problems": [
+    {
+      "name": "nf-chm102-spec-s4",
+      "caption": "Combined structure problems"
+    }
+  ],
+  "CHM 102|Organic revision and problem solving|Identify the compound": [
+    {
+      "name": "nf-chm102-orev-s1",
+      "caption": "Identify the compound"
+    }
+  ],
+  "CHM 102|Organic revision and problem solving|Reaction prediction": [
+    {
+      "name": "nf-chm102-orev-s2",
+      "caption": "Reaction prediction"
+    }
+  ],
+  "CHM 102|Organic revision and problem solving|Common pitfalls": [
+    {
+      "name": "nf-chm102-orev-s3",
+      "caption": "Common pitfalls"
+    }
+  ],
+  "CHM 102|Organic revision and problem solving|Numerical organic problems": [
+    {
+      "name": "nf-chm102-orev-s4",
+      "caption": "Numerical organic problems"
+    }
+  ],
+  "CHM 102|Natural products and heterocycles|Terpenes and steroids": [
+    {
+      "name": "nf-chm102-nat-s1",
+      "caption": "Terpenes and steroids"
+    }
+  ],
+  "CHM 102|Natural products and heterocycles|Alkaloids and plant compounds": [
+    {
+      "name": "nf-chm102-nat-s2",
+      "caption": "Alkaloids and plant compounds"
+    }
+  ],
+  "CHM 102|Natural products and heterocycles|Heterocyclic reactivity": [
+    {
+      "name": "nf-chm102-nat-s3",
+      "caption": "Heterocyclic reactivity"
+    }
+  ],
+  "CHM 102|Natural products and heterocycles|Antibiotics and natural drugs": [
+    {
+      "name": "nf-chm102-nat-s4",
+      "caption": "Antibiotics and natural drugs"
+    }
+  ],
+  "CHM 102|Final revision: organic chemistry|Families and formulae": [
+    {
+      "name": "nf-chm102-frev-s1",
+      "caption": "Families and formulae"
+    }
+  ],
+  "CHM 102|Final revision: organic chemistry|Key tests": [
+    {
+      "name": "nf-chm102-frev-s2",
+      "caption": "Key tests"
+    }
+  ],
+  "CHM 102|Final revision: organic chemistry|Key reagents": [
+    {
+      "name": "nf-chm102-frev-s3",
+      "caption": "Key reagents"
+    }
+  ],
+  "CHM 102|Final revision: organic chemistry|Key people and discoveries": [
+    {
+      "name": "nf-chm102-frev-s4",
+      "caption": "Key people and discoveries"
+    }
   ]
 }
