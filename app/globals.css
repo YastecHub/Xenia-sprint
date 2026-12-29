@@ -2100,3 +2100,14 @@ html[data-theme="dark"] .seg::before, html[data-theme="black"] .seg::before { ba
 @media (prefers-reduced-motion: reduce) { .fc { display: none; } .fs-fig, .fs-side .fs-fig { animation: none !important; } }
 .fs-pop { animation: fs-shield .8s cubic-bezier(.2,1.5,.4,1) .15s both; filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--ac) 40%, transparent)); }
 @keyframes fs-shield { from { transform: scale(.3) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* iPhone and iPad: the page never scrolls, <body> scrolls inside it, so pinned bars cannot drift. See lib/screenLock.ts. */
+@media screen {
+  html[data-lock] { height: 100%; overflow: hidden; }
+  html[data-lock] body { height: 100%; min-height: 0; overflow: hidden auto; overscroll-behavior: none; -webkit-overflow-scrolling: touch; padding: 0; }
+  /* The notch and home bar space is part of the scrolling content, so "stick to the top" offsets are not counted twice. */
+  html[data-lock] body::before { content: ""; display: block; height: env(safe-area-inset-top, 0px); }
+  html[data-lock] body::after { content: ""; display: block; height: env(safe-area-inset-bottom, 0px); }
+}
+/* Installed to the home screen: fill the whole display, under the status bar too. */
+@media screen and (display-mode: standalone) { html[data-lock] { height: 100vh; } }
