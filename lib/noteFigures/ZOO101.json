@@ -70,5 +70,93 @@
       "name": "nf-zoo101-appendicular",
       "caption": "The appendicular skeleton"
     }
+  ],
+  "ZOO 101|Sense organs": [
+    {
+      "name": "nf-zoo101-senses",
+      "caption": "The sense organs"
+    },
+    {
+      "name": "nf-zoo101-eye-light",
+      "caption": "Light through the eye"
+    },
+    {
+      "name": "nf-zoo101-ear-parts",
+      "caption": "Parts of the ear"
+    }
+  ],
+  "ZOO 101|The endocrine system": [
+    {
+      "name": "nf-zoo101-glands",
+      "caption": "Main endocrine glands"
+    },
+    {
+      "name": "nf-zoo101-blood-sugar",
+      "caption": "Controlling blood glucose"
+    }
+  ],
+  "ZOO 101|The respiratory system": [
+    {
+      "name": "nf-zoo101-air-path",
+      "caption": "The path of air"
+    },
+    {
+      "name": "nf-zoo101-breathing",
+      "caption": "Breathing in and out"
+    }
+  ],
+  "ZOO 101|Blood immunity and lymph": [
+    {
+      "name": "nf-zoo101-blood-parts",
+      "caption": "Components of blood"
+    },
+    {
+      "name": "nf-zoo101-immunity",
+      "caption": "Types of immunity"
+    },
+    {
+      "name": "nf-zoo101-lymph-flow",
+      "caption": "Movement of lymph"
+    }
+  ],
+  "ZOO 101|Digestion in detail": [
+    {
+      "name": "nf-zoo101-enzymes",
+      "caption": "Digestive enzymes"
+    },
+    {
+      "name": "nf-zoo101-digestive-organs",
+      "caption": "Helper organs of digestion"
+    }
+  ],
+  "ZOO 101|Muscles and movement": [
+    {
+      "name": "nf-zoo101-antagonistic",
+      "caption": "Muscles work in pairs"
+    },
+    {
+      "name": "nf-zoo101-contraction",
+      "caption": "How a muscle contracts"
+    }
+  ],
+  "ZOO 101|The brain and spinal cord": [
+    {
+      "name": "nf-zoo101-brain-parts",
+      "caption": "Parts of the brain"
+    },
+    {
+      "name": "nf-zoo101-cns-protection",
+      "caption": "Protecting the brain and cord"
+    }
+  ],
+  "ZOO 101|Reproductive system of man": [
+    {
+      "name": "nf-zoo101-sperm-path",
+      "caption": "The male reproductive tract"
+    },
+    {
+      "name": "nf-zoo101-female-tract",
+      "caption": "The female reproductive tract"
+    }
   ]
 }
