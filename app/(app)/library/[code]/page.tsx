@@ -62,6 +62,7 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
   // Teaching order: by lesson, then by section. A video used twice belongs to the first place it is taught.
   const lp = (s: { lesson_id: unknown }) => (les.get(s.lesson_id as string)?.position as number | undefined) ?? 0;
   let sets = 0;
+  const autoPref = new Map<string, number>();
   // 100 level reads from the class slides and past questions on the Drive; only a few handwritten notes sit beside them.
   const hundred = (((await sb.rpc("my_track")).data as string) ?? "") === "100l";
   // One handwritten note for each topic that has class slides or drawn figures, taken from a section that shows a picture.
@@ -81,7 +82,8 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
     for (const x of (s.slides as Slide[]) ?? []) {
       const kind = x.kind === "textbook" ? "textbook" : "slides";
       // Notes made from a section read like the other handwritten notes; those made from past questions share one group at the end.
-      if (hundred && x.id.startsWith("own-auto-") && !few.has(x.id)) continue;
+      if (hundred && x.id.startsWith("own-auto-") && /^Past questions/i.test(l.title as string)) continue;
+      if (hundred && x.id.startsWith("own-auto-")) autoPref.set(`slides-${x.id}`, few.has(x.id) ? 0 : pictured.has(`${s.lesson_id}|${s.position}`) ? 1 : 2);
       const made = x.id.startsWith("own-auto-"), asked = made && /^Past questions/i.test(l.title as string);
       const it = upsert({ key: `${kind}-${x.id}`, kind, title: asked ? `Questions and answers, set ${++sets}` : made ? x.title.replace(/^Written notes:\s*/, "") : x.title, id: x.id, topic: l.title as string, sort: asked ? 2100 + sets / 10000 : l.position as number, where: l.title as string, blurb: made ? "Handwritten notes" : undefined, fallback: fb(l.thumb as string | null, l.title as string) });
       if (kind === "textbook" && x.page) { it.pages = [...(it.pages ?? []), { label: l.title as string, page: x.page }]; it.topic = "Textbooks"; it.sort = 0; }
@@ -121,6 +123,15 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
   }
   for (const [k, v] of [...map]) if (DEAD_TITLE.test(v.title)) map.delete(k);
   for (const [k, v] of [...map]) if (v.kind === "slides" && HELD_BOOKS.has(v.id)) map.delete(k);
+  // 100 level: every topic opens at least 3 slides and handwritten notes. Class slides come first; handwritten notes (ones with pictures first) fill the rest, and a topic with a single slide gets at least 2 notes.
+  if (hundred) {
+    const topics = new Map<string, LibItem[]>(); for (const v of map.values()) if (v.kind === "slides") { const t = v.topic.toLowerCase(); topics.set(t, [...(topics.get(t) ?? []), v]); }
+    for (const list of topics.values()) {
+      const autos = list.filter((v) => v.id.startsWith("own-auto-")).sort((a, b) => (autoPref.get(a.key) ?? 3) - (autoPref.get(b.key) ?? 3));
+      const want = Math.max(2, 3 - (list.length - autos.length));
+      for (const v of autos.slice(want)) map.delete(v.key);
+    }
+  }
   // Anything a learner could not open is left out.
   const blocked = await blockedIds([...map.values()].filter((i) => i.kind !== "video" && !i.id.startsWith("own-")).map((i) => i.id));
   for (const [k, v] of [...map]) if (v.kind !== "video" && !v.id.startsWith("own-") && blocked.has(v.id)) map.delete(k);
