@@ -130,5 +130,89 @@
    "name": "nf-phy101-heating",
    "caption": "Heating curve of water from ice to steam"
   }
+ ],
+ "PHY 101|Problem practice: motion in a line": [
+  {
+   "name": "nf-phy101-motion-line",
+   "caption": "Velocity-time graph of a three-stage journey; area is distance"
+  }
+ ],
+ "PHY 101|Problem practice: free fall": [
+  {
+   "name": "nf-phy101-freefall",
+   "caption": "Distances and speeds in free fall, and a ball thrown upward"
+  }
+ ],
+ "PHY 101|Problem practice: forces": [
+  {
+   "name": "nf-phy101-blocks",
+   "caption": "Two blocks joined by a rope: acceleration and tension"
+  }
+ ],
+ "PHY 101|Problem practice: momentum": [
+  {
+   "name": "nf-phy101-recoil",
+   "caption": "Recoil of a gun and impulse on a ball"
+  }
+ ],
+ "PHY 101|Problem practice: work and power": [
+  {
+   "name": "nf-phy101-power-prob",
+   "caption": "Work and power for a crane and for a car"
+  }
+ ],
+ "PHY 101|Problem practice: circular motion": [
+  {
+   "name": "nf-phy101-circle-prob",
+   "caption": "Inward acceleration and force on a ball moving in a circle"
+  }
+ ],
+ "PHY 101|Problem practice: moments": [
+  {
+   "name": "nf-phy101-moments-prob",
+   "caption": "A beam balanced when clockwise and anticlockwise moments match"
+  }
+ ],
+ "PHY 101|Problem practice: springs": [
+  {
+   "name": "nf-phy101-springs-prob",
+   "caption": "Springs in parallel and in series"
+  }
+ ],
+ "PHY 101|Problem practice: density and pressure": [
+  {
+   "name": "nf-phy101-float",
+   "caption": "A floating block: upthrust equals weight"
+  }
+ ],
+ "PHY 101|Problem practice: waves": [
+  {
+   "name": "nf-phy101-wave-prob",
+   "caption": "Wavelength, amplitude and wave speed on a graph"
+  }
+ ],
+ "PHY 101|Problem practice: thermal": [
+  {
+   "name": "nf-phy101-mixing",
+   "caption": "Mixing hot and cold water: heat lost equals heat gained"
+  }
+ ],
+ "PHY 101|Problem practice: electricity link": [
+  {
+   "name": "nf-phy101-circuit-prob",
+   "caption": "Two resistors in series with a battery"
+  }
+ ],
+ "PHY 101|Problem practice: vectors": [
+  {
+   "name": "nf-phy101-resolve",
+   "caption": "Splitting a force into x and y components"
+  }
+ ],
+ "PHY 101|Problem practice: gravitation": [
+  {
+   "name": "nf-phy101-moon",
+   "caption": "Same mass, different weight on the Earth and the Moon"
+  }
  ]
 }
