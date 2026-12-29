@@ -118,5 +118,61 @@
    "name": "nf-phy102-power",
    "caption": "Power formulas and energy use of a kettle"
   }
+ ],
+ "PHY 102|Problem practice: capacitors": [
+  {
+   "name": "nf-phy102-rc",
+   "caption": "Charging and discharging a capacitor through a resistor"
+  }
+ ],
+ "PHY 102|Problem practice: electric fields": [
+  {
+   "name": "nf-phy102-two-charges",
+   "caption": "Adding the fields of two point charges"
+  }
+ ],
+ "PHY 102|Problem practice: internal resistance": [
+  {
+   "name": "nf-phy102-internal-r",
+   "caption": "Terminal voltage of a battery with internal resistance"
+  }
+ ],
+ "PHY 102|Problem practice: magnetism": [
+  {
+   "name": "nf-phy102-solenoid",
+   "caption": "Magnetic field of a solenoid"
+  }
+ ],
+ "PHY 102|Problem practice: alternating current": [
+  {
+   "name": "nf-phy102-ac",
+   "caption": "Peak and rms values of an alternating voltage"
+  }
+ ],
+ "PHY 102|Problem practice: resistivity": [
+  {
+   "name": "nf-phy102-resistivity",
+   "caption": "How length and diameter change the resistance of a wire"
+  }
+ ],
+ "PHY 102|Problem practice: meters and bridges": [
+  {
+   "name": "nf-phy102-bridge",
+   "caption": "A balanced Wheatstone bridge"
+  },
+  {
+   "name": "nf-phy102-meters",
+   "caption": "Making an ammeter and a voltmeter from a galvanometer"
+  }
+ ],
+ "PHY 102|Electrical safety in hospitals": [
+  {
+   "name": "nf-phy102-shock",
+   "caption": "Effects of different currents on the human body"
+  },
+  {
+   "name": "nf-phy102-earthing",
+   "caption": "How earthing and a fuse protect the user"
+  }
  ]
 }
