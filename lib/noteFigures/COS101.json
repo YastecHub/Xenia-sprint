@@ -1,1 +1,10 @@
-{}
+{
+ "COS 101|Introduction to computers and their evolution": [{"name":"nf-cos101-generations","caption":"The five generations of computers"},{"name":"nf-cos101-types","caption":"Types of computer by size and power"}],
+ "COS 101|Components and information representation": [{"name":"nf-cos101-cpu","caption":"The CPU, memory, input, output and storage"},{"name":"nf-cos101-bits","caption":"How a letter is stored as eight bits"}],
+ "COS 101|Software, programming and control structures": [{"name":"nf-cos101-software","caption":"System software and application software"},{"name":"nf-cos101-control","caption":"Sequence, selection and iteration"}],
+ "COS 101|Networks, processing models and the internet": [{"name":"nf-cos101-topology","caption":"Bus, star, ring and mesh layouts"},{"name":"nf-cos101-reach","caption":"PAN, LAN, MAN and WAN"}],
+ "COS 101|Number systems: binary": [{"name":"nf-cos101-binary","caption":"Place values in a binary number"},{"name":"nf-cos101-divide2","caption":"Converting decimal to binary by dividing by 2"}],
+ "COS 101|Number systems: octal and hexadecimal": [{"name":"nf-cos101-groups","caption":"Grouping bits into octal and hexadecimal"},{"name":"nf-cos101-hexdigits","caption":"Hexadecimal digits 0 to F"}],
+ "COS 101|Binary arithmetic": [{"name":"nf-cos101-binadd","caption":"Adding two binary numbers with carries"}],
+ "COS 101|Data sizes and units": [{"name":"nf-cos101-units","caption":"Bit, byte, KB, MB and GB"}]
+}
