@@ -58,5 +58,65 @@
    "name": "nf-phy102-kirchhoff",
    "caption": "Kirchhoff's junction rule and loop rule"
   }
+ ],
+ "PHY 102|Magnetic fields": [
+  {
+   "name": "nf-phy102-lorentz",
+   "caption": "Circular path of an electron in a magnetic field"
+  },
+  {
+   "name": "nf-phy102-wire-force",
+   "caption": "Force on a current-carrying wire in a magnetic field"
+  }
+ ],
+ "PHY 102|Electromagnetic induction in depth": [
+  {
+   "name": "nf-phy102-rails",
+   "caption": "Motional emf of a rod sliding on rails"
+  },
+  {
+   "name": "nf-phy102-transformer",
+   "caption": "An ideal step-up transformer"
+  }
+ ],
+ "PHY 102|Semiconductors and electronics": [
+  {
+   "name": "nf-phy102-diode-iv",
+   "caption": "The p-n junction and the diode current-voltage curve"
+  },
+  {
+   "name": "nf-phy102-rectifier",
+   "caption": "A diode rectifying an alternating voltage"
+  }
+ ],
+ "PHY 102|Electrochemistry and bioelectricity": [
+  {
+   "name": "nf-phy102-nernst",
+   "caption": "Ion concentrations and equilibrium potentials across a cell membrane"
+  }
+ ],
+ "PHY 102|Electromagnetic waves and spectrum": [
+  {
+   "name": "nf-phy102-spectrum",
+   "caption": "The electromagnetic spectrum by wavelength"
+  }
+ ],
+ "PHY 102|Problem practice: Ohm law": [
+  {
+   "name": "nf-phy102-ohm",
+   "caption": "The V, I, R triangle with worked values"
+  }
+ ],
+ "PHY 102|Problem practice: resistor networks": [
+  {
+   "name": "nf-phy102-network",
+   "caption": "A series-parallel resistor network solved step by step"
+  }
+ ],
+ "PHY 102|Problem practice: electrical power": [
+  {
+   "name": "nf-phy102-power",
+   "caption": "Power formulas and energy use of a kettle"
+  }
  ]
 }
