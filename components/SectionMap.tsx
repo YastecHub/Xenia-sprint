@@ -7,19 +7,18 @@ const Chev = ({ up }: { up: boolean }) => (<svg width="16" height="16" viewBox="
 /** The picture of a section: where it sits in the lesson, then its ideas as a short list you can open and close. */
 export function SectionMap({ title, body, before, next }: { title: string; body: string; before?: string; next?: string }) {
   const groups = useMemo(() => sectionMap(body), [body]);
-  const [open, setOpen] = useState<number[]>([]);
+  const [open, setOpen] = useState<number | null>(null);
   const [full, setFull] = useState<string[]>([]);
   const flip = <T,>(a: T[], v: T) => (a.includes(v) ? a.filter((x) => x !== v) : [...a, v]);
-  const all = open.length === groups.length;
   return (
     <figure className="smap" aria-label={`Picture of ${title}`}>
       {groups.length > 0 && <>
-        <div className="smap-bar" style={{ marginTop: 0 }}><b>In this section</b>{groups.length > 1 && <button type="button" onClick={() => setOpen(all ? [] : groups.map((_, i) => i))}>{all ? "Close all" : "Open all"}</button>}</div>
+        <div className="smap-bar" style={{ marginTop: 0 }}><b>In this section</b></div>
         {groups.map((g, i) => {
-          const on = open.includes(i);
+          const on = open === i;
           return (
             <section key={i} className={`smap-branch ${on ? "open" : ""}`}>
-              <button type="button" className="smap-head" aria-expanded={on} onClick={() => setOpen((o) => flip(o, i))}>
+              <button type="button" className="smap-head" aria-expanded={on} onClick={() => setOpen(on ? null : i)}>
                 <b>{i + 1}</b><span>{g.title}</span><em>{g.items.length + g.more}</em><Chev up={on} />
               </button>
               {on && <ul className={g.ordered ? "smap-parts flow" : "smap-parts"}>

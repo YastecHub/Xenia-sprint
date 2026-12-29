@@ -44,8 +44,9 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const hearts = await getHearts();
   const { count: tried } = await sb.from("quiz_attempts").select("id", { count: "exact", head: true }).eq("user_id", user.id).eq("lesson_id", id);
   const questions = (qs ?? []).map((q) => ({ id: q.id, stem: q.stem, image: q.image, kind: q.kind, qtype: q.qtype, payload: q.payload, time_limit: q.time_limit, model3d: q.model3d as { key: string; focus?: string[] } | null, options: [...(q.question_options ?? [])].sort((a, b) => a.position - b.position) }));
-  const family = ["anatomy", "physiology", "biochemistry", "jupeb-biology", "l100-biology", "l100-zoology", "l100-pharmacy"].includes(course?.slug ?? "") ? "bio" : (course?.slug ?? "");
-  const link = linker(await loadGlossary(sb as never).catch(() => []), family, id);
+  // 100 level keeps its own families, so a medical lesson never links into a level that is still closed.
+  const family = ["l100-biology", "l100-zoology", "l100-pharmacy"].includes(course?.slug ?? "") ? "l100bio" : ["anatomy", "physiology", "biochemistry", "jupeb-biology"].includes(course?.slug ?? "") ? "bio" : (course?.slug ?? "");
+  const link = linker(await loadGlossary(sb as never, family).catch(() => []), family, id);
   const ret = retId && /^[0-9a-f-]{36}$/i.test(retId) && retId !== id ? (await sb.from("lessons").select("id,title").eq("id", retId).maybeSingle()).data : null;
   const sections = spreadVideos((secs ?? []).map((x) => ({ ...x, body: link(String(x.body ?? "")), videos: (x.videos as { id: string; title: string; channel?: string }[]) ?? [], checks: (x.checks as string[]) ?? [],
     models: (x.models as { key: string; focus?: string[]; caption?: string }[]) ?? [], questions: (qs ?? []).filter((q) => q.section_id === x.id && !q.model3d).map((q) => ({ id: q.id, stem: q.stem, image: q.image, kind: q.kind, qtype: q.qtype, payload: q.payload, options: [...(q.question_options ?? [])].sort((a, b) => a.position - b.position) })),

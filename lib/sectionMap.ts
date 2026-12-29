@@ -30,7 +30,7 @@ function item(raw: string): MapItem {
 
 const cells = (l: string) => l.replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
 
-export function sectionMap(body: string, maxGroups = 8, maxItems = 6): MapGroup[] {
+export function sectionMap(body: string, maxGroups = 4, maxItems = 6): MapGroup[] {
   type G = { title: string; ordered: boolean; items: MapItem[]; prose: string[] };
   const groups: G[] = [];
   let g: G = { title: "In short", ordered: false, items: [], prose: [] };
@@ -61,7 +61,18 @@ export function sectionMap(body: string, maxGroups = 8, maxItems = 6): MapGroup[
   // Branches written as paragraphs: one part per sentence.
   for (const x of groups) if (!x.items.length) x.items = x.prose.join(" ").split(/(?<=[.!?])\s+(?=[A-Z*])/).filter((s) => plain(s).length > 12).slice(0, maxItems).map(item);
   const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-  return groups.filter((x) => x.items.length).slice(0, maxGroups).map((x) => ({ title: x.title, ordered: x.ordered, items: x.items.slice(0, maxItems).map((y) => ({ label: cap(y.label), note: y.note })), more: Math.max(0, x.items.length - maxItems) }));
+  const all = groups.filter((x) => x.items.length);
+  // Never more than four: neighbouring headings share a row, and each later heading is listed inside it.
+  const n = Math.min(maxGroups, all.length), out: MapGroup[] = [];
+  for (let k = 0, at = 0; k < n; k++) {
+    const size = Math.floor(all.length / n) + (k >= n - (all.length % n) ? 1 : 0);
+    const [head, ...rest] = all.slice(at, at + size); at += size;
+    const keep = Math.max(2, maxItems - rest.length);
+    const items = head.items.slice(0, keep).map((y) => ({ label: cap(y.label), note: y.note }));
+    for (const r of rest) items.push({ label: cap(r.title), note: r.items.slice(0, 4).map((y) => cap(y.label)).join("; ") });
+    out.push({ title: head.title, ordered: head.ordered && !rest.length, items, more: Math.max(0, head.items.length - keep) });
+  }
+  return out;
 }
 
 /** Splits off the opening lines (build-up note and artwork) so the picture can sit under them. */

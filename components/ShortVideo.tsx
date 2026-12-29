@@ -87,7 +87,8 @@ export function ShortVideo({ id, title, adminOnly = false }: { id: string; title
           <span className="sv-card-text"><b>Short explainer</b><small>{title ? `${title} · ` : ""}About a minute{adminOnly ? " · only you can see this" : ""}</small></span>
         </button>
       : (<>
-    <figcaption className="reel-admin">Short explainer{adminOnly ? " · only you can see this" : ""}</figcaption>
+    <figcaption className="reel-admin flex items-center justify-between gap-2"><span>Short explainer{adminOnly ? " · only you can see this" : ""}</span>
+      <button type="button" className="rounded-full border border-line bg-paper px-3 py-1 text-xs font-black text-ink" onClick={() => { setOn(false); setFull(false); setReady(false); setPlaying(false); setEnded(false); setCur(0); setFailed(false); }}>Close ▲</button></figcaption>
     {failed
       ? <p className="sv-fail">This video could not be played. Check your connection.</p>
       : (<div className={`sv-box ${full ? "sv-full" : ""}`}>

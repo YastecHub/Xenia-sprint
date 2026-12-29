@@ -2,14 +2,20 @@
 // A term is only linked when its home is in a different lesson, once per section, and never more than MAX per section.
 export type Gloss = { term: string; section_id: string; lesson_id: string; family: string };
 const MAX = 3;
-let cache: { at: number; rows: Gloss[] } | null = null;
+const cache = new Map<string, { at: number; rows: Gloss[] }>();
 
-export async function loadGlossary(sb: { from: (t: string) => unknown }): Promise<Gloss[]> {
-  if (cache && Date.now() - cache.at < 30 * 60_000) return cache.rows;
-  const q = sb.from("glossary") as { select: (c: string) => { limit: (n: number) => Promise<{ data: Gloss[] | null }> } };
-  const { data } = await q.select("term,section_id,lesson_id,family").limit(5000);
-  cache = { at: Date.now(), rows: data ?? [] };
-  return cache.rows;
+export async function loadGlossary(sb: { from: (t: string) => unknown }, family: string): Promise<Gloss[]> {
+  const hit = cache.get(family);
+  if (hit && Date.now() - hit.at < 10 * 60_000) return hit.rows;
+  const q = sb.from("glossary") as { select: (c: string) => { eq: (k: string, v: string) => { order: (k: string) => { range: (a: number, b: number) => Promise<{ data: Gloss[] | null }> } } } };
+  const rows: Gloss[] = [];
+  for (let from = 0; from < 6000; from += 1000) { // the server hands out at most 1,000 rows at a time
+    const { data } = await q.select("term,section_id,lesson_id,family").eq("family", family).order("term").range(from, from + 999);
+    rows.push(...(data ?? []));
+    if ((data?.length ?? 0) < 1000) break;
+  }
+  cache.set(family, { at: Date.now(), rows });
+  return rows;
 }
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
