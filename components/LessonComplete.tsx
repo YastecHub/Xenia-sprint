@@ -6,11 +6,12 @@ import { Icon } from "@/components/Icons";
 import { Wordmark } from "@/components/Brand";
 import { ShareSheet } from "@/components/AnswerExtras";
 import { sfx } from "@/lib/sfx";
+import { SceneBackdrop, Lineup, type SceneKind } from "@/components/FinishScene";
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 /** Plain full-screen finish page: the mascot moves, then Total XP, Accuracy and Time appear one by one with a pop. Claim XP sends the XP up to the top bar. */
-export function LessonComplete({ title, pose, xp, accuracy, seconds, course, onClaim }: { title: string; pose: BeePose; xp: number; accuracy: number; seconds: number; course: string; onClaim: () => void }) {
+export function LessonComplete({ title, kind = "complete", xp, accuracy, seconds, course, onClaim }: { title: string; kind?: SceneKind; xp: number; accuracy: number; seconds: number; course: string; onClaim: () => void }) {
   const [shown, setShown] = useState(0);
   const [fly, setFly] = useState(false);
   const [share, setShare] = useState(false);
@@ -29,10 +30,10 @@ export function LessonComplete({ title, pose, xp, accuracy, seconds, course, onC
     { k: good, v: `${accuracy}%`, c: "var(--color-ok)", t: "text-ok-dark", icon: <Icon name="target" size={26} /> },
     { k: "Time", v: mmss(seconds), c: "var(--color-info)", t: "text-info-dark", icon: <Icon name="bulb" size={26} /> },
   ];
-  return createPortal(<div className="fixed inset-0 z-[85] bg-paper flex flex-col" role="status" aria-live="polite">
-    <div className="flex-1 flex flex-col items-center justify-center gap-6 px-5">
-      <div className="mascot-bob"><Bee pose={pose} size={200} /></div>
-      <h1 className="text-3xl text-center" style={{ color: "var(--color-gold-deep, #B38800)" }}>{title}</h1>
+  return createPortal(<SceneBackdrop kind={kind}><div className="relative flex-1 flex flex-col" role="status" aria-live="polite">
+    <div className="flex-1 flex flex-col items-center justify-center gap-7 px-5">
+      <Lineup kind={kind} size={210} />
+      <h1 className="fs-title text-3xl">{title}</h1>
       <div className="grid grid-cols-3 gap-3 w-full max-w-sm">
         {tiles.map((t, i) => (<div key={t.k} className={`rounded-2xl border-2 overflow-hidden text-center ${i < shown ? "tile-pop" : "opacity-0"}`} style={{ borderColor: t.c }}>
           <div className="text-[11px] font-black uppercase tracking-widest py-1 text-white" style={{ background: t.c }}>{t.k}</div>
@@ -50,7 +51,7 @@ export function LessonComplete({ title, pose, xp, accuracy, seconds, course, onC
           {[["XP earned", String(xp)], ["Accuracy", `${accuracy}%`], ["Time spent", mmss(seconds)]].map(([k, v]) => <div key={k} className="flex justify-between font-bold text-sm"><span style={{ color: "#555" }}>{k}</span><span>{v}</span></div>)}</div>
         <div className="grid place-items-center pt-1"><Wordmark height={28} /></div></div>
     </ShareSheet>}
-  </div>, document.body);
+  </div></SceneBackdrop>, document.body);
 }
 
 const DAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
