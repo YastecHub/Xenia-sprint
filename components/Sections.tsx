@@ -1,5 +1,4 @@
 "use client";
-import { PictureBreak, notePictures } from "@/components/PictureBreak";
 import { Padlock } from "@/components/Padlock";
 import Link from "next/link";
 import { bookCover } from "@/components/LibraryView";
@@ -79,8 +78,7 @@ function SlideLink({ x, lessonId, sectionId }: { x: NonNullable<Sec["slides"]>[n
       <span className="block text-sm font-black text-info mt-0.5">Click to study more →</span></span></a>);
 }
 
-export function Practice({ qs, extra = [], count = 20, xpRef, pics }: { qs: SecQ[]; extra?: SecQ[]; count?: number; xpRef?: string; pics?: string[] }) {
-  const [rest, setRest] = useState(0);
+export function Practice({ qs, extra = [], count = 20, xpRef }: { qs: SecQ[]; extra?: SecQ[]; count?: number; xpRef?: string }) {
   const set = useMemo(() => { const sh = (a: SecQ[]) => [...a].sort(() => Math.random() - 0.5); const own = sh(qs).slice(0, count); const ids = new Set(own.map((x) => x.id)); return own.length >= count ? own : [...own, ...sh(extra).filter((x) => !ids.has(x.id))].slice(0, count); }, [qs, extra, count]);
   const [i, setI] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
@@ -99,7 +97,6 @@ export function Practice({ qs, extra = [], count = 20, xpRef, pics }: { qs: SecQ
     <div className="text-xl font-black text-ok-dark">{good} of {set.length} correct</div>
     <p className="text-sm font-bold text-ok-dark">{xpRef ? (won ? `You earned +${won} XP for your accuracy.` : won === 0 ? "No XP this time: score 50% or more to earn XP, and each practice test pays once a day." : "Counting your XP...") : "Practice questions on this section do not cost hearts."}</p>
     <button className="btn" onClick={() => { setI(0); setGood(0); setChosen(null); setFb(null); setAgain((a) => a + 1); }}>Try again</button></div>);
-  if (rest) return <PictureBreak n={rest} pics={pics} onNext={() => setRest(0)} />;
   const ready = x ? xReady(q, val) : !!chosen;
   const check = async () => {
     if (!ready || busy) return; setBusy(true);
@@ -118,7 +115,7 @@ export function Practice({ qs, extra = [], count = 20, xpRef, pics }: { qs: SecQ
         <input type="radio" className="sr-only" name={`sp-${q.id}`} checked={on} disabled={!!fb} onChange={() => setChosen(o.id)} />
         <span className="grid place-items-center size-6 rounded-md border-2 text-xs font-black border-line text-muted">{String.fromCharCode(65 + k)}</span><OptText t={o.text} /></label>); })}</div>}
     {fb && <div className={`rounded-2xl p-3 text-sm font-bold ${fb.correct ? "fb-ok" : "fb-bad"}`}><span className="flex items-start justify-between gap-2"><b>{fb.correct ? cheerFor(q.id, good) : "Not quite."}</b><FlagButton questionId={q.id} /></span>{!fb.correct && x ? ` Answer: ${xAnswerText(q, fb.key)}.` : ""} {fb.explanation}</div>}
-    {fb ? <button className="btn btn-theme w-full" onClick={() => { if ((i + 1) % 4 === 0 && i + 1 < set.length) setRest((i + 1) / 4); setI(i + 1); setChosen(null); setFb(null); }}>{i + 1 < set.length ? "Next" : "See result"}</button>
+    {fb ? <button className="btn btn-theme w-full" onClick={() => { setI(i + 1); setChosen(null); setFb(null); }}>{i + 1 < set.length ? "Next" : "See result"}</button>
       : <button className="btn btn-theme w-full" disabled={!ready || busy} onClick={check}>{busy ? "Checking" : "Check"}</button>}
   </div>);
 }
@@ -126,8 +123,7 @@ export function Practice({ qs, extra = [], count = 20, xpRef, pics }: { qs: SecQ
 /** Notes as drop-down sections with ticks, videos, optional practice, then the summary. */
 export type Card = { id: string; front: string; back: string; image?: string | null; image_back?: string | null; section_id?: string | null };
 
-export function Flashcards({ cards, xpRef, pics }: { cards: Card[]; xpRef?: string; pics?: string[] }) {
-  const [rest, setRest] = useState(0);
+export function Flashcards({ cards, xpRef }: { cards: Card[]; xpRef?: string }) {
   const [order, setOrder] = useState<number[]>(() => cards.map((_, i) => i));
   const [i, setI] = useState(0);
   const [flip, setFlip] = useState(false);
@@ -135,12 +131,11 @@ export function Flashcards({ cards, xpRef, pics }: { cards: Card[]; xpRef?: stri
   const c = cards[order[i]];
   const seen = useRef<Set<string>>(new Set()); const [seenN, setSeenN] = useState(0);
   useEffect(() => {
-    if (!c || rest || seen.current.has(c.id)) return; seen.current.add(c.id); setSeenN(seen.current.size);
+    if (!c || seen.current.has(c.id)) return; seen.current.add(c.id); setSeenN(seen.current.size);
     if (xpRef && seen.current.size % 10 === 0) void awardStudyAction("cards", xpRef, seen.current.size, 0).then((x) => showXp(x, "10 flashcards reviewed"));
-  }, [c?.id, rest]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [c?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!c) return null;
-  if (rest) return <PictureBreak n={rest} pics={pics} onNext={() => setRest(0)} />;
-  const go = (d: number) => { setFlip(false); if (d > 0 && (i + 1) % 5 === 0 && i < order.length - 1) setRest((i + 1) / 5); setI((x) => Math.min(order.length - 1, Math.max(0, x + d))); };
+  const go = (d: number) => { setFlip(false); setI((x) => Math.min(order.length - 1, Math.max(0, x + d))); };
   const mark = (ok: boolean) => { setKnown((k) => { const n = new Set(k); if (ok) n.add(c.id); else n.delete(c.id); return n; }); go(1); };
   return (<div className="space-y-3">
     <div className="fc-bar"><span style={{ width: `${((i + 1) / order.length) * 100}%` }} /></div>
@@ -217,12 +212,12 @@ export function Sections({ lessonId, sections, done: doneIds, cards = [], topic 
               {s.questions.length > 0 && <button type="button" className={`btn !min-h-10 !text-sm ${practice === s.id ? "btn-theme" : ""}`} aria-pressed={practice === s.id} onClick={() => setPractice(practice === s.id ? null : s.id)}>Practice test</button>}
               {mine.length > 0 && <button type="button" className={`btn !min-h-10 !text-sm ${deck === s.id ? "btn-theme" : ""}`} aria-pressed={deck === s.id} onClick={() => setDeck(deck === s.id ? null : s.id)}>Flashcards · {mine.length}</button>}
             </div>}
-            {practice === s.id && s.questions.length > 0 && <div className="rounded-2xl border-2 border-line p-3"><Practice qs={s.questions} extra={s.more ?? []} xpRef={s.id} pics={notePictures([s.body, ...sections.map((x) => x.body)])} /></div>}
-            {deck === s.id && mine.length > 0 && <div className="rounded-2xl border-2 border-line p-3"><Flashcards key={s.id} cards={mine} xpRef={s.id} pics={notePictures([s.body, ...sections.map((x) => x.body)])} /></div>}
+            {practice === s.id && s.questions.length > 0 && <div className="rounded-2xl border-2 border-line p-3"><Practice qs={s.questions} extra={s.more ?? []} xpRef={s.id} /></div>}
+            {deck === s.id && mine.length > 0 && <div className="rounded-2xl border-2 border-line p-3"><Flashcards key={s.id} cards={mine} xpRef={s.id} /></div>}
           </div>); })()}
           </div>}
       </section>); })}
-    {finalCards.length > 0 && <section className="fc-sec"><div className="fc-head"><span className="fc-badge">{finalCards.length}</span><div><h2 className="text-xl text-white">Final flashcards</h2><p className="text-sm font-bold text-white/85">Every section together. Say the answer out loud, then flip to check. Repeat as often as you like.</p></div></div><div className="p-4"><Flashcards cards={finalCards} pics={notePictures(sections.map((x) => x.body))} /></div></section>}
+    {finalCards.length > 0 && <section className="fc-sec"><div className="fc-head"><span className="fc-badge">{finalCards.length}</span><div><h2 className="text-xl text-white">Final flashcards</h2><p className="text-sm font-bold text-white/85">Every section together. Say the answer out loud, then flip to check. Repeat as often as you like.</p></div></div><div className="p-4"><Flashcards cards={finalCards} /></div></section>}
     <section className="sec p-4 space-y-4">
       <h2 className="text-xl">Summary notes</h2>
       {sections.map((s) => s.summary && <div key={s.id}><div className="font-black text-sm uppercase tracking-widest text-muted mb-1">{s.title}</div><Md text={s.summary} /></div>)}
