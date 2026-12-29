@@ -468,5 +468,197 @@
       "name": "nf-chm102-alkyn-s4",
       "caption": "Alkyne synthesis problems"
     }
+  ],
+  "CHM 102|Alcohols in depth|Classification and preparation": [
+    {
+      "name": "nf-chm102-alcd-s1",
+      "caption": "Classification and preparation of alcohols"
+    }
+  ],
+  "CHM 102|Alcohols in depth|Reactions of alcohols": [
+    {
+      "name": "nf-chm102-alcd-s2",
+      "caption": "Reactions of alcohols"
+    }
+  ],
+  "CHM 102|Alcohols in depth|Physical properties of alcohols": [
+    {
+      "name": "nf-chm102-alcd-s3",
+      "caption": "Physical properties of alcohols"
+    }
+  ],
+  "CHM 102|Alcohols in depth|Phenol and alcohol comparison": [
+    {
+      "name": "nf-chm102-alcd-s4",
+      "caption": "Phenol and alcohol comparison"
+    }
+  ],
+  "CHM 102|Ethers and epoxides|Ether preparation and reactions": [
+    {
+      "name": "nf-chm102-eth-s1",
+      "caption": "Ether preparation and reactions"
+    }
+  ],
+  "CHM 102|Ethers and epoxides|Epoxides": [
+    {
+      "name": "nf-chm102-eth-s2",
+      "caption": "Epoxides"
+    }
+  ],
+  "CHM 102|Ethers and epoxides|Sulphur analogues": [
+    {
+      "name": "nf-chm102-eth-s3",
+      "caption": "Sulfur analogues"
+    }
+  ],
+  "CHM 102|Ethers and epoxides|Cyclic and crown ethers": [
+    {
+      "name": "nf-chm102-eth-s4",
+      "caption": "Cyclic and crown ethers"
+    }
+  ],
+  "CHM 102|Carbonyl compounds|Preparation of aldehydes and ketones": [
+    {
+      "name": "nf-chm102-carbonyl-s1",
+      "caption": "Preparation of aldehydes and ketones"
+    }
+  ],
+  "CHM 102|Carbonyl compounds|Nucleophilic addition": [
+    {
+      "name": "nf-chm102-carbonyl-s2",
+      "caption": "Nucleophilic addition to carbonyls"
+    }
+  ],
+  "CHM 102|Carbonyl compounds|Distinguishing tests and condensations": [
+    {
+      "name": "nf-chm102-carbonyl-s3",
+      "caption": "Distinguishing tests and condensations"
+    }
+  ],
+  "CHM 102|Carbonyl compounds|Uses of carbonyl compounds": [
+    {
+      "name": "nf-chm102-carbonyl-s4",
+      "caption": "Uses of carbonyl compounds"
+    }
+  ],
+  "CHM 102|Carboxylic acids|Preparation of acids": [
+    {
+      "name": "nf-chm102-acids-s1",
+      "caption": "Preparation of carboxylic acids"
+    }
+  ],
+  "CHM 102|Carboxylic acids|Acidity and reactions": [
+    {
+      "name": "nf-chm102-acids-s2",
+      "caption": "Acidity and reactions of carboxylic acids"
+    }
+  ],
+  "CHM 102|Carboxylic acids|Acid derivatives": [
+    {
+      "name": "nf-chm102-acids-s3",
+      "caption": "Acid derivatives"
+    }
+  ],
+  "CHM 102|Carboxylic acids|Dicarboxylic and hydroxy acids": [
+    {
+      "name": "nf-chm102-acids-s4",
+      "caption": "Dicarboxylic and hydroxy acids"
+    }
+  ],
+  "CHM 102|Aromatic compounds|Aromaticity": [
+    {
+      "name": "nf-chm102-aro-s1",
+      "caption": "Aromaticity: Huckel rule"
+    }
+  ],
+  "CHM 102|Aromatic compounds|Directing effects": [
+    {
+      "name": "nf-chm102-aro-s2",
+      "caption": "Directing effects"
+    }
+  ],
+  "CHM 102|Aromatic compounds|Reactions of side chains and ring": [
+    {
+      "name": "nf-chm102-aro-s3",
+      "caption": "Reactions of side chains and ring"
+    }
+  ],
+  "CHM 102|Aromatic compounds|Aromatic synthesis problems": [
+    {
+      "name": "nf-chm102-aro-s4",
+      "caption": "Aromatic synthesis problems"
+    }
+  ],
+  "CHM 102|Amines and diazonium salts|Preparation of amines": [
+    {
+      "name": "nf-chm102-amin-s1",
+      "caption": "Preparation of amines"
+    }
+  ],
+  "CHM 102|Amines and diazonium salts|Reactions of amines": [
+    {
+      "name": "nf-chm102-amin-s2",
+      "caption": "Reactions and tests of amines"
+    }
+  ],
+  "CHM 102|Amines and diazonium salts|Diazonium chemistry": [
+    {
+      "name": "nf-chm102-amin-s3",
+      "caption": "Diazonium chemistry"
+    }
+  ],
+  "CHM 102|Amines and diazonium salts|Amine basicity and uses": [
+    {
+      "name": "nf-chm102-amin-s4",
+      "caption": "Amine basicity and uses"
+    }
+  ],
+  "CHM 102|Organometallic and synthesis|Grignard reagents": [
+    {
+      "name": "nf-chm102-grig-s1",
+      "caption": "Grignard reagents"
+    }
+  ],
+  "CHM 102|Organometallic and synthesis|Planning a synthesis": [
+    {
+      "name": "nf-chm102-grig-s2",
+      "caption": "Planning a synthesis: retrosynthesis"
+    }
+  ],
+  "CHM 102|Organometallic and synthesis|Reagent roles": [
+    {
+      "name": "nf-chm102-grig-s3",
+      "caption": "Reagent roles"
+    }
+  ],
+  "CHM 102|Organometallic and synthesis|Other organometallics": [
+    {
+      "name": "nf-chm102-grig-s4",
+      "caption": "Other organometallic reagents"
+    }
+  ],
+  "CHM 102|Alkyl halides|Preparation and properties": [
+    {
+      "name": "nf-chm102-hal-s1",
+      "caption": "Preparation and properties of alkyl halides"
+    }
+  ],
+  "CHM 102|Alkyl halides|Reactions of alkyl halides": [
+    {
+      "name": "nf-chm102-hal-s2",
+      "caption": "Reactions of alkyl halides"
+    }
+  ],
+  "CHM 102|Alkyl halides|Choosing mechanism": [
+    {
+      "name": "nf-chm102-hal-s3",
+      "caption": "Choosing the mechanism"
+    }
+  ],
+  "CHM 102|Alkyl halides|Polyhalogen compounds": [
+    {
+      "name": "nf-chm102-hal-s4",
+      "caption": "Polyhalogen compounds"
+    }
   ]
 }
