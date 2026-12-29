@@ -9,7 +9,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 type Pop = { id: number; amount: number; label: string };
 const SEEN = "xs-xp-seen";
 const LABEL: Record<string, string> = {
-  section_done: "Section studied", video_done: "Video watched", slides_done: "Slide deck studied", cards_done: "Flashcards reviewed", practice_done: "Practice test",
+  section_done: "Section studied", video_done: "Video watched", exam_done: "Mock exam finished", slides_done: "Slide deck studied", cards_done: "Flashcards reviewed", practice_done: "Practice test",
   lesson_complete: "Lesson finished", quiz_complete: "Quiz finished", perfect_quiz: "Perfect quiz", correct_answer: "Correct answers", unit_complete: "Unit finished",
   match_madness: "Match Madness", lobby_game: "Lobby game", quiz_speed: "Speed bonus", legendary: "Legendary challenge", month_prize: "Prize",
 };

@@ -1831,7 +1831,9 @@ html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: non
 .pic { display: block; width: 100%; height: 100%; background: currentColor; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
 .sthumb { position: relative; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 12px; border: 1px solid var(--color-line); background: var(--color-snow); display: grid; place-items: center; color: var(--color-muted); }
 .sthumb.art { background: #fff; }
+.sthumb:not(.art) { background: none; border: 0; }
 .sthumb > .pic { width: 1.5rem; height: 1.5rem; }
+.sthumb:not(.art) > .pic { width: 2.25rem; height: 2.25rem; color: var(--color-ink, currentColor); filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff); }
 .sthumb > img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 11px; }
 .sthumb > b { position: absolute; left: -.4rem; top: -.4rem; min-width: 1.35rem; height: 1.35rem; padding: 0 .25rem; display: grid; place-items: center; border-radius: 999px; background: #111; color: #fff; border: 2px solid #fff; font-size: .7rem; font-weight: 900; }
 .sthumb > b.done { background: #58A700; }
@@ -2001,3 +2003,14 @@ html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: non
 .smap-parts li { margin-top: .3rem; border: 0; background: transparent; padding: .15rem 0; }
 .smap-parts li::before, .smap-parts.flow li + li::after { content: none; }
 .smap-item small { color: var(--color-muted); }
+
+/* Library tiles: a colour per area, the picture sits whole and centred, with a faint larger copy behind it as a watermark. */
+.lib-tile-cov[data-tone] { background: var(--tone-s, var(--color-snow)); }
+.lib-tile-cov[data-tone="Biological"] { --tone-s: #DDF5C4; --tone: #58CC02; }
+.lib-tile-cov[data-tone="Chemical"] { --tone-s: #D3EFFD; --tone: #1CB0F6; }
+.lib-tile-cov[data-tone="Physical"] { --tone-s: #EBDDFF; --tone: #A560FF; }
+.lib-tile-cov .lib-cov-wm { opacity: .22; transform: scale(1.5); filter: blur(1.5px) saturate(1.2); }
+.lib-tile-cov .lib-cov-fg { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: contain; border-radius: 12px; }
+html[data-theme="dark"] .lib-tile-cov[data-tone="Biological"], html[data-theme="black"] .lib-tile-cov[data-tone="Biological"] { --tone-s: #1E3A10; }
+html[data-theme="dark"] .lib-tile-cov[data-tone="Chemical"], html[data-theme="black"] .lib-tile-cov[data-tone="Chemical"] { --tone-s: #0F3248; }
+html[data-theme="dark"] .lib-tile-cov[data-tone="Physical"], html[data-theme="black"] .lib-tile-cov[data-tone="Physical"] { --tone-s: #2E1A4D; }

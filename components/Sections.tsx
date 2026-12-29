@@ -185,7 +185,7 @@ export function Sections({ lessonId, sections, done: doneIds, cards = [], topic 
     return out;
   }, [cards]);
   return (<div className="space-y-3">
-    <div className="flex items-center justify-between gap-3 text-xs font-bold text-muted"><span>{done.size} of {sections.length} sections done</span><span>XP: section +3, video +5, deck +3</span></div>
+    <div className="flex items-center justify-between gap-3 text-xs font-bold text-muted"><span>{sections.filter((x) => done.has(x.id)).length} of {sections.length} sections done</span><span>XP: section +3, video +5, deck +3</span></div>
     {sections.map((s, n) => { const isOpen = open === s.id; const d = done.has(s.id); return (
       <section key={s.id} id={`sec-${s.id}`} className="sec" style={{ scrollMarginTop: 80 }}>
         <button type="button" className="sec-h" aria-expanded={isOpen} onClick={() => openSec(s.id)}>

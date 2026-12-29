@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { showXp } from "@/lib/xpToast";
 
 type Mod = { id: string; code: string; title: string; cover: string };
 type Q = { id: string; stem: string; options: { id: string; text: string }[] };
@@ -47,7 +48,10 @@ export function Exam({ modules }: { modules: Mod[] }) {
     const { data, error: e } = await supabaseBrowser().rpc("cbt_mark", { p_module: mod, p_answers: answers });
     setBusy(false);
     if (e) { setError("Your paper could not be marked. Check your network and submit again."); return; }
-    setMarks(new Map(((data as Mark[] | null) ?? []).map((m) => [m.id, m])));
+    const marked = (data as Mark[] | null) ?? [];
+    setMarks(new Map(marked.map((m) => [m.id, m])));
+    const good = marked.filter((m) => picked[m.id] === m.correct).length;
+    void supabaseBrowser().rpc("award_exam", { p_module: mod, p_n: paper.length, p_good: good }).then((r) => { if (typeof r.data === "number" && r.data > 0) showXp(r.data, "Mock exam finished"); });
     window.scrollTo({ top: 0 });
   }, [paper, picked, mod]);
   const send = useRef(submit);
@@ -69,7 +73,7 @@ export function Exam({ modules }: { modules: Mod[] }) {
       {!chosen ? <p className="card text-center font-bold text-muted">Enrol in a subject to take a mock exam.</p> : <>
         <button type="button" aria-haspopup="dialog" onClick={() => setPicking(true)} className="relative block w-full overflow-hidden rounded-3xl border-2 border-b-4 border-line text-left active:translate-y-px">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={chosen.cover} alt="" className="h-52 w-full object-cover" />
+          <img src={chosen.cover} alt="" className="h-52 w-full object-contain bg-snow p-3" />
           <span aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(transparent 25%, rgba(0,0,0,.82))" }} />
           <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1.5 text-xs font-black text-white">Change course</span>
           <span className="absolute inset-x-4 bottom-3 text-white">{chosen.code && <span className="block text-xs font-black uppercase tracking-widest" style={{ color: "#FFC800" }}>{chosen.code}</span>}<span className="block text-xl font-black leading-tight">{chosen.title}</span></span>

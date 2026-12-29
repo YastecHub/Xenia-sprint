@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Bee } from "@/components/Bee";
 
 type Track = { id: string; title: string; open: boolean };
 
@@ -28,16 +29,15 @@ export function LevelChooser({ tracks, current, admin, left, choose }: { tracks:
       {!admin && <p className="px-1 text-sm font-bold opacity-60">{left > 0 ? `You can change your level ${left === 1 ? "once more" : "twice"} this month.` : "You have used both level changes this month. They come back next month."}</p>}
       {ask && createPortal(<div className="confirm-back" role="alertdialog" aria-modal="true" aria-label="Change level">
         <div className="confirm-sheet">
-          <h2 className="text-2xl">Move to {ask.title}?</h2>
-          <p className="font-black">Read this before you continue:</p>
-          <ul className="list-disc pl-5 space-y-1.5 font-semibold text-muted">
-            <li>You will study {ask.title} and appear on the {ask.title} leaderboard and league. Your league starts again from the lowest tier.</li>
-            <li>The XP you earned on {cur?.title ?? "your current level"} stays saved. If you come back later, it is still there.</li>
-            <li>Your XP on {ask.title} counts from what you have earned there so far, which is zero if this is your first time.</li>
-            <li>Your lessons, streak, badges, coins and diamonds stay with you.</li>
-            <li>You cannot win this month's prizes after changing level.</li>
-            <li>This uses 1 of your {left} level change{left === 1 ? "" : "s"} left this month. After two changes you must wait for next month.</li>
-            <li>Only want a subject from another level? Add that subject instead and stay where you are.</li>
+          <div className="flex items-center gap-3"><span className="shrink-0"><Bee pose="think" size={84} /></span><h2 className="text-2xl leading-tight">Move to {ask.title}?</h2></div>
+          <p className="font-black text-left">Zen says: read this first.</p>
+          <ul className="list-disc pl-6 space-y-2 text-left font-semibold text-muted">
+            <li>You join the {ask.title} students: their leaderboard and league. Your league starts at the bottom.</li>
+            <li>Your XP on {cur?.title ?? "this level"} stays saved. Come back any time and it is still there.</li>
+            <li>Lessons, streak, badges and coins stay with you.</li>
+            <li>No monthly prizes in the month you change.</li>
+            <li>Only 2 changes a month. This uses 1 of your {left} left.</li>
+            <li>Want a subject from any other level? Add it any time and stay where you are.</li>
           </ul>
           <button type="button" disabled={secs > 0} onClick={() => go(ask.id)} className="btn btn-gold w-full !min-h-14 relative overflow-hidden disabled:opacity-100">
             <span aria-hidden className="absolute inset-y-0 left-0 bg-black/10" style={{ width: `${(secs / WAIT) * 100}%`, transition: "width 1s linear" }} />
