@@ -1,1 +1,62 @@
-{}
+{
+ "PHY 102|Electrostatics, fields and potential": [
+  {
+   "name": "nf-phy102-dipole",
+   "caption": "Field lines of two opposite charges and Coulomb's law"
+  }
+ ],
+ "PHY 102|Capacitance and DC circuits": [
+  {
+   "name": "nf-phy102-capacitor-basic",
+   "caption": "A parallel-plate capacitor, its charge and stored energy"
+  }
+ ],
+ "PHY 102|Magnetism and electromagnetic induction": [
+  {
+   "name": "nf-phy102-wire-field",
+   "caption": "Circular magnetic field around a current-carrying wire"
+  },
+  {
+   "name": "nf-phy102-induction-coil",
+   "caption": "A moving magnet induces an emf in a coil"
+  }
+ ],
+ "PHY 102|Electric charge and materials": [
+  {
+   "name": "nf-phy102-induction-charging",
+   "caption": "Charging a metal sphere by induction"
+  },
+  {
+   "name": "nf-phy102-materials",
+   "caption": "Conductors, semiconductors and insulators"
+  }
+ ],
+ "PHY 102|Electric fields and potential in depth": [
+  {
+   "name": "nf-phy102-vr-graphs",
+   "caption": "Potential and field of a point charge against distance"
+  },
+  {
+   "name": "nf-phy102-plates-electron",
+   "caption": "An electron accelerated between charged plates"
+  }
+ ],
+ "PHY 102|Capacitors in depth": [
+  {
+   "name": "nf-phy102-caps-sp",
+   "caption": "Two capacitors in parallel and in series"
+  }
+ ],
+ "PHY 102|Current and resistance": [
+  {
+   "name": "nf-phy102-iv",
+   "caption": "Current-voltage graphs for a resistor and a lamp"
+  }
+ ],
+ "PHY 102|DC circuit analysis": [
+  {
+   "name": "nf-phy102-kirchhoff",
+   "caption": "Kirchhoff's junction rule and loop rule"
+  }
+ ]
+}
