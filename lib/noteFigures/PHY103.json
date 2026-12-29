@@ -124,5 +124,143 @@
    "name": "nf-phy103-wk-expansion",
    "caption": "Worked example: expansion of a steel rod"
   }
+ ],
+ "PHY 103|Heat capacity numbers": [
+  {
+   "name": "nf-phy103-wk-heatcap",
+   "caption": "Worked example: heat needed to warm water"
+  },
+  {
+   "name": "nf-phy103-wk-mixing",
+   "caption": "Worked example: mixing hot and cold water"
+  }
+ ],
+ "PHY 103|Latent heat numbers": [
+  {
+   "name": "nf-phy103-wk-latent",
+   "caption": "Worked example: melting ice then warming the water"
+  }
+ ],
+ "PHY 103|Conduction numbers": [
+  {
+   "name": "nf-phy103-wk-conduction",
+   "caption": "Worked example: heat flow along a copper rod"
+  }
+ ],
+ "PHY 103|Gas law numbers": [
+  {
+   "name": "nf-phy103-wk-gas",
+   "caption": "Worked example: volume of one mole of gas"
+  }
+ ],
+ "PHY 103|First law numbers": [
+  {
+   "name": "nf-phy103-wk-firstlaw",
+   "caption": "Worked example: change in internal energy"
+  }
+ ],
+ "PHY 103|Problem practice: elasticity": [
+  {
+   "name": "nf-phy103-map-solids-fluids",
+   "caption": "Key formulas for solids and fluids"
+  },
+  {
+   "name": "nf-phy103-solve-steps",
+   "caption": "Five steps for any numbers problem"
+  }
+ ],
+ "PHY 103|Problem practice: fluids": [
+  {
+   "name": "nf-phy103-map-solids-fluids",
+   "caption": "Key formulas for solids and fluids"
+  }
+ ],
+ "PHY 103|Problem practice: heat": [
+  {
+   "name": "nf-phy103-map-heat",
+   "caption": "Key formulas for heat"
+  }
+ ],
+ "PHY 103|Problem practice: gases": [
+  {
+   "name": "nf-phy103-map-gases",
+   "caption": "Key formulas for gases and thermodynamics"
+  }
+ ],
+ "PHY 103|Problem practice: kinetic theory": [
+  {
+   "name": "nf-phy103-map-gases",
+   "caption": "Key formulas for gases and thermodynamics"
+  }
+ ],
+ "PHY 103|Problem practice: revision": [
+  {
+   "name": "nf-phy103-solve-steps",
+   "caption": "Five steps for any numbers problem"
+  }
+ ],
+ "PHY 103|Problem practice: thermal and flow mix": [
+  {
+   "name": "nf-phy103-map-heat",
+   "caption": "Key formulas for heat"
+  },
+  {
+   "name": "nf-phy103-solve-steps",
+   "caption": "Five steps for any numbers problem"
+  }
+ ],
+ "PHY 103|Test 1: lessons 1 to 6": [
+  {
+   "name": "nf-phy103-map-solids-fluids",
+   "caption": "Key formulas for solids and fluids"
+  },
+  {
+   "name": "nf-phy103-map-heat",
+   "caption": "Key formulas for heat"
+  }
+ ],
+ "PHY 103|Test 2: lessons 7 to 12": [
+  {
+   "name": "nf-phy103-map-heat",
+   "caption": "Key formulas for heat"
+  },
+  {
+   "name": "nf-phy103-map-gases",
+   "caption": "Key formulas for gases and thermodynamics"
+  }
+ ],
+ "PHY 103|Test 3: lessons 13 to 18": [
+  {
+   "name": "nf-phy103-map-solids-fluids",
+   "caption": "Key formulas for solids and fluids"
+  },
+  {
+   "name": "nf-phy103-map-heat",
+   "caption": "Key formulas for heat"
+  }
+ ],
+ "PHY 103|Test 4: lessons 19 to 24": [
+  {
+   "name": "nf-phy103-map-heat",
+   "caption": "Key formulas for heat"
+  },
+  {
+   "name": "nf-phy103-map-gases",
+   "caption": "Key formulas for gases and thermodynamics"
+  }
+ ],
+ "PHY 103|Final Boss: Thermal Physics and Matter": [
+  {
+   "name": "nf-phy103-map-solids-fluids",
+   "caption": "Key formulas for solids and fluids"
+  },
+  {
+   "name": "nf-phy103-map-heat",
+   "caption": "Key formulas for heat"
+  },
+  {
+   "name": "nf-phy103-map-gases",
+   "caption": "Key formulas for gases and thermodynamics"
+  }
  ]
 }
