@@ -668,5 +668,77 @@
       "name": "nf-chm101-alkene-s4",
       "caption": "Polymers from alkenes"
     }
+  ],
+  "CHM 101|Aromatic chemistry|Benzene structure": [
+    {
+      "name": "nf-chm101-arom-s1",
+      "caption": "Benzene structure"
+    }
+  ],
+  "CHM 101|Aromatic chemistry|Electrophilic substitution": [
+    {
+      "name": "nf-chm101-arom-s2",
+      "caption": "Electrophilic substitution: mechanism"
+    }
+  ],
+  "CHM 101|Aromatic chemistry|Phenols": [
+    {
+      "name": "nf-chm101-arom-s3",
+      "caption": "Phenols"
+    }
+  ],
+  "CHM 101|Aromatic chemistry|Aromatic amines and dyes": [
+    {
+      "name": "nf-chm101-arom-s4",
+      "caption": "Aromatic amines and dyes"
+    }
+  ],
+  "CHM 101|Alcohols and ethers|Alcohols": [
+    {
+      "name": "nf-chm101-alc-s1",
+      "caption": "Alcohols"
+    }
+  ],
+  "CHM 101|Alcohols and ethers|Ethers": [
+    {
+      "name": "nf-chm101-alc-s2",
+      "caption": "Ethers"
+    }
+  ],
+  "CHM 101|Alcohols and ethers|Aldehydes and ketones": [
+    {
+      "name": "nf-chm101-alc-s3",
+      "caption": "Aldehydes and ketones"
+    }
+  ],
+  "CHM 101|Alcohols and ethers|Carboxylic acids and derivatives": [
+    {
+      "name": "nf-chm101-alc-s4",
+      "caption": "Carboxylic acids and derivatives"
+    }
+  ],
+  "CHM 101|Amines and nitrogen compounds|Amines": [
+    {
+      "name": "nf-chm101-amine-s1",
+      "caption": "Amines: preparation and reactions"
+    }
+  ],
+  "CHM 101|Amines and nitrogen compounds|Amides and nitriles": [
+    {
+      "name": "nf-chm101-amine-s2",
+      "caption": "Amides and nitriles"
+    }
+  ],
+  "CHM 101|Amines and nitrogen compounds|Amino acids": [
+    {
+      "name": "nf-chm101-amine-s3",
+      "caption": "Amino acids"
+    }
+  ],
+  "CHM 101|Amines and nitrogen compounds|Heterocycles and biomolecules": [
+    {
+      "name": "nf-chm101-amine-s4",
+      "caption": "Heterocycles and biomolecules"
+    }
   ]
 }
