@@ -142,5 +142,75 @@
       "name": "nf-chm101-solid-state-phases",
       "caption": "Heating curve of water and types of solid"
     }
+  ],
+  "CHM 101|Industrial chemistry": [
+    {
+      "name": "nf-chm101-industrial",
+      "caption": "Haber process, contact process and brine electrolysis"
+    }
+  ],
+  "CHM 101|Stoichiometry problem workshop": [
+    {
+      "name": "nf-chm101-stoichiometry-workshop",
+      "caption": "Four steps for stoichiometry problems with a worked example"
+    }
+  ],
+  "CHM 101|Organic identification tests": [
+    {
+      "name": "nf-chm101-organic-tests",
+      "caption": "Test reagents and positive results for organic compounds"
+    }
+  ],
+  "CHM 101|Revision: physical chemistry": [
+    {
+      "name": "nf-chm101-revision-physical",
+      "caption": "Key relationships in physical chemistry"
+    }
+  ],
+  "CHM 101|Revision: inorganic and organic chemistry": [
+    {
+      "name": "nf-chm101-revision-organic-map",
+      "caption": "How ethene, ethanol, ethanal, ethanoic acid and bromoethane connect"
+    }
+  ],
+  "CHM 101|Test 1: lessons 1 to 6": [
+    {
+      "name": "nf-chm101-atomic-structure",
+      "caption": "Recap: structure of the atom"
+    },
+    {
+      "name": "nf-chm101-stoichiometry",
+      "caption": "Recap: the mole and stoichiometry"
+    }
+  ],
+  "CHM 101|Test 2: lessons 7 to 12": [
+    {
+      "name": "nf-chm101-gas-laws",
+      "caption": "Recap: the gas laws"
+    },
+    {
+      "name": "nf-chm101-redox-depth",
+      "caption": "Recap: oxidation numbers and half-equations"
+    }
+  ],
+  "CHM 101|Test 3: lessons 13 to 18": [
+    {
+      "name": "nf-chm101-kinetics",
+      "caption": "Recap: rate and rate law"
+    },
+    {
+      "name": "nf-chm101-main-groups",
+      "caption": "Recap: main group elements"
+    }
+  ],
+  "CHM 101|Final Boss: General Chemistry": [
+    {
+      "name": "nf-chm101-revision-physical",
+      "caption": "Key relationships in physical chemistry"
+    },
+    {
+      "name": "nf-chm101-revision-organic-map",
+      "caption": "Organic reaction map"
+    }
   ]
 }
