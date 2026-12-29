@@ -77,6 +77,8 @@ export async function handPdf(d: HandData): Promise<Uint8Array> {
   const body = await doc.embedFont(hand, plain), title = await doc.embedFont(head, plain), img = await doc.embedPng(bee);
   const module_ = clean(d.module), lesson = clean(d.lesson), name = clean(d.title);
   const { intro, groups } = parse(d.body);
+  // Text that opens under a heading ("Introduction") still serves as the opening idea; it is taken out of that group so it is not said twice.
+  if (!intro.length && groups[0]?.text.length) intro.push(groups[0].text.shift() as string);
   // A long opening would not fit one box on one page: only its first lines are boxed, the rest follows as text.
   const long = intro.join(" ").length > 600;
   const first = (long ? intro[0].slice(0, 600) : intro.join(" ")) || clean(d.summary) || `Key points on ${name}.`;
@@ -160,18 +162,19 @@ export async function handPdf(d: HandData): Promise<Uint8Array> {
   y -= 18; if (hero) figure(hero, "", 210);
   box("The big idea", first, TINT[3], 22);
   // The topic map is built from the section's defined terms, or from the words set in bold when the text is written as prose.
-  let terms = items.filter((x) => x.t).slice(0, 6);
-  if (terms.length < 3) {
+  let terms = items.filter((x) => x.t && x.t.length >= 5).slice(0, 6);
+  if (true) {
     const flat = clean(d.body.replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/^#+.*$/gm, " ").replace(/^\s*\d+[.)]\s.*$/gm, " ")).replace(/\*\*/g, "");
     const sentences = flat.split(/(?<=[.!?])\s+/);
     const seenT = new Set<string>(); const out: Item[] = [];
     for (const m of d.body.matchAll(/\*\*([^*\n]{2,38})\*\*/g)) {
       const t = clean(m[1]).replace(/[:.]$/, ""); const k = key(t); if (!t || seenT.has(k)) continue;
-      const sent = sentences.find((x) => key(x).includes(k) && x.length > t.length + 24);
+      const usable = sentences.filter((x) => key(x).includes(k) && x.length > t.length + 24 && !first.includes(x.slice(0, 40)));
+      const lc = t.toLowerCase(); const sent = usable.find((x) => new RegExp(`${lc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s+(is|are|means|has|forms|of)\\b`, "i").test(x)) ?? usable[0];
       if (sent) { seenT.add(k); out.push({ t: cap(t), d: cap(sent.replace(/^(and|but|so|then)\s+/i, "")) }); }
       if (out.length >= 6) break;
     }
-    if (out.length >= 3) terms = out;
+    if (out.length >= 3 || terms.length < 3) terms = out.length >= 3 ? out : terms;
   }
   if (terms.length >= 3) { sheet(); map(terms); sheet(); } else { y -= 14; }
   // Pictures sit between the notes, not in a block of their own.
@@ -185,7 +188,7 @@ export async function handPdf(d: HandData): Promise<Uint8Array> {
     heading(gi === 0 && /key points/i.test(g.h) ? "Get these first" : /more key points/i.test(g.h) ? "Go a step deeper" : g.h);
     g.text.forEach((t, k) => { para(t); if (k % 4 === 3) show(); });
     g.items.forEach((i, k) => { if (gi === 0 && i.t) box(i.t, i.d, TINT[k % 4]); else point(++n, i.t, i.d); if (k % 4 === 3) show(); });
-    const c = g.items.filter((i) => i.t);
+    const c = g.items.filter((i) => i.t && i.t.length >= 6);
     if (c.length > 2) box("Stop and think", `Cover the page. Can you explain "${c[c.length - 1].t}" to a friend in one breath?`, TINT[3]);
     show();
   });
