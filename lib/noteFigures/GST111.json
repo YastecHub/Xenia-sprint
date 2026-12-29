@@ -14,5 +14,15 @@
  "GST 111|Comprehension skills": [{"name":"nf-gst111-comprehension","caption":"Steps for answering comprehension questions"},{"name":"nf-gst111-qtypes","caption":"Kinds of comprehension question"}],
  "GST 111|Essay types": [{"name":"nf-gst111-essays","caption":"Narrative, descriptive, expository and argumentative essays"}],
  "GST 111|Referencing and citation": [{"name":"nf-gst111-apa-mla","caption":"APA and MLA compared"},{"name":"nf-gst111-sources","caption":"Quoting, paraphrasing and summarising"}],
- "GST 111|Spelling rules": [{"name":"nf-gst111-spelling","caption":"Five useful spelling rules"}]
+ "GST 111|Spelling rules": [{"name":"nf-gst111-spelling","caption":"Five useful spelling rules"}],
+ "GST 111|Speech delivery and debate": [{"name":"nf-gst111-debate","caption":"The motion, the two sides and the officials"}],
+ "GST 111|Listening strategies": [{"name":"nf-gst111-listen-kinds","caption":"Five kinds of listening by purpose"}],
+ "GST 111|Punctuation in depth": [{"name":"nf-gst111-punct","caption":"Common punctuation marks and their jobs"}],
+ "GST 111|Letters and reports in practice": [{"name":"nf-gst111-letter","caption":"The parts of a formal letter"},{"name":"nf-gst111-report","caption":"The parts of a report"}],
+ "GST 111|Interview and group discussion": [{"name":"nf-gst111-roles","caption":"Roles in a group discussion"}],
+ "GST 111|Critical thinking in language": [{"name":"nf-gst111-factopinion","caption":"Fact, opinion and bias"}],
+ "GST 111|Dictionary and reference skills": [{"name":"nf-gst111-dictentry","caption":"Reading a dictionary entry"}],
+ "GST 111|Common errors in English": [{"name":"nf-gst111-errors","caption":"Common errors and their corrections"}],
+ "GST 111|Creative writing basics": [{"name":"nf-gst111-plot","caption":"The shape of a plot"},{"name":"nf-gst111-story","caption":"The elements of a story"}],
+ "GST 111|Medical and scientific English": [{"name":"nf-gst111-sci","caption":"The past passive and sequence words"}]
 }
