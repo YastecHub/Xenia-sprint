@@ -682,5 +682,125 @@
    "name": "nf-phy102-s-find-emf",
    "caption": "Terminal voltage at two currents gives the emf"
   }
+ ],
+ "PHY 102|Problem practice: magnetism|Flux": [
+  {
+   "name": "nf-phy102-s-flux-ba",
+   "caption": "Flux against area for a field of 0.5 T"
+  }
+ ],
+ "PHY 102|Problem practice: magnetism|Flux linkage change": [
+  {
+   "name": "nf-phy102-s-flux-linkage",
+   "caption": "Flux linkage falling to zero in a coil of 50 turns"
+  }
+ ],
+ "PHY 102|Problem practice: magnetism|Inductor emf": [
+  {
+   "name": "nf-phy102-s-l-didt",
+   "caption": "Inductor emf against rate of change of current"
+  }
+ ],
+ "PHY 102|Problem practice: magnetism|Energy in an inductor": [
+  {
+   "name": "nf-phy102-s-li2",
+   "caption": "Energy stored against current for L = 0.5 H"
+  }
+ ],
+ "PHY 102|Problem practice: alternating current|Peak voltage": [
+  {
+   "name": "nf-phy102-s-peak-rms",
+   "caption": "Peak and r.m.s. values of the mains"
+  }
+ ],
+ "PHY 102|Problem practice: alternating current|Period and frequency": [
+  {
+   "name": "nf-phy102-s-tf",
+   "caption": "Period against frequency for alternating supplies"
+  }
+ ],
+ "PHY 102|Problem practice: alternating current|Turns ratio": [
+  {
+   "name": "nf-phy102-s-turns-ratio",
+   "caption": "Step-up and step-down transformers"
+  }
+ ],
+ "PHY 102|Problem practice: alternating current|Current in transformer": [
+  {
+   "name": "nf-phy102-s-ip-is",
+   "caption": "Primary current against secondary current"
+  }
+ ],
+ "PHY 102|Problem practice: resistivity|Resistance of a wire": [
+  {
+   "name": "nf-phy102-s-r-length",
+   "caption": "Resistance against length for a copper wire"
+  }
+ ],
+ "PHY 102|Problem practice: resistivity|Area change": [
+  {
+   "name": "nf-phy102-s-r-area",
+   "caption": "Resistance against cross-sectional area"
+  }
+ ],
+ "PHY 102|Problem practice: resistivity|Stretching a wire": [
+  {
+   "name": "nf-phy102-s-stretch-wire",
+   "caption": "A wire stretched to twice its length"
+  }
+ ],
+ "PHY 102|Problem practice: resistivity|Temperature rise": [
+  {
+   "name": "nf-phy102-s-r-temp",
+   "caption": "Resistance against temperature"
+  }
+ ],
+ "PHY 102|Problem practice: meters and bridges|Metre bridge": [
+  {
+   "name": "nf-phy102-s-metre-bridge",
+   "caption": "A metre bridge balancing at 40 cm"
+  }
+ ],
+ "PHY 102|Problem practice: meters and bridges|Wheatstone balance": [
+  {
+   "name": "nf-phy102-s-wheatstone-balance",
+   "caption": "Wheatstone bridge balance for three settings of S"
+  }
+ ],
+ "PHY 102|Problem practice: meters and bridges|Shunt current": [
+  {
+   "name": "nf-phy102-s-shunt",
+   "caption": "A galvanometer with a shunt for a 100 mA range"
+  }
+ ],
+ "PHY 102|Problem practice: meters and bridges|Potentiometer comparison": [
+  {
+   "name": "nf-phy102-s-potentiometer",
+   "caption": "Comparing two cells with a potentiometer wire"
+  }
+ ],
+ "PHY 102|Electrical safety in hospitals|Shock effects": [
+  {
+   "name": "nf-phy102-s-shock-effects",
+   "caption": "Wet and dry skin: current through the body at 230 V"
+  }
+ ],
+ "PHY 102|Electrical safety in hospitals|Protective devices": [
+  {
+   "name": "nf-phy102-s-fuse-earth-rcd",
+   "caption": "Fuse sizes for appliances and what each device does"
+  }
+ ],
+ "PHY 102|Electrical safety in hospitals|Power in the home": [
+  {
+   "name": "nf-phy102-s-power-home",
+   "caption": "Currents and energy for household appliances on 230 V"
+  }
+ ],
+ "PHY 102|Electrical safety in hospitals|Leakage current numbers": [
+  {
+   "name": "nf-phy102-s-leakage",
+   "caption": "Leakage current against insulation resistance"
+  }
  ]
 }
