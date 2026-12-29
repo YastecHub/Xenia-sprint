@@ -46,5 +46,53 @@
       "name": "nf-chm101-gas-laws",
       "caption": "Boyle, Charles and Gay-Lussac laws and the ideal gas equation"
     }
+  ],
+  "CHM 101|Solutions and concentration": [
+    {
+      "name": "nf-chm101-solutions",
+      "caption": "Solute, solvent, concentration, dilution and saturation"
+    }
+  ],
+  "CHM 101|Oxidation and reduction in depth": [
+    {
+      "name": "nf-chm101-redox-depth",
+      "caption": "Oxidation numbers and half-equations for zinc and copper(II)"
+    }
+  ],
+  "CHM 101|Electrolysis": [
+    {
+      "name": "nf-chm101-electrolysis",
+      "caption": "Electrolysis of molten sodium chloride"
+    }
+  ],
+  "CHM 101|Chemical kinetics": [
+    {
+      "name": "nf-chm101-kinetics",
+      "caption": "Rate, rate law and the factors that change rate"
+    }
+  ],
+  "CHM 101|Organic chemistry foundations": [
+    {
+      "name": "nf-chm101-organic-foundations",
+      "caption": "Hydrocarbon series, functional groups and chain prefixes"
+    }
+  ],
+  "CHM 101|Hydrogen and water": [
+    {
+      "name": "nf-chm101-hydrogen-water",
+      "caption": "The polar water molecule, hydrogen bonding, hydrogen and hard water"
+    }
+  ],
+  "CHM 101|Elements of the main groups": [
+    {
+      "name": "nf-chm101-main-groups",
+      "caption": "Alkali metals, alkaline earths, halogens and noble gases"
+    }
+  ],
+  "CHM 101|Transition elements and complexes": [
+    {
+      "name": "nf-chm101-transition-complexes",
+      "caption": "Transition metals, complex ions and ion colours"
+    }
   ]
 }
