@@ -356,5 +356,173 @@
       "name": "nf-chm101-titr-s4",
       "caption": "Laboratory hazards and first aid"
     }
+  ],
+  "CHM 101|Matter and its classification|States of matter": [
+    {
+      "name": "nf-chm101-matter-s1",
+      "caption": "States of matter"
+    }
+  ],
+  "CHM 101|Matter and its classification|Elements compounds and mixtures": [
+    {
+      "name": "nf-chm101-matter-s2",
+      "caption": "Elements, compounds and mixtures"
+    }
+  ],
+  "CHM 101|Matter and its classification|Separation techniques": [
+    {
+      "name": "nf-chm101-matter-s3",
+      "caption": "Separation techniques"
+    }
+  ],
+  "CHM 101|Matter and its classification|Laws of chemical combination": [
+    {
+      "name": "nf-chm101-matter-s4",
+      "caption": "Laws of chemical combination"
+    }
+  ],
+  "CHM 101|Atomic models and spectra|Early models": [
+    {
+      "name": "nf-chm101-models-s1",
+      "caption": "Early models: the gold foil experiment"
+    }
+  ],
+  "CHM 101|Atomic models and spectra|Wave mechanics": [
+    {
+      "name": "nf-chm101-models-s2",
+      "caption": "Wave mechanics and orbitals"
+    }
+  ],
+  "CHM 101|Atomic models and spectra|Electron configuration exercises": [
+    {
+      "name": "nf-chm101-models-s3",
+      "caption": "Electron configuration exercises"
+    }
+  ],
+  "CHM 101|Atomic models and spectra|Radioactivity basics": [
+    {
+      "name": "nf-chm101-models-s4",
+      "caption": "Radioactivity basics"
+    }
+  ],
+  "CHM 101|Gas laws|Boyle Charles and Gay Lussac": [
+    {
+      "name": "nf-chm101-gas-s1",
+      "caption": "Boyle, Charles and Gay-Lussac: calculations"
+    }
+  ],
+  "CHM 101|Gas laws|Ideal gas equation": [
+    {
+      "name": "nf-chm101-gas-s2",
+      "caption": "The ideal gas equation"
+    }
+  ],
+  "CHM 101|Gas laws|Kinetic theory of gases": [
+    {
+      "name": "nf-chm101-gas-s3",
+      "caption": "Kinetic theory of gases"
+    }
+  ],
+  "CHM 101|Gas laws|Gas calculations": [
+    {
+      "name": "nf-chm101-gas-s4",
+      "caption": "Gas calculations: mixtures and real gases"
+    }
+  ],
+  "CHM 101|Solutions and concentration|Kinds of solution": [
+    {
+      "name": "nf-chm101-soln-s1",
+      "caption": "Kinds of solution"
+    }
+  ],
+  "CHM 101|Solutions and concentration|Colligative properties": [
+    {
+      "name": "nf-chm101-soln-s2",
+      "caption": "Colligative properties"
+    }
+  ],
+  "CHM 101|Solutions and concentration|Concentration units": [
+    {
+      "name": "nf-chm101-soln-s3",
+      "caption": "Concentration units"
+    }
+  ],
+  "CHM 101|Solutions and concentration|Preparing solutions": [
+    {
+      "name": "nf-chm101-soln-s4",
+      "caption": "Preparing solutions"
+    }
+  ],
+  "CHM 101|Oxidation and reduction in depth|Oxidation numbers": [
+    {
+      "name": "nf-chm101-redox-s1",
+      "caption": "Oxidation numbers"
+    }
+  ],
+  "CHM 101|Oxidation and reduction in depth|Oxidising and reducing agents": [
+    {
+      "name": "nf-chm101-redox-s2",
+      "caption": "Oxidising and reducing agents"
+    }
+  ],
+  "CHM 101|Oxidation and reduction in depth|Balancing redox equations": [
+    {
+      "name": "nf-chm101-redox-s3",
+      "caption": "Balancing redox equations"
+    }
+  ],
+  "CHM 101|Oxidation and reduction in depth|Electrochemical cells": [
+    {
+      "name": "nf-chm101-redox-s4",
+      "caption": "Electrochemical cells"
+    }
+  ],
+  "CHM 101|Electrolysis|Basics of electrolysis": [
+    {
+      "name": "nf-chm101-elec-s1",
+      "caption": "Basics of electrolysis"
+    }
+  ],
+  "CHM 101|Electrolysis|Faraday laws": [
+    {
+      "name": "nf-chm101-elec-s2",
+      "caption": "Faraday's laws"
+    }
+  ],
+  "CHM 101|Electrolysis|Preferential discharge": [
+    {
+      "name": "nf-chm101-elec-s3",
+      "caption": "Preferential discharge"
+    }
+  ],
+  "CHM 101|Electrolysis|Corrosion": [
+    {
+      "name": "nf-chm101-elec-s4",
+      "caption": "Corrosion of iron"
+    }
+  ],
+  "CHM 101|Chemical kinetics|Rates of reaction": [
+    {
+      "name": "nf-chm101-kin-s1",
+      "caption": "Rates of reaction"
+    }
+  ],
+  "CHM 101|Chemical kinetics|Rate laws and order": [
+    {
+      "name": "nf-chm101-kin-s2",
+      "caption": "Rate laws and order"
+    }
+  ],
+  "CHM 101|Chemical kinetics|Arrhenius and energy profiles": [
+    {
+      "name": "nf-chm101-kin-s3",
+      "caption": "Arrhenius and energy profiles"
+    }
+  ],
+  "CHM 101|Chemical kinetics|Kinetics calculations": [
+    {
+      "name": "nf-chm101-kin-s4",
+      "caption": "Kinetics calculations"
+    }
   ]
 }
