@@ -1,1 +1,70 @@
-{}
+{
+ "MTH 101|Sets and real numbers": [
+  {
+   "name": "nf-mth101-sets-venn",
+   "caption": "Two sets in a Venn diagram: intersection and union"
+  },
+  {
+   "name": "nf-mth101-number-sets",
+   "caption": "Number sets sit inside each other"
+  }
+ ],
+ "MTH 101|Quadratics, sequences and induction": [
+  {
+   "name": "nf-mth101-quadratic-graph",
+   "caption": "y = x^2 - 4x + 3 with roots, vertex and y-intercept"
+  }
+ ],
+ "MTH 101|Trigonometry, circular measure and coordinate geometry": [
+  {
+   "name": "nf-mth101-unit-circle",
+   "caption": "The unit circle with 30, 45 and 60 degrees"
+  }
+ ],
+ "MTH 101|Indices": [
+  {
+   "name": "nf-mth101-index-laws",
+   "caption": "The laws of indices with an example each"
+  }
+ ],
+ "MTH 101|Logarithms": [
+  {
+   "name": "nf-mth101-log-graph",
+   "caption": "y = 2^x and its inverse y = log base 2 of x"
+  },
+  {
+   "name": "nf-mth101-log-laws",
+   "caption": "The laws of logarithms with examples"
+  }
+ ],
+ "MTH 101|Surds": [
+  {
+   "name": "nf-mth101-surds-lengths",
+   "caption": "Surds as lengths and points on a number line"
+  },
+  {
+   "name": "nf-mth101-rationalise",
+   "caption": "Rationalising the denominator step by step"
+  }
+ ],
+ "MTH 101|Linear equations and inequalities": [
+  {
+   "name": "nf-mth101-inequality-line",
+   "caption": "Linear inequalities on a number line"
+  },
+  {
+   "name": "nf-mth101-simultaneous-lines",
+   "caption": "Two lines meet where both equations hold"
+  }
+ ],
+ "MTH 101|Polynomials": [
+  {
+   "name": "nf-mth101-cubic-graph",
+   "caption": "A cubic with its three roots"
+  },
+  {
+   "name": "nf-mth101-synthetic-division",
+   "caption": "Dividing a polynomial in a table"
+  }
+ ]
+}
