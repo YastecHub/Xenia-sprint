@@ -66,5 +66,63 @@
    "name": "nf-phy103-radiation",
    "caption": "Black body curves at three temperatures"
   }
+ ],
+ "PHY 103|Expansion and calorimetry": [
+  {
+   "name": "nf-phy103-expansion",
+   "caption": "Linear, area and volume expansion"
+  },
+  {
+   "name": "nf-phy103-heating-curve",
+   "caption": "Heating curve of 1 kg of ice to steam"
+  }
+ ],
+ "PHY 103|Stress and strain numbers": [
+  {
+   "name": "nf-phy103-wk-stress",
+   "caption": "Worked example: stretching a steel wire"
+  }
+ ],
+ "PHY 103|Energy in stretched materials": [
+  {
+   "name": "nf-phy103-spring-energy",
+   "caption": "Energy is the area under the force-extension line"
+  }
+ ],
+ "PHY 103|Pressure and depth numbers": [
+  {
+   "name": "nf-phy103-wk-pressure",
+   "caption": "Worked example: pressure at 10 m depth"
+  }
+ ],
+ "PHY 103|Buoyancy numbers": [
+  {
+   "name": "nf-phy103-wk-buoyancy",
+   "caption": "Worked example: upthrust on a submerged block"
+  }
+ ],
+ "PHY 103|Flow numbers": [
+  {
+   "name": "nf-phy103-wk-flow",
+   "caption": "Worked example: continuity and Bernoulli"
+  }
+ ],
+ "PHY 103|Surface tension numbers": [
+  {
+   "name": "nf-phy103-wk-surface",
+   "caption": "Worked example: capillary rise"
+  }
+ ],
+ "PHY 103|Temperature numbers": [
+  {
+   "name": "nf-phy103-wk-temperature",
+   "caption": "Worked example: temperature conversions"
+  }
+ ],
+ "PHY 103|Expansion numbers": [
+  {
+   "name": "nf-phy103-wk-expansion",
+   "caption": "Worked example: expansion of a steel rod"
+  }
  ]
 }
