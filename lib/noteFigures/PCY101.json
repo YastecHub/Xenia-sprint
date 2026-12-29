@@ -54,5 +54,77 @@
       "name": "nf-pcy101-drug-classes",
       "caption": "Drug classes by their job"
     }
+  ],
+  "PCY 101|Adverse reactions and interactions": [
+    {
+      "name": "nf-pcy101-adr-types",
+      "caption": "Two types of adverse reaction"
+    },
+    {
+      "name": "nf-pcy101-interactions",
+      "caption": "Drug interactions"
+    }
+  ],
+  "PCY 101|Patient counselling": [
+    {
+      "name": "nf-pcy101-counselling",
+      "caption": "A counselling session"
+    }
+  ],
+  "PCY 101|Pharmaceutical microbiology and sterility": [
+    {
+      "name": "nf-pcy101-microbes",
+      "caption": "Main groups of microbes"
+    },
+    {
+      "name": "nf-pcy101-sterilisation",
+      "caption": "Removing microbes"
+    }
+  ],
+  "PCY 101|Medicinal plants and natural products": [
+    {
+      "name": "nf-pcy101-plant-drugs",
+      "caption": "Medicines from plants"
+    },
+    {
+      "name": "nf-pcy101-constituents",
+      "caption": "Active constituents of plants"
+    }
+  ],
+  "PCY 101|Industrial pharmacy": [
+    {
+      "name": "nf-pcy101-manufacture",
+      "caption": "Making a medicine in industry"
+    },
+    {
+      "name": "nf-pcy101-qa-qc",
+      "caption": "Quality assurance and quality control"
+    }
+  ],
+  "PCY 101|Hospital pharmacy services": [
+    {
+      "name": "nf-pcy101-hospital-units",
+      "caption": "Units of a hospital pharmacy"
+    },
+    {
+      "name": "nf-pcy101-five-rights",
+      "caption": "Five checks to prevent errors"
+    }
+  ],
+  "PCY 101|Public health and pharmacy": [
+    {
+      "name": "nf-pcy101-prevention",
+      "caption": "Levels of disease prevention"
+    }
+  ],
+  "PCY 101|Compounding and pharmaceutics practice": [
+    {
+      "name": "nf-pcy101-compounding",
+      "caption": "Compounding a preparation"
+    },
+    {
+      "name": "nf-pcy101-stability",
+      "caption": "What spoils medicines"
+    }
   ]
 }
