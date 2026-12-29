@@ -1,1 +1,70 @@
-{}
+{
+ "PHY 103|Elasticity and fluids": [
+  {
+   "name": "nf-phy103-fluid-pressure",
+   "caption": "Pressure grows with depth: P = P0 + (density) g h"
+  },
+  {
+   "name": "nf-phy103-buoyancy",
+   "caption": "Upthrust equals the weight of fluid displaced"
+  }
+ ],
+ "PHY 103|Heat, temperature and thermal conductivity": [
+  {
+   "name": "nf-phy103-conduction",
+   "caption": "Heat flows down a temperature gradient"
+  },
+  {
+   "name": "nf-phy103-temp-scales",
+   "caption": "Celsius, Kelvin and Fahrenheit"
+  }
+ ],
+ "PHY 103|Kinetic theory and thermodynamics": [
+  {
+   "name": "nf-phy103-kinetic",
+   "caption": "Gas molecules and the spread of their speeds"
+  }
+ ],
+ "PHY 103|Stress, strain and Hooke's law": [
+  {
+   "name": "nf-phy103-stress-strain",
+   "caption": "Stress against strain for a ductile metal"
+  },
+  {
+   "name": "nf-phy103-hooke",
+   "caption": "Stress, strain and Young's modulus"
+  }
+ ],
+ "PHY 103|Surface tension in depth": [
+  {
+   "name": "nf-phy103-surface-tension",
+   "caption": "Surface tension and capillary rise"
+  }
+ ],
+ "PHY 103|Viscosity and streamline flow": [
+  {
+   "name": "nf-phy103-viscosity",
+   "caption": "Layers of fluid and the flow profile in a tube"
+  },
+  {
+   "name": "nf-phy103-stokes",
+   "caption": "Forces on a ball falling at terminal velocity"
+  }
+ ],
+ "PHY 103|Second law and heat engines": [
+  {
+   "name": "nf-phy103-heat-engine",
+   "caption": "A heat engine between two reservoirs"
+  },
+  {
+   "name": "nf-phy103-carnot",
+   "caption": "The Carnot cycle on a PV diagram"
+  }
+ ],
+ "PHY 103|Thermal radiation": [
+  {
+   "name": "nf-phy103-radiation",
+   "caption": "Black body curves at three temperatures"
+  }
+ ]
+}
