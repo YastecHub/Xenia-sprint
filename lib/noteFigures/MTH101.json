@@ -236,5 +236,101 @@
    "name": "nf-mth101-revision-two",
    "caption": "Roots, term position, line value and set complements"
   }
+ ],
+ "MTH 101|Sets and real numbers|Sets": [
+  {
+   "name": "nf-mth101-s-sets-symbols",
+   "caption": "Set symbols and a Venn picture of A and B"
+  }
+ ],
+ "MTH 101|Sets and real numbers|Real numbers": [
+  {
+   "name": "nf-mth101-s-real-numbers",
+   "caption": "Rational and irrational numbers on a line, and the distributive law"
+  }
+ ],
+ "MTH 101|Sets and real numbers|Counting with unions": [
+  {
+   "name": "nf-mth101-s-union-count",
+   "caption": "Football and chess students: 4 + 2 + 6 = 12"
+  }
+ ],
+ "MTH 101|Sets and real numbers|Absolute values": [
+  {
+   "name": "nf-mth101-s-absolute-line",
+   "caption": "|x| = 4 as distance from zero"
+  }
+ ],
+ "MTH 101|Quadratics, sequences and induction|Quadratic equations": [
+  {
+   "name": "nf-mth101-s-quadratic-equation-solve",
+   "caption": "x^2 - 5x + 6 = 0 solved and drawn"
+  }
+ ],
+ "MTH 101|Quadratics, sequences and induction|Sequences, series and induction": [
+  {
+   "name": "nf-mth101-s-sequences-induction",
+   "caption": "An AP, a GP and the domino picture of induction"
+  }
+ ],
+ "MTH 101|Quadratics, sequences and induction|Sum of roots": [
+  {
+   "name": "nf-mth101-s-sum-roots",
+   "caption": "Sum of roots equals -b/a"
+  }
+ ],
+ "MTH 101|Quadratics, sequences and induction|Product of roots": [
+  {
+   "name": "nf-mth101-s-product-roots",
+   "caption": "Product of roots equals c/a"
+  }
+ ],
+ "MTH 101|Binomial theorem and complex numbers|Binomial theorem": [
+  {
+   "name": "nf-mth101-s-binomial-expansion",
+   "caption": "Expanding (a + b)^4 with Pascal coefficients"
+  }
+ ],
+ "MTH 101|Binomial theorem and complex numbers|Complex numbers and De Moivre": [
+  {
+   "name": "nf-mth101-s-complex-demoivre",
+   "caption": "1 + i and its square on an Argand diagram"
+  }
+ ],
+ "MTH 101|Binomial theorem and complex numbers|Binomial coefficients": [
+  {
+   "name": "nf-mth101-s-nc2-pairs",
+   "caption": "nC2 counted as pairs"
+  }
+ ],
+ "MTH 101|Binomial theorem and complex numbers|Modulus of complex numbers": [
+  {
+   "name": "nf-mth101-s-complex-modulus",
+   "caption": "The modulus of 3 + 4i is 5"
+  }
+ ],
+ "MTH 101|Trigonometry, circular measure and coordinate geometry|Angles and trigonometric functions": [
+  {
+   "name": "nf-mth101-s-tan-graph",
+   "caption": "The tangent graph and its asymptotes"
+  }
+ ],
+ "MTH 101|Trigonometry, circular measure and coordinate geometry|Lines and circles": [
+  {
+   "name": "nf-mth101-s-line-circle-segment",
+   "caption": "A segment, its midpoint and the circle on it"
+  }
+ ],
+ "MTH 101|Trigonometry, circular measure and coordinate geometry|Arc length": [
+  {
+   "name": "nf-mth101-s-arc-length",
+   "caption": "Arc length s = r theta"
+  }
+ ],
+ "MTH 101|Trigonometry, circular measure and coordinate geometry|Distances between points": [
+  {
+   "name": "nf-mth101-s-distance-points",
+   "caption": "Distance from (0, 0) to (5, 12) is 13"
+  }
  ]
 }
