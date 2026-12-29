@@ -17,7 +17,7 @@ function Go() {
 
 /** Full screen invitation for an account that was given early access to 100 level and is not on it yet. "Not now" is remembered on this device. */
 export function LevelInvite({ userId, open }: { userId: string; open: () => Promise<void> }) {
-  const key = `xs-invite-100l-v2-${userId}`;
+  const key = `xs-invite-100l-v3-${userId}`;
   const [show, setShow] = useState(false);
   useEffect(() => { try { setShow(!localStorage.getItem(key)); } catch { setShow(true); } }, [key]);
   if (!show) return null;
