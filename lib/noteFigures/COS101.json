@@ -6,5 +6,13 @@
  "COS 101|Number systems: binary": [{"name":"nf-cos101-binary","caption":"Place values in a binary number"},{"name":"nf-cos101-divide2","caption":"Converting decimal to binary by dividing by 2"}],
  "COS 101|Number systems: octal and hexadecimal": [{"name":"nf-cos101-groups","caption":"Grouping bits into octal and hexadecimal"},{"name":"nf-cos101-hexdigits","caption":"Hexadecimal digits 0 to F"}],
  "COS 101|Binary arithmetic": [{"name":"nf-cos101-binadd","caption":"Adding two binary numbers with carries"}],
- "COS 101|Data sizes and units": [{"name":"nf-cos101-units","caption":"Bit, byte, KB, MB and GB"}]
+ "COS 101|Data sizes and units": [{"name":"nf-cos101-units","caption":"Bit, byte, KB, MB and GB"}],
+ "COS 101|Evaluating Visual Basic expressions": [{"name":"nf-cos101-vbops","caption":"Order in which Visual Basic works out operators"}],
+ "COS 101|Tracing loops": [{"name":"nf-cos101-trace","caption":"A trace table for a For loop"}],
+ "COS 101|History of computing": [{"name":"nf-cos101-history","caption":"From the abacus to the microprocessor"}],
+ "COS 101|Office application software": [{"name":"nf-cos101-office","caption":"The main office applications"},{"name":"nf-cos101-sheet","caption":"Cells and a SUM formula"}],
+ "COS 101|Logic and Boolean algebra": [{"name":"nf-cos101-gates","caption":"AND, OR and NOT gates with truth tables"},{"name":"nf-cos101-gates2","caption":"NAND, NOR and XOR gates with truth tables"}],
+ "COS 101|Databases and information systems": [{"name":"nf-cos101-dbterms","caption":"Table, record, field and primary key"}],
+ "COS 101|The web and internet services": [{"name":"nf-cos101-webreq","caption":"How a web page reaches your screen"}],
+ "COS 101|Systems development": [{"name":"nf-cos101-sdlc","caption":"Stages of systems development"}]
 }
