@@ -2041,8 +2041,8 @@ html .fig figcaption { border: 0; background: transparent; padding: .45rem 0 0; 
 .lchat-form button:disabled { opacity: .35; }
 
 /* 100 level module tiles: the cut-out icon sits on one flat subject colour, and its course-code watermark stays sharp. Same in every theme. */
-.lib-tile-cov[data-solid], html[data-theme] .lib-tile-cov[data-solid] { --tone-s: #4A5578; height: 140px; overflow: hidden; }
-.lib-tile-cov[data-solid][data-tone="Biological"], html[data-theme] .lib-tile-cov[data-solid][data-tone="Biological"] { --tone-s: #37801F; }
-.lib-tile-cov[data-solid][data-tone="Chemical"], html[data-theme] .lib-tile-cov[data-solid][data-tone="Chemical"] { --tone-s: #13679B; }
-.lib-tile-cov[data-solid][data-tone="Physical"], html[data-theme] .lib-tile-cov[data-solid][data-tone="Physical"] { --tone-s: #5B3A9E; }
+.lib-tile-cov[data-solid], html[data-theme] .lib-tile-cov[data-solid] { --tone-s: linear-gradient(160deg, #B9C6EA, #8495C8); height: 140px; overflow: hidden; }
+.lib-tile-cov[data-solid][data-tone="Biological"], html[data-theme] .lib-tile-cov[data-solid][data-tone="Biological"] { --tone-s: linear-gradient(160deg, #A6E86B, #62CC1C); }
+.lib-tile-cov[data-solid][data-tone="Chemical"], html[data-theme] .lib-tile-cov[data-solid][data-tone="Chemical"] { --tone-s: linear-gradient(160deg, #8ADCFF, #2BB7F5); }
+.lib-tile-cov[data-solid][data-tone="Physical"], html[data-theme] .lib-tile-cov[data-solid][data-tone="Physical"] { --tone-s: linear-gradient(160deg, #D3ACFF, #A86BFA); }
 .lib-tile-cov[data-solid] .lib-cov-fg { inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); border-radius: 0; }
