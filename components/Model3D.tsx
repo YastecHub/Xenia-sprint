@@ -11,12 +11,12 @@ const loadApi = () => (apiPromise ??= new Promise<void>((res, rej) => {
 }));
 
 /** Embedded Z-Anatomy model. With `focus`, every part except the matching structures is hidden, so the learner sees only that part. */
-export function Model3D({ modelKey, focus, caption }: { modelKey: string; focus?: string[]; caption?: string }) {
+export function Model3D({ modelKey, focus, caption, auto = false }: { modelKey: string; focus?: string[]; caption?: string; auto?: boolean }) {
   const m = MODELS3D[modelKey];
   const frame = useRef<HTMLIFrameElement>(null);
   const api = useRef<any>(null);
   const hidden = useRef<number[]>([]);
-  const [on, setOn] = useState(false);
+  const [on, setOn] = useState(auto);
   const [state, setState] = useState<"idle" | "loading" | "ready" | "nomatch" | "noapi">("idle");
   const [isolated, setIsolated] = useState(true);
   const wantFocus = !!focus?.length;

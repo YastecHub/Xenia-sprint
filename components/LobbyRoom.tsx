@@ -14,6 +14,7 @@ import { prefOn, setPref } from "@/lib/prefs";
 import { Gem, Gold } from "@/components/Currency";
 import { Icon } from "@/components/Icons";
 import { FlagButton } from "@/components/FlagButton";
+import { QuestionModel } from "@/components/QuestionModel";
 import { RulesSheet, rulesOff } from "@/components/RulesSheet";
 
 type P = { id: string; name: string; avatar: string | null; score: number | null; host: boolean; answered: boolean; out: boolean; lives: number; team: string | null; ready?: boolean };
@@ -58,6 +59,8 @@ export function LobbyRoom({ code }: { code: string }) {
     if (s.phase === "countdown") sfx.pop(); else if (s.phase === "reveal" && q?.did) { if ((q.got ?? 0) > 0) { sfx.correct(); if (s.mine.streak === 3 || s.mine.streak === 5 || s.mine.streak === 10) setTimeout(() => sfx.streak(), 450); } else sfx.wrong(); if (q.spot && q.index >= 0) setTimeout(() => sfx.boom(), 700); }
     else if (s.phase === "done") { if (s.prize?.win) sfx.win(); else sfx.finish(); setTimeout(() => sfx.unlock(), 900); }
   }, [s]);
+  // A new round must not show the last round's podium, whoever started it.
+  useEffect(() => { if (s && s.phase !== "done" && aw.length) setAw([]); }, [s, aw.length]);
   useEffect(() => { if (s?.phase === "done" && aw.length === 0) sb.rpc("lobby_awards", { p_code: code }).then(({ data }) => setAw((data as Aw[]) ?? [])); }, [s?.phase, aw.length, sb, code]);
   const leave = async () => { setGone(true); router.push("/lobby"); await sb.rpc("lobby_leave", { p_code: code }); };
   // Sound controls: music and sound effects can each be switched off, here or in settings.
@@ -200,6 +203,7 @@ export function LobbyRoom({ code }: { code: string }) {
       {spectator && <span className="rounded-full px-3 py-1" style={{ background: "color-mix(in srgb, var(--color-bad) 18%, var(--color-paper))" }}>You are out. Watch the rest.</span>}
     </div>
     <h2 className="text-xl font-black leading-snug">{q.stem}</h2>
+    <QuestionModel key={q.id} id={q.id} stem={q.stem} />
     {q.image && <figure className="grid place-items-center rounded-2xl p-2" style={{ backgroundColor: "#ffffff" }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img key={q.image} src={`/media/${q.image}`} alt="Diagram for this question" className="max-h-64 w-auto max-w-full object-contain" loading="eager" decoding="async" /></figure>}
     {q.tf ? (<div className="space-y-3"><p className="rounded-2xl border-2 border-line bg-paper px-4 py-3 font-bold">Proposed answer: {q.options[0]?.text.startsWith("img:") ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={`/media/${q.options[0].text.slice(4)}`} alt="Proposed answer" className="mt-2 max-h-40 w-full rounded-xl object-contain" style={{ backgroundColor: "#ffffff" }} /> : q.options[0]?.text}</p>
       <div className="grid grid-cols-2 gap-3">{[true, false].map((v) => { const mine = tfPick === v; const right = rev && q.tfTruth === v; const wrong = rev && mine && !right; return <button key={String(v)} data-choice={v ? "A" : "B"} type="button" disabled={!canAnswer} onClick={() => answer(q.options[0].id, v)} className={`rounded-2xl border-2 border-b-4 px-4 py-4 text-lg font-black ${rev ? "disabled:opacity-100" : "disabled:opacity-60"}`} style={{ color: "var(--color-ink)", background: right ? tone("ok", 20) : wrong ? tone("bad", 18) : "var(--color-paper)", borderColor: right ? "var(--color-ok)" : wrong ? "var(--color-bad)" : mine ? "var(--color-info)" : "var(--color-line)" }}>{v ? "True" : "False"}{mine && <span className="block text-[11px] font-black uppercase tracking-wide text-muted">Your pick</span>}</button>; })}</div></div>)
