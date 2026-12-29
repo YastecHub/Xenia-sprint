@@ -502,5 +502,149 @@
    "name": "nf-phy101-s-load-ext",
    "caption": "Extension against load for a steel wire"
   }
+ ],
+ "PHY 101|Fluids at rest|Pressure in fluids": [
+  {
+   "name": "nf-phy101-s-manometer",
+   "caption": "A U-tube manometer and pressure units"
+  }
+ ],
+ "PHY 101|Fluids at rest|Buoyancy": [
+  {
+   "name": "nf-phy101-s-archimedes",
+   "caption": "Weighing an object in air and in water"
+  }
+ ],
+ "PHY 101|Fluids at rest|Surface tension and capillarity": [
+  {
+   "name": "nf-phy101-s-capillary",
+   "caption": "Capillary rise in tubes of different radius"
+  }
+ ],
+ "PHY 101|Fluids at rest|Pressure calculations": [
+  {
+   "name": "nf-phy101-s-foot-pressure",
+   "caption": "The same weight on a flat foot and on a heel"
+  }
+ ],
+ "PHY 101|Fluids in motion|Continuity and Bernoulli": [
+  {
+   "name": "nf-phy101-s-torricelli",
+   "caption": "Water leaving a tank through a hole"
+  }
+ ],
+ "PHY 101|Fluids in motion|Viscosity and Stokes law": [
+  {
+   "name": "nf-phy101-s-stokes",
+   "caption": "A steel ball falling through oil"
+  }
+ ],
+ "PHY 101|Fluids in motion|Fluid applications in medicine": [
+  {
+   "name": "nf-phy101-s-blood-height",
+   "caption": "Blood pressure at head, heart and foot, and an IV drip"
+  }
+ ],
+ "PHY 101|Fluids in motion|Flow calculations": [
+  {
+   "name": "nf-phy101-s-flow-rate",
+   "caption": "Flow rate for three pipe diameters"
+  }
+ ],
+ "PHY 101|Simple harmonic motion basics|Defining SHM": [
+  {
+   "name": "nf-phy101-s-ref-circle",
+   "caption": "SHM as the shadow of circular motion"
+  }
+ ],
+ "PHY 101|Simple harmonic motion basics|Energy and damping": [
+  {
+   "name": "nf-phy101-s-shm-energy",
+   "caption": "Energy against displacement, and damped oscillation"
+  }
+ ],
+ "PHY 101|Simple harmonic motion basics|Waves from oscillations": [
+  {
+   "name": "nf-phy101-s-wave-types",
+   "caption": "Transverse and longitudinal waves from oscillating sources"
+  }
+ ],
+ "PHY 101|Simple harmonic motion basics|SHM calculations": [
+  {
+   "name": "nf-phy101-s-periods",
+   "caption": "Period of a pendulum and of a spring"
+  }
+ ],
+ "PHY 101|Thermal properties of matter|Temperature and expansion": [
+  {
+   "name": "nf-phy101-s-scales-expansion",
+   "caption": "Three temperature scales and linear expansion"
+  }
+ ],
+ "PHY 101|Thermal properties of matter|Heat capacity and latent heat": [
+  {
+   "name": "nf-phy101-s-specific-heats",
+   "caption": "Specific heat capacities and a heating example"
+  }
+ ],
+ "PHY 101|Thermal properties of matter|Heat transfer": [
+  {
+   "name": "nf-phy101-s-three-transfers",
+   "caption": "Conduction, convection and radiation with numbers"
+  }
+ ],
+ "PHY 101|Thermal properties of matter|Heat calculations": [
+  {
+   "name": "nf-phy101-s-kettle-time",
+   "caption": "Heating water with a 2 kW kettle element"
+  }
+ ],
+ "PHY 101|Problem practice: motion in a line|Speed from distance and time": [
+  {
+   "name": "nf-phy101-s-speed-graph",
+   "caption": "Distance against time for steady speed"
+  }
+ ],
+ "PHY 101|Problem practice: motion in a line|Final velocity": [
+  {
+   "name": "nf-phy101-s-v-eq",
+   "caption": "Velocity growing from u by v = u + at"
+  }
+ ],
+ "PHY 101|Problem practice: motion in a line|Distance from rest": [
+  {
+   "name": "nf-phy101-s-s-rest",
+   "caption": "Distance against time while accelerating from rest"
+  }
+ ],
+ "PHY 101|Problem practice: motion in a line|Average velocity": [
+  {
+   "name": "nf-phy101-s-avg-v",
+   "caption": "Average velocity when the velocity changes evenly"
+  }
+ ],
+ "PHY 101|Problem practice: free fall|Fall distance": [
+  {
+   "name": "nf-phy101-s-drop-80",
+   "caption": "Dropping a stone from an 80 m building"
+  }
+ ],
+ "PHY 101|Problem practice: free fall|Fall speed": [
+  {
+   "name": "nf-phy101-s-fall-speed",
+   "caption": "Speed on reaching the ground from different heights"
+  }
+ ],
+ "PHY 101|Problem practice: free fall|Time to the top": [
+  {
+   "name": "nf-phy101-s-time-top",
+   "caption": "A ball thrown up at 30 m/s"
+  }
+ ],
+ "PHY 101|Problem practice: free fall|Time of flight": [
+  {
+   "name": "nf-phy101-s-flight-time",
+   "caption": "Height against time for a ball thrown up at 20 m/s"
+  }
  ]
 }
