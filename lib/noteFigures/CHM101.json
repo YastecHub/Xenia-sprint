@@ -94,5 +94,53 @@
       "name": "nf-chm101-transition-complexes",
       "caption": "Transition metals, complex ions and ion colours"
     }
+  ],
+  "CHM 101|Alkanes and petroleum": [
+    {
+      "name": "nf-chm101-alkanes-petroleum",
+      "caption": "Fractional distillation of crude oil, alkane names and reactions"
+    }
+  ],
+  "CHM 101|Alkenes and alkynes": [
+    {
+      "name": "nf-chm101-alkenes-alkynes",
+      "caption": "Addition reactions of ethene and the test for unsaturation"
+    }
+  ],
+  "CHM 101|Aromatic chemistry": [
+    {
+      "name": "nf-chm101-aromatic",
+      "caption": "Benzene and its electrophilic substitution reactions"
+    }
+  ],
+  "CHM 101|Alcohols and ethers": [
+    {
+      "name": "nf-chm101-alcohols-ethers",
+      "caption": "Primary, secondary and tertiary alcohols, ethers and oxidation"
+    }
+  ],
+  "CHM 101|Amines and nitrogen compounds": [
+    {
+      "name": "nf-chm101-amines-nitrogen",
+      "caption": "Types of amine, basicity and making phenylamine"
+    }
+  ],
+  "CHM 101|Carbohydrates lipids and natural products": [
+    {
+      "name": "nf-chm101-carbs-lipids",
+      "caption": "Sugars, polysaccharides and the structure of fats"
+    }
+  ],
+  "CHM 101|Analytical chemistry": [
+    {
+      "name": "nf-chm101-analytical",
+      "caption": "Chromatography, flame tests and tests for ions"
+    }
+  ],
+  "CHM 101|Solid state and phase behaviour": [
+    {
+      "name": "nf-chm101-solid-state-phases",
+      "caption": "Heating curve of water and types of solid"
+    }
   ]
 }
