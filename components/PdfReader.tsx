@@ -311,6 +311,13 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
     return () => { ev.forEach((n) => document.removeEventListener(n, f, true)); clearTimeout(tabT.current); };
   }, [showTab]);
   showTabRef.current = showTab;
+  // Paint the whole screen behind the reader (the strip under the last page on phones is the page canvas, not the reader).
+  useEffect(() => {
+    const c = id.startsWith("own-") ? "#fffdf5" : (scroller.current ? getComputedStyle(scroller.current).backgroundColor : "") || "#101114";
+    const h = document.documentElement, b = document.body, oh = h.style.background, ob = b.style.background;
+    h.style.background = c; b.style.background = c;
+    return () => { h.style.background = oh; b.style.background = ob; };
+  }, [id, doc]);
   // It is shown for a moment when the pages first appear, so it is easy to find.
   // Show the page pill on every scroll or swipe, anywhere on the screen, and hide it 1.2 s after movement stops.
   useEffect(() => {
@@ -476,7 +483,7 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
         {doc && mode === "scroll" && vis.map((p) => <Pg key={`${p}-${width}`} doc={doc} n={p} width={width} asp={asp} eager={Math.abs(p - (n ?? 1)) < 3} />)}
         </div>
       </div>
-      {doc && <button type="button" aria-label="Close" onClick={(e) => { e.stopPropagation(); router.push(back ?? "/library"); }} className="absolute left-3 z-[95] grid h-10 w-10 place-items-center rounded-full bg-black/55 text-white active:scale-95" style={{ top: "max(.6rem, env(safe-area-inset-top, 0px))", opacity: titleOn ? 1 : 0.7 }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>}
+      {doc && <button type="button" aria-label="Close" onClick={(e) => { e.stopPropagation(); router.push(back ?? "/library"); }} className="absolute left-3 z-[95] grid h-10 w-10 place-items-center rounded-full bg-black/55 text-white active:scale-95 transition-opacity duration-300" style={{ top: "max(.6rem, env(safe-area-inset-top, 0px))", opacity: titleOn || tabOn || railOpen ? 1 : 0, pointerEvents: titleOn || tabOn || railOpen ? "auto" : "none" }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>}
       {doc && <div aria-hidden className="pointer-events-none absolute left-0 right-0 top-0 z-[90] pb-6 pr-16 text-white font-black text-base leading-snug line-clamp-2 transition-opacity duration-300" style={{ opacity: titleOn ? 1 : 0, paddingTop: "max(.95rem, calc(env(safe-area-inset-top, 0px) + .35rem))", paddingLeft: "4rem", background: "linear-gradient(to bottom, rgba(0,0,0,.72), rgba(0,0,0,0))" }}>{title || label}</div>}
       {doc && <div className="pointer-events-none fixed left-1/2 -translate-x-1/2 z-[90] rounded-full bg-black/75 text-white text-sm font-black px-4 py-1.5 transition-opacity duration-300 whitespace-nowrap" style={{ bottom: 16, opacity: pill ? 1 : 0 }}>{extract && vis[cur] ? `Page ${vis[cur]} · ${cur + 1} of ${vis.length}` : `Page ${vis[cur] ?? cur + 1} of ${doc.numPages}`}</div>}
       {doc && mode === "page" && <>
