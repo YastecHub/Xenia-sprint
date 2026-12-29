@@ -1,1 +1,50 @@
-{}
+{
+  "CHM 101|Atoms, molecules and the structure of the atom": [
+    {
+      "name": "nf-chm101-atomic-structure",
+      "caption": "Protons, neutrons and electrons, and how to read an atomic symbol"
+    }
+  ],
+  "CHM 101|Periodicity and chemical bonding": [
+    {
+      "name": "nf-chm101-periodicity-bonding",
+      "caption": "Periodic trends and the three types of bonding"
+    }
+  ],
+  "CHM 101|Chemical equations and stoichiometry": [
+    {
+      "name": "nf-chm101-stoichiometry",
+      "caption": "The mole links mass, particles and gas volume"
+    }
+  ],
+  "CHM 101|Thermochemistry, thermodynamics, equilibrium and kinetics": [
+    {
+      "name": "nf-chm101-thermo-equilibrium-kinetics",
+      "caption": "Energy profile of an exothermic reaction, equilibrium and Le Chatelier"
+    }
+  ],
+  "CHM 101|Practical: safety and acid base titration": [
+    {
+      "name": "nf-chm101-titration",
+      "caption": "Apparatus, method and calculation for a titration"
+    }
+  ],
+  "CHM 101|Matter and its classification": [
+    {
+      "name": "nf-chm101-matter-classification",
+      "caption": "Elements, compounds and mixtures, and how to separate them"
+    }
+  ],
+  "CHM 101|Atomic models and spectra": [
+    {
+      "name": "nf-chm101-atomic-models",
+      "caption": "From Dalton to the quantum model, and hydrogen emission"
+    }
+  ],
+  "CHM 101|Gas laws": [
+    {
+      "name": "nf-chm101-gas-laws",
+      "caption": "Boyle, Charles and Gay-Lussac laws and the ideal gas equation"
+    }
+  ]
+}
