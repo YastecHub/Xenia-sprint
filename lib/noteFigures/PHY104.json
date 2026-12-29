@@ -1,1 +1,66 @@
-{}
+{
+ "PHY 104|Simple harmonic motion, damping and resonance": [
+  {
+   "name": "nf-phy104-shm-graphs",
+   "caption": "Displacement, velocity and acceleration in SHM"
+  },
+  {
+   "name": "nf-phy104-resonance",
+   "caption": "Damped oscillation and resonance curves"
+  }
+ ],
+ "PHY 104|Waves and optics": [
+  {
+   "name": "nf-phy104-wave-anatomy",
+   "caption": "Parts of a wave and two kinds of wave"
+  }
+ ],
+ "PHY 104|Modern physics": [
+  {
+   "name": "nf-phy104-hydrogen",
+   "caption": "Energy levels of hydrogen and photon emission"
+  }
+ ],
+ "PHY 104|Practical: focal length of a convex lens": [
+  {
+   "name": "nf-phy104-lens-practical",
+   "caption": "Bench set-up and the 1/u against 1/v graph"
+  }
+ ],
+ "PHY 104|Wave motion and superposition": [
+  {
+   "name": "nf-phy104-superposition",
+   "caption": "Constructive and destructive superposition"
+  },
+  {
+   "name": "nf-phy104-standing-waves",
+   "caption": "Standing waves on a string"
+  }
+ ],
+ "PHY 104|Sound and ultrasound": [
+  {
+   "name": "nf-phy104-sound",
+   "caption": "Sound as a longitudinal wave and the frequency ranges"
+  }
+ ],
+ "PHY 104|Geometrical optics": [
+  {
+   "name": "nf-phy104-lens-rays",
+   "caption": "Ray diagram for a convex lens"
+  },
+  {
+   "name": "nf-phy104-refraction",
+   "caption": "Refraction and total internal reflection"
+  }
+ ],
+ "PHY 104|Radioactivity and nuclear physics": [
+  {
+   "name": "nf-phy104-radiations",
+   "caption": "Penetration of alpha, beta and gamma"
+  },
+  {
+   "name": "nf-phy104-halflife",
+   "caption": "Radioactive decay over five half-lives"
+  }
+ ]
+}
