@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Medal } from "@/components/LeagueBoard";
 import { Gem, Gold } from "@/components/Currency";
-import { Steps, ScoreBar, Glyph, type IconName } from "@/components/Infographic";
+import { ScoreBar, type IconName } from "@/components/Infographic";
 import { MoreAwards } from "@/components/MoreAwards";
 import { requireUser } from "@/lib/session";
 
@@ -22,31 +22,27 @@ export default async function Page() {
     { icon: "eye", text: "Hidden for 3 days at most in total" },
     { icon: "trophy", text: "Stay in one level all month" },
   ];
-  return (<div className="mx-auto max-w-xl space-y-4">
-    <header className="flex items-center gap-3">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/email/point.png" alt="" className="h-16 w-auto shrink-0 object-contain" />
-      <div><h1 className="text-2xl font-black leading-tight">Monthly prizes and awards</h1>
-        <p className="text-sm font-bold text-muted">Top 3 and 8 awards. Starts January 2027.</p></div>
-    </header>
-    <ol className="grid grid-cols-3 items-end gap-2" aria-label="Prizes">{PODIUM.map((p) => (
-      <li key={p.rank} className="grid justify-items-center gap-0.5 rounded-2xl px-1 pb-2 text-center" style={{ paddingTop: p.rank === 1 ? 16 : 8, background: `color-mix(in srgb, ${p.tint} 18%, transparent)`, borderBottom: `5px solid ${p.tint}` }}>
+  const ORDER = [PODIUM[1], PODIUM[0], PODIUM[2]];
+  return (<div className="mx-auto max-w-xl space-y-5">
+    <header><h1 className="text-2xl font-black leading-tight">Monthly prizes</h1>
+      <p className="text-sm font-bold text-muted">Top 3 and 8 awards. Starts January 2027.</p></header>
+    <ol className="divide-y divide-line rounded-2xl border-2 border-line" aria-label="Prizes">{ORDER.map((p) => (
+      <li key={p.rank} className="flex items-center gap-3 px-3 py-2.5">
         <Medal rank={p.rank} />
-        <span data-noplay className="text-xl font-black leading-none">{p.cash}</span>
-        <span className="text-xs font-black text-ok">+{p.xp} XP</span>
-        <span className="flex gap-2 text-xs font-black"><span className="inline-flex items-center gap-0.5"><Gold size={13} />{p.gold}</span><span className="inline-flex items-center gap-0.5"><Gem size={13} />{p.gems}</span></span>
-        <span className="text-[11px] font-black leading-tight">{p.rank === 1 ? p.extra : <><span data-noplay>{p.extra}</span><span data-playonly>A discounted month</span></>}</span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-black leading-tight">{p.rank === 1 ? "1st place" : p.rank === 2 ? "2nd place" : "3rd place"}</span>
+          <span className="block text-xs font-bold leading-tight text-muted">+{p.xp} XP · <span className="inline-flex items-center gap-0.5 align-middle"><Gold size={11} />{p.gold}</span> · <span className="inline-flex items-center gap-0.5 align-middle"><Gem size={11} />{p.gems}</span> · {p.rank === 1 ? p.extra : <><span data-noplay>{p.extra}</span><span data-playonly>A discounted month</span></>}</span>
+        </span>
+        <span data-noplay className="text-lg font-black tabular-nums">{p.cash}</span>
       </li>))}</ol>
     <MoreAwards />
-    <section className="space-y-2"><h2 className="text-lg font-black">To qualify</h2>
-      <ul className="space-y-1.5 rounded-2xl border-2 border-line px-3 py-2.5">{rules.map((r) => (
-        <li key={r.text} {...(r.noplay ? { "data-noplay": true } : {})}><span className="flex items-center gap-2.5 text-sm font-bold leading-tight"><span className="grid size-6 shrink-0 place-items-center rounded-lg bg-gold-soft text-gold-deep"><Glyph name={r.icon} size={14} /></span>{r.text}</span></li>))}</ul></section>
-    <section data-noplay className="space-y-2"><h2 className="text-lg font-black">How you get paid</h2>
-      <Steps items={[{ icon: "bolt", text: "Earn XP all month" }, { icon: "trophy", text: "Win a place or an award" }, { icon: "bank", text: "Cash to your bank" }]} /></section>
-    <details className="rounded-2xl border-2 border-line px-3 py-2"><summary className="cursor-pointer text-sm font-black">How your score works</summary><div className="pt-2"><ScoreBar /></div></details>
-    <details data-noplay className="rounded-2xl border-2 border-line px-3 py-2"><summary className="cursor-pointer text-sm font-black">On a 3, 6 or 12 month plan?</summary>
+    <section className="space-y-2"><h2 className="text-base font-black">To qualify</h2>
+      <ul className="space-y-1.5 text-sm font-bold text-muted">{rules.map((r) => (
+        <li key={r.text} {...(r.noplay ? { "data-noplay": true } : {})} className="flex gap-2"><span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-line" />{r.text}</li>))}</ul></section>
+    <p data-noplay className="text-sm font-bold text-muted">Cash is paid to your bank after the month ends.</p>
+    <details className="rounded-xl bg-snow px-3 py-2"><summary className="cursor-pointer text-sm font-black">How your score works</summary><div className="pt-2"><ScoreBar /></div></details>
+    <details data-noplay className="rounded-xl bg-snow px-3 py-2"><summary className="cursor-pointer text-sm font-black">On a 3, 6 or 12 month plan?</summary>
       <p className="pt-1 text-sm font-semibold text-muted">30 free days are added after your plan ends. A ₦500 or ₦800 month replaces one month of your next plan.</p></details>
-    <div className="grid grid-cols-2 gap-2"><Link href="/help#ranking" className="btn w-full !text-xs">HOW RANKING WORKS</Link><Link href="/winners" className="btn w-full !text-xs">LAST WINNERS</Link></div>
-    <Link href="/compete" className="btn btn-theme w-full">BACK TO THE LEADERBOARD</Link>
+    <div className="flex gap-4 text-sm font-black text-info"><Link href="/help#ranking">How ranking works</Link><Link href="/winners">Last winners</Link><Link href="/compete" className="ml-auto">Back</Link></div>
   </div>);
 }

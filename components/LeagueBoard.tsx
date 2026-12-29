@@ -12,7 +12,7 @@ import { Avatar } from "@/components/Avatar";
 import { StatusAvatar, StatusSheet } from "@/components/StatusBadge";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
-type Me = { tier: number; week_xp: number; target: number; demote_line?: number; rank: number; size: number; ends_at: string };
+type Me = { tier: number; xp?: number; week_xp: number; target: number; demote_line?: number; rank: number; size: number; ends_at: string };
 type Racer = { rank: number; name: string; username: string | null; tier: number; school: string | null; avatar: string | null; xp: number; score?: number | null; accuracy: number | null; secs: number | null; is_me: boolean; hidden?: boolean };
 type Row = { rank: number; name: string; username?: string | null; avatar: string | null; xp: number; is_me: boolean; hidden?: boolean; status?: string | null; school?: string | null };
 const left = (iso: string) => { const ms = Math.max(0, new Date(iso).getTime() - Date.now()); const d = Math.floor(ms / 86400000), h = Math.floor((ms % 86400000) / 3600000); return d > 0 ? `${d} ${d === 1 ? "DAY" : "DAYS"}` : `${h} ${h === 1 ? "HOUR" : "HOURS"}`; };
@@ -36,26 +36,23 @@ export function LeagueBoard() {
     sb.rpc("week_speeds").then((r) => { if (on && r.data) setSpeeds(r.data as Record<string, number>); });
     return () => { on = false; }; }, []);
   if (!me || !rows) return <div className="space-y-3" aria-busy="true"><div className="skel h-24" /><div className="skel h-64" /></div>;
-  const L = LEAGUES[me.tier], n = rows.length;
+  const L = LEAGUES[me.tier], n = rows.length, total = me.xp ?? me.week_xp, nextL = LEAGUES[me.tier + 1];
   const top = me.tier >= LEAGUES.length - 1;
   const zoneAt = top ? -1 : (() => { const k = rows.findIndex((r) => r.xp < me.target); return k; })(); // first row under the target
-  const dem = n >= 5 ? Math.ceil(n / 5) : 0;             // bottom fifth drops
-  const dline = me.tier > 0 ? me.demote_line ?? 0 : 0;   // under this many XP at the week's end you drop a league
-  const demAt = me.tier > 0 ? (() => { const k = dline > 0 ? rows.findIndex((r) => r.xp < dline) : -1; const b = dem > 0 ? n - dem : -1; return k >= 0 && b >= 0 ? Math.min(k, b) : Math.max(k, b); })() : -1;
   const mine = rows.find((r) => r.is_me);
-  const games = (<div className="flex gap-3">
-    <Link href="/lobby" aria-label="Lobby games" className="grid size-12 place-items-center overflow-hidden rounded-2xl active:translate-y-[3px] transition-transform" style={{ background: "linear-gradient(135deg,#FF86B8,#FF4B91)", boxShadow: "0 4px 0 #c92e6d" }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/quiz/friends.png" alt="" className="size-10 object-contain" /></Link>
-    <Link href="/match" aria-label="Match Madness" className="grid size-12 place-items-center rounded-2xl text-white active:translate-y-[3px] transition-transform" style={{ background: "linear-gradient(#ff6a5c,#e8392b)", boxShadow: "0 4px 0 #a8241a" }}><Icon name="cards" size={24} /></Link>
+  const games = (<div className="flex gap-2">
+    <Link href="/lobby" aria-label="Lobby games" className="grid size-10 place-items-center overflow-hidden rounded-xl active:scale-95 transition-transform" style={{ background: "linear-gradient(135deg,#FF86B8,#FF4B91)" }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/quiz/friends.png" alt="" className="size-8 object-contain" /></Link>
+    <Link href="/match" aria-label="Match Madness" className="grid size-10 place-items-center rounded-xl text-white active:scale-95 transition-transform" style={{ background: "linear-gradient(#ff6a5c,#e8392b)" }}><Icon name="cards" size={20} /></Link>
   </div>);
   const strip = (<div className="space-y-2">
-    <Link href="/prizes" className="flex items-center gap-2 rounded-2xl border-2 border-b-4 border-line px-3 py-2 active:translate-y-px">
-      <Medal rank={1} /><span className="min-w-0 flex-1"><span className="block text-sm font-black">Top 3 this month win prizes</span><MonthLeft /><span className="block text-xs font-bold text-muted">See prizes and how ranking works</span></span><span className="set-chev" aria-hidden /></Link>
+    <Link href="/prizes" className="flex items-center gap-2.5 rounded-xl bg-snow px-3 py-2 active:opacity-80">
+      <Medal rank={1} /><span className="min-w-0 flex-1 text-sm font-black leading-tight">Top 3 this month win prizes<MonthLeft /></span><span className="set-chev" aria-hidden /></Link>
     <div className="seg" role="tablist" aria-label="Board">{([["all", "Everyone"], ["league", "My league"]] as const).map(([k, t]) => (
       <button key={k} type="button" role="tab" aria-selected={view === k} onClick={() => setView(k)} className={view === k ? "on" : ""}>{t}</button>))}</div>
   </div>);
   const month = new Date().toLocaleDateString("en-GB", { month: "long", timeZone: "Africa/Lagos" });
-  if (view === "all") return (<section aria-label="Everyone" className="space-y-3"><div className="flex items-center justify-between gap-3 pt-1"><h1 className="text-3xl">Leaderboard</h1>{games}</div>{strip}
-    <p className="text-xs font-bold text-muted text-center">Ranked by XP. Answer faster and more accurately and you earn bonus XP. Only XP earned in {month} counts.</p>
+  if (view === "all") return (<section aria-label="Everyone" className="space-y-3"><div className="flex items-center justify-between gap-3 pt-1"><h1 className="text-2xl">Leaderboard</h1>{games}</div>{strip}
+    <p className="text-[11px] font-bold text-muted text-center">Ranked by XP earned in {month}. Faster, more accurate answers earn bonus XP.</p>
     <ol className="-mx-1">{race.map((x) => (<li key={x.rank}>
       <Link href={x.is_me || !x.username ? "/profile" : `/u/${x.username}`} className="flex items-center gap-2.5 rounded-2xl px-3 py-2" style={x.is_me ? { background: "color-mix(in srgb, var(--color-info) 16%, transparent)", boxShadow: "inset 0 0 0 2px color-mix(in srgb, var(--color-info) 45%, transparent)" } : undefined}>
         <span className="grid w-9 shrink-0 place-items-center">{x.rank <= 3 && x.xp > 0 ? <Medal rank={x.rank} /> : <span className="font-black text-muted">{x.rank}</span>}</span>
@@ -69,22 +66,19 @@ export function LeagueBoard() {
   return (<section aria-label="Your league">
     <div className="space-y-3 pt-1 pb-2">
     {strip}
-    <div className="relative pr-28"><div className="absolute right-0 top-0">{games}</div><h1 className="text-3xl">{L.name} League</h1>
-      <div className="mt-1 text-sm font-black text-bad inline-flex items-center gap-1.5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>{left(me.ends_at)}</div></div>
+    <div className="flex items-center justify-between gap-3"><div><h1 className="text-2xl leading-tight">{L.name} League</h1><div className="text-xs font-bold text-muted">{left(me.ends_at)} until the next promotion check</div></div>{games}</div>
     <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1" role="list" aria-label="Leagues">
-      {LEAGUES.map((l, i) => <div key={l.key} role="listitem" className="shrink-0 grid justify-items-center gap-0.5"><span className="relative"><LeagueShield league={l} size={i === me.tier ? 70 : 54} locked={i > me.tier} />{i > me.tier && <span className="absolute inset-0 grid place-items-center text-[#6b7280]" aria-label="Locked"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M7 10V8a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zm2 0h6V8a3 3 0 0 0-6 0z" /></svg></span>}</span>{i <= me.tier && <span className={`text-[11px] font-black ${i === me.tier ? "text-ink" : "text-muted"}`}>{l.name}</span>}</div>)}
+      {LEAGUES.map((l, i) => <div key={l.key} role="listitem" className="shrink-0 grid justify-items-center gap-0.5"><span className="relative"><LeagueShield league={l} size={i === me.tier ? 56 : 42} locked={i > me.tier} />{i > me.tier && <span className="absolute inset-0 grid place-items-center text-[#6b7280]" aria-label="Locked"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M7 10V8a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zm2 0h6V8a3 3 0 0 0-6 0z" /></svg></span>}</span>{i <= me.tier && <span className={`text-[11px] font-black ${i === me.tier ? "text-ink" : "text-muted"}`}>{l.name}</span>}</div>)}
     </div>
     </div>
-    <div className="rounded-2xl border-2 border-b-4 border-line px-4 py-3 text-center space-y-1">
-      <div className="text-xs font-black uppercase tracking-widest text-muted">Leagues change every week</div>
-      {!top && (me.week_xp >= me.target ? <p className="font-black text-ok">You are in the promotion zone with {me.week_xp} XP. Keep it up to move up!</p> : <p className="font-black">You have {me.week_xp} XP. Earn <span className="text-gold-deep">{me.target - me.week_xp} more XP</span> to be promoted to the next league.</p>)}
-      <p className="text-sm font-bold text-muted">Keep your XP up to be promoted. Slack off and you lose your place.</p>
+    <div className="space-y-1.5 rounded-xl bg-snow px-3 py-2.5">
+      <div className="flex items-baseline justify-between gap-2 text-sm font-black"><span className="tabular-nums">{total.toLocaleString()} XP</span>{!top && nextL ? <span className="text-xs font-bold text-muted tabular-nums">{Math.max(0, me.target - total).toLocaleString()} to {nextL.name}</span> : <span className="text-xs font-bold text-muted">Top league</span>}</div>
+      {!top && <div className="h-1.5 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={me.target} aria-valuenow={Math.min(total, me.target)}><div className="h-full rounded-full bg-gold" style={{ width: `${Math.min(100, Math.round((total / me.target) * 100))}%` }} /></div>}
+      <p className="text-[11px] font-bold leading-snug text-muted">Your total XP sets your league and never resets. Reach the line and you move up at the weekly check.</p>
     </div>
-    {me.tier > 0 && dline > 0 && <p className="text-center text-xs font-bold text-muted">Earn at least {dline} XP this week to stay in {L.name}. Under that at the end of the week you drop down a league.</p>}
     <ol className="-mx-1 pt-2" aria-label="League standings">
       {rows.map((r) => (<li key={r.rank}>
-        {!top && zoneAt >= 0 && r.rank === rows[zoneAt].rank && <div className="my-3 flex items-center justify-center gap-2 font-black uppercase tracking-wide text-ok"><Arrow up />Promotion zone · {me.target} XP needed<Arrow up /></div>}
-        {demAt >= 0 && r.rank === rows[demAt].rank && <div className="my-3 flex items-center justify-center gap-2 font-black uppercase tracking-wide text-bad"><Arrow up={false} />Demotion zone{dline > 0 ? ` · under ${dline} XP` : ""}<Arrow up={false} /></div>}
+        {!top && zoneAt >= 0 && r.rank === rows[zoneAt].rank && <div className="my-2 flex items-center gap-2 text-[11px] font-black uppercase tracking-wide text-muted"><span className="h-px flex-1 bg-line" />Next league at {me.target} XP<span className="h-px flex-1 bg-line" /></div>}
         <div id={r.is_me ? "lb-me" : undefined} className="flex items-center gap-3 px-3 py-2.5 rounded-2xl cursor-pointer active:scale-[.99] transition-transform" onClick={() => router.push(r.is_me ? "/profile" : `/u/${r.username}`)} role="link" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter") router.push(r.is_me ? "/profile" : `/u/${r.username}`); }} aria-label={`Open ${r.is_me ? "your" : r.name + "'s"} profile`} style={r.is_me ? { background: "color-mix(in srgb, var(--color-info) 16%, transparent)", boxShadow: "inset 0 0 0 2px color-mix(in srgb, var(--color-info) 45%, transparent)" } : undefined}>
           <span className="w-9 grid place-items-center shrink-0">{r.rank <= 3 ? <Medal rank={r.rank} /> : <span className={`font-black ${!top && r.xp >= me.target ? "text-ok" : "text-muted"}`}>{r.rank}</span>}</span>
           {r.is_me ? <button type="button" onClick={(e) => { e.stopPropagation(); setPick(true); }} aria-label="Set your status" className="rounded-full active:scale-95 transition-transform"><StatusAvatar avatar={r.avatar} name={r.name} status={r.status} size={48} mine /></button> : <StatusAvatar avatar={r.avatar} name={r.name} status={r.status} size={48} />}
@@ -92,7 +86,7 @@ export function LeagueBoard() {
           <span className="shrink-0 text-right"><span className="block"><PlanBadge username={r.username} name={r.name} /></span><span className="block font-black tabular-nums text-muted">{r.xp} XP</span><span className="block"><SeenTag username={r.username} name={r.name} /></span>{r.username && speeds[r.username] != null && <span className="block text-[11px] font-bold text-muted tabular-nums">{speeds[r.username]}s avg</span>}</span>
         </div></li>))}
     </ol>
-    {n === 0 && <p className="text-center font-bold text-muted py-6">No one in your league has earned XP yet this week.</p>}
+    {n === 0 && <p className="text-center font-bold text-muted py-6">No one in your league has earned XP yet.</p>}
     {pick && mine && <StatusSheet avatar={mine.avatar} name={mine.name} current={mine.status ?? null} onClose={() => setPick(false)} onSaved={(s) => setRows((o) => (o ?? []).map((x) => x.is_me ? { ...x, status: s } : x))} />}
   </section>);
 }
