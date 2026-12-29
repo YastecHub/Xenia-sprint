@@ -180,5 +180,61 @@
    "name": "nf-bio102-seed-dispersal",
    "caption": "Ways seeds and fruits are dispersed"
   }
+ ],
+ "BIO 102|Vegetative reproduction and propagation": [
+  {
+   "name": "nf-bio102-vegetative",
+   "caption": "Natural and artificial vegetative reproduction"
+  }
+ ],
+ "BIO 102|Plant ecology and adaptations": [
+  {
+   "name": "nf-bio102-plant-habitats",
+   "caption": "Hydrophytes, mesophytes and xerophytes"
+  }
+ ],
+ "BIO 102|Viruses in detail": [
+  {
+   "name": "nf-bio102-virus-structure",
+   "caption": "Structure of a virus"
+  },
+  {
+   "name": "nf-bio102-virus-replication",
+   "caption": "How a virus multiplies in a host cell"
+  }
+ ],
+ "BIO 102|Bacteria in detail": [
+  {
+   "name": "nf-bio102-bacterial-cell",
+   "caption": "Structure of a bacterial cell"
+  },
+  {
+   "name": "nf-bio102-binary-fission",
+   "caption": "Binary fission"
+  }
+ ],
+ "BIO 102|Fungi in detail": [
+  {
+   "name": "nf-bio102-fungus-structure",
+   "caption": "Structure of a bread mould"
+  },
+  {
+   "name": "nf-bio102-fungal-groups",
+   "caption": "Main groups of fungi"
+  }
+ ],
+ "BIO 102|Skeleton support and movement": [
+  {
+   "name": "nf-bio102-skeleton-types",
+   "caption": "Three types of skeleton"
+  },
+  {
+   "name": "nf-bio102-joints",
+   "caption": "Types of joint"
+  },
+  {
+   "name": "nf-bio102-antagonistic-muscles",
+   "caption": "Biceps and triceps work as a pair"
+  }
  ]
 }
