@@ -7,7 +7,7 @@ import { moduleCover } from "@/lib/moduleArt";
 import { LibraryModules, type Group } from "@/components/LibraryModules";
 import { ProgressRing } from "@/components/ProgressRing";
 import { AREAS, areaOf, isHundred } from "@/lib/areas";
-import { LibraryTabs } from "@/components/LibraryTabs";
+import { LibraryShell } from "@/components/LibraryShell";
 import { preload } from "react-dom";
 import { QuizHub } from "@/components/QuizHub";
 
@@ -16,7 +16,6 @@ export default async function LibraryHome({ searchParams }: { searchParams: Prom
   const tab = (await searchParams).tab === "quiz" ? "quiz" : "library";
   const { sb, user, isStaff } = await requireUser();
   for (const n of ["practice", "exam", "friends", "own"]) preload(`/quiz/${n}.webp`, { as: "image" });
-  if (tab === "quiz") return (<div className="space-y-4"><h1 className="text-2xl font-black">Library and Quiz</h1><LibraryTabs on="quiz" /><QuizHub /></div>);
   const [{ data: courses }, { data: mods }, { data: enr }] = await Promise.all([
     sb.from("courses").select("id,slug,title,description,position").order("position"),
     sb.from("modules").select("id,course_id,code,title,position,status,semester").order("position"),
@@ -41,15 +40,15 @@ export default async function LibraryHome({ searchParams }: { searchParams: Prom
   const tiles = (mods ?? []).filter((m) => list.some((c) => c.id === m.course_id) && m.code && m.status !== "archived").map((m) => ({ code: m.code as string, title: m.title as string, sem: m.semester as number, cover: moduleCover(m.code as string, list.find((c) => c.id === m.course_id)!.slug as string), pct: pct(m.code as string) })).sort((a, b) => a.code.localeCompare(b.code));
   const groups: Group[] = hundred ? AREAS.map((a) => ({ id: a, title: a, tiles: tiles.filter((t) => areaOf(t.code) === a) })).filter((g) => g.tiles.length > 0) : bySubject;
   const items: SItem[] = (li ?? []).map((e) => ({ kind: e.kind as SItem["kind"], title: e.title as string, id: e.drive_id as string, code: e.module_code as string, topic: (e.topic as string) ?? "" }));
-  return (<>
-    <div className="space-y-3"><header className="lib-top">
+  const quizTop = <h1 className="text-2xl font-black">Library and Quiz</h1>;
+  const libTop = (<header className="lib-top">
       <h1 className="text-2xl font-black flex-1 min-w-0">Library and Quiz</h1>
       {list.length > 0 && <ProgressRing pct={overall} done={allD} total={allT} />}
       {list.length > 0 && <PracticeButton label="all modules" blitzHref="/blitz" flashHref="/flashcards" />}
-    </header>
-    <LibraryTabs on="library" />
-    {list.length > 0 && <LibrarySearch items={items} />}</div>
+    </header>);
+  return (<LibraryShell initial={tab} topLibrary={libTop} topQuiz={quizTop} quiz={<QuizHub />} library={<>
+    {list.length > 0 && <LibrarySearch items={items} />}
     {list.length === 0 && <p className="card text-center font-bold text-muted">Enrol in a course to see its library.</p>}
     {list.length > 0 && <LibraryModules groups={groups} recent={recent} bySemester={hundred} />}
-  </>);
+  </>} />);
 }

@@ -77,7 +77,7 @@ export function TextSetRunner({ setId, title, qs: saved, cards: savedCards, by, 
 
   return (<div className="max-w-xl mx-auto space-y-5">
     <div className="flex items-center gap-3"><Link href={back} aria-label="Back" className="text-ink"><Icon name="back" size={26} /></Link><div className="min-w-0"><h1 className="text-2xl leading-tight truncate">{title}</h1>{by && <p className="text-sm font-bold text-muted">Shared by {by}</p>}</div></div>
-    <div className="flex gap-2" role="tablist">{(["quiz", "cards", ...(mine ? (setId ? ["share", "bank"] : ["share"]) : [])] as const).map((k) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => { setTab(k as "quiz"); if (k === "share") void loadRes(); }} className={`px-4 py-2 rounded-full border-2 font-black text-sm ${tab === k ? "border-gold bg-gold-soft text-gold-deep" : "border-line"}`}>{k === "quiz" ? "Blitz" : k === "cards" ? "Flashcards" : k === "bank" ? "Suggest" : "Share"}</button>)}</div>
+    <div className="seg" role="tablist">{(["quiz", "cards", ...(mine ? (setId ? ["share", "bank"] : ["share"]) : [])] as const).map((k) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => { setTab(k as "quiz"); if (k === "share") void loadRes(); }} className={tab === k ? "on" : ""}>{k === "quiz" ? "Blitz" : k === "cards" ? "Flashcards" : k === "bank" ? "Suggest" : "Share"}</button>)}</div>
     {tab === "quiz" && (qs.length === 0
       ? <div className="text-center space-y-2 py-6"><Bee pose="encourage" size={120} /><p className="font-bold text-muted">Not enough in this text to make questions. Paste a longer passage with full sentences.</p></div>
       : <div className="space-y-4"><div className="rounded-2xl border-2 border-line p-4 space-y-3">

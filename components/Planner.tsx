@@ -92,7 +92,7 @@ export function Planner({ userId, courses }: { userId: string; courses: Course[]
       <Stat label="In a row" value={String(streak)} sub={streak === 1 ? "full day" : "full days"} />
     </div>
 
-    <div className="flex gap-1 rounded-full bg-snow border-2 border-line p-1" role="tablist" aria-label="View">{(["week", "day"] as const).map((k) => <button key={k} type="button" role="tab" aria-selected={view === k} onClick={() => setView(k)} className={`flex-1 h-9 rounded-full font-black text-sm ${view === k ? "bg-[#7C3AED] text-white" : "text-muted"}`}>{k === "week" ? "Timetable" : "Day list"}</button>)}</div>
+    <div className="seg" role="tablist" aria-label="View">{(["week", "day"] as const).map((k) => <button key={k} type="button" role="tab" aria-selected={view === k} onClick={() => setView(k)} className={view === k ? "on" : ""}>{k === "week" ? "Timetable" : "Day list"}</button>)}</div>
     {view === "week" && <Timetable d={d} week={week} courses={courses} tone={tone} today={today.getDay()} dateOf={dateOf} onOpen={setEdit} onPick={(i) => { setSel(i); setView("day"); }} />}
     {view === "day" && <>
     <div className="flex gap-1.5" role="tablist" aria-label="Days of the week">

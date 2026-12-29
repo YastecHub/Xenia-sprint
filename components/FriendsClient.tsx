@@ -225,7 +225,7 @@ export function FriendsClient({ me, suggestions, feed, following, followers, res
     </div>
     {res && <section aria-label="Search results"><ul className="divide-y divide-line">{res.map((p) => <Row key={p.id} p={p} />)}</ul>{!res.length && <p className="text-sm font-bold text-muted">No one found.</p>}</section>}
     {!res && <>
-      <div className="flex gap-2" role="tablist">{(["feed", "following", "followers"] as const).map((k) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`px-4 py-2 rounded-full border-2 font-black text-sm capitalize ${tab === k ? "border-gold bg-gold-soft text-gold-deep" : "border-line text-muted"}`}>{k}{k === "following" ? ` ${following.length}` : k === "followers" ? ` ${followers.length}` : ""}</button>)}</div>
+      <div className="seg" role="tablist">{(["feed", "following", "followers"] as const).map((k) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`capitalize ${tab === k ? "on" : ""}`}>{k}{k === "following" ? ` ${following.length}` : k === "followers" ? ` ${followers.length}` : ""}</button>)}</div>
       {tab === "feed" && <FeedList items={feed} resume={resume} sug={suggestions.filter((p) => !gone.includes(p.id))} />}
       {tab === "feed" && !feed.length && <div className="text-center space-y-3 py-6"><Mascot name={pickChar("endsClient.tsx1")} size={150} />
         <h3 className="text-xl">Your feed is quiet</h3>

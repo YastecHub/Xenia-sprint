@@ -50,8 +50,8 @@ export function LeagueBoard() {
   const strip = (<div className="space-y-2">
     <Link href="/prizes" className="flex items-center gap-2 rounded-2xl border-2 border-b-4 border-line px-3 py-2 active:translate-y-px">
       <Medal rank={1} /><span className="min-w-0 flex-1"><span className="block text-sm font-black">Top 3 this month win prizes</span><MonthLeft /><span className="block text-xs font-bold text-muted">See prizes and how ranking works</span></span><span className="set-chev" aria-hidden /></Link>
-    <div className="grid grid-cols-2 gap-1 rounded-2xl border-2 border-line p-1" role="tablist" aria-label="Board">{([["all", "Everyone"], ["league", "My league"]] as const).map(([k, t]) => (
-      <button key={k} type="button" role="tab" aria-selected={view === k} onClick={() => setView(k)} className={`min-h-10 rounded-xl text-sm font-black ${view === k ? "bg-gold-soft text-gold-deep" : "text-muted"}`}>{t}</button>))}</div>
+    <div className="seg" role="tablist" aria-label="Board">{([["all", "Everyone"], ["league", "My league"]] as const).map(([k, t]) => (
+      <button key={k} type="button" role="tab" aria-selected={view === k} onClick={() => setView(k)} className={view === k ? "on" : ""}>{t}</button>))}</div>
   </div>);
   const month = new Date().toLocaleDateString("en-GB", { month: "long", timeZone: "Africa/Lagos" });
   if (view === "all") return (<section aria-label="Everyone" className="space-y-3"><div className="flex items-center justify-between gap-3 pt-1"><h1 className="text-3xl">Leaderboard</h1>{games}</div>{strip}
