@@ -74,7 +74,9 @@ export function LeagueBoard() {
     <div className="space-y-1.5 rounded-xl bg-snow px-3 py-2.5">
       <div className="flex items-baseline justify-between gap-2 text-sm font-black"><span className="tabular-nums">{total.toLocaleString()} XP</span>{!top && nextL ? <span className="text-xs font-bold text-muted tabular-nums">{Math.max(0, me.target - total).toLocaleString()} to {nextL.name}</span> : <span className="text-xs font-bold text-muted">Top league</span>}</div>
       {!top && <div className="h-1.5 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuemin={0} aria-valuemax={me.target} aria-valuenow={Math.min(total, me.target)}><div className="h-full rounded-full bg-gold" style={{ width: `${Math.min(100, Math.round((total / me.target) * 100))}%` }} /></div>}
-      <p className="text-[11px] font-bold leading-snug text-muted">Your total XP sets your league and never resets. Reach the line and you move up at the weekly check.</p>
+      {me.tier > 0 && (me.demote_line ?? 0) > 0 && (() => { const need = me.demote_line ?? 0, got = me.xp != null ? me.week_xp : 0, ok = got >= need; return (
+        <div className="flex items-center justify-between gap-2 border-t border-line pt-1.5 text-xs font-black"><span className={ok ? "text-ok-dark" : "text-bad-dark"}>{ok ? "Safe this week" : "Earn more to stay"}</span><span className="tabular-nums text-muted">{Math.min(got, need)} / {need} XP this week</span></div>); })()}
+      <p className="text-[11px] font-bold leading-snug text-muted">Total XP sets your league and never resets. Reach the line and be active this week to move up. Earn too little in a week and you drop one league.</p>
     </div>
     <ol className="-mx-1 pt-2" aria-label="League standings">
       {rows.map((r) => (<li key={r.rank}>
