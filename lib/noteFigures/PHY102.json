@@ -442,5 +442,101 @@
    "name": "nf-phy102-s-qvb-angle",
    "caption": "Force on an electron against angle"
   }
+ ],
+ "PHY 102|Electromagnetic induction in depth|Faraday and Lenz": [
+  {
+   "name": "nf-phy102-s-faraday-numbers",
+   "caption": "Induced emf from changing flux and a rotating coil"
+  }
+ ],
+ "PHY 102|Electromagnetic induction in depth|Inductance and transformers": [
+  {
+   "name": "nf-phy102-s-inductor-energy",
+   "caption": "Inductor current growing through an LR circuit"
+  }
+ ],
+ "PHY 102|Electromagnetic induction in depth|Alternating current": [
+  {
+   "name": "nf-phy102-s-ac-reactance",
+   "caption": "Peak value, period and reactances at 50 Hz"
+  }
+ ],
+ "PHY 102|Electromagnetic induction in depth|Transformer numbers": [
+  {
+   "name": "nf-phy102-s-transformer-numbers",
+   "caption": "A step-up transformer, 200 to 1000 turns"
+  }
+ ],
+ "PHY 102|Semiconductors and electronics|Semiconductor basics": [
+  {
+   "name": "nf-phy102-s-doping",
+   "caption": "Silicon doped with phosphorus and with boron"
+  }
+ ],
+ "PHY 102|Semiconductors and electronics|Diodes and rectification": [
+  {
+   "name": "nf-phy102-s-diode-resistor",
+   "caption": "A silicon diode in series with a 330 Ω resistor"
+  }
+ ],
+ "PHY 102|Semiconductors and electronics|Transistors and logic": [
+  {
+   "name": "nf-phy102-s-transistor-beta",
+   "caption": "A transistor as an amplifier and as a switch"
+  }
+ ],
+ "PHY 102|Semiconductors and electronics|Diode circuit numbers": [
+  {
+   "name": "nf-phy102-s-diode-circuit-numbers",
+   "caption": "Current through a diode and a resistor for different supplies"
+  }
+ ],
+ "PHY 102|Electrochemistry and bioelectricity|Cells and batteries": [
+  {
+   "name": "nf-phy102-s-lead-acid",
+   "caption": "A car battery of six lead-acid cells"
+  }
+ ],
+ "PHY 102|Electrochemistry and bioelectricity|Bioelectric signals": [
+  {
+   "name": "nf-phy102-s-ecg-trace",
+   "caption": "An ECG trace and the heart rate from it"
+  }
+ ],
+ "PHY 102|Electrochemistry and bioelectricity|Electrical measurements in medicine": [
+  {
+   "name": "nf-phy102-s-amplifier",
+   "caption": "Amplifying a 1.0 mV ECG signal"
+  }
+ ],
+ "PHY 102|Electrochemistry and bioelectricity|Battery capacity": [
+  {
+   "name": "nf-phy102-s-batt-time",
+   "caption": "Battery run time against load current for 40 A h"
+  }
+ ],
+ "PHY 102|Electromagnetic waves and spectrum|Nature of EM waves": [
+  {
+   "name": "nf-phy102-s-em-wave",
+   "caption": "An electromagnetic wave: E and B at right angles"
+  }
+ ],
+ "PHY 102|Electromagnetic waves and spectrum|Uses of the spectrum": [
+  {
+   "name": "nf-phy102-s-spectrum-uses",
+   "caption": "Uses of each part of the spectrum, with the microwave oven wavelength"
+  }
+ ],
+ "PHY 102|Electromagnetic waves and spectrum|Radiation safety basics": [
+  {
+   "name": "nf-phy102-s-dose-distance",
+   "caption": "Dose rate against distance from a source"
+  }
+ ],
+ "PHY 102|Electromagnetic waves and spectrum|Wavelength numbers": [
+  {
+   "name": "nf-phy102-s-wavelength-table",
+   "caption": "Wavelength against frequency across the spectrum"
+  }
  ]
 }
