@@ -126,5 +126,69 @@
       "name": "nf-pcy101-stability",
       "caption": "What spoils medicines"
     }
+  ],
+  "PCY 101|Pharmacy law and records": [
+    {
+      "name": "nf-pcy101-law",
+      "caption": "Law, records and conduct"
+    }
+  ],
+  "PCY 101|Communication in the health team": [
+    {
+      "name": "nf-pcy101-prescriber-contact",
+      "caption": "Contacting a prescriber"
+    }
+  ],
+  "PCY 101|Biotechnology and new therapies": [
+    {
+      "name": "nf-pcy101-biologicals",
+      "caption": "Biotechnology medicines"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: infusion and drops": [
+    {
+      "name": "nf-pcy101-infusion",
+      "caption": "Infusion calculations"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: quantities and ratios": [
+    {
+      "name": "nf-pcy101-ratios",
+      "caption": "Ratio strength and scaling"
+    }
+  ],
+  "PCY 101|Physiology basics for pharmacy": [
+    {
+      "name": "nf-pcy101-body-systems",
+      "caption": "Body systems"
+    },
+    {
+      "name": "nf-pcy101-vital-signs",
+      "caption": "Vital signs"
+    }
+  ],
+  "PCY 101|Study skills for pharmacy students": [
+    {
+      "name": "nf-pcy101-study",
+      "caption": "Study and exam technique"
+    }
+  ],
+  "PCY 101|Ethics cases in pharmacy": [
+    {
+      "name": "nf-pcy101-ethics",
+      "caption": "Four ethical principles"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: kinetics basics": [
+    {
+      "name": "nf-pcy101-half-life",
+      "caption": "Half life: level after each half life"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: stock and cost": [
+    {
+      "name": "nf-pcy101-stock-cost",
+      "caption": "Stock and cost"
+    }
   ]
 }
