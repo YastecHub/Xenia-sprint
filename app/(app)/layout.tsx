@@ -2,6 +2,8 @@ import { CoursePrompt } from "@/components/CoursePrompt";
 import { WinnersGate } from "@/components/MonthWinners";
 import { PayRecheck } from "@/components/PayRecheck";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { LevelInvite } from "@/components/LevelInvite";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import { requireUser } from "@/lib/session";
@@ -37,11 +39,22 @@ import { PlanGate } from "@/components/PlanGate";
 import type { MyPlan } from "@/lib/pay/plans";
 import { DeviceGuard } from "@/components/DeviceGuard";
 
+async function openInvited() {
+  "use server";
+  const { sb } = await requireUser();
+  const { error } = await sb.rpc("set_track", { p_track: "100l" });
+  if (error) redirect("/level");
+  revalidatePath("/", "layout");
+  redirect("/learn");
+}
+
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const { sb, profile, isStaff } = await requireUser();
   if (!profile.onboarded) redirect("/onboarding");
   const plan = isStaff ? null : ((await sb.rpc("my_plan")).data as MyPlan | null);
   const locked = plan?.state === "locked";   // the database decides, and it also refuses the content
+  // Accounts given early access to 100 level are invited in until they switch to it.
+  const invited = (profile as { track?: string }).track !== "100l" && !!(await sb.from("track_access").select("track").eq("user_id", profile.id).eq("track", "100l").maybeSingle()).data;
   return (
     <div className="side-room">
       <Suspense fallback={null}><NavProgress /></Suspense><PayRecheck /><WinnersGate /><CoursePrompt userId={profile.id} />
@@ -52,6 +65,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <GlobalHaptics /><DeviceGuard userId={profile.id} />
       <PromoPopup /><StreakCelebration /><XpToast /><DailyChest /><ChestUnlocked /><InviteApply />
       <PushPrompt userId={profile.id} /><InstallPrompt />
+      {invited && <LevelInvite userId={profile.id} open={openInvited} />}
       <ReminderRunner userId={profile.id} />
       <Nav isStaff={isStaff} locked={locked} atlas={(profile as { track?: string }).track === "mbbs"} />
       {/* JUPEB has no atlas. */}

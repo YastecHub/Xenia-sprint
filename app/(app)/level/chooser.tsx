@@ -21,7 +21,7 @@ export function LevelChooser({ tracks, current, admin, left, choose }: { tracks:
       <input ref={field} type="hidden" name="track" />
       {tracks.map((t) => (
         <button key={t.id} type="button" onClick={() => { if (t.id === current) return; if (admin) go(t.id); else if (left > 0) setAsk(t); }} className="set-card w-full flex items-center gap-3 text-left" aria-current={current === t.id}>
-          <span className="flex-1 min-w-0"><span className="block font-black">{t.title}</span>{!t.open && <span className="block text-sm font-bold opacity-60">Only you can see this</span>}</span>
+          <span className="flex-1 min-w-0"><span className="block font-black">{t.title}</span>{!t.open && <span className="block text-sm font-bold opacity-60">{admin ? "Only you can see this" : "Early access"}</span>}</span>
           {current === t.id && <span className="rounded-full bg-gold-soft px-3 py-1 text-xs font-black text-gold-deep">Current</span>}
         </button>
       ))}
