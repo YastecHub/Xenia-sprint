@@ -740,5 +740,197 @@
       "name": "nf-chm101-amine-s4",
       "caption": "Heterocycles and biomolecules"
     }
+  ],
+  "CHM 101|Carbohydrates lipids and natural products|Carbohydrates": [
+    {
+      "name": "nf-chm101-carb-s1",
+      "caption": "Carbohydrates"
+    }
+  ],
+  "CHM 101|Carbohydrates lipids and natural products|Lipids": [
+    {
+      "name": "nf-chm101-carb-s2",
+      "caption": "Lipids"
+    }
+  ],
+  "CHM 101|Carbohydrates lipids and natural products|Vitamins and drugs": [
+    {
+      "name": "nf-chm101-carb-s3",
+      "caption": "Vitamins and drugs"
+    }
+  ],
+  "CHM 101|Carbohydrates lipids and natural products|Proteins and enzymes": [
+    {
+      "name": "nf-chm101-carb-s4",
+      "caption": "Proteins and enzymes"
+    }
+  ],
+  "CHM 101|Analytical chemistry|Qualitative analysis of cations": [
+    {
+      "name": "nf-chm101-anal-s1",
+      "caption": "Qualitative analysis of cations"
+    }
+  ],
+  "CHM 101|Analytical chemistry|Qualitative analysis of anions": [
+    {
+      "name": "nf-chm101-anal-s2",
+      "caption": "Qualitative analysis of anions"
+    }
+  ],
+  "CHM 101|Analytical chemistry|Errors and measurements": [
+    {
+      "name": "nf-chm101-anal-s3",
+      "caption": "Errors and measurements"
+    }
+  ],
+  "CHM 101|Analytical chemistry|Instrumental methods": [
+    {
+      "name": "nf-chm101-anal-s4",
+      "caption": "Instrumental methods"
+    }
+  ],
+  "CHM 101|Solid state and phase behaviour|Crystal types": [
+    {
+      "name": "nf-chm101-solid-s1",
+      "caption": "Crystal types and unit cells"
+    }
+  ],
+  "CHM 101|Solid state and phase behaviour|Phase changes and diagrams": [
+    {
+      "name": "nf-chm101-solid-s2",
+      "caption": "Phase changes and diagrams"
+    }
+  ],
+  "CHM 101|Solid state and phase behaviour|Surface chemistry": [
+    {
+      "name": "nf-chm101-solid-s3",
+      "caption": "Surface chemistry"
+    }
+  ],
+  "CHM 101|Solid state and phase behaviour|Solutions of gases and distribution": [
+    {
+      "name": "nf-chm101-solid-s4",
+      "caption": "Solutions of gases and distribution"
+    }
+  ],
+  "CHM 101|Industrial chemistry|Haber and contact processes": [
+    {
+      "name": "nf-chm101-ind-s1",
+      "caption": "Haber and contact processes: conditions"
+    }
+  ],
+  "CHM 101|Industrial chemistry|Chlor alkali cement and glass": [
+    {
+      "name": "nf-chm101-ind-s2",
+      "caption": "Chlor-alkali, cement and glass"
+    }
+  ],
+  "CHM 101|Industrial chemistry|Fermentation and food chemistry": [
+    {
+      "name": "nf-chm101-ind-s3",
+      "caption": "Fermentation and food chemistry"
+    }
+  ],
+  "CHM 101|Industrial chemistry|Safety and green principles": [
+    {
+      "name": "nf-chm101-ind-s4",
+      "caption": "Safety and green chemistry"
+    }
+  ],
+  "CHM 101|Stoichiometry problem workshop|Mole conversions": [
+    {
+      "name": "nf-chm101-work-s1",
+      "caption": "Mole conversions"
+    }
+  ],
+  "CHM 101|Stoichiometry problem workshop|Equation calculations": [
+    {
+      "name": "nf-chm101-work-s2",
+      "caption": "Equation calculations"
+    }
+  ],
+  "CHM 101|Stoichiometry problem workshop|Gas volume reactions": [
+    {
+      "name": "nf-chm101-work-s3",
+      "caption": "Gas volume reactions"
+    }
+  ],
+  "CHM 101|Stoichiometry problem workshop|Concentration problems": [
+    {
+      "name": "nf-chm101-work-s4",
+      "caption": "Concentration problems"
+    }
+  ],
+  "CHM 101|Organic identification tests|Functional group tests": [
+    {
+      "name": "nf-chm101-tests-s1",
+      "caption": "Functional group tests: decision chain"
+    }
+  ],
+  "CHM 101|Organic identification tests|Physical constants and purity": [
+    {
+      "name": "nf-chm101-tests-s2",
+      "caption": "Physical constants and purity"
+    }
+  ],
+  "CHM 101|Organic identification tests|Elemental analysis": [
+    {
+      "name": "nf-chm101-tests-s3",
+      "caption": "Elemental analysis"
+    }
+  ],
+  "CHM 101|Organic identification tests|Spectroscopy basics": [
+    {
+      "name": "nf-chm101-tests-s4",
+      "caption": "Spectroscopy basics"
+    }
+  ],
+  "CHM 101|Revision: physical chemistry|Atoms and bonding review": [
+    {
+      "name": "nf-chm101-revp-s1",
+      "caption": "Atoms and bonding review"
+    }
+  ],
+  "CHM 101|Revision: physical chemistry|Energetics and equilibrium review": [
+    {
+      "name": "nf-chm101-revp-s2",
+      "caption": "Energetics and equilibrium review"
+    }
+  ],
+  "CHM 101|Revision: physical chemistry|Solutions and electrochemistry review": [
+    {
+      "name": "nf-chm101-revp-s3",
+      "caption": "Solutions and electrochemistry review"
+    }
+  ],
+  "CHM 101|Revision: physical chemistry|Kinetics and gases review": [
+    {
+      "name": "nf-chm101-revp-s4",
+      "caption": "Kinetics and gases review"
+    }
+  ],
+  "CHM 101|Revision: inorganic and organic chemistry|Elements review": [
+    {
+      "name": "nf-chm101-revio-s1",
+      "caption": "Elements review"
+    }
+  ],
+  "CHM 101|Revision: inorganic and organic chemistry|Functional groups review": [
+    {
+      "name": "nf-chm101-revio-s2",
+      "caption": "Functional groups review"
+    }
+  ],
+  "CHM 101|Revision: inorganic and organic chemistry|Organic reactions review": [
+    {
+      "name": "nf-chm101-revio-s3",
+      "caption": "Organic reactions review"
+    }
+  ],
+  "CHM 101|Revision: inorganic and organic chemistry|Named processes review": [
+    {
+      "name": "nf-chm101-revio-s4",
+      "caption": "Named processes review"
+    }
   ]
 }
