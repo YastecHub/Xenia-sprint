@@ -1,1 +1,106 @@
-{}
+{
+  "CHM 102|Practical: qualitative salt analysis": [
+    {
+      "name": "nf-chm102-salt-analysis",
+      "caption": "Anion tests and gas tests for salt analysis"
+    }
+  ],
+  "CHM 102|Isolation and purification of organic compounds": [
+    {
+      "name": "nf-chm102-isolation-purification",
+      "caption": "Simple distillation and the main purification methods"
+    }
+  ],
+  "CHM 102|Elemental and molecular analysis": [
+    {
+      "name": "nf-chm102-elemental-molecular-analysis",
+      "caption": "Detecting elements and finding empirical and molecular formulae"
+    }
+  ],
+  "CHM 102|Organometallic and synthesis": [
+    {
+      "name": "nf-chm102-grignard",
+      "caption": "Grignard reagent and the products it makes"
+    }
+  ],
+  "CHM 102|Spectroscopy of organic compounds": [
+    {
+      "name": "nf-chm102-spectroscopy",
+      "caption": "Infrared absorptions, proton NMR and mass spectrum"
+    }
+  ],
+  "CHM 102|Organic revision and problem solving": [
+    {
+      "name": "nf-chm102-revision-reagents",
+      "caption": "Common reagents and a method for solving problems"
+    }
+  ],
+  "CHM 102|Final revision: organic chemistry": [
+    {
+      "name": "nf-chm102-final-mechanisms",
+      "caption": "The main reaction mechanisms compared"
+    }
+  ],
+  "CHM 102|Test 1: lessons 1 to 6": [
+    {
+      "name": "nf-org-intro-1",
+      "caption": "Recap: carbon bonds and reactive intermediates"
+    },
+    {
+      "name": "nf-org-groups-1",
+      "caption": "Recap: functional groups and naming"
+    }
+  ],
+  "CHM 102|Test 2: lessons 7 to 12": [
+    {
+      "name": "nf-org-naming-1",
+      "caption": "Recap: numbering the longest chain"
+    },
+    {
+      "name": "nf-org-iso-1",
+      "caption": "Recap: structural, geometrical and optical isomers"
+    },
+    {
+      "name": "nf-org-mech-1",
+      "caption": "Recap: substitution, elimination and addition"
+    }
+  ],
+  "CHM 102|Test 3: lessons 13 to 18": [
+    {
+      "name": "nf-org-alkene-1",
+      "caption": "Recap: addition and oxidation of the double bond"
+    },
+    {
+      "name": "nf-org-alcohol-3",
+      "caption": "Recap: oxidation and dehydration of ethanol"
+    },
+    {
+      "name": "nf-org-carbonyl-1",
+      "caption": "Recap: aldehydes and ketones"
+    }
+  ],
+  "CHM 102|Test 4: lessons 19 to 24": [
+    {
+      "name": "nf-org-acid-1",
+      "caption": "Recap: carboxylic acids and derivatives"
+    },
+    {
+      "name": "nf-org-arom-1",
+      "caption": "Recap: benzene and its derivatives"
+    },
+    {
+      "name": "nf-org-amine-1",
+      "caption": "Recap: amines and the diazonium ion"
+    }
+  ],
+  "CHM 102|Final Boss: Organic Chemistry": [
+    {
+      "name": "nf-org-mech-1",
+      "caption": "Recap: substitution, elimination and addition"
+    },
+    {
+      "name": "nf-chm102-final-mechanisms",
+      "caption": "The main reaction mechanisms compared"
+    }
+  ]
+}
