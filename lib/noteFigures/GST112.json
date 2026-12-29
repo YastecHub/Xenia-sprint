@@ -1,1 +1,10 @@
-{}
+{
+ "GST 112|The Yoruba": [{"name":"nf-gst112-yoruba-kings","caption":"Yoruba towns and the titles of their kings"},{"name":"nf-gst112-yoruba-life","caption":"Yoruba household, naming and marriage customs"}],
+ "GST 112|The Igbo": [{"name":"nf-gst112-igbo-gov","caption":"Units of Igbo village government"},{"name":"nf-gst112-igbo-week","caption":"The four day Igbo market week"}],
+ "GST 112|The Hausa and Fulani": [{"name":"nf-gst112-hausa-states","caption":"Hausa states and what they were known for"},{"name":"nf-gst112-sokoto","caption":"From the 1804 jihad to the Sokoto Caliphate"}],
+ "GST 112|Kanem Bornu empire": [{"name":"nf-gst112-bornu-titles","caption":"Titles in Kanem-Bornu"},{"name":"nf-gst112-bornu-capitals","caption":"The capitals of Kanem-Bornu"}],
+ "GST 112|The Oyo empire": [{"name":"nf-gst112-oyo-gov","caption":"Sharing power in Oyo"},{"name":"nf-gst112-oyo-decline","caption":"Why the Oyo empire declined"}],
+ "GST 112|The Benin kingdom": [{"name":"nf-gst112-benin-titles","caption":"Titles and guilds of Benin"},{"name":"nf-gst112-benin-timeline","caption":"The Benin Kingdom over time"}],
+ "GST 112|Other precolonial states": [{"name":"nf-gst112-niger-benue","caption":"Peoples of the Niger-Benue area"},{"name":"nf-gst112-delta-states","caption":"Delta and Cross River peoples"}],
+ "GST 112|Early contacts and colonial conquest": [{"name":"nf-gst112-contact","caption":"From early contact to the amalgamation of 1914"}]
+}
