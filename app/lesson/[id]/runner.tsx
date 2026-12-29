@@ -1,6 +1,4 @@
 "use client";
-import { Pic } from "@/components/SectionPicture";
-import { iconFor, TILE_FALLBACK } from "@/lib/sectionPicture";
 import { NoteClipper } from "@/components/NoteClipper";
 import { StudySound } from "@/components/StudySound";
 import { cheerFor } from "@/lib/cheer";
@@ -37,18 +35,13 @@ type Props = { intro?: { overview: string; concepts: [string, string][] } | null
 
 const shuffle = <T,>(a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
-const TONES = ["#1CB0F6", "#CE82FF", "#FF9600", "#00B894"];
-
-/** Before the detail: what the lesson is about, and its main words explained in plain language, each with a picture. */
+/** Before the detail: what the lesson is about and its main words, kept short and plain so it does not push the lesson down. */
 function ConceptIntro({ overview, concepts }: { overview: string; concepts: [string, string][] }) {
-  return (<section className="space-y-3" aria-label="Introduction">
-    <div className="card"><h2 className="text-xs font-black uppercase tracking-widest text-muted">Introduction</h2><p className="mt-1 font-bold">{overview}</p></div>
-    <h2 className="px-1 text-sm font-black uppercase tracking-wide text-muted">Concepts you will meet</h2>
-    <ul className="grid gap-2.5 sm:grid-cols-2">{concepts.map(([term, meaning], i) => (
-      <li key={term} className="flex items-center gap-3 rounded-2xl border-2 p-3" style={{ borderColor: TONES[i % 4], background: `color-mix(in srgb, ${TONES[i % 4]} 9%, var(--color-paper))` }}>
-        <span className="grid size-12 shrink-0 place-items-center rounded-full text-2xl text-white" style={{ background: TONES[i % 4] }}><Pic name={iconFor(term) ?? iconFor(meaning) ?? TILE_FALLBACK} /></span>
-        <span className="min-w-0"><span className="block font-black leading-tight">{term}</span><span className="block text-sm font-semibold text-muted">{meaning}</span></span>
-      </li>))}</ul>
+  return (<section className="rounded-2xl border border-line bg-paper px-4 py-3" aria-label="Introduction">
+    <p className="font-bold leading-snug">{overview}</p>
+    <h2 className="mt-3 text-xs font-black uppercase tracking-widest text-muted">Key terms</h2>
+    <dl className="mt-1 divide-y divide-line">{concepts.map(([term, meaning]) => (
+      <div key={term} className="py-1.5 text-[0.95rem] leading-snug"><dt className="inline font-black">{term}: </dt><dd className="inline font-semibold text-muted">{meaning}</dd></div>))}</dl>
   </section>);
 }
 
@@ -296,10 +289,10 @@ export function LessonFlow({ intro, retLesson, lessonId, title, body, objectives
     <NoteClipper source={title} />
     {retLesson && <Link href={`/lesson/${retLesson.id}`} className="term-back">← Back to “{retLesson.title}”</Link>}
     <div data-clip className="max-w-2xl mx-auto px-4 pt-5 pb-32 space-y-4">
-      <div className="flex items-center gap-3"><Mascot name={pickChar("id]/runner.tsx2")} size={84} /><div><div className="text-xs font-black uppercase tracking-widest text-muted">Lesson</div><h1 className="text-2xl leading-tight">{title}</h1></div></div>
+      <div className="flex items-center gap-3"><Mascot name={pickChar("id]/runner.tsx2")} size={52} /><div><div className="text-xs font-black uppercase tracking-widest text-muted">Lesson</div><h1 className="text-xl leading-tight">{title}</h1></div></div>
       {isSample && <Notice>Sample content: unverified demonstration material, not official CCMAS teaching.</Notice>}
       {intro && <ConceptIntro {...intro} />}
-      {objectives.length > 0 && <div className="rounded-2xl bg-info-soft p-4"><div className="font-black text-info-dark mb-1">You will learn</div><ul className="list-disc pl-5 text-sm font-bold space-y-0.5">{objectives.map((o) => <li key={o}>{o}</li>)}</ul></div>}
+      {objectives.length > 0 && <div className="rounded-2xl border border-line bg-paper px-4 py-3"><h2 className="text-xs font-black uppercase tracking-widest text-muted mb-1">You will learn</h2><ul className="list-disc pl-5 text-sm font-semibold leading-snug space-y-0.5">{objectives.map((o) => <li key={o}>{o}</li>)}</ul></div>}
       {sections && sections.length > 0 ? <Sections lessonId={lessonId} topic={title} sections={sections} done={sectionsDone ?? []} ticks={ticks} cards={cards} onChecks={setChecksLeft} /> : <Md text={body} />}
       {sourceRef && !/AI-written/i.test(sourceRef) && <p className="text-xs text-muted">Source: {sourceRef}</p>}
       {error && <Notice kind="bad">{/foreign key|violates|constraint/i.test(error) ? "Something went wrong saving your quiz. Please press Continue again." : error}</Notice>}
