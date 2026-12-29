@@ -1,1 +1,10 @@
-{}
+{
+ "GST 111|English vowel sounds": [{"name":"nf-gst111-vowels","caption":"The 12 pure vowels and 8 glides of English"}],
+ "GST 111|English consonant sounds": [{"name":"nf-gst111-consonants","caption":"Consonants grouped by place of articulation"},{"name":"nf-gst111-voicing","caption":"Voiceless and voiced consonant pairs"}],
+ "GST 111|Syllables and stress": [{"name":"nf-gst111-stress","caption":"Syllable counts and the stressed syllable"}],
+ "GST 111|Tenses": [{"name":"nf-gst111-tenses","caption":"Simple, continuous and perfect in present, past and future"}],
+ "GST 111|Active and passive voice": [{"name":"nf-gst111-passive","caption":"Turning an active sentence into a passive one"}],
+ "GST 111|Phrases": [{"name":"nf-gst111-phrases","caption":"Five kinds of phrase"}],
+ "GST 111|Clauses": [{"name":"nf-gst111-clauses","caption":"Main clauses and subordinate clauses"}],
+ "GST 111|Sentence types": [{"name":"nf-gst111-sentence-structure","caption":"Simple, compound, complex and compound-complex"},{"name":"nf-gst111-sentence-function","caption":"Statement, question, command and exclamation"}]
+}
