@@ -58,5 +58,77 @@
    "name": "nf-phy101-incline",
    "caption": "Resolving weight on a slope"
   }
+ ],
+ "PHY 101|Work, energy and power applications": [
+  {
+   "name": "nf-phy101-energy-ramp",
+   "caption": "Energy changes form on a smooth track but the total stays the same"
+  },
+  {
+   "name": "nf-phy101-work-power",
+   "caption": "Work done by a slanted force, and power"
+  }
+ ],
+ "PHY 101|Rotational dynamics": [
+  {
+   "name": "nf-phy101-torque",
+   "caption": "Torque depends on the force and its perpendicular distance"
+  },
+  {
+   "name": "nf-phy101-inertia",
+   "caption": "Moment of inertia of common shapes"
+  }
+ ],
+ "PHY 101|Gravitation": [
+  {
+   "name": "nf-phy101-kepler",
+   "caption": "Kepler's third law on a log graph for six planets"
+  },
+  {
+   "name": "nf-phy101-orbit",
+   "caption": "Orbit speed, escape speed and how g falls with distance"
+  }
+ ],
+ "PHY 101|Elasticity basics": [
+  {
+   "name": "nf-phy101-hooke",
+   "caption": "Force against extension for a spring"
+  },
+  {
+   "name": "nf-phy101-stress-strain",
+   "caption": "Stress-strain curve of a metal wire"
+  }
+ ],
+ "PHY 101|Fluids at rest": [
+  {
+   "name": "nf-phy101-pressure-depth",
+   "caption": "Pressure grows steadily with depth"
+  },
+  {
+   "name": "nf-phy101-hydraulic",
+   "caption": "A hydraulic lift multiplies force"
+  }
+ ],
+ "PHY 101|Fluids in motion": [
+  {
+   "name": "nf-phy101-bernoulli",
+   "caption": "Speed and pressure in a pipe that narrows"
+  }
+ ],
+ "PHY 101|Simple harmonic motion basics": [
+  {
+   "name": "nf-phy101-shm-graphs",
+   "caption": "Displacement, velocity and acceleration of SHM against time"
+  },
+  {
+   "name": "nf-phy101-shm-spring",
+   "caption": "Force, speed and acceleration of a mass on a spring"
+  }
+ ],
+ "PHY 101|Thermal properties of matter": [
+  {
+   "name": "nf-phy101-heating",
+   "caption": "Heating curve of water from ice to steam"
+  }
  ]
 }
