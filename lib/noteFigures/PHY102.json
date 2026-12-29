@@ -538,5 +538,149 @@
    "name": "nf-phy102-s-wavelength-table",
    "caption": "Wavelength against frequency across the spectrum"
   }
+ ],
+ "PHY 102|Problem practice: Ohm law|Voltage": [
+  {
+   "name": "nf-phy102-s-v-ir",
+   "caption": "Voltage against current for several resistors"
+  }
+ ],
+ "PHY 102|Problem practice: Ohm law|Current": [
+  {
+   "name": "nf-phy102-s-i-vr",
+   "caption": "Current against voltage for a 4 Ω resistor"
+  }
+ ],
+ "PHY 102|Problem practice: Ohm law|Resistance": [
+  {
+   "name": "nf-phy102-s-r-vi",
+   "caption": "Resistance found from voltage and current"
+  }
+ ],
+ "PHY 102|Problem practice: Ohm law|Conductance": [
+  {
+   "name": "nf-phy102-s-conductance",
+   "caption": "Conductance is the reciprocal of resistance"
+  }
+ ],
+ "PHY 102|Problem practice: resistor networks|Equal parallel pairs": [
+  {
+   "name": "nf-phy102-s-equal-parallel",
+   "caption": "Two equal resistors in parallel"
+  }
+ ],
+ "PHY 102|Problem practice: resistor networks|Unequal parallel pairs": [
+  {
+   "name": "nf-phy102-s-unequal-par",
+   "caption": "Parallel resistance of 12 Ω with a variable resistor"
+  }
+ ],
+ "PHY 102|Problem practice: resistor networks|Three in series": [
+  {
+   "name": "nf-phy102-s-three-series",
+   "caption": "2 Ω, 3 Ω and 5 Ω in series across 20 V"
+  }
+ ],
+ "PHY 102|Problem practice: resistor networks|Potential divider": [
+  {
+   "name": "nf-phy102-s-divider",
+   "caption": "A potential divider of 4 kΩ and 6 kΩ across 10 V"
+  }
+ ],
+ "PHY 102|Problem practice: electrical power|Power from V and I": [
+  {
+   "name": "nf-phy102-s-p-v12",
+   "caption": "Power against current at 12 V"
+  }
+ ],
+ "PHY 102|Problem practice: electrical power|Heating in a resistor": [
+  {
+   "name": "nf-phy102-s-i2r",
+   "caption": "Heating power against current for a 5 Ω resistor"
+  }
+ ],
+ "PHY 102|Problem practice: electrical power|Cost of energy": [
+  {
+   "name": "nf-phy102-s-cost",
+   "caption": "Cost against time for a 2 kW heater"
+  }
+ ],
+ "PHY 102|Problem practice: electrical power|Current rating": [
+  {
+   "name": "nf-phy102-s-fuse-rating",
+   "caption": "Choosing a fuse for three appliances on 230 V"
+  }
+ ],
+ "PHY 102|Problem practice: capacitors|Parallel totals": [
+  {
+   "name": "nf-phy102-s-cap-par",
+   "caption": "Total capacitance of 3 μF with a second capacitor in parallel"
+  }
+ ],
+ "PHY 102|Problem practice: capacitors|Series totals": [
+  {
+   "name": "nf-phy102-s-cap-ser",
+   "caption": "Total capacitance of 6 μF in series with a second capacitor"
+  }
+ ],
+ "PHY 102|Problem practice: capacitors|Voltage from charge": [
+  {
+   "name": "nf-phy102-s-v-qc",
+   "caption": "Voltage against charge for an 8 μF capacitor"
+  }
+ ],
+ "PHY 102|Problem practice: capacitors|Time constants": [
+  {
+   "name": "nf-phy102-s-tau-table",
+   "caption": "Time constants for three RC combinations"
+  }
+ ],
+ "PHY 102|Problem practice: electric fields|Uniform field": [
+  {
+   "name": "nf-phy102-s-e-vd",
+   "caption": "Field between plates against plate separation at 100 V"
+  }
+ ],
+ "PHY 102|Problem practice: electric fields|Force in a field": [
+  {
+   "name": "nf-phy102-s-f-qe",
+   "caption": "Force against charge in a field of 5000 N/C"
+  }
+ ],
+ "PHY 102|Problem practice: electric fields|Inverse square change": [
+  {
+   "name": "nf-phy102-s-e-inv2",
+   "caption": "Field against distance in units of r"
+  }
+ ],
+ "PHY 102|Problem practice: electric fields|Work on a charge": [
+  {
+   "name": "nf-phy102-s-w-qv",
+   "caption": "Work done against voltage for a 2 μC charge"
+  }
+ ],
+ "PHY 102|Problem practice: internal resistance|Voltage left for the load": [
+  {
+   "name": "nf-phy102-s-v-load",
+   "caption": "Terminal voltage against current, E = 12 V, r = 0.5 Ω"
+  }
+ ],
+ "PHY 102|Problem practice: internal resistance|Lost volts": [
+  {
+   "name": "nf-phy102-s-lost-v",
+   "caption": "Lost volts against current for r = 0.5 Ω"
+  }
+ ],
+ "PHY 102|Problem practice: internal resistance|Cells in series": [
+  {
+   "name": "nf-phy102-s-cells-series",
+   "caption": "Four 1.5 V cells in series, each with 0.2 Ω"
+  }
+ ],
+ "PHY 102|Problem practice: internal resistance|Finding emf": [
+  {
+   "name": "nf-phy102-s-find-emf",
+   "caption": "Terminal voltage at two currents gives the emf"
+  }
  ]
 }
