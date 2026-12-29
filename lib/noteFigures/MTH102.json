@@ -78,5 +78,85 @@
    "name": "nf-mth102-average-instant",
    "caption": "Average rate and instantaneous rate"
   }
+ ],
+ "MTH 102|Indefinite integrals": [
+  {
+   "name": "nf-mth102-integral-family",
+   "caption": "A family of curves with the same gradient"
+  },
+  {
+   "name": "nf-mth102-integral-rules",
+   "caption": "The basic integration rules with examples"
+  }
+ ],
+ "MTH 102|Definite integrals and areas": [
+  {
+   "name": "nf-mth102-definite-area",
+   "caption": "A definite integral as the area under y = x^2"
+  },
+  {
+   "name": "nf-mth102-area-signed",
+   "caption": "Area above and below the axis"
+  }
+ ],
+ "MTH 102|Trigonometric integrals": [
+  {
+   "name": "nf-mth102-sine-area",
+   "caption": "The area under one arch of sin x"
+  },
+  {
+   "name": "nf-mth102-trig-integrals",
+   "caption": "Trigonometric integrals with examples"
+  }
+ ],
+ "MTH 102|Integration by substitution": [
+  {
+   "name": "nf-mth102-substitution-steps",
+   "caption": "Integration by substitution in five steps"
+  },
+  {
+   "name": "nf-mth102-substitution-limits",
+   "caption": "Changing the limits in a substitution"
+  }
+ ],
+ "MTH 102|Integration by parts idea": [
+  {
+   "name": "nf-mth102-parts-example",
+   "caption": "Integration by parts worked through"
+  },
+  {
+   "name": "nf-mth102-parts-choice",
+   "caption": "Choosing u in integration by parts"
+  }
+ ],
+ "MTH 102|Differential equations basics": [
+  {
+   "name": "nf-mth102-slope-field",
+   "caption": "A slope field and the solution through a point"
+  },
+  {
+   "name": "nf-mth102-separable-steps",
+   "caption": "Solving a separable differential equation"
+  }
+ ],
+ "MTH 102|Mean value and averages": [
+  {
+   "name": "nf-mth102-average-value",
+   "caption": "The average value of a function"
+  },
+  {
+   "name": "nf-mth102-mean-value-theorem",
+   "caption": "The mean value theorem"
+  }
+ ],
+ "MTH 102|Areas between curves": [
+  {
+   "name": "nf-mth102-between-curves",
+   "caption": "The area between y = x and y = x^2"
+  },
+  {
+   "name": "nf-mth102-between-curves-two",
+   "caption": "Area between a parabola and a line"
+  }
  ]
 }
