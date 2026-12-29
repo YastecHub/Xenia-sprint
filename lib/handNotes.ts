@@ -159,9 +159,21 @@ export async function handPdf(d: HandData): Promise<Uint8Array> {
   for (const l of wrap(name, title, 46, IN)) { page.drawRectangle({ x: M - 4, y: y - 45, width: title.widthOfTextAtSize(l, 46) + 10, height: 17, color: GOLD, opacity: 0.7 }); lines([l], M, 46, title, INK, 50); }
   y -= 18; if (hero) figure(hero, "", 210);
   box("The big idea", first, TINT[3], 22);
-  const terms = items.filter((x) => x.t).slice(0, 6);
-  if (terms.length >= 3) { sheet(); map(terms); }
-  sheet();
+  // The topic map is built from the section's defined terms, or from the words set in bold when the text is written as prose.
+  let terms = items.filter((x) => x.t).slice(0, 6);
+  if (terms.length < 3) {
+    const flat = clean(d.body.replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/^#+.*$/gm, " ").replace(/^\s*\d+[.)]\s.*$/gm, " ")).replace(/\*\*/g, "");
+    const sentences = flat.split(/(?<=[.!?])\s+/);
+    const seenT = new Set<string>(); const out: Item[] = [];
+    for (const m of d.body.matchAll(/\*\*([^*\n]{2,38})\*\*/g)) {
+      const t = clean(m[1]).replace(/[:.]$/, ""); const k = key(t); if (!t || seenT.has(k)) continue;
+      const sent = sentences.find((x) => key(x).includes(k) && x.length > t.length + 24);
+      if (sent) { seenT.add(k); out.push({ t: cap(t), d: cap(sent.replace(/^(and|but|so|then)\s+/i, "")) }); }
+      if (out.length >= 6) break;
+    }
+    if (out.length >= 3) terms = out;
+  }
+  if (terms.length >= 3) { sheet(); map(terms); sheet(); } else { y -= 14; }
   // Pictures sit between the notes, not in a block of their own.
   const queue = pics.slice();
   const show = () => { const x = queue.shift(); if (x) figure(x.pic, x.caption, x.max); };
@@ -169,6 +181,7 @@ export async function handPdf(d: HandData): Promise<Uint8Array> {
   rest.forEach((t) => para(t));
   let n = 0;
   groups.forEach((g, gi) => {
+    n = 0;
     heading(gi === 0 && /key points/i.test(g.h) ? "Get these first" : /more key points/i.test(g.h) ? "Go a step deeper" : g.h);
     g.text.forEach((t, k) => { para(t); if (k % 4 === 3) show(); });
     g.items.forEach((i, k) => { if (gi === 0 && i.t) box(i.t, i.d, TINT[k % 4]); else point(++n, i.t, i.d); if (k % 4 === 3) show(); });

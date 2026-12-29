@@ -1,2 +1,3 @@
 -- Applied via MCP: mock exam history (cbt_attempts, own rows readable) and cbt_record(), which re-marks the answers server side and stores score plus per-lesson results.
 create table if not exists public.cbt_attempts (id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade, module_id uuid not null references public.modules(id) on delete cascade, n int not null, good int not null, secs int, topics jsonb not null default '{}'::jsonb, at timestamptz not null default now());
+-- award_exam(p_module, p_n, p_good, p_secs, p_limit): accuracy pays 2 to 7, finishing well inside the time adds up to 3 (score 60% or better only).

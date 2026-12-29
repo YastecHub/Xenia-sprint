@@ -85,7 +85,7 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
     setMarks(new Map(marked.map((m) => [m.id, m])));
     const good = marked.filter((m) => picked[m.id] === m.correct).length;
     void supabaseBrowser().rpc("cbt_record", { p_module: mod, p_answers: answers, p_secs: Math.max(0, seconds(paper.length, chosen?.code ?? "") - left) });
-    void supabaseBrowser().rpc("award_exam", { p_module: mod, p_n: paper.length, p_good: good }).then((r) => { if (typeof r.data === "number" && r.data > 0) showXp(r.data, "Mock exam finished"); });
+    void supabaseBrowser().rpc("award_exam", { p_module: mod, p_n: paper.length, p_good: good, p_secs: Math.max(0, seconds(paper.length, chosen?.code ?? "") - left), p_limit: seconds(paper.length, chosen?.code ?? "") }).then((r) => { if (typeof r.data === "number" && r.data > 0) showXp(r.data, "Mock exam finished"); });
     window.scrollTo({ top: 0 });
   }, [paper, picked, mod, left, chosen]);
   const send = useRef(submit);
