@@ -14,5 +14,13 @@
  "COS 101|Logic and Boolean algebra": [{"name":"nf-cos101-gates","caption":"AND, OR and NOT gates with truth tables"},{"name":"nf-cos101-gates2","caption":"NAND, NOR and XOR gates with truth tables"}],
  "COS 101|Databases and information systems": [{"name":"nf-cos101-dbterms","caption":"Table, record, field and primary key"}],
  "COS 101|The web and internet services": [{"name":"nf-cos101-webreq","caption":"How a web page reaches your screen"}],
- "COS 101|Systems development": [{"name":"nf-cos101-sdlc","caption":"Stages of systems development"}]
+ "COS 101|Systems development": [{"name":"nf-cos101-sdlc","caption":"Stages of systems development"}],
+ "COS 101|Visual Basic decisions in practice": [{"name":"nf-cos101-ifelse","caption":"If Else as code and as a flowchart"}],
+ "COS 101|Arrays in practice": [{"name":"nf-cos101-array","caption":"An array with index numbers starting at 0"}],
+ "COS 101|String functions": [{"name":"nf-cos101-strings","caption":"Len, Left, Right, Mid, LCase and UCase"}],
+ "COS 101|Images and storage sizes": [{"name":"nf-cos101-pixels","caption":"A picture is a grid of pixels"},{"name":"nf-cos101-imgsize","caption":"Working out an image file size"}],
+ "COS 101|Network and processor arithmetic": [{"name":"nf-cos101-speed","caption":"Clock cycles and transfer time sums"}],
+ "COS 101|Two's complement and signed numbers": [{"name":"nf-cos101-twos","caption":"Finding -5 in two's complement"}],
+ "COS 101|Problem solving techniques": [{"name":"nf-cos101-solving","caption":"Steps in solving a problem with a program"},{"name":"nf-cos101-symbols","caption":"The four main flowchart symbols"}],
+ "COS 101|Computers and society": [{"name":"nf-cos101-society","caption":"Benefits and concerns of computers"}]
 }
