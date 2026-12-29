@@ -742,5 +742,245 @@
    "name": "nf-phy103-s300-4",
    "caption": "Weight of liquid: worked example"
   }
+ ],
+ "PHY 103|Elasticity and fluids|Elasticity and properties of metals": [
+  {
+   "name": "nf-phy103-t10-1",
+   "caption": "Elasticity and properties of metals: figure"
+  }
+ ],
+ "PHY 103|Elasticity and fluids|Fluid flow, viscosity and surface tension": [
+  {
+   "name": "nf-phy103-t10-2",
+   "caption": "Fluid flow, viscosity and surface tension: figure"
+  }
+ ],
+ "PHY 103|Elasticity and fluids|Deformation behaviour": [
+  {
+   "name": "nf-phy103-t10-3",
+   "caption": "Deformation behaviour: figure"
+  }
+ ],
+ "PHY 103|Elasticity and fluids|Pressure and buoyancy practice ideas": [
+  {
+   "name": "nf-phy103-t10-4",
+   "caption": "Pressure and buoyancy practice ideas: figure"
+  }
+ ],
+ "PHY 103|Heat, temperature and thermal conductivity|Temperature and heat": [
+  {
+   "name": "nf-phy103-t20-1",
+   "caption": "Temperature and heat: figure"
+  }
+ ],
+ "PHY 103|Heat, temperature and thermal conductivity|Transfer of heat": [
+  {
+   "name": "nf-phy103-t20-2",
+   "caption": "Transfer of heat: figure"
+  }
+ ],
+ "PHY 103|Heat, temperature and thermal conductivity|Thermometers in practice": [
+  {
+   "name": "nf-phy103-t20-3",
+   "caption": "Thermometers in practice: figure"
+  }
+ ],
+ "PHY 103|Heat, temperature and thermal conductivity|Conduction in detail": [
+  {
+   "name": "nf-phy103-t20-4",
+   "caption": "Conduction in detail: figure"
+  }
+ ],
+ "PHY 103|Kinetic theory and thermodynamics|Kinetic theory of gases": [
+  {
+   "name": "nf-phy103-t30-1",
+   "caption": "Kinetic theory of gases: figure"
+  }
+ ],
+ "PHY 103|Kinetic theory and thermodynamics|Thermodynamic laws and processes": [
+  {
+   "name": "nf-phy103-t30-2",
+   "caption": "Thermodynamic laws and processes: figure"
+  }
+ ],
+ "PHY 103|Kinetic theory and thermodynamics|Gas laws": [
+  {
+   "name": "nf-phy103-t30-3",
+   "caption": "Gas laws: figure"
+  }
+ ],
+ "PHY 103|Kinetic theory and thermodynamics|Kinetic model assumptions": [
+  {
+   "name": "nf-phy103-t30-4",
+   "caption": "Kinetic model assumptions: figure"
+  }
+ ],
+ "PHY 103|Stress, strain and Hooke's law|Terms and units": [
+  {
+   "name": "nf-phy103-t40-1",
+   "caption": "Terms and units: figure"
+  }
+ ],
+ "PHY 103|Stress, strain and Hooke's law|Elasticity in the body": [
+  {
+   "name": "nf-phy103-t40-2",
+   "caption": "Elasticity in the body: figure"
+  }
+ ],
+ "PHY 103|Stress, strain and Hooke's law|Engineering choices": [
+  {
+   "name": "nf-phy103-t40-3",
+   "caption": "Engineering choices: figure"
+  }
+ ],
+ "PHY 103|Stress, strain and Hooke's law|Load and extension ratio": [
+  {
+   "name": "nf-phy103-t40-4",
+   "caption": "Load and extension ratio: figure"
+  }
+ ],
+ "PHY 103|Surface tension in depth|Molecular explanation": [
+  {
+   "name": "nf-phy103-t50-1",
+   "caption": "Molecular explanation: figure"
+  }
+ ],
+ "PHY 103|Surface tension in depth|Capillarity in nature": [
+  {
+   "name": "nf-phy103-t50-2",
+   "caption": "Capillarity in nature: figure"
+  }
+ ],
+ "PHY 103|Surface tension in depth|Bubbles and drops": [
+  {
+   "name": "nf-phy103-t50-3",
+   "caption": "Bubbles and drops: figure"
+  }
+ ],
+ "PHY 103|Surface tension in depth|Capillary rise comparisons": [
+  {
+   "name": "nf-phy103-t50-4",
+   "caption": "Capillary rise comparisons: figure"
+  }
+ ],
+ "PHY 103|Viscosity and streamline flow|Flow types": [
+  {
+   "name": "nf-phy103-t60-1",
+   "caption": "Flow types: figure"
+  }
+ ],
+ "PHY 103|Viscosity and streamline flow|Measuring viscosity": [
+  {
+   "name": "nf-phy103-t60-2",
+   "caption": "Measuring viscosity: figure"
+  }
+ ],
+ "PHY 103|Viscosity and streamline flow|Reynolds numbers": [
+  {
+   "name": "nf-phy103-t60-3",
+   "caption": "Reynolds numbers: figure"
+  }
+ ],
+ "PHY 103|Viscosity and streamline flow|Terminal velocity scaling": [
+  {
+   "name": "nf-phy103-t60-4",
+   "caption": "Terminal velocity scaling: figure"
+  }
+ ],
+ "PHY 103|First law of thermodynamics|Energy bookkeeping": [
+  {
+   "name": "nf-phy103-t70-1",
+   "caption": "Energy bookkeeping: figure"
+  }
+ ],
+ "PHY 103|First law of thermodynamics|Processes on a PV diagram": [
+  {
+   "name": "nf-phy103-t70-2",
+   "caption": "Processes on a PV diagram: figure"
+  }
+ ],
+ "PHY 103|First law of thermodynamics|Adding and removing heat": [
+  {
+   "name": "nf-phy103-t70-3",
+   "caption": "Adding and removing heat: figure"
+  }
+ ],
+ "PHY 103|First law of thermodynamics|Work on a gas": [
+  {
+   "name": "nf-phy103-t70-4",
+   "caption": "Work on a gas: figure"
+  }
+ ],
+ "PHY 103|Second law and heat engines|Entropy and direction": [
+  {
+   "name": "nf-phy103-t80-1",
+   "caption": "Entropy and direction: figure"
+  }
+ ],
+ "PHY 103|Second law and heat engines|Engines and refrigerators": [
+  {
+   "name": "nf-phy103-t80-2",
+   "caption": "Engines and refrigerators: figure"
+  }
+ ],
+ "PHY 103|Second law and heat engines|Engine output": [
+  {
+   "name": "nf-phy103-t80-3",
+   "caption": "Engine output: figure"
+  }
+ ],
+ "PHY 103|Second law and heat engines|Carnot values": [
+  {
+   "name": "nf-phy103-t80-4",
+   "caption": "Carnot values: figure"
+  }
+ ],
+ "PHY 103|Thermal radiation|Emission and absorption": [
+  {
+   "name": "nf-phy103-t90-1",
+   "caption": "Emission and absorption: figure"
+  }
+ ],
+ "PHY 103|Thermal radiation|Body temperature regulation": [
+  {
+   "name": "nf-phy103-t90-2",
+   "caption": "Body temperature regulation: figure"
+  }
+ ],
+ "PHY 103|Thermal radiation|Temperature ratio": [
+  {
+   "name": "nf-phy103-t90-3",
+   "caption": "Temperature ratio: figure"
+  }
+ ],
+ "PHY 103|Thermal radiation|Wien values": [
+  {
+   "name": "nf-phy103-t90-4",
+   "caption": "Wien values: figure"
+  }
+ ],
+ "PHY 103|Expansion and calorimetry|Expansion effects": [
+  {
+   "name": "nf-phy103-t100-1",
+   "caption": "Expansion effects: figure"
+  }
+ ],
+ "PHY 103|Expansion and calorimetry|Calorimetry methods": [
+  {
+   "name": "nf-phy103-t100-2",
+   "caption": "Calorimetry methods: figure"
+  }
+ ],
+ "PHY 103|Expansion and calorimetry|Heat capacity of a body": [
+  {
+   "name": "nf-phy103-t100-3",
+   "caption": "Heat capacity of a body: figure"
+  }
+ ],
+ "PHY 103|Expansion and calorimetry|Temperature change": [
+  {
+   "name": "nf-phy103-t100-4",
+   "caption": "Temperature change: figure"
+  }
  ]
 }

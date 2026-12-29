@@ -780,5 +780,197 @@
    "name": "nf-phy104-s300-4",
    "caption": "Pulse rate: worked example"
   }
+ ],
+ "PHY 104|Simple harmonic motion, damping and resonance|Simple harmonic motion": [
+  {
+   "name": "nf-phy104-t10-1",
+   "caption": "Simple harmonic motion: figure"
+  }
+ ],
+ "PHY 104|Simple harmonic motion, damping and resonance|Damped, forced and coupled oscillations": [
+  {
+   "name": "nf-phy104-t10-2",
+   "caption": "Damped, forced and coupled oscillations: figure"
+  }
+ ],
+ "PHY 104|Simple harmonic motion, damping and resonance|Oscillating systems": [
+  {
+   "name": "nf-phy104-t10-3",
+   "caption": "Oscillating systems: figure"
+  }
+ ],
+ "PHY 104|Simple harmonic motion, damping and resonance|Resonance in practice": [
+  {
+   "name": "nf-phy104-t10-4",
+   "caption": "Resonance in practice: figure"
+  }
+ ],
+ "PHY 104|Waves and optics|Waves and superposition": [
+  {
+   "name": "nf-phy104-t20-1",
+   "caption": "Waves and superposition: figure"
+  }
+ ],
+ "PHY 104|Waves and optics|Light and optics": [
+  {
+   "name": "nf-phy104-t20-2",
+   "caption": "Light and optics: figure"
+  }
+ ],
+ "PHY 104|Waves and optics|Reflection and refraction": [
+  {
+   "name": "nf-phy104-t20-3",
+   "caption": "Reflection and refraction: figure"
+  }
+ ],
+ "PHY 104|Waves and optics|The eye and instruments": [
+  {
+   "name": "nf-phy104-t20-4",
+   "caption": "The eye and instruments: figure"
+  }
+ ],
+ "PHY 104|Modern physics|Quantum ideas": [
+  {
+   "name": "nf-phy104-t30-1",
+   "caption": "Quantum ideas: figure"
+  }
+ ],
+ "PHY 104|Modern physics|The nucleus and radioactivity": [
+  {
+   "name": "nf-phy104-t30-2",
+   "caption": "The nucleus and radioactivity: figure"
+  }
+ ],
+ "PHY 104|Modern physics|Atomic models": [
+  {
+   "name": "nf-phy104-t30-3",
+   "caption": "Atomic models: figure"
+  }
+ ],
+ "PHY 104|Modern physics|X rays and applications": [
+  {
+   "name": "nf-phy104-t30-4",
+   "caption": "X rays and applications: figure"
+  }
+ ],
+ "PHY 104|Practical: focal length of a convex lens|Finding the focal length with pins": [
+  {
+   "name": "nf-phy104-t40-1",
+   "caption": "Finding the focal length with pins: figure"
+  }
+ ],
+ "PHY 104|Practical: focal length of a convex lens|Apparatus and setup": [
+  {
+   "name": "nf-phy104-t40-2",
+   "caption": "Apparatus and setup: figure"
+  }
+ ],
+ "PHY 104|Practical: focal length of a convex lens|Readings and graphs": [
+  {
+   "name": "nf-phy104-t40-3",
+   "caption": "Readings and graphs: figure"
+  }
+ ],
+ "PHY 104|Practical: focal length of a convex lens|Sources of error and precautions": [
+  {
+   "name": "nf-phy104-t40-4",
+   "caption": "Sources of error and precautions: figure"
+  }
+ ],
+ "PHY 104|Wave motion and superposition|Describing waves": [
+  {
+   "name": "nf-phy104-t50-1",
+   "caption": "Describing waves: figure"
+  }
+ ],
+ "PHY 104|Wave motion and superposition|Interference and diffraction": [
+  {
+   "name": "nf-phy104-t50-2",
+   "caption": "Interference and diffraction: figure"
+  }
+ ],
+ "PHY 104|Wave motion and superposition|Stationary waves and pipes": [
+  {
+   "name": "nf-phy104-t50-3",
+   "caption": "Stationary waves and pipes: figure"
+  }
+ ],
+ "PHY 104|Wave motion and superposition|Node spacing": [
+  {
+   "name": "nf-phy104-t50-4",
+   "caption": "Node spacing: figure"
+  }
+ ],
+ "PHY 104|Sound and ultrasound|Hearing": [
+  {
+   "name": "nf-phy104-t60-1",
+   "caption": "Hearing: figure"
+  }
+ ],
+ "PHY 104|Sound and ultrasound|Ultrasound in medicine": [
+  {
+   "name": "nf-phy104-t60-2",
+   "caption": "Ultrasound in medicine: figure"
+  }
+ ],
+ "PHY 104|Sound and ultrasound|Doppler effect": [
+  {
+   "name": "nf-phy104-t60-3",
+   "caption": "Doppler effect: figure"
+  }
+ ],
+ "PHY 104|Sound and ultrasound|Round trip distances": [
+  {
+   "name": "nf-phy104-t60-4",
+   "caption": "Round trip distances: figure"
+  }
+ ],
+ "PHY 104|Geometrical optics|Mirrors": [
+  {
+   "name": "nf-phy104-t70-1",
+   "caption": "Mirrors: figure"
+  }
+ ],
+ "PHY 104|Geometrical optics|Lenses": [
+  {
+   "name": "nf-phy104-t70-2",
+   "caption": "Lenses: figure"
+  }
+ ],
+ "PHY 104|Geometrical optics|Prisms and dispersion": [
+  {
+   "name": "nf-phy104-t70-3",
+   "caption": "Prisms and dispersion: figure"
+  }
+ ],
+ "PHY 104|Geometrical optics|Real image distance": [
+  {
+   "name": "nf-phy104-t70-4",
+   "caption": "Real image distance: figure"
+  }
+ ],
+ "PHY 104|Radioactivity and nuclear physics|Kinds of radiation": [
+  {
+   "name": "nf-phy104-t80-1",
+   "caption": "Kinds of radiation: figure"
+  }
+ ],
+ "PHY 104|Radioactivity and nuclear physics|Half life and decay": [
+  {
+   "name": "nf-phy104-t80-2",
+   "caption": "Half life and decay: figure"
+  }
+ ],
+ "PHY 104|Radioactivity and nuclear physics|Nuclear energy and uses": [
+  {
+   "name": "nf-phy104-t80-3",
+   "caption": "Nuclear energy and uses: figure"
+  }
+ ],
+ "PHY 104|Radioactivity and nuclear physics|Count rates": [
+  {
+   "name": "nf-phy104-t80-4",
+   "caption": "Count rates: figure"
+  }
  ]
 }
