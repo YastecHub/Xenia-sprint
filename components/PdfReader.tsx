@@ -208,7 +208,7 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
   const arrived = useRef(0); if (typeof window !== "undefined" && arrived.current === 0) { try { arrived.current = Number(sessionStorage.getItem("xs-swdir") ?? 0) || -9; } catch { arrived.current = -9; } }
   useEffect(() => { const d = arrived.current; const w = wrap.current; if (!d || d === -9 || !w || rot) return; try { w.animate([{ transform: `translateX(${d * 100}%)` }, { transform: "translateX(0)" }], { duration: 240, easing: "cubic-bezier(.2,.8,.3,1)" }); } catch { /* none */ } }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const rd = useRef<{ sx: number; sy: number; ox: number; oy: number; moved: boolean } | null>(null);
-  const railDown = (e: React.PointerEvent<HTMLElement>) => { const b = e.currentTarget.getBoundingClientRect(); e.currentTarget.setPointerCapture(e.pointerId); rd.current = { sx: e.clientX, sy: e.clientY, ox: b.left, oy: b.top, moved: false }; };
+  const railDown = (e: React.PointerEvent<HTMLElement>) => { if (turnedRef.current) return; const b = e.currentTarget.getBoundingClientRect(); e.currentTarget.setPointerCapture(e.pointerId); rd.current = { sx: e.clientX, sy: e.clientY, ox: b.left, oy: b.top, moved: false }; };
   const railMove = (e: React.PointerEvent<HTMLElement>) => { const d = rd.current; if (!d) return; if (!d.moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 8) return; d.moved = true; setRailPos((p) => ({ ...p, x: Math.max(0, Math.min(window.innerWidth - 44, d.ox + e.clientX - d.sx)), y: Math.max(12, Math.min(window.innerHeight - 90, d.oy + e.clientY - d.sy)) })); };
   const railUp = () => { const d = rd.current; rd.current = null; if (!d) return; showTabRef.current(); if (!d.moved) { setRailOpen((v) => !v); return; } setRailPos((p) => { const n = { y: p.y, side: ((p.x ?? 0) + 22 < window.innerWidth / 2 ? "l" : "r") as "l" | "r" }; try { localStorage.setItem("xs-rail-pdf", JSON.stringify(n)); } catch { /* ignore */ } return n; }); };
   const [toc, setToc] = useState<Toc[] | null>(null);
@@ -221,6 +221,9 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
   useEffect(() => { const f = () => { setTick((t) => t + 1); setTimeout(() => setTick((t) => t + 1), 250); setTimeout(() => setTick((t) => t + 1), 700); }; window.addEventListener("resize", f); window.addEventListener("orientationchange", f); return () => { window.removeEventListener("resize", f); window.removeEventListener("orientationchange", f); }; }, []);
   const [asp, setAsp] = useState(1.5);
   const [rot, setRot] = useState(false);
+  const turnedRef = useRef(false); turnedRef.current = rot;
+  // Things that live outside the reader (the gift box, pop-up sheets) turn with it.
+  useEffect(() => { document.body.toggleAttribute("data-reader-rot", rot); return () => document.body.removeAttribute("data-reader-rot"); }, [rot]);
   const vp = useScreen();
   // A phone already held sideways needs no turning: drop the forced rotation so the page is never cut off.
   useEffect(() => { const f = () => { if (window.innerWidth > window.innerHeight) setRot(false); }; window.addEventListener("resize", f); window.addEventListener("orientationchange", f); return () => { window.removeEventListener("resize", f); window.removeEventListener("orientationchange", f); }; }, []);
@@ -443,8 +446,8 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
   const desk = typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches && aw >= 700;
   const width = Math.round((desk ? Math.min(aw, asp > 1 ? ah * asp : 760) : mode === "page" && !landscape ? Math.min(aw, ah * asp) : aw) * zoom);
   const n = vis[cur];
-  const rail = (<div className="bk-rail pdf-rail" data-hidden={doc && !tabOn && !railOpen && railPos.x === undefined ? "1" : undefined} data-open={railOpen ? "1" : undefined} data-side={railPos.side} style={railPos.x !== undefined ? { left: railPos.x, top: railPos.y, right: "auto", alignItems: "flex-start" } : railPos.side === "l" ? { left: 0, right: "auto", top: railPos.y, alignItems: "flex-start" } : { top: railPos.y }} onClick={(e) => e.stopPropagation()}>
-    <button type="button" className="bk-rail-tab" aria-label={railOpen ? "Hide tools" : "Show tools"} aria-expanded={railOpen} onPointerDown={railDown} onPointerMove={railMove} onPointerUp={railUp} style={{ touchAction: "none", borderRadius: 14, borderRight: "2px solid var(--color-line)" }}><Ic d={railOpen ? D.close : D.tools} /></button>
+  const rail = (<div className="bk-rail pdf-rail" data-hidden={doc && !tabOn && !railOpen && railPos.x === undefined ? "1" : undefined} data-open={railOpen ? "1" : undefined} data-side={rot ? "r" : railPos.side} style={rot ? { top: 64, right: "env(safe-area-inset-bottom, 0px)" } : railPos.x !== undefined ? { left: railPos.x, top: railPos.y, right: "auto", alignItems: "flex-start" } : railPos.side === "l" ? { left: 0, right: "auto", top: railPos.y, alignItems: "flex-start" } : { top: railPos.y }} onClick={(e) => e.stopPropagation()}>
+    <button type="button" className="bk-rail-tab" aria-label={railOpen ? "Hide tools" : "Show tools"} aria-expanded={railOpen} onPointerDown={railDown} onPointerMove={railMove} onPointerUp={railUp} onClick={() => { if (rot) setRailOpen((v) => !v); }} style={{ touchAction: "none", borderRadius: 14, borderRight: "2px solid var(--color-line)" }}><Ic d={railOpen ? D.close : D.tools} /></button>
     {railOpen && <div className="bk-rail-menu" role="toolbar" aria-label="Reading tools">
       <IB label="More" d="M5 12h.01M12 12h.01M19 12h.01" onClick={() => setMoreOpen(true)} on={moreOpen} />
       <IB label="Contents" d={D.list} onClick={() => setShowToc(true)} disabled={!doc} />
@@ -463,7 +466,7 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
           { k: "close", l: "Close and go back", d: D.close, on: false, f: () => router.push(back ?? "/library") },
         ]).map((r) => (<button key={r.k} type="button" onClick={() => { r.f(); setMoreOpen(false); }} className="flex w-full items-center gap-3 rounded-2xl px-3 min-h-14 text-left font-black active:bg-snow"><span className="grid size-10 place-items-center rounded-xl bg-snow border-2 border-line text-ink"><Ic d={r.d} /></span><span className="flex-1">{r.l}</span>{r.on && <span className="size-2.5 rounded-full" style={{ background: "var(--color-ok)" }} aria-hidden />}</button>))}
       </div></div>}
-    {pagesOpen && doc && createPortal(<div className="fixed inset-0 z-[150] flex items-end justify-center bg-black/50 sm:items-center" onClick={() => setPagesOpen(false)}>
+    {pagesOpen && doc && createPortal(<div className="rot-sheet fixed inset-0 z-[150] flex items-end justify-center bg-black/50 sm:items-center" onClick={() => setPagesOpen(false)}>
       <div className="w-full max-w-sm rounded-t-3xl sm:rounded-3xl bg-paper text-ink border-2 border-line p-4 space-y-3" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }} onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Choose pages">
         <p className="text-lg font-black">Choose pages <span className="text-sm font-bold text-muted">of {doc.numPages}</span></p>
         <div className="flex items-center gap-3"><label className="flex-1 text-xs font-black text-muted">From<input inputMode="numeric" value={pf} onChange={(e) => setPf(e.target.value.replace(/\D/g, "").slice(0, 4))} className="input w-full mt-1 text-lg font-black" /></label><label className="flex-1 text-xs font-black text-muted">To<input inputMode="numeric" value={pt} onChange={(e) => setPt(e.target.value.replace(/\D/g, "").slice(0, 4))} className="input w-full mt-1 text-lg font-black" /></label></div>
@@ -483,7 +486,7 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
         {doc && mode === "scroll" && vis.map((p) => <Pg key={`${p}-${width}`} doc={doc} n={p} width={width} asp={asp} eager={Math.abs(p - (n ?? 1)) < 3} />)}
         </div>
       </div>
-      {doc && <button type="button" aria-label="Close" onClick={(e) => { e.stopPropagation(); router.push(back ?? "/library"); }} className="absolute left-3 z-[95] grid h-10 w-10 place-items-center rounded-full bg-black/55 text-white active:scale-95 transition-opacity duration-300" style={{ top: "max(.6rem, env(safe-area-inset-top, 0px))", opacity: titleOn || tabOn || railOpen ? 1 : 0, pointerEvents: titleOn || tabOn || railOpen ? "auto" : "none" }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>}
+      {doc && <button type="button" aria-label="Close" onClick={(e) => { e.stopPropagation(); router.push(back ?? "/library"); }} className="absolute z-[95] grid h-10 w-10 place-items-center text-white active:scale-95 transition-opacity duration-300" style={{ left: rot ? "calc(env(safe-area-inset-top, 0px) + .5rem)" : ".75rem", filter: "drop-shadow(0 0 3px rgba(0,0,0,.95))", top: rot ? ".6rem" : "max(.6rem, env(safe-area-inset-top, 0px))", opacity: titleOn || tabOn || railOpen ? 1 : 0, pointerEvents: titleOn || tabOn || railOpen ? "auto" : "none" }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></button>}
       {doc && <div aria-hidden className="pointer-events-none absolute left-0 right-0 top-0 z-[90] pb-6 pr-16 text-white font-black text-base leading-snug line-clamp-2 transition-opacity duration-300" style={{ opacity: titleOn ? 1 : 0, paddingTop: "max(.95rem, calc(env(safe-area-inset-top, 0px) + .35rem))", paddingLeft: "4rem", background: "linear-gradient(to bottom, rgba(0,0,0,.72), rgba(0,0,0,0))" }}>{title || label}</div>}
       {doc && <div className="pointer-events-none fixed left-1/2 -translate-x-1/2 z-[90] rounded-full bg-black/75 text-white text-sm font-black px-4 py-1.5 transition-opacity duration-300 whitespace-nowrap" style={{ bottom: 16, opacity: pill ? 1 : 0 }}>{extract && vis[cur] ? `Page ${vis[cur]} · ${cur + 1} of ${vis.length}` : `Page ${vis[cur] ?? cur + 1} of ${doc.numPages}`}</div>}
       {doc && mode === "page" && <>
@@ -492,6 +495,7 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
       </>}
     </div>
     {foot && <div className="bg-paper p-2" style={{ paddingBottom: "max(.5rem, env(safe-area-inset-bottom))" }}>{foot}</div>}
+    {rot && rail}
     {showToc && <div className="fixed inset-0 z-[80] bg-black/50 flex items-end sm:items-center justify-center" onClick={() => setShowToc(false)}>
       <div className="bg-paper w-full max-w-md max-h-[75dvh] rounded-t-3xl sm:rounded-3xl p-4 overflow-auto" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center mb-2"><h2 className="text-lg font-black flex-1">Contents</h2><IB label="Close" d={D.close} onClick={() => setShowToc(false)} /></div>
@@ -512,5 +516,5 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
     </div>}
   </div>);
   const sheet = quiz && doc && typeof document !== "undefined" ? <PdfQuizSheet doc={doc as never} pages={vis} cur={cur} label={label} onClose={() => setQuiz(false)} /> : null;
-  return <>{mounted && createPortal(<>{ui}{rail}</>, document.body)}{soundOpen && <SoundSheet onClose={() => setSoundOpen(false)} />}{sheet}</>;
+  return <>{mounted && createPortal(<>{ui}{!rot && rail}</>, document.body)}{soundOpen && <SoundSheet onClose={() => setSoundOpen(false)} />}{sheet}</>;
 }

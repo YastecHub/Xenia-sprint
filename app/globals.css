@@ -2122,3 +2122,8 @@ html[data-theme="dark"] .seg::before, html[data-theme="black"] .seg::before { ba
 .lb-act:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.18); }
 .lchat-c { padding: .6rem .7rem; gap: .45rem; }
 .lchat-c .lchat-list { max-height: 7.5rem; min-height: 2.6rem; }
+
+/* Reader turned sideways by hand: the gift box and sheets outside it turn too. */
+body[data-reader-rot] .promo-fab { rotate: 90deg; }
+body[data-reader-rot] :is(.confirm-back, .rot-sheet) { inset: auto; top: 0; left: 100vw; width: 100dvh; height: 100vw; transform: rotate(90deg); transform-origin: top left; }
+body[data-reader-rot] :is(.confirm-back, .rot-sheet) > * { max-height: 94vw !important; overflow-y: auto; }

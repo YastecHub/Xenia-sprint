@@ -7,7 +7,6 @@ import { Icon } from "@/components/Icons";
 import { LEAGUES, leagueTarget } from "@/lib/league";
 import { MonthLeft } from "@/components/MonthLeft";
 import { LeagueShield } from "@/components/LeagueShield";
-import { usePrizeNudge, PrizeNudgeBubble } from "@/components/PrizeNudge";
 import { PlanBadge, SeenTag } from "@/components/PaidTag";
 import { Avatar } from "@/components/Avatar";
 import { StatusAvatar, StatusSheet } from "@/components/StatusBadge";
@@ -30,7 +29,6 @@ export function LeagueBoard() {
   const [view, setView] = useState<"all" | "league">("all");
   const [speeds, setSpeeds] = useState<Record<string, number>>({});
   const router = useRouter();
-  const nudge = usePrizeNudge();
   const [raceReady, setRaceReady] = useState(false);
   useEffect(() => { let on = true; const sb = supabaseBrowser();
     sb.rpc("league_me").then((r) => { if (on && r.data) setMe(r.data as Me); });
@@ -43,21 +41,17 @@ export function LeagueBoard() {
   const top = me.tier >= LEAGUES.length - 1;
   const zoneAt = top ? -1 : (() => { const k = rows.findIndex((r) => r.xp < me.target); return k; })(); // first row under the target
   const mine = rows.find((r) => r.is_me);
-  const games = (<div className="flex gap-2">
-    <Link href="/lobby" aria-label="Lobby games" className="grid size-10 place-items-center overflow-hidden rounded-xl active:scale-95 transition-transform" style={{ background: "linear-gradient(135deg,#FF86B8,#FF4B91)" }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/quiz/friends.png" alt="" className="size-8 object-contain" /></Link>
-    <Link href="/match" aria-label="Match Madness" className="grid size-10 place-items-center rounded-xl text-white active:scale-95 transition-transform" style={{ background: "linear-gradient(#ff6a5c,#e8392b)" }}><Icon name="cards" size={20} /></Link>
-  </div>);
-  const strip = (<div className="space-y-2">
-    <Link href="/prizes" onClick={nudge.tapped} className="relative flex items-center gap-2.5 rounded-xl bg-snow px-3 py-2 active:opacity-80">{nudge.show && <PrizeNudgeBubble />}
+  const strip = (<div className="space-y-4">
+    <Link href="/prizes" className="flex items-center gap-2.5 rounded-xl bg-snow px-3 py-2 active:opacity-80">
       <Medal rank={1} /><span className="min-w-0 flex-1 text-sm font-black leading-tight">Top 3 this month win prizes<MonthLeft /></span><span className="set-chev" aria-hidden /></Link>
     <div className="seg" role="tablist" aria-label="Board">{([["all", "Everyone"], ["league", "My league"]] as const).map(([k, t]) => (
       <button key={k} type="button" role="tab" aria-selected={view === k} onClick={() => setView(k)} className={view === k ? "on" : ""}>{t}</button>))}</div>
   </div>);
   const month = new Date().toLocaleDateString("en-GB", { month: "long", timeZone: "Africa/Lagos" });
-  if (view === "all") return (<section aria-label="Everyone" className="space-y-3"><div className="flex items-center justify-between gap-3 pt-1"><h1 className="text-2xl">Leaderboard</h1>{games}</div>{strip}
+  if (view === "all") return (<section aria-label="Everyone" className="space-y-4">{strip}
     <p className="text-[11px] font-bold text-muted text-center">Ranked by XP earned in {month}.</p>
     <ol className="-mx-1">{race.map((x) => (<li key={x.rank}>
-      <Link href={x.is_me || !x.username ? "/profile" : `/u/${x.username}`} className="flex items-center gap-2.5 rounded-2xl px-3 py-2" style={x.is_me ? { background: "color-mix(in srgb, var(--color-info) 16%, transparent)", boxShadow: "inset 0 0 0 2px color-mix(in srgb, var(--color-info) 45%, transparent)" } : undefined}>
+      <Link href={x.is_me || !x.username ? "/profile" : `/u/${x.username}`} className="flex items-center gap-2.5 rounded-2xl px-3 py-2.5" style={x.is_me ? { background: "color-mix(in srgb, var(--color-info) 16%, transparent)", boxShadow: "inset 0 0 0 2px color-mix(in srgb, var(--color-info) 45%, transparent)" } : undefined}>
         <span className="grid w-9 shrink-0 place-items-center">{x.rank <= 3 && x.xp > 0 ? <Medal rank={x.rank} /> : <span className="font-black text-muted">{x.rank}</span>}</span>
         <Avatar avatar={x.avatar} name={x.name} size={44} plain />
         <span className="min-w-0 flex-1"><span className="flex min-w-0 items-center gap-1.5"><span className="truncate font-black">{x.name}{x.is_me ? " (you)" : ""}</span>{x.hidden && <span className="shrink-0 rounded-md border border-line bg-snow px-1.5 text-[10px] font-black uppercase leading-4 text-muted">Hidden</span>}</span>{x.school && <span className="block truncate text-[11px] font-bold text-muted">{x.school}</span>}</span>
@@ -67,9 +61,9 @@ export function LeagueBoard() {
     {raceReady && race.length === 0 && <p className="text-center font-bold text-muted py-6">No learners to show yet.</p>}
   </section>);
   return (<section aria-label="Your league">
-    <div className="space-y-3 pt-1 pb-2">
+    <div className="space-y-4 pb-2">
     {strip}
-    <div className="flex items-center justify-between gap-3"><div><h1 className="text-2xl leading-tight">{L.name} League</h1><div className="text-xs font-bold text-muted">{left(me.ends_at)} until the next promotion check</div></div>{games}</div>
+    <div className="flex items-center justify-between gap-3"><div><h1 className="text-2xl leading-tight">{L.name} League</h1><div className="text-xs font-bold text-muted">{left(me.ends_at)} until the next promotion check</div></div></div>
     <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1" role="list" aria-label="Leagues">
       {LEAGUES.map((l, i) => <div key={l.key} role="listitem" className="shrink-0 grid justify-items-center gap-0.5"><span className="relative"><LeagueShield league={l} size={i === me.tier ? 56 : 42} locked={i > me.tier} />{i > me.tier && <span className="absolute inset-0 grid place-items-center text-[#6b7280]" aria-label="Locked"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M7 10V8a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zm2 0h6V8a3 3 0 0 0-6 0z" /></svg></span>}</span>{i <= me.tier && <span className={`text-[11px] font-black ${i === me.tier ? "text-ink" : "text-muted"}`}>{l.name}</span>}</div>)}
     </div>

@@ -42,7 +42,12 @@ export function LobbyRoom({ code }: { code: string }) {
   const sendInvites = async () => { const { data } = await sb.rpc("lobby_invite", { p_code: code, p_users: [...pick] }); const d = data as { ok: boolean; sent?: number } | null; setInvMsg(d?.ok ? `Invite sent to ${d.sent ?? 0} ${d.sent === 1 ? "person" : "people"}` : "Could not send"); setPick(new Set()); };
   const kick = async (id: string) => { await sb.rpc("lobby_kick", { p_code: code, p_user: id }); pull(); };
   const ready = async (on: boolean) => { sfx.pop(); if (s) setS({ ...s, mine: { ...s.mine, ready: on } }); await sb.rpc("lobby_ready", { p_code: code, p_on: on }); pull(); };
-  const say = async (text: string) => { const { data } = await sb.rpc("lobby_say", { p_code: code, p_text: text }); pull(); return data === true; };
+  const room = useRef<ReturnType<typeof sb.channel> | null>(null);
+  const say = async (text: string) => {
+    const { data } = await sb.rpc("lobby_say", { p_code: code, p_text: text });
+    if (data === true) void room.current?.send({ type: "broadcast", event: "chat", payload: {} });
+    pull(); return data === true;
+  };
   const sendAlerts = () => fetch("/api/push/flush", { method: "POST" }).catch(() => {});
   const nudge = async () => { const { data } = await sb.rpc("lobby_nudge", { p_code: code }); setMsg(Number(data) > 0 ? "Reminder sent" : "A reminder was just sent. Give them a moment."); void sendAlerts(); };
   const team = async (t: string) => { await sb.rpc("lobby_set_team", { p_code: code, p_team: t }); pull(); };
@@ -52,6 +57,12 @@ export function LobbyRoom({ code }: { code: string }) {
     if (d?.ok) { setS(d); setWait(""); const ex = await sb.rpc("lobby_extra", { p_code: code }); const xd = ex.data as X | null; if (xd?.ok) setX(xd); } else if (d?.why === "none") setErr("No lobby has that code");
   }, [sb, code]);
   const [gone, setGone] = useState(false);
+  // A ping tells everyone in the room to fetch the new message straight away instead of waiting for the next check.
+  useEffect(() => {
+    if (gone) return;
+    const ch = sb.channel(`lobby-chat:${code}`).on("broadcast", { event: "chat" }, () => { void pull(); }).subscribe();
+    room.current = ch; return () => { room.current = null; void sb.removeChannel(ch); };
+  }, [sb, code, gone, pull]);
   useEffect(() => { try { if (gone) sessionStorage.removeItem("xs-lobby"); else if (s?.ok && s.format !== "solo") sessionStorage.setItem("xs-lobby", code); } catch { /* ignore */ } }, [gone, s?.ok, s?.format, code]);
   useEffect(() => { if (gone) return; pull(); const t = setInterval(pull, 1200); return () => clearInterval(t); }, [pull, gone]);
   useEffect(() => {
@@ -62,7 +73,11 @@ export function LobbyRoom({ code }: { code: string }) {
   // A new round must not show the last round's podium, whoever started it.
   useEffect(() => { if (s && s.phase !== "done" && aw.length) setAw([]); }, [s, aw.length]);
   useEffect(() => { if (s?.phase === "done" && aw.length === 0) sb.rpc("lobby_awards", { p_code: code }).then(({ data }) => setAw((data as Aw[]) ?? [])); }, [s?.phase, aw.length, sb, code]);
-  const leave = async () => { setGone(true); router.push("/lobby"); await sb.rpc("lobby_leave", { p_code: code }); };
+  const back = () => { setGone(true); router.push("/lobby"); };   // only steps out: the lobby stays in your list
+  const leave = async () => {
+    if (!s?.host && !window.confirm("Leave this lobby for good? It is removed from your list.")) return;
+    setGone(true); if (!s?.host) await sb.rpc("lobby_leave", { p_code: code }); router.push("/lobby");
+  };
   // Sound controls: music and sound effects can each be switched off, here or in settings.
   const [mu, setMu] = useState(true); const [fx, setFx] = useState(true); const [leaving, setLeaving] = useState(false);
   useEffect(() => { setMu(prefOn("xs-music")); setFx(prefOn("xs-sfx")); }, []);
@@ -85,14 +100,14 @@ export function LobbyRoom({ code }: { code: string }) {
   useEffect(() => { if (s?.phase !== "lobby") return; try { const k = `xs-rules:${code}`; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); if (!rulesOff()) setRules(true); } } catch { /* ignore */ } }, [s?.phase, code]);
   const rulesSheet = s && rules ? <RulesSheet game={s.game} onClose={() => setRules(false)} /> : null;
   const bar = s ? (<div className="flex items-center justify-between pb-1">
-    <button type="button" aria-label="Back" onClick={() => (s.phase === "done" ? router.push("/lobby") : s.phase === "lobby" ? leave() : setLeaving(true))} className="grid size-11 place-items-center rounded-full border-2 border-line bg-paper text-ink active:scale-95"><Icon name="back" size={22} /></button>
+    <button type="button" aria-label="Back" onClick={() => (s.phase === "done" ? router.push("/lobby") : s.phase === "lobby" ? back() : setLeaving(true))} className="grid size-11 place-items-center rounded-full border-2 border-line bg-paper text-ink active:scale-95"><Icon name="back" size={22} /></button>
     <div className="flex gap-2">
       <button type="button" aria-label="How to play" onClick={() => setRules(true)} className="grid size-11 place-items-center rounded-full border-2 border-line bg-paper text-ink active:scale-95 text-xl font-black">?</button>
       <MusicButton storageKey="xs-lobby-track" on={mu} onChange={(v) => { setPref("xs-music", v); setMu(v); if (!v) stopGameMusic(); }} />
       
       <button type="button" aria-label={fx ? "Turn sound effects off" : "Turn sound effects on"} aria-pressed={fx} onClick={flipFx} className="grid size-11 place-items-center rounded-full border-2 border-line bg-paper active:scale-95" style={{ color: fx ? "var(--color-info)" : "var(--color-muted)" }}>{sIcon("M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7", !fx)}</button></div>
     {rulesSheet}
-    {leaving && <div className="confirm-back" onClick={() => setLeaving(false)} role="presentation"><div className="confirm-sheet" role="dialog" aria-label="Leave this game" onClick={(e) => e.stopPropagation()}><h3 className="text-xl font-black">Leave this game?</h3><p className="font-semibold text-muted">The others carry on without you.</p><div className="grid w-full grid-cols-2 gap-3"><button type="button" className="btn" onClick={() => setLeaving(false)}>Stay</button><button type="button" className="btn btn-gold" onClick={leave}>Leave</button></div></div></div>}
+    {leaving && <div className="confirm-back" onClick={() => setLeaving(false)} role="presentation"><div className="confirm-sheet" role="dialog" aria-label="Leave this game" onClick={(e) => e.stopPropagation()}><h3 className="text-xl font-black">Leave this game?</h3><p className="font-semibold text-muted">The others carry on without you.</p><div className="grid w-full grid-cols-2 gap-3"><button type="button" className="btn" onClick={() => setLeaving(false)}>Stay</button><button type="button" className="btn btn-gold" onClick={back}>Leave</button></div></div></div>}
   </div>) : null;
   const link = typeof window !== "undefined" ? `${window.location.origin}/lobby/${code}` : "";
   const share = async () => {
@@ -121,14 +136,12 @@ export function LobbyRoom({ code }: { code: string }) {
     {s.host && s.phase === "lobby" && !p.host && p.id !== "bot" && p.id !== s.me && <button type="button" onClick={() => kick(p.id)} aria-label={`Remove ${p.name}`} className="shrink-0 rounded-full border-2 border-line px-3 min-h-9 text-xs font-black text-bad active:scale-95">Remove</button>}
     {s.phase === "q" && <span className={`size-2.5 rounded-full ${p.answered ? "bg-ok" : "bg-line"}`} aria-label={p.answered ? "Answered" : "Thinking"} />}</li>))}</ul>);
 
-  if (s.phase === "lobby") return (<div className="space-y-5 pb-10">{bar}
+  if (s.phase === "lobby") return (<div className="space-y-5 -mb-8">{bar}
     <div className="rounded-3xl bg-snow p-4 space-y-3">
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0"><p className="text-[11px] font-black uppercase tracking-[.14em] text-muted">Lobby code</p><p className="text-4xl font-black tracking-[0.18em] tabular-nums leading-tight">{code}</p></div>
-        {s.format !== "solo" && <div className="flex shrink-0 gap-2">
-          <button type="button" onClick={share} aria-label="Share the invite link" className="lb-act" style={{ background: "linear-gradient(160deg,#4AA8FF,#1B6EC2)" }}><Icon name="share" size={22} /><span>{copied ? "Copied" : "Share"}</span></button>
-          <button type="button" onClick={openInvite} aria-label="Invite players" className="lb-act" style={{ background: "linear-gradient(160deg,#B27BFF,#6A3FD0)" }}><Icon name="friends" size={22} /><span>Invite</span></button></div>}
-      </div>
+      <div className="min-w-0 text-center"><p className="text-[11px] font-black uppercase tracking-[.14em] text-muted">Lobby code</p><p className="text-4xl font-black tracking-[0.18em] tabular-nums leading-tight break-all">{code}</p></div>
+      {s.format !== "solo" && <div className="grid grid-cols-2 gap-2">
+        <button type="button" onClick={share} aria-label="Share the invite link" className="lb-act !flex !items-center !justify-center !gap-2 !min-h-11 !text-sm" style={{ background: "linear-gradient(160deg,#4AA8FF,#1B6EC2)" }}><Icon name="share" size={20} /><span>{copied ? "Copied" : "Share"}</span></button>
+        <button type="button" onClick={openInvite} aria-label="Invite players" className="lb-act !flex !items-center !justify-center !gap-2 !min-h-11 !text-sm" style={{ background: "linear-gradient(160deg,#B27BFF,#6A3FD0)" }}><Icon name="friends" size={20} /><span>Invite</span></button></div>}
       <div className="flex items-center justify-between gap-3 border-t-2 border-line pt-3">
         <div className="min-w-0"><p className="truncate font-black leading-tight">{gameOf(s.game).name}</p><p className="truncate text-xs font-bold text-muted">{s.module ?? "Any module"} · up to {s.max} players</p></div>
         <button type="button" onClick={() => setRules(true)} className="shrink-0 rounded-full border-2 border-line bg-paper px-3 min-h-9 text-xs font-black text-info">How to play</button>
@@ -170,7 +183,7 @@ export function LobbyRoom({ code }: { code: string }) {
     {panel === "game" && <div className="confirm-back" onClick={() => setPanel(null)} role="presentation"><div className="confirm-sheet" role="dialog" aria-label="Change the game" onClick={(e) => e.stopPropagation()} style={{ maxHeight: "80dvh", overflowY: "auto" }}><h3 className="text-xl font-black">Pick a game</h3>
       <ul className="grid gap-2">{SOLO_GAMES.map((g) => <li key={g.id}><button type="button" onClick={() => config(g.id)} aria-pressed={s.game === g.id} className="w-full rounded-2xl border-2 px-3 py-2 text-left" style={{ borderColor: s.game === g.id ? "var(--color-info)" : "var(--color-line)" }}><span className="block font-black">{g.name}</span><span className="block text-xs font-semibold text-muted">{g.rule}</span></button></li>)}</ul></div></div>}
     {msg && <p role="status" className="text-center font-black text-bad">{msg}</p>}
-    <button type="button" onClick={leave} className="w-full min-h-11 font-black text-muted">Leave</button></div>);
+    <button type="button" onClick={leave} className="w-full min-h-11 font-black text-muted">{s.host ? "Back to lobbies" : "Leave lobby"}</button></div>);
 
   if (s.phase === "countdown") return (<div className="space-y-3">{bar}<div className="grid place-items-center gap-3 pt-20 text-center"><p className="text-lg font-black text-muted">Get ready</p><p className="text-8xl font-black tabular-nums">{Math.max(1, s.startsIn)}</p><div className="w-full max-w-sm rounded-3xl border-2 border-line bg-paper p-4 text-left"><p className="text-xs font-black uppercase tracking-wide text-muted">How to play</p><p className="text-lg font-black">{gameOf(s.game).name}</p><ul className="mt-2 space-y-1.5 text-sm font-semibold leading-snug">{howOf(s.game).map((t, i) => <li key={i} className="flex gap-2"><span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-info" />{t}</li>)}</ul></div></div></div>);
 

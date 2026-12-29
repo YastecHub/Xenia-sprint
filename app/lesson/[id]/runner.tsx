@@ -11,7 +11,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { completeLessonAction, lessonPreviewAction, reportQuestionAction, quizStartAction, quizSetbackAction, quizHarderAction, quizAnswerAction, quizTimeoutAction, gradeXAction, quizFinishAction, type QuizState, type Answered } from "../../(app)/actions";
 import { UnlockScene } from "@/components/UnlockScene";
-import { LeagueUp } from "@/components/LeagueUp";
 import { sfx } from "@/lib/sfx";
 import { prefOn } from "@/lib/prefs";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -46,7 +45,7 @@ function ConceptIntro({ overview, concepts }: { overview: string; concepts: [str
   </section>);
 }
 
-export function LessonFlow({ preview, intro, retLesson, lessonId, title, body, objectives, sourceRef, isSample, backHref, courseSlug, questions, alreadyDone, hearts, nextIn, sections, sectionsDone, lockedBy, saved, lessonNo, lessonTotal, cards, firstTrial = true }: Props) {
+export function LessonFlow({ intro, retLesson, lessonId, title, body, objectives, sourceRef, isSample, backHref, courseSlug, questions, alreadyDone, hearts, nextIn, sections, sectionsDone, lockedBy, saved, lessonNo, lessonTotal, cards, firstTrial = true }: Props) {
   const [outFold, setOutFold] = useState(false);
   const [lockFold, setLockFold] = useState(true); const [quizFold, setQuizFold] = useState(false); const [reviewMode, setReviewMode] = useState(false);
   useEffect(() => { try { setReviewMode(new URLSearchParams(window.location.search).get("review") === "1"); } catch { /* ignore */ } }, []);
@@ -268,20 +267,8 @@ export function LessonFlow({ preview, intro, retLesson, lessonId, title, body, o
     if (r.error) { if (/completed by taking its quiz/i.test(r.error)) { setToast("This lesson has a quiz. Loading it…"); router.refresh(); } else setError(r.error); } else { setXp((r.data as { xp_awarded: number }).xp_awarded); setStage("result"); setBadges(r.badges ?? []); }
   });
 
-  /* Super admin only: open each finishing screen without taking the quiz. Nothing is saved and no XP is paid. */
-  const [leaguePrev, setLeaguePrev] = useState(false);
-  const showFinish = (kind: "pass" | "perfect" | "clinical" | "clinicalFail" | "boss" | "bossFail" | "unlock" | "league") => {
-    if (kind === "league") { setLeaguePrev(true); return; }
-    const t = 20, ok = kind === "perfect" ? 20 : kind === "clinicalFail" || kind === "bossFail" ? 11 : 17;
-    const res: Out = { score: ok, total: t, xp_awarded: kind === "clinicalFail" || kind === "bossFail" ? 5 : kind === "perfect" ? 38 : 31, results: [], passed: !(kind === "clinicalFail" || kind === "bossFail"),
-      boss: kind === "boss" || kind === "bossFail", clinical: kind === "clinical" || kind === "clinicalFail", unlocked: kind === "unlock" ? { id: lessonId, title: "Next lesson (preview)" } : null, first_trial: true, speed_xp: 2, streak_xp: 6 };
-    setOut(res); setClaimed(false); setBadges([]); setStage(kind === "unlock" ? "unlock" : "result"); window.scrollTo({ top: 0 });
-  };
   const bar = (<>
     {exitUi}
-    {leaguePrev && <LeagueUp tier={2} onDone={() => setLeaguePrev(false)} />}
-    {preview && stage === "read" && (<details className="fixed bottom-24 left-3 z-40 rounded-xl border-2 border-line bg-paper text-xs font-black shadow-lg"><summary className="cursor-pointer select-none px-3 py-2">Preview finish screens</summary>
-      <div className="grid gap-1 p-2 pt-0">{([["pass", "Quiz passed"], ["perfect", "Perfect score"], ["clinical", "Clinical level cleared"], ["clinicalFail", "Clinical level failed"], ["boss", "Boss defeated"], ["bossFail", "Boss lost"], ["unlock", "Next lesson unlocked"], ["league", "New league"]] as const).map(([k, t]) => (<button key={k} type="button" className="rounded-lg bg-snow px-3 py-1.5 text-left" onClick={() => showFinish(k)}>{t}</button>))}</div></details>)}
     {toast && <div role="alert" className="fixed inset-x-0 bottom-28 z-50 flex justify-center px-6 pointer-events-none"><div className="rounded-2xl bg-black/60 backdrop-blur-sm text-white text-sm font-black text-center px-5 py-3 max-w-sm">{toast}</div></div>}
     <header className="sticky top-0 z-10 bg-paper border-b-2 border-line" >
       <div className="max-w-2xl mx-auto flex items-center gap-4 px-4 h-16">
