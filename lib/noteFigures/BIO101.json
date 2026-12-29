@@ -168,5 +168,51 @@
    "name": "nf-bio101-microbe-groups",
    "caption": "Four groups of microbes compared"
   }
+ ],
+ "BIO 101|Population ecology": [
+  {
+   "name": "nf-bio101-population-growth",
+   "caption": "Exponential and logistic population growth"
+  }
+ ],
+ "BIO 101|Community ecology and succession": [
+  {
+   "name": "nf-bio101-succession",
+   "caption": "Stages of primary succession"
+  },
+  {
+   "name": "nf-bio101-energy-pyramid",
+   "caption": "An energy pyramid"
+  }
+ ],
+ "BIO 101|Nutrient cycles and conservation": [
+  {
+   "name": "nf-bio101-carbon-cycle",
+   "caption": "The carbon cycle"
+  },
+  {
+   "name": "nf-bio101-water-cycle",
+   "caption": "The water cycle"
+  }
+ ],
+ "BIO 101|Gametes and early development": [
+  {
+   "name": "nf-bio101-early-development",
+   "caption": "From fertilisation to the germ layers"
+  },
+  {
+   "name": "nf-bio101-germ-layers",
+   "caption": "What each germ layer becomes"
+  }
+ ],
+ "BIO 101|Practical skills in biology": [
+  {
+   "name": "nf-bio101-food-tests",
+   "caption": "Common biological tests and their results"
+  },
+  {
+   "name": "nf-bio101-drawing-rules",
+   "caption": "Rules for a good biological drawing"
+  }
  ]
 }
