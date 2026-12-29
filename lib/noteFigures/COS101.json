@@ -78,5 +78,21 @@
  "COS 101|Office application software|Word processing": [{"name":"nf-cos101-s120-1","caption":"Keyboard shortcuts for a word processor"}],
  "COS 101|Office application software|Spreadsheets": [{"name":"nf-cos101-s120-2","caption":"Cells, ranges and formulas"}],
  "COS 101|Office application software|Presentations": [{"name":"nf-cos101-s120-3","caption":"Parts of a presentation"}],
- "COS 101|Office application software|Files and folders": [{"name":"nf-cos101-s120-4","caption":"A path through nested folders"},{"name":"nf-cos101-s120-4b","caption":"Common file extensions"}]
+ "COS 101|Office application software|Files and folders": [{"name":"nf-cos101-s120-4","caption":"A path through nested folders"},{"name":"nf-cos101-s120-4b","caption":"Common file extensions"}],
+ "COS 101|Logic and Boolean algebra|Logic gates": [{"name":"nf-cos101-s130-1","caption":"Rows in a truth table double with each input"},{"name":"nf-cos101-s130-1b","caption":"Three-input AND gate truth table"}],
+ "COS 101|Logic and Boolean algebra|Boolean laws": [{"name":"nf-cos101-s130-2","caption":"The main Boolean laws"},{"name":"nf-cos101-s130-2b","caption":"De Morgan's first law checked with a truth table"}],
+ "COS 101|Logic and Boolean algebra|Combinational and sequential circuits": [{"name":"nf-cos101-s130-3","caption":"A half adder built from XOR and AND gates"},{"name":"nf-cos101-s130-3b","caption":"Combinational and sequential circuits compared"}],
+ "COS 101|Logic and Boolean algebra|Data representation of text and media": [{"name":"nf-cos101-s130-4","caption":"The word Add stored as numbers and bits"},{"name":"nf-cos101-s130-4b","caption":"Raster and vector pictures"}],
+ "COS 101|Databases and information systems|Database basics": [{"name":"nf-cos101-s140-1","caption":"Two linked tables with primary and foreign keys"}],
+ "COS 101|Databases and information systems|Information systems": [{"name":"nf-cos101-s140-2","caption":"Information systems by management level"}],
+ "COS 101|Databases and information systems|Data processing": [{"name":"nf-cos101-s140-3","caption":"The seven stages of data processing"},{"name":"nf-cos101-s140-3b","caption":"Validation checks and verification"}],
+ "COS 101|Databases and information systems|Ethics and health in computing": [{"name":"nf-cos101-s140-4","caption":"The 20 20 20 rule for your eyes"},{"name":"nf-cos101-s140-4b","caption":"Ethics and environment terms"}],
+ "COS 101|The web and internet services|Web basics": [{"name":"nf-cos101-s150-1","caption":"The parts of a web address"},{"name":"nf-cos101-s150-1b","caption":"Web terms"}],
+ "COS 101|The web and internet services|Email and communication": [{"name":"nf-cos101-s150-2","caption":"Parts of an email message"},{"name":"nf-cos101-s150-2b","caption":"Email protocols"}],
+ "COS 101|The web and internet services|Cloud computing": [{"name":"nf-cos101-s150-3","caption":"Service models in the cloud"},{"name":"nf-cos101-s150-3b","caption":"Public, private and hybrid clouds"}],
+ "COS 101|The web and internet services|Emerging technologies": [{"name":"nf-cos101-s150-4","caption":"AI, machine learning and deep learning"},{"name":"nf-cos101-s150-4b","caption":"Connected and acting technologies"}],
+ "COS 101|Systems development|Life cycle stages": [{"name":"nf-cos101-s160-1","caption":"The waterfall model of the life cycle"}],
+ "COS 101|Systems development|Languages and translators": [{"name":"nf-cos101-s160-2","caption":"Compiler and interpreter paths"}],
+ "COS 101|Systems development|User interfaces in Visual Basic": [{"name":"nf-cos101-s160-3","caption":"A Form with common controls"},{"name":"nf-cos101-s160-3b","caption":"Properties and events"}],
+ "COS 101|Systems development|Variables and data types in Visual Basic": [{"name":"nf-cos101-s160-4","caption":"Visual Basic data types"},{"name":"nf-cos101-s160-4b","caption":"A variable is a named place in memory"}]
 }
