@@ -61,9 +61,10 @@ export function LibraryModules({ groups: given, recent, bySemester }: { groups: 
             {g.tiles.map((t) => (
               <li key={t.code}>
                 <Link href={href(t.code)} className="lib-tile">
-                  <span className="lib-tile-cov" data-tone={g.title}>
+                  <span className="lib-tile-cov" data-tone={g.title} data-solid={t.cover.includes("mod-l100") || undefined}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.cover} alt="" className="lib-cov-wm" aria-hidden />
+                    {!t.cover.includes("mod-l100") && <img src={t.cover} alt="" className="lib-cov-wm" aria-hidden />}
+                    {t.cover.includes("mod-l100") && <span className="lib-cov-code" aria-hidden>{t.code}</span>}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={t.cover} alt="" className="lib-cov-fg" />
                     <Ring pct={t.pct} />
