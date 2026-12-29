@@ -4,6 +4,7 @@ import { PayRecheck } from "@/components/PayRecheck";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { LevelInvite } from "@/components/LevelInvite";
+import { StreakGuideOnce } from "@/components/StreakGuide";
 import { enrolAll100 } from "@/lib/enrol100";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
@@ -67,6 +68,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <GlobalHaptics /><DeviceGuard userId={profile.id} />
       <PromoPopup /><StreakCelebration /><XpToast /><DailyChest /><ChestUnlocked /><InviteApply />
       <PushPrompt userId={profile.id} /><InstallPrompt />
+      <StreakGuideOnce />
       {invited && <LevelInvite userId={profile.id} open={openInvited} />}
       <ReminderRunner userId={profile.id} />
       <Nav isStaff={isStaff} locked={locked} atlas={(profile as { track?: string }).track === "mbbs"} />

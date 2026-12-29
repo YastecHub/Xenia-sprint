@@ -1,4 +1,5 @@
 import { TopColor } from "@/components/TopColor";
+import { StreakGuideButton } from "@/components/StreakGuide";
 import { Mascot } from "@/components/Mascot";
 import Link from "next/link";
 import { requireUser, getStats } from "@/lib/session";
@@ -46,8 +47,7 @@ export default async function StreakPage({ searchParams }: { searchParams: Promi
       <Mascot name="mito" size={120} motion="hop" label="" />
     </section>
     <StreakClock streak={n} doneToday={days.includes(today)} tz={tz} />
-    <section className="card space-y-1" aria-label="How the streak works"><h2 className="text-lg">How your streak works</h2>
-      <p className="text-sm font-semibold text-muted">A day counts when you finish a lesson or review a finished lesson all the way through. Opening the app or starting a quiz does not count. Practice, blitz and games earn XP but do not count for the streak. Missed a day? A streak freeze covers it.</p></section>
+    <StreakGuideButton />
     <StreakFreezeCard />
     <section className="space-y-2"><h2 className="text-lg">Streak calendar</h2><StreakCalendar days={days} today={today} frozen={(fz ?? []).map((r) => r.day as string)} /></section>
     <StreakGoal streak={n} />
