@@ -6,5 +6,13 @@
  "GST 111|Active and passive voice": [{"name":"nf-gst111-passive","caption":"Turning an active sentence into a passive one"}],
  "GST 111|Phrases": [{"name":"nf-gst111-phrases","caption":"Five kinds of phrase"}],
  "GST 111|Clauses": [{"name":"nf-gst111-clauses","caption":"Main clauses and subordinate clauses"}],
- "GST 111|Sentence types": [{"name":"nf-gst111-sentence-structure","caption":"Simple, compound, complex and compound-complex"},{"name":"nf-gst111-sentence-function","caption":"Statement, question, command and exclamation"}]
+ "GST 111|Sentence types": [{"name":"nf-gst111-sentence-structure","caption":"Simple, compound, complex and compound-complex"},{"name":"nf-gst111-sentence-function","caption":"Statement, question, command and exclamation"}],
+ "GST 111|Word formation": [{"name":"nf-gst111-affix","caption":"Prefix, root and suffix"},{"name":"nf-gst111-wordproc","caption":"Six ways of forming new words"}],
+ "GST 111|Synonyms and antonyms": [{"name":"nf-gst111-synant","caption":"Words with the same and opposite meanings"}],
+ "GST 111|Idioms and collocations": [{"name":"nf-gst111-idioms","caption":"Common idioms and their meanings"},{"name":"nf-gst111-collocations","caption":"Natural word partnerships"}],
+ "GST 111|Registers and style": [{"name":"nf-gst111-register","caption":"Field, tenor and mode"},{"name":"nf-gst111-formal","caption":"Formal and informal style compared"}],
+ "GST 111|Comprehension skills": [{"name":"nf-gst111-comprehension","caption":"Steps for answering comprehension questions"},{"name":"nf-gst111-qtypes","caption":"Kinds of comprehension question"}],
+ "GST 111|Essay types": [{"name":"nf-gst111-essays","caption":"Narrative, descriptive, expository and argumentative essays"}],
+ "GST 111|Referencing and citation": [{"name":"nf-gst111-apa-mla","caption":"APA and MLA compared"},{"name":"nf-gst111-sources","caption":"Quoting, paraphrasing and summarising"}],
+ "GST 111|Spelling rules": [{"name":"nf-gst111-spelling","caption":"Five useful spelling rules"}]
 }
