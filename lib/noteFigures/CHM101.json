@@ -524,5 +524,149 @@
       "name": "nf-chm101-kin-s4",
       "caption": "Kinetics calculations"
     }
+  ],
+  "CHM 101|Organic chemistry foundations|Carbon and homologous series": [
+    {
+      "name": "nf-chm101-orgf-s1",
+      "caption": "Carbon and homologous series"
+    }
+  ],
+  "CHM 101|Organic chemistry foundations|Naming organic compounds": [
+    {
+      "name": "nf-chm101-orgf-s2",
+      "caption": "Naming organic compounds"
+    }
+  ],
+  "CHM 101|Organic chemistry foundations|Isomerism": [
+    {
+      "name": "nf-chm101-orgf-s3",
+      "caption": "Isomerism"
+    }
+  ],
+  "CHM 101|Organic chemistry foundations|Reaction types and mechanisms": [
+    {
+      "name": "nf-chm101-orgf-s4",
+      "caption": "Reaction types and mechanisms"
+    }
+  ],
+  "CHM 101|Hydrogen and water|Hydrogen": [
+    {
+      "name": "nf-chm101-h2o-s1",
+      "caption": "Hydrogen"
+    }
+  ],
+  "CHM 101|Hydrogen and water|Water and hardness": [
+    {
+      "name": "nf-chm101-h2o-s2",
+      "caption": "Water and hardness"
+    }
+  ],
+  "CHM 101|Hydrogen and water|Hydrogen peroxide": [
+    {
+      "name": "nf-chm101-h2o-s3",
+      "caption": "Hydrogen peroxide"
+    }
+  ],
+  "CHM 101|Hydrogen and water|Water as a chemical": [
+    {
+      "name": "nf-chm101-h2o-s4",
+      "caption": "Water as a chemical"
+    }
+  ],
+  "CHM 101|Elements of the main groups|Alkali and alkaline earth metals": [
+    {
+      "name": "nf-chm101-groups-s1",
+      "caption": "Alkali and alkaline earth metals"
+    }
+  ],
+  "CHM 101|Elements of the main groups|Halogens": [
+    {
+      "name": "nf-chm101-groups-s2",
+      "caption": "Halogens"
+    }
+  ],
+  "CHM 101|Elements of the main groups|Carbon nitrogen oxygen and sulphur": [
+    {
+      "name": "nf-chm101-groups-s3",
+      "caption": "Carbon, nitrogen, oxygen and sulfur"
+    }
+  ],
+  "CHM 101|Elements of the main groups|Noble gases": [
+    {
+      "name": "nf-chm101-groups-s4",
+      "caption": "Noble gases"
+    }
+  ],
+  "CHM 101|Transition elements and complexes|Properties of transition metals": [
+    {
+      "name": "nf-chm101-trans-s1",
+      "caption": "Properties of transition metals"
+    }
+  ],
+  "CHM 101|Transition elements and complexes|Coordination compounds": [
+    {
+      "name": "nf-chm101-trans-s2",
+      "caption": "Coordination compounds"
+    }
+  ],
+  "CHM 101|Transition elements and complexes|Metallurgy": [
+    {
+      "name": "nf-chm101-trans-s3",
+      "caption": "Metallurgy"
+    }
+  ],
+  "CHM 101|Transition elements and complexes|Environmental chemistry": [
+    {
+      "name": "nf-chm101-trans-s4",
+      "caption": "Environmental chemistry"
+    }
+  ],
+  "CHM 101|Alkanes and petroleum|Alkanes": [
+    {
+      "name": "nf-chm101-alkane-s1",
+      "caption": "Alkanes"
+    }
+  ],
+  "CHM 101|Alkanes and petroleum|Crude oil refining": [
+    {
+      "name": "nf-chm101-alkane-s2",
+      "caption": "Crude oil refining: cracking and reforming"
+    }
+  ],
+  "CHM 101|Alkanes and petroleum|Cycloalkanes and conformations": [
+    {
+      "name": "nf-chm101-alkane-s3",
+      "caption": "Cycloalkanes and conformations"
+    }
+  ],
+  "CHM 101|Alkanes and petroleum|Halogenoalkanes": [
+    {
+      "name": "nf-chm101-alkane-s4",
+      "caption": "Halogenoalkanes"
+    }
+  ],
+  "CHM 101|Alkenes and alkynes|Alkenes structure and preparation": [
+    {
+      "name": "nf-chm101-alkene-s1",
+      "caption": "Alkenes: structure and preparation"
+    }
+  ],
+  "CHM 101|Alkenes and alkynes|Reactions of alkenes": [
+    {
+      "name": "nf-chm101-alkene-s2",
+      "caption": "Reactions of alkenes: propene"
+    }
+  ],
+  "CHM 101|Alkenes and alkynes|Alkynes": [
+    {
+      "name": "nf-chm101-alkene-s3",
+      "caption": "Alkynes"
+    }
+  ],
+  "CHM 101|Alkenes and alkynes|Polymers": [
+    {
+      "name": "nf-chm101-alkene-s4",
+      "caption": "Polymers from alkenes"
+    }
   ]
 }
