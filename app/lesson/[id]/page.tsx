@@ -21,8 +21,8 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   if (!lesson) notFound();
   const { data: access } = await sb.rpc("has_access");
   if (access === false && !(((await sb.rpc("free_lessons")).data as string[] | null) ?? []).includes(id)) redirect("/plans");
-  const [{ data: qs }, { data: done }, { data: mod }, { data: secs }, { data: sprog }, { data: qstate }, { data: chk }, { data: cardRows }] = await Promise.all([
-    sb.from("questions").select("id,stem,image,position,section_id,kind,qtype,payload,model3d,time_limit,question_options(id,text,position)").eq("lesson_id", id).neq("status", "archived").order("position"),
+  const [{ data: qsRaw, error: qsErr }, { data: done }, { data: mod }, { data: secs }, { data: sprog }, { data: qstate }, { data: chk }, { data: cardRows }] = await Promise.all([
+    sb.rpc("lesson_pool", { p_lesson: id }),
     sb.from("lesson_progress").select("lesson_id").eq("user_id", user.id).eq("lesson_id", id).maybeSingle(),
     sb.from("modules").select("code,course_id,courses(slug,title)").eq("id", lesson.module_id).single(),
     sb.from("lesson_sections").select("id,position,title,body,source,textbook_ref,videos,slides,summary,checks,models,status").eq("lesson_id", id).order("position"),
@@ -31,6 +31,15 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
     sb.from("check_progress").select("ticks").eq("user_id", user.id).eq("lesson_id", id).maybeSingle(),
     sb.from("flashcards").select("id,front,back,image,image_back,section_id").eq("lesson_id", id).eq("hidden", false).order("position"),
   ]);
+  /* The question pool must never silently come back empty: a lesson that looks quiz-less shows "Complete lesson", which the server then refuses.
+     Retry once, and if it still fails show the error page (with a Try again button) instead of a wrong screen. */
+  type PoolQ = { id: string; stem: string; image: string | null; position: number; section_id: string | null; kind: string; qtype: string | null; payload: unknown; model3d: unknown; time_limit: number | null; question_options: { id: string; text: string; position: number }[] };
+  let qs = (qsRaw as PoolQ[] | null) ?? null;
+  if (qsErr || !Array.isArray(qs)) {
+    const again = await sb.rpc("lesson_pool", { p_lesson: id });
+    if (again.error || !Array.isArray(again.data)) throw new Error("Could not load the quiz questions. Please try again.");
+    qs = again.data as PoolQ[];
+  }
   const { data: sibs } = await sb.from("lessons").select("id,title").eq("module_id", lesson.module_id).eq("on_map", true).order("position");
   const sibIds = (sibs ?? []).filter((r) => !isCheck(r.title)).map((r) => r.id);
   const lessonNo = Math.max(1, sibIds.indexOf(lesson.id) + 1), lessonTotal = Math.max(sibIds.length, lessonNo);
@@ -43,7 +52,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   }
   const hearts = await getHearts();
   const { count: tried } = await sb.from("quiz_attempts").select("id", { count: "exact", head: true }).eq("user_id", user.id).eq("lesson_id", id);
-  const questions = (qs ?? []).map((q) => ({ id: q.id, stem: q.stem, image: q.image, kind: q.kind, qtype: q.qtype, payload: q.payload, time_limit: q.time_limit, model3d: q.model3d as { key: string; focus?: string[] } | null, options: [...(q.question_options ?? [])].sort((a, b) => a.position - b.position) }));
+  const questions = (qs ?? []).map((q) => ({ id: q.id, stem: q.stem, image: q.image, kind: q.kind, qtype: q.qtype ?? undefined, payload: q.payload as never, time_limit: q.time_limit ?? undefined, model3d: q.model3d as { key: string; focus?: string[] } | null, options: [...(q.question_options ?? [])].sort((a, b) => a.position - b.position) }));
   // 100 level keeps its own families, so a medical lesson never links into a level that is still closed.
   const family = ["l100-biology", "l100-zoology", "l100-pharmacy"].includes(course?.slug ?? "") ? "l100bio" : ["anatomy", "physiology", "biochemistry", "jupeb-biology"].includes(course?.slug ?? "") ? "bio" : (course?.slug ?? "");
   const link = linker(await loadGlossary(sb as never, family).catch(() => []), family, id);

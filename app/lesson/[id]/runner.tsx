@@ -173,7 +173,11 @@ export function LessonFlow({ intro, retLesson, lessonId, title, body, objectives
     t0.current = Date.now(); setClaimed(false);
     setState(r.state); setOut(null); setFb(null); setChosen(null); setReview(false);
     const qu = buildQueue(r.state);
-    if (!qu.length) { finish(); return; }
+    if (!qu.length) {
+      /* Never end a quiz because the question pool did not load: that is what showed "Lesson complete, 0 XP" in the middle of a quiz. */
+      if (r.state.qids.some((id) => !pool[id])) { setToast("The questions did not finish loading. Reloading…"); router.refresh(); return; }
+      finish(); return;
+    }
     setQueue(qu); setOpts(keepOrder(pool[qu[0]].options) ? pool[qu[0]].options : shuffle(pool[qu[0]].options));
     setStage(hl <= 0 ? "out" : "quiz"); window.scrollTo({ top: 0 });
   });
@@ -260,7 +264,7 @@ export function LessonFlow({ intro, retLesson, lessonId, title, body, objectives
       </div></div>) : null;
   const complete = () => start(async () => {
     const r = await completeLessonAction(lessonId);
-    if (r.error) setError(r.error); else { setXp((r.data as { xp_awarded: number }).xp_awarded); setStage("result"); setBadges(r.badges ?? []); }
+    if (r.error) { if (/completed by taking its quiz/i.test(r.error)) { setToast("This lesson has a quiz. Loading it…"); router.refresh(); } else setError(r.error); } else { setXp((r.data as { xp_awarded: number }).xp_awarded); setStage("result"); setBadges(r.badges ?? []); }
   });
 
   const bar = (<>
