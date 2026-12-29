@@ -21,7 +21,8 @@ async function shape(sb: SupabaseClient, s: Row): Promise<HandData> {
   const about = words(`${s.title} ${s.body ?? ""}`);
   const drawn = ((dc ?? []) as { title: string; labeled: string }[]).map((x) => ({ x, n: [...words(x.title)].filter((w) => about.has(w)).length }))
     .sort((a, b) => b.n - a.n).filter((r, i) => r.n > 0 || i < 1).slice(0, 3).map((r) => ({ name: r.x.labeled, caption: r.x.title }));
-  const made = NOTE_FIGURES[`${s.lessons.modules.code}|${s.lessons.title}`] ?? [];
+  // Figures drawn for this very section come first (key: module|lesson|section title), then the lesson's own.
+  const made = [...(NOTE_FIGURES[`${s.lessons.modules.code}|${s.lessons.title}|${s.title}`] ?? []), ...(NOTE_FIGURES[`${s.lessons.modules.code}|${s.lessons.title}`] ?? [])];
   const seen = new Set([...made, ...drawn].map((p) => p.name));
   const fromCards = cards.filter((c) => c.image && !PLAIN.test(c.image) && !seen.has(c.image) && seen.add(c.image)).slice(0, 3)
     .map((c) => ({ name: c.image as string, caption: c.back.length <= 70 ? c.back : c.front.length <= 70 ? c.front : "" }));
