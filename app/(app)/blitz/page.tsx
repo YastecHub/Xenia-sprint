@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/session";
 import { OwnTextLinks } from "@/components/OwnTextLinks";
 import { ExamPicker, type ExamMod } from "@/components/ExamPicker";
+import { usesTests } from "@/lib/levelKind";
 import { BlitzBuilder, type BlitzLesson } from "@/components/BlitzBuilder";
 
 export const metadata = { title: "Blitz" };
@@ -9,7 +10,7 @@ export const metadata = { title: "Blitz" };
 /** Blitz across modules: tick topics from one module, several, or all of them. */
 export default async function BlitzAll({ searchParams }: { searchParams: Promise<{ mode?: string }> }) {
   const exam = (await searchParams).mode === "exam";
-  const { sb } = await requireUser();
+  const { sb, profile } = await requireUser();
   const [{ data: mods }, { data: ls }, { data: cs }, { data: tc }] = await Promise.all([
     sb.from("modules").select("id,code,title,position,course:courses(position,slug)").order("position"),
     sb.from("lessons").select("id,title,position,module_id").eq("status", "published").order("position"),
@@ -40,6 +41,6 @@ export default async function BlitzAll({ searchParams }: { searchParams: Promise
     <Link href="/library?tab=quiz" className="text-sm font-black text-info">‹ Back</Link>
     <header><h1 className="text-2xl font-black">{exam ? "Exam mode" : "Practice mode"}</h1>{false && <p className="text-sm font-semibold text-muted">Every question is timed and answers are not explained until you finish. Pick your topics, how many questions and the time for each.</p>}</header>
     <OwnTextLinks />
-    <BlitzBuilder code="all" title={exam ? "Exam" : "Blitz"} lessons={lessons} exam={exam} />
+    <BlitzBuilder tests={usesTests((profile as { track?: string }).track)} code="all" title={exam ? "Exam" : "Blitz"} lessons={lessons} exam={exam} />
   </div>);
 }

@@ -23,9 +23,9 @@ function Seg<T extends string | number>({ label, value, options, onChange }: { l
 }
 
 /** Blitz: choose parts of a module's map, how many questions, timer, difficulty, type and order. Practice only. */
-export function BlitzBuilder({ code, title, lessons, exam = false }: { code: string; title: string; lessons: BlitzLesson[]; exam?: boolean }) {
+export function BlitzBuilder({ code, title, lessons, exam = false, tests }: { code: string; title: string; lessons: BlitzLesson[]; exam?: boolean; tests?: boolean }) {
   const router = useRouter();
-  const testMap = isTestMap(lessons);
+  const testMap = tests ?? isTestMap(lessons);
   const [pending, start] = useTransition();
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [level, setLevel] = useState<(typeof LEVELS)[number][0]>("mixed");
