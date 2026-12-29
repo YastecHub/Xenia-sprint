@@ -252,5 +252,533 @@
    "name": "nf-phy104-map-modern",
    "caption": "Key formulas for modern physics"
   }
+ ],
+ "PHY 104|SHM numbers|Period and frequency": [
+  {
+   "name": "nf-phy104-s90-1",
+   "caption": "Period and frequency: worked example"
+  }
+ ],
+ "PHY 104|SHM numbers|Angular frequency": [
+  {
+   "name": "nf-phy104-s90-2",
+   "caption": "Angular frequency: worked example"
+  }
+ ],
+ "PHY 104|SHM numbers|Maximum speed": [
+  {
+   "name": "nf-phy104-s90-3",
+   "caption": "Maximum speed: worked example"
+  }
+ ],
+ "PHY 104|SHM numbers|Maximum acceleration": [
+  {
+   "name": "nf-phy104-s90-4",
+   "caption": "Maximum acceleration: worked example"
+  }
+ ],
+ "PHY 104|SHM energy numbers|Total energy": [
+  {
+   "name": "nf-phy104-s100-1",
+   "caption": "Total energy: worked example"
+  }
+ ],
+ "PHY 104|SHM energy numbers|Pendulum length": [
+  {
+   "name": "nf-phy104-s100-2",
+   "caption": "Pendulum length: worked example"
+  }
+ ],
+ "PHY 104|SHM energy numbers|Damped amplitude": [
+  {
+   "name": "nf-phy104-s100-3",
+   "caption": "Damped amplitude: worked example"
+  }
+ ],
+ "PHY 104|SHM energy numbers|Beats": [
+  {
+   "name": "nf-phy104-s100-4",
+   "caption": "Beats: worked example"
+  }
+ ],
+ "PHY 104|Wave numbers|Speed from f and wavelength": [
+  {
+   "name": "nf-phy104-s110-1",
+   "caption": "Speed from f and wavelength: worked example"
+  }
+ ],
+ "PHY 104|Wave numbers|Wavelength from speed": [
+  {
+   "name": "nf-phy104-s110-2",
+   "caption": "Wavelength from speed: worked example"
+  }
+ ],
+ "PHY 104|Wave numbers|String harmonics": [
+  {
+   "name": "nf-phy104-s110-3",
+   "caption": "String harmonics: worked example"
+  }
+ ],
+ "PHY 104|Wave numbers|Pipe fundamentals": [
+  {
+   "name": "nf-phy104-s110-4",
+   "caption": "Pipe fundamentals: worked example"
+  }
+ ],
+ "PHY 104|Sound level numbers|Decibel steps": [
+  {
+   "name": "nf-phy104-s120-1",
+   "caption": "Decibel steps: worked example"
+  }
+ ],
+ "PHY 104|Sound level numbers|Inverse square sound": [
+  {
+   "name": "nf-phy104-s120-2",
+   "caption": "Inverse square sound: worked example"
+  }
+ ],
+ "PHY 104|Sound level numbers|Echo timing": [
+  {
+   "name": "nf-phy104-s120-3",
+   "caption": "Echo timing: worked example"
+  }
+ ],
+ "PHY 104|Sound level numbers|Doppler simple": [
+  {
+   "name": "nf-phy104-s120-4",
+   "caption": "Doppler simple: worked example"
+  }
+ ],
+ "PHY 104|Refraction numbers|Speed in media": [
+  {
+   "name": "nf-phy104-s130-1",
+   "caption": "Speed in media: worked example"
+  }
+ ],
+ "PHY 104|Refraction numbers|Apparent depth": [
+  {
+   "name": "nf-phy104-s130-2",
+   "caption": "Apparent depth: worked example"
+  }
+ ],
+ "PHY 104|Refraction numbers|Frequency and wavelength": [
+  {
+   "name": "nf-phy104-s130-3",
+   "caption": "Frequency and wavelength: worked example"
+  }
+ ],
+ "PHY 104|Refraction numbers|Rotating mirror": [
+  {
+   "name": "nf-phy104-s130-4",
+   "caption": "Rotating mirror: worked example"
+  }
+ ],
+ "PHY 104|Lens numbers|Lens power": [
+  {
+   "name": "nf-phy104-s140-1",
+   "caption": "Lens power: worked example"
+  }
+ ],
+ "PHY 104|Lens numbers|Combined lenses": [
+  {
+   "name": "nf-phy104-s140-2",
+   "caption": "Combined lenses: worked example"
+  }
+ ],
+ "PHY 104|Lens numbers|Magnification": [
+  {
+   "name": "nf-phy104-s140-3",
+   "caption": "Magnification: worked example"
+  }
+ ],
+ "PHY 104|Lens numbers|Equal distances": [
+  {
+   "name": "nf-phy104-s140-4",
+   "caption": "Equal distances: worked example"
+  }
+ ],
+ "PHY 104|Mirror numbers|Focal length from radius": [
+  {
+   "name": "nf-phy104-s150-1",
+   "caption": "Focal length from radius: worked example"
+  }
+ ],
+ "PHY 104|Mirror numbers|Plane mirror distances": [
+  {
+   "name": "nf-phy104-s150-2",
+   "caption": "Plane mirror distances: worked example"
+  }
+ ],
+ "PHY 104|Mirror numbers|Image size": [
+  {
+   "name": "nf-phy104-s150-3",
+   "caption": "Image size: worked example"
+  }
+ ],
+ "PHY 104|Mirror numbers|Approach speed": [
+  {
+   "name": "nf-phy104-s150-4",
+   "caption": "Approach speed: worked example"
+  }
+ ],
+ "PHY 104|Interference numbers|Fringe width": [
+  {
+   "name": "nf-phy104-s160-1",
+   "caption": "Fringe width: worked example"
+  }
+ ],
+ "PHY 104|Interference numbers|Path difference": [
+  {
+   "name": "nf-phy104-s160-2",
+   "caption": "Path difference: worked example"
+  }
+ ],
+ "PHY 104|Interference numbers|Dark fringes": [
+  {
+   "name": "nf-phy104-s160-3",
+   "caption": "Dark fringes: worked example"
+  }
+ ],
+ "PHY 104|Interference numbers|Grating spacing": [
+  {
+   "name": "nf-phy104-s160-4",
+   "caption": "Grating spacing: worked example"
+  }
+ ],
+ "PHY 104|Photon numbers|Photon energy": [
+  {
+   "name": "nf-phy104-s170-1",
+   "caption": "Photon energy: worked example"
+  }
+ ],
+ "PHY 104|Photon numbers|Stopping voltage": [
+  {
+   "name": "nf-phy104-s170-2",
+   "caption": "Stopping voltage: worked example"
+  }
+ ],
+ "PHY 104|Photon numbers|Level differences": [
+  {
+   "name": "nf-phy104-s170-3",
+   "caption": "Level differences: worked example"
+  }
+ ],
+ "PHY 104|Photon numbers|X ray tube": [
+  {
+   "name": "nf-phy104-s170-4",
+   "caption": "X ray tube: worked example"
+  }
+ ],
+ "PHY 104|Half life numbers|Halving": [
+  {
+   "name": "nf-phy104-s180-1",
+   "caption": "Halving: worked example"
+  }
+ ],
+ "PHY 104|Half life numbers|Several half lives": [
+  {
+   "name": "nf-phy104-s180-2",
+   "caption": "Several half lives: worked example"
+  }
+ ],
+ "PHY 104|Half life numbers|Finding half life": [
+  {
+   "name": "nf-phy104-s180-3",
+   "caption": "Finding half life: worked example"
+  }
+ ],
+ "PHY 104|Half life numbers|Decay products": [
+  {
+   "name": "nf-phy104-s180-4",
+   "caption": "Decay products: worked example"
+  }
+ ],
+ "PHY 104|Nuclear numbers|Neutron number": [
+  {
+   "name": "nf-phy104-s190-1",
+   "caption": "Neutron number: worked example"
+  }
+ ],
+ "PHY 104|Nuclear numbers|Beta decay numbers": [
+  {
+   "name": "nf-phy104-s190-2",
+   "caption": "Beta decay numbers: worked example"
+  }
+ ],
+ "PHY 104|Nuclear numbers|Mass to energy": [
+  {
+   "name": "nf-phy104-s190-3",
+   "caption": "Mass to energy: worked example"
+  }
+ ],
+ "PHY 104|Nuclear numbers|Alpha count": [
+  {
+   "name": "nf-phy104-s190-4",
+   "caption": "Alpha count: worked example"
+  }
+ ],
+ "PHY 104|Graph practice|Gradient values": [
+  {
+   "name": "nf-phy104-s200-1",
+   "caption": "Gradient values: worked example"
+  }
+ ],
+ "PHY 104|Graph practice|Focal length from intercept": [
+  {
+   "name": "nf-phy104-s200-2",
+   "caption": "Focal length from intercept: worked example"
+  }
+ ],
+ "PHY 104|Graph practice|uv over u plus v": [
+  {
+   "name": "nf-phy104-s200-3",
+   "caption": "uv over u plus v: worked example"
+  }
+ ],
+ "PHY 104|Graph practice|Reading averages": [
+  {
+   "name": "nf-phy104-s200-4",
+   "caption": "Reading averages: worked example"
+  }
+ ],
+ "PHY 104|Optical instruments numbers|Telescope magnification": [
+  {
+   "name": "nf-phy104-s210-1",
+   "caption": "Telescope magnification: worked example"
+  }
+ ],
+ "PHY 104|Optical instruments numbers|Telescope length": [
+  {
+   "name": "nf-phy104-s210-2",
+   "caption": "Telescope length: worked example"
+  }
+ ],
+ "PHY 104|Optical instruments numbers|Magnifier power": [
+  {
+   "name": "nf-phy104-s210-3",
+   "caption": "Magnifier power: worked example"
+  }
+ ],
+ "PHY 104|Optical instruments numbers|Compound microscope": [
+  {
+   "name": "nf-phy104-s210-4",
+   "caption": "Compound microscope: worked example"
+  }
+ ],
+ "PHY 104|Lasers and fibre optics|Laser principles": [
+  {
+   "name": "nf-phy104-s220-1",
+   "caption": "Laser principles: worked example"
+  }
+ ],
+ "PHY 104|Lasers and fibre optics|Medical lasers": [
+  {
+   "name": "nf-phy104-s220-2",
+   "caption": "Medical lasers: worked example"
+  }
+ ],
+ "PHY 104|Lasers and fibre optics|Optical fibres": [
+  {
+   "name": "nf-phy104-s220-3",
+   "caption": "Optical fibres: worked example"
+  }
+ ],
+ "PHY 104|Lasers and fibre optics|Pulse numbers": [
+  {
+   "name": "nf-phy104-s220-4",
+   "caption": "Pulse numbers: worked example"
+  }
+ ],
+ "PHY 104|Quantum ideas and photoelectric effect|Photoelectric effect": [
+  {
+   "name": "nf-phy104-s230-1",
+   "caption": "Photoelectric effect: worked example"
+  }
+ ],
+ "PHY 104|Quantum ideas and photoelectric effect|Matter waves": [
+  {
+   "name": "nf-phy104-s230-2",
+   "caption": "Matter waves: worked example"
+  }
+ ],
+ "PHY 104|Quantum ideas and photoelectric effect|Semiconductor light devices": [
+  {
+   "name": "nf-phy104-s230-3",
+   "caption": "Semiconductor light devices: worked example"
+  }
+ ],
+ "PHY 104|Quantum ideas and photoelectric effect|Momentum and wavelength": [
+  {
+   "name": "nf-phy104-s230-4",
+   "caption": "Momentum and wavelength: worked example"
+  }
+ ],
+ "PHY 104|Vision and optical defects|Image formation in the eye": [
+  {
+   "name": "nf-phy104-s240-1",
+   "caption": "Image formation in the eye: worked example"
+  }
+ ],
+ "PHY 104|Vision and optical defects|Correcting defects": [
+  {
+   "name": "nf-phy104-s240-2",
+   "caption": "Correcting defects: worked example"
+  }
+ ],
+ "PHY 104|Vision and optical defects|Magnification and resolution": [
+  {
+   "name": "nf-phy104-s240-3",
+   "caption": "Magnification and resolution: worked example"
+  }
+ ],
+ "PHY 104|Vision and optical defects|Far point prescriptions": [
+  {
+   "name": "nf-phy104-s240-4",
+   "caption": "Far point prescriptions: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: oscillations|Total time": [
+  {
+   "name": "nf-phy104-s250-1",
+   "caption": "Total time: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: oscillations|Frequency from period": [
+  {
+   "name": "nf-phy104-s250-2",
+   "caption": "Frequency from period: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: oscillations|Restoring force": [
+  {
+   "name": "nf-phy104-s250-3",
+   "caption": "Restoring force: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: oscillations|Speed at centre": [
+  {
+   "name": "nf-phy104-s250-4",
+   "caption": "Speed at centre: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: waves and sound|Wave count": [
+  {
+   "name": "nf-phy104-s260-1",
+   "caption": "Wave count: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: waves and sound|Distance travelled": [
+  {
+   "name": "nf-phy104-s260-2",
+   "caption": "Distance travelled: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: waves and sound|Phase fraction": [
+  {
+   "name": "nf-phy104-s260-3",
+   "caption": "Phase fraction: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: waves and sound|Lightning distance": [
+  {
+   "name": "nf-phy104-s260-4",
+   "caption": "Lightning distance: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: optics|Refraction index from speed": [
+  {
+   "name": "nf-phy104-s270-1",
+   "caption": "Refraction index from speed: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: optics|Critical index": [
+  {
+   "name": "nf-phy104-s270-2",
+   "caption": "Critical index: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: optics|Image height": [
+  {
+   "name": "nf-phy104-s270-3",
+   "caption": "Image height: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: optics|Screen distance": [
+  {
+   "name": "nf-phy104-s270-4",
+   "caption": "Screen distance: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: nuclear|Remaining nuclei": [
+  {
+   "name": "nf-phy104-s280-1",
+   "caption": "Remaining nuclei: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: nuclear|Decayed amount": [
+  {
+   "name": "nf-phy104-s280-2",
+   "caption": "Decayed amount: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: nuclear|Time elapsed": [
+  {
+   "name": "nf-phy104-s280-3",
+   "caption": "Time elapsed: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: nuclear|Proton counting": [
+  {
+   "name": "nf-phy104-s280-4",
+   "caption": "Proton counting: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: photons and lasers|Photon counting": [
+  {
+   "name": "nf-phy104-s290-1",
+   "caption": "Photon counting: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: photons and lasers|Threshold excess": [
+  {
+   "name": "nf-phy104-s290-2",
+   "caption": "Threshold excess: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: photons and lasers|Fibre loss": [
+  {
+   "name": "nf-phy104-s290-3",
+   "caption": "Fibre loss: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: photons and lasers|Signal delay": [
+  {
+   "name": "nf-phy104-s290-4",
+   "caption": "Signal delay: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: medical physics|Attenuation halving": [
+  {
+   "name": "nf-phy104-s300-1",
+   "caption": "Attenuation halving: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: medical physics|Dose rate": [
+  {
+   "name": "nf-phy104-s300-2",
+   "caption": "Dose rate: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: medical physics|Distance protection": [
+  {
+   "name": "nf-phy104-s300-3",
+   "caption": "Distance protection: worked example"
+  }
+ ],
+ "PHY 104|Problem practice: medical physics|Pulse rate": [
+  {
+   "name": "nf-phy104-s300-4",
+   "caption": "Pulse rate: worked example"
+  }
  ]
 }
