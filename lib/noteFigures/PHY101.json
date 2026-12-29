@@ -358,5 +358,149 @@
    "name": "nf-phy101-s-throwup",
    "caption": "Greatest height against launch speed for a ball thrown up"
   }
+ ],
+ "PHY 101|Newton's laws applications|Free body problems": [
+  {
+   "name": "nf-phy101-s-fbd-rope",
+   "caption": "A block pulled by a rope at an angle"
+  }
+ ],
+ "PHY 101|Newton's laws applications|Connected bodies and springs": [
+  {
+   "name": "nf-phy101-s-atwood",
+   "caption": "An Atwood machine"
+  }
+ ],
+ "PHY 101|Newton's laws applications|Inertial frames and limits": [
+  {
+   "name": "nf-phy101-s-bus-pendulum",
+   "caption": "A hanging ball in an accelerating bus"
+  }
+ ],
+ "PHY 101|Newton's laws applications|Force calculations": [
+  {
+   "name": "nf-phy101-s-fa-lines",
+   "caption": "Acceleration against force for three masses"
+  }
+ ],
+ "PHY 101|Friction and inclined planes|Laws of friction": [
+  {
+   "name": "nf-phy101-s-fric-graph",
+   "caption": "Friction against applied force: static then kinetic"
+  }
+ ],
+ "PHY 101|Friction and inclined planes|Motion on inclines": [
+  {
+   "name": "nf-phy101-s-incline-fric",
+   "caption": "A block sliding down a rough slope"
+  }
+ ],
+ "PHY 101|Friction and inclined planes|Banked and curved paths": [
+  {
+   "name": "nf-phy101-s-banked",
+   "caption": "A banked road with no friction needed"
+  }
+ ],
+ "PHY 101|Friction and inclined planes|Friction calculations": [
+  {
+   "name": "nf-phy101-s-fric-m",
+   "caption": "Friction on blocks of different mass (μ = 0.5)"
+  }
+ ],
+ "PHY 101|Work, energy and power applications|Work by variable forces": [
+  {
+   "name": "nf-phy101-s-variable-work",
+   "caption": "Work as the area under a force-distance graph"
+  }
+ ],
+ "PHY 101|Work, energy and power applications|Power and efficiency": [
+  {
+   "name": "nf-phy101-s-sankey",
+   "caption": "Energy flow through a motor"
+  }
+ ],
+ "PHY 101|Work, energy and power applications|Energy problems": [
+  {
+   "name": "nf-phy101-s-pendulum-energy",
+   "caption": "A pendulum swinging from 60 degrees"
+  }
+ ],
+ "PHY 101|Work, energy and power applications|Energy calculations": [
+  {
+   "name": "nf-phy101-s-ke-pe-graphs",
+   "caption": "Kinetic energy against speed and potential energy against height"
+  }
+ ],
+ "PHY 101|Rotational dynamics|Angular quantities": [
+  {
+   "name": "nf-phy101-s-omega-t",
+   "caption": "Angular speed and angle for a wheel starting from rest"
+  }
+ ],
+ "PHY 101|Rotational dynamics|Moment of inertia": [
+  {
+   "name": "nf-phy101-s-inertia-axis",
+   "caption": "The same dumbbell about two different axes"
+  }
+ ],
+ "PHY 101|Rotational dynamics|Angular momentum and gyroscopes": [
+  {
+   "name": "nf-phy101-s-skater",
+   "caption": "A skater pulling in the arms"
+  }
+ ],
+ "PHY 101|Rotational dynamics|Torque calculations": [
+  {
+   "name": "nf-phy101-s-disc-torque",
+   "caption": "Spinning up a disc with a rope"
+  }
+ ],
+ "PHY 101|Gravitation|Newton's law of gravitation": [
+  {
+   "name": "nf-phy101-s-moon-test",
+   "caption": "Newton's test: the Moon falls like an apple"
+  }
+ ],
+ "PHY 101|Gravitation|Orbits and satellites": [
+  {
+   "name": "nf-phy101-s-leo-geo",
+   "caption": "A low orbit and a geostationary orbit drawn to scale"
+  }
+ ],
+ "PHY 101|Gravitation|Variation of g and applications": [
+  {
+   "name": "nf-phy101-s-g-inside",
+   "caption": "g inside and outside the Earth"
+  }
+ ],
+ "PHY 101|Gravitation|Weight calculations": [
+  {
+   "name": "nf-phy101-s-weight-planets",
+   "caption": "The weight of a 60 kg person on four bodies"
+  }
+ ],
+ "PHY 101|Elasticity basics|Stress and strain": [
+  {
+   "name": "nf-phy101-s-wire-strain",
+   "caption": "A stretched wire: stress and strain"
+  }
+ ],
+ "PHY 101|Elasticity basics|Moduli of elasticity": [
+  {
+   "name": "nf-phy101-s-moduli",
+   "caption": "Young, bulk and shear modulus"
+  }
+ ],
+ "PHY 101|Elasticity basics|Elasticity applications": [
+  {
+   "name": "nf-phy101-s-cable",
+   "caption": "A steel cable lifting a load"
+  }
+ ],
+ "PHY 101|Elasticity basics|Stress calculations": [
+  {
+   "name": "nf-phy101-s-load-ext",
+   "caption": "Extension against load for a steel wire"
+  }
  ]
 }
