@@ -322,5 +322,125 @@
    "name": "nf-phy102-s-count-e",
    "caption": "Charge against number of electrons"
   }
+ ],
+ "PHY 102|Electric fields and potential in depth|Field patterns": [
+  {
+   "name": "nf-phy102-s-dipole-moment",
+   "caption": "A dipole: field lines and dipole moment"
+  }
+ ],
+ "PHY 102|Electric fields and potential in depth|Potential and energy": [
+  {
+   "name": "nf-phy102-s-pe-r",
+   "caption": "Electric potential energy against separation"
+  }
+ ],
+ "PHY 102|Electric fields and potential in depth|Gauss law and symmetry": [
+  {
+   "name": "nf-phy102-s-gauss-sheet",
+   "caption": "Gauss surfaces for a sphere, a line and a sheet"
+  }
+ ],
+ "PHY 102|Electric fields and potential in depth|Potential numbers": [
+  {
+   "name": "nf-phy102-s-v-qr",
+   "caption": "Potential of a 2 nC charge against distance"
+  }
+ ],
+ "PHY 102|Capacitors in depth|Capacitance basics": [
+  {
+   "name": "nf-phy102-s-plate-numbers",
+   "caption": "A parallel-plate capacitor of area 0.010 m² and gap 1.0 mm"
+  }
+ ],
+ "PHY 102|Capacitors in depth|Series and parallel capacitors": [
+  {
+   "name": "nf-phy102-s-caps-3-6",
+   "caption": "3 μF and 6 μF in series across 12 V"
+  }
+ ],
+ "PHY 102|Capacitors in depth|Charging and discharging": [
+  {
+   "name": "nf-phy102-s-rc-numbers",
+   "caption": "A 10 μF capacitor charging through 100 kΩ"
+  }
+ ],
+ "PHY 102|Capacitors in depth|Energy stored": [
+  {
+   "name": "nf-phy102-s-cap-energy",
+   "caption": "Energy stored against voltage for a 20 μF capacitor"
+  }
+ ],
+ "PHY 102|Current and resistance|Current and drift": [
+  {
+   "name": "nf-phy102-s-drift",
+   "caption": "Drift of electrons in a copper wire carrying 2.0 A"
+  }
+ ],
+ "PHY 102|Current and resistance|Resistance and resistivity": [
+  {
+   "name": "nf-phy102-s-wire-rho",
+   "caption": "Resistance of a copper wire and its dependence on size"
+  }
+ ],
+ "PHY 102|Current and resistance|Power and safety": [
+  {
+   "name": "nf-phy102-s-power-safety",
+   "caption": "Power, current and resistance of a 230 V appliance"
+  }
+ ],
+ "PHY 102|Current and resistance|Current numbers": [
+  {
+   "name": "nf-phy102-s-it-q",
+   "caption": "From charge and time to current, voltage and power"
+  }
+ ],
+ "PHY 102|DC circuit analysis|Series and parallel resistors": [
+  {
+   "name": "nf-phy102-s-parallel-3-6",
+   "caption": "3 Ω and 6 Ω in parallel across 12 V"
+  }
+ ],
+ "PHY 102|DC circuit analysis|Kirchhoff and emf": [
+  {
+   "name": "nf-phy102-s-kirchhoff-emf",
+   "caption": "A real cell: emf 12 V, internal resistance 1.0 Ω"
+  }
+ ],
+ "PHY 102|DC circuit analysis|Bridges and instruments": [
+  {
+   "name": "nf-phy102-s-bridge-numbers",
+   "caption": "A balanced Wheatstone bridge: P 100 Ω, Q 200 Ω, R 150 Ω"
+  }
+ ],
+ "PHY 102|DC circuit analysis|Terminal voltage": [
+  {
+   "name": "nf-phy102-s-terminal-v",
+   "caption": "Terminal voltage against load current for a cell"
+  }
+ ],
+ "PHY 102|Magnetic fields|Magnets and fields": [
+  {
+   "name": "nf-phy102-s-bar-magnet",
+   "caption": "Field of a bar magnet and flux through a coil"
+  }
+ ],
+ "PHY 102|Magnetic fields|Fields of currents": [
+  {
+   "name": "nf-phy102-s-wire-solenoid",
+   "caption": "Fields of a long wire and a solenoid"
+  }
+ ],
+ "PHY 102|Magnetic fields|Force on charges": [
+  {
+   "name": "nf-phy102-s-selector",
+   "caption": "A velocity selector"
+  }
+ ],
+ "PHY 102|Magnetic fields|Force on a charge": [
+  {
+   "name": "nf-phy102-s-qvb-angle",
+   "caption": "Force on an electron against angle"
+  }
  ]
 }
