@@ -102,5 +102,179 @@
       "name": "nf-chm102-final-mechanisms",
       "caption": "The main reaction mechanisms compared"
     }
+  ],
+  "CHM 102|Introduction to organic chemistry|History, scope and carbon": [
+    {
+      "name": "nf-chm102-intro-s1",
+      "caption": "History, scope and carbon"
+    }
+  ],
+  "CHM 102|Introduction to organic chemistry|Electronic theory in organic chemistry": [
+    {
+      "name": "nf-chm102-intro-s2",
+      "caption": "Electronic theory in organic chemistry"
+    }
+  ],
+  "CHM 102|Introduction to organic chemistry|Sources and uses of organic compounds": [
+    {
+      "name": "nf-chm102-intro-s3",
+      "caption": "Sources and uses of organic compounds"
+    }
+  ],
+  "CHM 102|Introduction to organic chemistry|Bond fission and intermediates": [
+    {
+      "name": "nf-chm102-intro-s4",
+      "caption": "Bond fission and reactive intermediates"
+    }
+  ],
+  "CHM 102|Purification, analysis and nomenclature|Isolation, purification and analysis": [
+    {
+      "name": "nf-chm102-pur-s1",
+      "caption": "Isolation, purification and analysis"
+    }
+  ],
+  "CHM 102|Purification, analysis and nomenclature|Functional groups and IUPAC naming": [
+    {
+      "name": "nf-chm102-pur-s2",
+      "caption": "Functional groups and IUPAC naming"
+    }
+  ],
+  "CHM 102|Purification, analysis and nomenclature|Chromatography methods": [
+    {
+      "name": "nf-chm102-pur-s3",
+      "caption": "Chromatography methods"
+    }
+  ],
+  "CHM 102|Purification, analysis and nomenclature|IUPAC naming practice": [
+    {
+      "name": "nf-chm102-pur-s4",
+      "caption": "IUPAC naming practice"
+    }
+  ],
+  "CHM 102|Stereochemistry and reaction mechanisms|Isomerism": [
+    {
+      "name": "nf-chm102-stereo-s1",
+      "caption": "Isomerism: the family tree"
+    }
+  ],
+  "CHM 102|Stereochemistry and reaction mechanisms|Mechanisms and kinetics": [
+    {
+      "name": "nf-chm102-stereo-s2",
+      "caption": "Mechanisms and kinetics: SN1 and SN2"
+    }
+  ],
+  "CHM 102|Stereochemistry and reaction mechanisms|Optical activity and configuration": [
+    {
+      "name": "nf-chm102-stereo-s3",
+      "caption": "Optical activity and configuration"
+    }
+  ],
+  "CHM 102|Stereochemistry and reaction mechanisms|Energy profiles and intermediates": [
+    {
+      "name": "nf-chm102-stereo-s4",
+      "caption": "Energy profiles and intermediates"
+    }
+  ],
+  "CHM 102|Alkanes, alkenes and alkynes|Alkanes": [
+    {
+      "name": "nf-chm102-hc-s1",
+      "caption": "Alkanes: isomers and boiling points"
+    }
+  ],
+  "CHM 102|Alkanes, alkenes and alkynes|Alkenes and alkynes": [
+    {
+      "name": "nf-chm102-hc-s2",
+      "caption": "Alkenes and alkynes: bonding"
+    }
+  ],
+  "CHM 102|Alkanes, alkenes and alkynes|Preparation of hydrocarbons": [
+    {
+      "name": "nf-chm102-hc-s3",
+      "caption": "Preparation of hydrocarbons"
+    }
+  ],
+  "CHM 102|Alkanes, alkenes and alkynes|Hydrocarbon tests and uses": [
+    {
+      "name": "nf-chm102-hc-s4",
+      "caption": "Hydrocarbon tests and uses"
+    }
+  ],
+  "CHM 102|Alcohols and ethers|Alcohols": [
+    {
+      "name": "nf-chm102-ae-s1",
+      "caption": "Alcohols: Lucas test and preparation"
+    }
+  ],
+  "CHM 102|Alcohols and ethers|Ethers": [
+    {
+      "name": "nf-chm102-ae-s2",
+      "caption": "Ethers"
+    }
+  ],
+  "CHM 102|Alcohols and ethers|Manufacture and uses of alcohols": [
+    {
+      "name": "nf-chm102-ae-s3",
+      "caption": "Manufacture and uses of alcohols"
+    }
+  ],
+  "CHM 102|Alcohols and ethers|Comparing alcohols and ethers": [
+    {
+      "name": "nf-chm102-ae-s4",
+      "caption": "Comparing alcohols and ethers"
+    }
+  ],
+  "CHM 102|Practical: qualitative salt analysis|Tests for cations and anions": [
+    {
+      "name": "nf-chm102-salt-s1",
+      "caption": "Tests for cations and anions: group scheme"
+    }
+  ],
+  "CHM 102|Practical: qualitative salt analysis|Preliminary tests": [
+    {
+      "name": "nf-chm102-salt-s2",
+      "caption": "Preliminary tests"
+    }
+  ],
+  "CHM 102|Practical: qualitative salt analysis|Confirmatory tests": [
+    {
+      "name": "nf-chm102-salt-s3",
+      "caption": "Confirmatory tests"
+    }
+  ],
+  "CHM 102|Practical: qualitative salt analysis|Laboratory technique for salts": [
+    {
+      "name": "nf-chm102-salt-s4",
+      "caption": "Laboratory technique for salts"
+    }
+  ],
+  "CHM 102|Practical: qualitative salt analysis|Organic qualitative analysis": [
+    {
+      "name": "nf-chm102-salt-s5",
+      "caption": "Organic qualitative analysis"
+    }
+  ],
+  "CHM 102|Carbon and its bonding|Hybridisation": [
+    {
+      "name": "nf-chm102-carbon-s1",
+      "caption": "Hybridisation"
+    }
+  ],
+  "CHM 102|Carbon and its bonding|Bond properties": [
+    {
+      "name": "nf-chm102-carbon-s2",
+      "caption": "Bond properties"
+    }
+  ],
+  "CHM 102|Carbon and its bonding|Electron displacement effects": [
+    {
+      "name": "nf-chm102-carbon-s3",
+      "caption": "Electron displacement effects and acidity"
+    }
+  ],
+  "CHM 102|Carbon and its bonding|Acids and bases in organic chemistry": [
+    {
+      "name": "nf-chm102-carbon-s4",
+      "caption": "Acids and bases in organic chemistry"
+    }
   ]
 }
