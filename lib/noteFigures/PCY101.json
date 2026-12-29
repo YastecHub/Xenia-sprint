@@ -1,1 +1,58 @@
-{}
+{
+  "PCY 101|Opportunities in pharmacy": [
+    {
+      "name": "nf-pcy101-practice-areas",
+      "caption": "Where pharmacists work"
+    }
+  ],
+  "PCY 101|History of pharmacy: industrial and modern eras": [
+    {
+      "name": "nf-pcy101-four-eras",
+      "caption": "The four eras of pharmacy"
+    }
+  ],
+  "PCY 101|Stages in the development of a new drug": [
+    {
+      "name": "nf-pcy101-drug-development",
+      "caption": "From idea to pharmacy shelf"
+    },
+    {
+      "name": "nf-pcy101-trial-phases",
+      "caption": "Clinical trial phases"
+    }
+  ],
+  "PCY 101|Concept of dosage forms": [
+    {
+      "name": "nf-pcy101-dosage-forms",
+      "caption": "Main groups of dosage forms"
+    }
+  ],
+  "PCY 101|The prescription": [
+    {
+      "name": "nf-pcy101-prescription-parts",
+      "caption": "Parts of a prescription"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: dose quantities": [
+    {
+      "name": "nf-pcy101-dose-quantities",
+      "caption": "How much to supply"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: strength and dilution": [
+    {
+      "name": "nf-pcy101-strength-dilution",
+      "caption": "Percentage w/v and dilution"
+    }
+  ],
+  "PCY 101|Basics of pharmacology": [
+    {
+      "name": "nf-pcy101-adme",
+      "caption": "The journey of a drug: ADME"
+    },
+    {
+      "name": "nf-pcy101-drug-classes",
+      "caption": "Drug classes by their job"
+    }
+  ]
+}
