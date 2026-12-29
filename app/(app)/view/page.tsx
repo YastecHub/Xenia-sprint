@@ -61,7 +61,7 @@ export default async function View({ searchParams }: { searchParams: Promise<{ a
     {secId && /^[0-9a-f-]{36}$/i.test(secId) && <StudyTimer section={secId} />}
     {k === "video"
       ? <VideoFrame id={id} title="Video" />
-      : <PdfReader id={id} back={back} extract={extract} start={page ? Number(page) : undefined} hidden={hidden} label={label} fallback={
+      : <PdfReader id={id} back={back} title={docTitle} extract={extract} start={page ? Number(page) : undefined} hidden={hidden} label={label} fallback={
         <div className="rounded-2xl border-2 border-line bg-snow p-6 text-center space-y-3">
           <p className="font-black text-lg">This file is not available yet</p>
           <p className="text-sm text-muted">Please try again later.</p>

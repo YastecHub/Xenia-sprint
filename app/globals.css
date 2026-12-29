@@ -2053,3 +2053,6 @@ img[src*="/media/mod-l100-bio"], img[src*="/media/mod-l100-zoo"] { background: l
 img[src*="/media/mod-l100-ch"], img[src*="/media/mod-l100-pcy"], img[src*="/media/mod-l100-pharmacy"] { background: linear-gradient(160deg, #8ADCFF, #2BB7F5) !important; }
 .lib-tile-cov[data-solid] img.lib-cov-fg { background: none !important; }
 .mc-art:has(img[src*="/media/mod-l100-"]) .mc-shade { display: none; }
+
+/* Reader pages run edge to edge: no gap under the last page. */
+.reader-full .pdf-pg:last-child { margin-bottom: 0 !important; }
