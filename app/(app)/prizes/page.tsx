@@ -14,7 +14,8 @@ const PODIUM = [
 ];
 
 export default async function Page() {
-  await requireUser();
+  const { profile } = await requireUser();
+  const sciences = ((profile as { track?: string | null } | null)?.track ?? "mbbs") !== "mbbs";
   const rules: { icon: IconName; text: string; noplay?: boolean }[] = [
     { icon: "bolt", text: "Study every day of the month, no broken streak" },
     { icon: "calendar", text: "Account at least 2 weeks old" },
@@ -35,7 +36,7 @@ export default async function Page() {
         </span>
         <span data-noplay className="text-lg font-black tabular-nums">{p.cash}</span>
       </li>))}</ol>
-    <MoreAwards />
+    <MoreAwards sciences={sciences} />
     <section className="space-y-2"><h2 className="text-base font-black">To qualify</h2>
       <ul className="space-y-1.5 text-sm font-bold text-muted">{rules.map((r) => (
         <li key={r.text} {...(r.noplay ? { "data-noplay": true } : {})} className="flex gap-2"><span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-line" />{r.text}</li>))}</ul></section>

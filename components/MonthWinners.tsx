@@ -13,7 +13,8 @@ const AWARD: Record<string, [string, IconName, (v: number) => string]> = {
   referrer: ["Top Referrer", "friends", (v) => `${v} friends`], sharpshooter: ["Sharpshooter", "target", (v) => `${v}% accuracy`],
   marathoner: ["Marathoner", "fire", (v) => `${Math.floor(v / 60)}h ${v % 60}m studied`], explorer: ["Explorer", "book", (v) => `${v} lessons`],
   speedster: ["Speedster", "flag", (v) => `${v}s per answer`], anatomy: ["Anatomy Champion", "trophy", (v) => `${v} XP`],
-  physiology: ["Physiology Champion", "trophy", (v) => `${v} XP`], biochemistry: ["Biochemistry Champion", "trophy", (v) => `${v} XP`] };
+  physiology: ["Physiology Champion", "trophy", (v) => `${v} XP`], biochemistry: ["Biochemistry Champion", "trophy", (v) => `${v} XP`],
+  physics: ["Physics Champion", "trophy", (v) => `${v} XP`], chemistry: ["Chemistry Champion", "trophy", (v) => `${v} XP`], biology: ["Biology Champion", "trophy", (v) => `${v} XP`] };
 export type Winners = { month: string; rows: Winner[]; awards?: Award[]; seen?: boolean; fresh?: boolean; preview?: boolean };
 const METAL = [["#FFE58A", "#F5B800", "#B98300"], ["#EEF1F6", "#B8C2CF", "#7C8896"], ["#FFD2A8", "#E08A3C", "#A55A1C"]];
 const PLACE = ["first", "second", "third"];

@@ -12,6 +12,8 @@ export type BlitzLesson = { id: string; title: string; position: number; kind: "
 
 const LEVELS = [["mixed", "Mixed"], ["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"]] as const;
 const TYPES = [["all", "All"], ["diagrams", "Diagrams"], ["clinical", "Clinical"]] as const;
+/** 100 level maps have Tests, not clinical levels. */
+const isTestMap = (ls: { kind: string; title: string }[]) => ls.some((l) => /^Test \d/.test(l.title)) && !ls.some((l) => /^Clinical Level/.test(l.title));
 const ORDER = [["random", "Random"], ["map", "Map order"]] as const;
 const SECS = [15, 20, 30, 45, 60];
 const COUNTS = [10, 20, 30, 50, 100];
@@ -23,6 +25,7 @@ function Seg<T extends string | number>({ label, value, options, onChange }: { l
 /** Blitz: choose parts of a module's map, how many questions, timer, difficulty, type and order. Practice only. */
 export function BlitzBuilder({ code, title, lessons, exam = false }: { code: string; title: string; lessons: BlitzLesson[]; exam?: boolean }) {
   const router = useRouter();
+  const testMap = isTestMap(lessons);
   const [pending, start] = useTransition();
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [level, setLevel] = useState<(typeof LEVELS)[number][0]>("mixed");
@@ -78,7 +81,7 @@ export function BlitzBuilder({ code, title, lessons, exam = false }: { code: str
           <span className="bz-val !text-sm">{sel.size ? `${sel.size} selected` : "Pick topics"}</span><span className={`bz-chev ${topicsOpen ? "up" : ""}`} aria-hidden><Icon name="back" size={16} /></span></span></button>
       {topicsOpen && <div className="bz-set">
         <select aria-label="Quick select" value="" onChange={(e) => { const v = e.target.value; if (v === "all") set(() => true); else if (v === "lessons") set((l) => l.kind === "lesson"); else if (v === "extra") set((l) => l.kind !== "lesson"); else if (v === "none") setSel(new Set()); }} className="input w-full">
-          <option value="">Quick select</option><option value="all">Everything</option><option value="lessons">Lessons only</option><option value="extra">Clinical levels and bosses</option><option value="none">Clear</option></select>
+          <option value="">Quick select</option><option value="all">Everything</option><option value="lessons">Lessons only</option><option value="extra">{testMap ? "Tests and final boss" : "Clinical levels and bosses"}</option><option value="none">Clear</option></select>
       <div className="bz-mods">
       {groups.map((g) => { const isOpen = !grouped || open.has(g.code); const n = g.items.filter((l) => sel.has(l.id)).length; const all = n === g.items.length;
         return (<div key={g.code} className={`bz-mod ${n ? "has" : ""}`} style={g.slug ? themeFor(g.slug) : undefined}>
@@ -107,7 +110,7 @@ export function BlitzBuilder({ code, title, lessons, exam = false }: { code: str
       <div className="bz-set"><div className="bz-sh"><span className="bz-ico" style={{ ["--ic" as string]: "var(--color-bad)" }}><Icon name="fire" size={22} /></span><b>Difficulty</b></div>
         <Seg label="Difficulty" value={level} options={LEVELS} onChange={setLevel} /></div>
       <div className="bz-set"><div className="bz-sh"><span className="bz-ico" style={{ ["--ic" as string]: "var(--color-ok)" }}><Icon name="bulb" size={22} /></span><b>Focus</b></div>
-        <Seg label="Question focus" value={type} options={TYPES} onChange={setType} /></div>
+        <Seg label="Question focus" value={type} options={testMap ? TYPES.filter(([k]) => k !== "clinical") : TYPES} onChange={setType} /></div>
       <div className="bz-set"><div className="bz-sh"><span className="bz-ico" style={{ ["--ic" as string]: "#8B5CF6" }}><Icon name="cards" size={22} /></span><b>Question styles</b></div>
         <TypePicker value={styles} onChange={setStyles} counts={typeCounts} /></div>
       <div className="bz-set"><div className="bz-sh"><span className="bz-ico" style={{ ["--ic" as string]: "var(--color-info)" }}><Icon name="flag" size={22} /></span><b>Order</b></div>

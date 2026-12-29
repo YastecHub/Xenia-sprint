@@ -52,7 +52,7 @@ function Topics({ meta, sel, onPick, multi, need }: { meta: OMeta; sel: Set<stri
         </button></div>
       {o && <div className="bz-list">{items.map((l) => (<button key={l.id} type="button" aria-pressed={sel.has(l.id)} className={`bz-row ${sel.has(l.id) ? "on" : ""}`} onClick={() => onPick(l.id)}>
         {multi && <span className={`bz-tick ${sel.has(l.id) ? "on" : ""}`} aria-hidden>{sel.has(l.id) ? "✓" : ""}</span>}
-        <span className="bz-name">{clean(l.title)}{kindOf(l.title) !== "lesson" && <em>{kindOf(l.title) === "clinical" ? "Clinical level" : "Final boss"}</em>}</span>
+        <span className="bz-name">{clean(l.title)}{kindOf(l.title) !== "lesson" && <em>{kindOf(l.title) === "clinical" ? (/^Test \d/.test(l.title) ? "Test" : "Clinical level") : "Final boss"}</em>}</span>
         <span className="bz-n">{l.nq}</span></button>))}</div>}
     </div>); })}</div>);
 }
@@ -174,7 +174,7 @@ function Hub() {
         <div className="bz-chips">{[0, 20, 30, 60].map((s) => <button key={s} type="button" className={secs === s ? "on" : ""} onClick={() => setSecs(s)}>{s ? `${s}s` : "Not timed"}</button>)}</div></section>
       <section className="bz-card"><div className="bz-title"><h2>Difficulty and type</h2></div>
         <div className="bz-seg">{["mixed", "easy", "medium", "hard"].map((v) => <button key={v} type="button" className={lvl === v ? "on" : ""} onClick={() => setLvl(v)}>{v[0].toUpperCase() + v.slice(1)}</button>)}</div>
-        <div className="bz-seg">{[["all", "All"], ["diagrams", "Diagrams"], ["clinical", "Clinical"]].map(([v, l]) => <button key={v} type="button" className={type === v ? "on" : ""} onClick={() => setType(v)}>{l}</button>)}</div></section>
+        <div className="bz-seg">{[["all", "All"], ["diagrams", "Diagrams"], ["clinical", "Clinical"]].filter(([v]) => v !== "clinical" || !(meta?.lessons ?? []).some((l) => /^Test \d/.test(l.title))).map(([v, l]) => <button key={v} type="button" className={type === v ? "on" : ""} onClick={() => setType(v)}>{l}</button>)}</div></section>
       <section className="bz-card"><div className="bz-title"><h2>Question types</h2></div>
         <TypePicker value={styles} onChange={setStyles} /></section>
       <div className="bz-go"><p>{sel.size === 0 ? "Pick at least one topic." : `Up to ${Math.min(n, avail)} questions. Practice only.`}</p>

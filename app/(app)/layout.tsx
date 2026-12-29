@@ -64,7 +64,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <Suspense fallback={null}><UsagePing /></Suspense>
       <NotifyWatcher /><SchoolPrompt /><PhonePrompt /><AnnouncementPop /><IntroScreens /><Milestone />
       <NetworkBanner />
-      <AppTour userId={profile.id} fresh={Date.now() - new Date((profile as { created_at?: string }).created_at ?? 0).getTime() < 3 * 86400000} />
+      <AppTour tests={(profile as { track?: string }).track === "100l" || (profile as { track?: string }).track === "jupeb"} userId={profile.id} fresh={Date.now() - new Date((profile as { created_at?: string }).created_at ?? 0).getTime() < 3 * 86400000} />
       <GlobalHaptics /><DeviceGuard userId={profile.id} />
       <PromoPopup /><StreakCelebration /><XpToast /><DailyChest /><ChestUnlocked /><InviteApply />
       <PushPrompt userId={profile.id} /><InstallPrompt />

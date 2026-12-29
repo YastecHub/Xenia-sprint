@@ -22,14 +22,17 @@ const STEPS: Step[] = [
 
 const CBT_STEP: Step = { pose: "sprint", title: "Blitz and CBT Mock", body: "CBT Mock is a timed test from one course, like the real thing. Blitz mixes questions from any topics you choose.", href: "/cbt", target: "nav[aria-label='Main'] a[href='/cbt']" };
 // Levels without an atlas have the CBT mock exam in that place on the bar.
-const steps = () => (typeof document !== "undefined" && document.querySelector("nav a[href='/cbt']") ? STEPS.map((x) => (x.href === "/atlas" ? CBT_STEP : x)) : STEPS);
+let TESTS = false;   // 100 level maps have Tests instead of clinical levels
+const fit = (a: Step[]) => (TESTS ? a.map((x) => ({ ...x, body: x.body.replace("Clinical levels and the Final Boss test a whole module.", "Tests and the Final Boss check a whole module.") })) : a);
+const steps = () => fit(typeof document !== "undefined" && document.querySelector("nav a[href='/cbt']") ? STEPS.map((x) => (x.href === "/atlas" ? CBT_STEP : x)) : STEPS);
 
 type Box = { x: number; y: number; w: number; h: number };
 const visible = (q: string): HTMLElement | null => { for (const el of Array.from(document.querySelectorAll<HTMLElement>(q))) { const r = el.getBoundingClientRect(); if (r.width > 4 && r.height > 4) return el; } return null; };
 
 /** Blitz walks a new learner through the app: she flies to each place, points at it and talks. Starts by itself for a new account and can be replayed from Settings. */
-export function AppTour({ fresh, userId }: { fresh: boolean; userId: string }) {
+export function AppTour({ fresh, userId, tests = false }: { fresh: boolean; userId: string; tests?: boolean }) {
   const router = useRouter();
+  TESTS = tests;
   const key = `xs-tour:${userId}`;
   const [i, setI] = useState<number | null>(null);
   const forced = useRef(false);   // a new account must finish the tour; a replay from Settings can be closed

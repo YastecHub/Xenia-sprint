@@ -12,13 +12,21 @@ const AWARDS = [
   { key: "biochemistry", name: "Biochemistry Champion", cash: "₦1,000", how: "Most XP in Biochemistry", xp: 100, coins: 10, gems: 2 },
 ];
 
-export function MoreAwards() {
+const SCIENCE = [
+  { key: "physics", name: "Physics Champion", cash: "₦1,000", how: "Most XP in Physics" },
+  { key: "chemistry", name: "Chemistry Champion", cash: "₦1,000", how: "Most XP in Chemistry" },
+  { key: "biology", name: "Biology Champion", cash: "₦1,000", how: "Most XP in Biology and Zoology" },
+];
+
+/** 100 level and JUPEB compete in the three sciences; medical students in the three basic medical sciences. */
+export function MoreAwards({ sciences = false }: { sciences?: boolean }) {
+  const list = sciences ? [...AWARDS.slice(0, 5), ...SCIENCE] : AWARDS;
   return (<section className="space-y-2" aria-label="Awards">
     <div className="flex items-baseline justify-between gap-2">
       <h2 className="text-base font-black">8 more awards</h2>
       <span className="text-xs font-black text-muted">Plus 3 free days each</span>
     </div>
-    <ul className="overflow-hidden rounded-2xl border-2 border-line divide-y divide-line">{AWARDS.map((a) => (
+    <ul className="overflow-hidden rounded-2xl border-2 border-line divide-y divide-line">{list.map((a) => (
       <li key={a.key} className="flex items-center gap-3 px-3 py-2">
         <AwardIcon award={a.key} size={30} />
         <span className="min-w-0 flex-1">
