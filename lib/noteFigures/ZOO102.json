@@ -308,5 +308,245 @@
    "name": "nf-zoo102-taxonomy",
    "caption": "Ranks of classification, shown for the lion"
   }
+ ],
+ "ZOO 102|Animal diversity, multicellularity and germ layers|Features of the animal kingdom": [
+  {
+   "name": "nf-zoo102-t10-1",
+   "caption": "Features of the animal kingdom: figure"
+  }
+ ],
+ "ZOO 102|Animal diversity, multicellularity and germ layers|Phylogeny and classification of animals": [
+  {
+   "name": "nf-zoo102-t10-2",
+   "caption": "Phylogeny and classification of animals: figure"
+  }
+ ],
+ "ZOO 102|Animal diversity, multicellularity and germ layers|Multicellularity": [
+  {
+   "name": "nf-zoo102-t10-3",
+   "caption": "Multicellularity: figure"
+  }
+ ],
+ "ZOO 102|Animal diversity, multicellularity and germ layers|Variety of body plans": [
+  {
+   "name": "nf-zoo102-t10-4",
+   "caption": "Variety of body plans: figure"
+  }
+ ],
+ "ZOO 102|Physiology and adaptation in animals|Nutrition, respiration and excretion": [
+  {
+   "name": "nf-zoo102-t20-1",
+   "caption": "Nutrition, respiration and excretion: figure"
+  }
+ ],
+ "ZOO 102|Physiology and adaptation in animals|Circulation, reproduction and development": [
+  {
+   "name": "nf-zoo102-t20-2",
+   "caption": "Circulation, reproduction and development: figure"
+  }
+ ],
+ "ZOO 102|Physiology and adaptation in animals|Adaptations to water and land": [
+  {
+   "name": "nf-zoo102-t20-3",
+   "caption": "Adaptations to water and land: figure"
+  }
+ ],
+ "ZOO 102|Physiology and adaptation in animals|Behaviour and survival": [
+  {
+   "name": "nf-zoo102-t20-4",
+   "caption": "Behaviour and survival: figure"
+  }
+ ],
+ "ZOO 102|Animal distribution and conservation of biodiversity|Distribution of animals": [
+  {
+   "name": "nf-zoo102-t30-1",
+   "caption": "Distribution of animals: figure"
+  }
+ ],
+ "ZOO 102|Animal distribution and conservation of biodiversity|Conservation with emphasis on Nigeria": [
+  {
+   "name": "nf-zoo102-t30-2",
+   "caption": "Conservation with emphasis on Nigeria: figure"
+  }
+ ],
+ "ZOO 102|Animal distribution and conservation of biodiversity|Biodiversity levels and value": [
+  {
+   "name": "nf-zoo102-t30-3",
+   "caption": "Biodiversity levels and value: figure"
+  }
+ ],
+ "ZOO 102|Animal distribution and conservation of biodiversity|Measuring and monitoring wildlife": [
+  {
+   "name": "nf-zoo102-t30-4",
+   "caption": "Measuring and monitoring wildlife: figure"
+  }
+ ],
+ "ZOO 102|Basis of animal classification|Levels of organisation": [
+  {
+   "name": "nf-zoo102-t40-1",
+   "caption": "Levels of organisation: figure"
+  }
+ ],
+ "ZOO 102|Basis of animal classification|Symmetry": [
+  {
+   "name": "nf-zoo102-t40-2",
+   "caption": "Symmetry: figure"
+  }
+ ],
+ "ZOO 102|Basis of animal classification|Germ layers": [
+  {
+   "name": "nf-zoo102-t40-3",
+   "caption": "Germ layers: figure"
+  }
+ ],
+ "ZOO 102|Basis of animal classification|Body cavities": [
+  {
+   "name": "nf-zoo102-t40-4",
+   "caption": "Body cavities: figure"
+  }
+ ],
+ "ZOO 102|Lower invertebrates|Protozoa": [
+  {
+   "name": "nf-zoo102-t50-1",
+   "caption": "Protozoa: figure"
+  }
+ ],
+ "ZOO 102|Lower invertebrates|Sponges": [
+  {
+   "name": "nf-zoo102-t50-2",
+   "caption": "Sponges: figure"
+  }
+ ],
+ "ZOO 102|Lower invertebrates|Cnidarians": [
+  {
+   "name": "nf-zoo102-t50-3",
+   "caption": "Cnidarians: figure"
+  }
+ ],
+ "ZOO 102|Lower invertebrates|Flatworms": [
+  {
+   "name": "nf-zoo102-t50-4",
+   "caption": "Flatworms: figure"
+  }
+ ],
+ "ZOO 102|Worms and segmented animals|Roundworms": [
+  {
+   "name": "nf-zoo102-t60-1",
+   "caption": "Roundworms: figure"
+  }
+ ],
+ "ZOO 102|Worms and segmented animals|Annelids": [
+  {
+   "name": "nf-zoo102-t60-2",
+   "caption": "Annelids: figure"
+  }
+ ],
+ "ZOO 102|Worms and segmented animals|Molluscs": [
+  {
+   "name": "nf-zoo102-t60-3",
+   "caption": "Molluscs: figure"
+  }
+ ],
+ "ZOO 102|Worms and segmented animals|Arthropods": [
+  {
+   "name": "nf-zoo102-t60-4",
+   "caption": "Arthropods: figure"
+  }
+ ],
+ "ZOO 102|Higher invertebrates and chordates|Echinoderms": [
+  {
+   "name": "nf-zoo102-t70-1",
+   "caption": "Echinoderms: figure"
+  }
+ ],
+ "ZOO 102|Higher invertebrates and chordates|Features of chordates": [
+  {
+   "name": "nf-zoo102-t70-2",
+   "caption": "Features of chordates: figure"
+  }
+ ],
+ "ZOO 102|Higher invertebrates and chordates|Fishes": [
+  {
+   "name": "nf-zoo102-t70-3",
+   "caption": "Fishes: figure"
+  }
+ ],
+ "ZOO 102|Higher invertebrates and chordates|Amphibians": [
+  {
+   "name": "nf-zoo102-t70-4",
+   "caption": "Amphibians: figure"
+  }
+ ],
+ "ZOO 102|Reptiles birds and mammals|Reptiles": [
+  {
+   "name": "nf-zoo102-t80-1",
+   "caption": "Reptiles: figure"
+  }
+ ],
+ "ZOO 102|Reptiles birds and mammals|Birds": [
+  {
+   "name": "nf-zoo102-t80-2",
+   "caption": "Birds: figure"
+  }
+ ],
+ "ZOO 102|Reptiles birds and mammals|Mammals overview": [
+  {
+   "name": "nf-zoo102-t80-3",
+   "caption": "Mammals overview: figure"
+  }
+ ],
+ "ZOO 102|Reptiles birds and mammals|Comparing vertebrate classes": [
+  {
+   "name": "nf-zoo102-t80-4",
+   "caption": "Comparing vertebrate classes: figure"
+  }
+ ],
+ "ZOO 102|Nutrition and feeding in animals|Modes of feeding": [
+  {
+   "name": "nf-zoo102-t90-1",
+   "caption": "Modes of feeding: figure"
+  }
+ ],
+ "ZOO 102|Nutrition and feeding in animals|Digestive systems": [
+  {
+   "name": "nf-zoo102-t90-2",
+   "caption": "Digestive systems: figure"
+  }
+ ],
+ "ZOO 102|Nutrition and feeding in animals|Respiration in animals": [
+  {
+   "name": "nf-zoo102-t90-3",
+   "caption": "Respiration in animals: figure"
+  }
+ ],
+ "ZOO 102|Nutrition and feeding in animals|Excretion and osmoregulation in animals": [
+  {
+   "name": "nf-zoo102-t90-4",
+   "caption": "Excretion and osmoregulation in animals: figure"
+  }
+ ],
+ "ZOO 102|Circulation movement and coordination|Circulatory systems": [
+  {
+   "name": "nf-zoo102-t100-1",
+   "caption": "Circulatory systems: figure"
+  }
+ ],
+ "ZOO 102|Circulation movement and coordination|Locomotion and skeletons": [
+  {
+   "name": "nf-zoo102-t100-2",
+   "caption": "Locomotion and skeletons: figure"
+  }
+ ],
+ "ZOO 102|Circulation movement and coordination|Nervous systems": [
+  {
+   "name": "nf-zoo102-t100-3",
+   "caption": "Nervous systems: figure"
+  }
+ ],
+ "ZOO 102|Circulation movement and coordination|Endocrine control in animals": [
+  {
+   "name": "nf-zoo102-t100-4",
+   "caption": "Endocrine control in animals: figure"
+  }
  ]
 }
