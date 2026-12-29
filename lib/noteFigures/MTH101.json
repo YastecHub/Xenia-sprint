@@ -144,5 +144,85 @@
    "name": "nf-mth101-trig-graphs",
    "caption": "Sine and cosine graphs with exact values"
   }
+ ],
+ "MTH 101|Straight lines": [
+  {
+   "name": "nf-mth101-line-gradient",
+   "caption": "y = 2x + 1 with gradient triangle and intercepts"
+  },
+  {
+   "name": "nf-mth101-parallel-perpendicular",
+   "caption": "Parallel and perpendicular lines"
+  }
+ ],
+ "MTH 101|Functions and inverses": [
+  {
+   "name": "nf-mth101-inverse-graph",
+   "caption": "f(x) = 2x - 4 and its inverse, mirror images in y = x"
+  },
+  {
+   "name": "nf-mth101-function-machine",
+   "caption": "The inverse undoes the function step by step"
+  }
+ ],
+ "MTH 101|Partial fractions": [
+  {
+   "name": "nf-mth101-partial-steps",
+   "caption": "Splitting a fraction in four steps"
+  },
+  {
+   "name": "nf-mth101-partial-cases",
+   "caption": "Which form to use for each kind of denominator"
+  }
+ ],
+ "MTH 101|Matrices basics": [
+  {
+   "name": "nf-mth101-matrix-multiply",
+   "caption": "Multiplying two 2 by 2 matrices"
+  },
+  {
+   "name": "nf-mth101-matrix-inverse",
+   "caption": "The inverse of a 2 by 2 matrix"
+  }
+ ],
+ "MTH 101|Ratio, percentage and variation": [
+  {
+   "name": "nf-mth101-variation-graphs",
+   "caption": "Direct and inverse variation graphs"
+  },
+  {
+   "name": "nf-mth101-ratio-percent",
+   "caption": "Sharing in a ratio and percentage multipliers"
+  }
+ ],
+ "MTH 101|Modulus equations": [
+  {
+   "name": "nf-mth101-modulus-graph",
+   "caption": "|x - 2| = 3 read from the graph"
+  },
+  {
+   "name": "nf-mth101-modulus-inequality",
+   "caption": "|2x - 1| < 5 on a number line"
+  }
+ ],
+ "MTH 101|Coordinate geometry problems": [
+  {
+   "name": "nf-mth101-coordinate-segment",
+   "caption": "Length, midpoint and perpendicular bisector of a segment"
+  },
+  {
+   "name": "nf-mth101-coordinate-formulas",
+   "caption": "The coordinate geometry formulas with one worked example"
+  }
+ ],
+ "MTH 101|Trigonometric identities": [
+  {
+   "name": "nf-mth101-identity-circle",
+   "caption": "sin^2 + cos^2 = 1 from the unit circle"
+  },
+  {
+   "name": "nf-mth101-cast-diagram",
+   "caption": "Signs of sine, cosine and tangent by quadrant"
+  }
  ]
 }
