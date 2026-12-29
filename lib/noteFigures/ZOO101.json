@@ -242,5 +242,45 @@
       "name": "nf-zoo101-germ-layers",
       "caption": "The three germ layers"
     }
+  ],
+  "ZOO 101|Exercise physiology": [
+    {
+      "name": "nf-zoo101-exercise-response",
+      "caption": "The body during exercise"
+    },
+    {
+      "name": "nf-zoo101-aerobic-anaerobic",
+      "caption": "Aerobic and anaerobic respiration"
+    }
+  ],
+  "ZOO 101|Organ systems working together": [
+    {
+      "name": "nf-zoo101-systems-together",
+      "caption": "Gas and food delivery"
+    },
+    {
+      "name": "nf-zoo101-stress-stages",
+      "caption": "The stress response"
+    }
+  ],
+  "ZOO 101|Revision of mammalian systems": [
+    {
+      "name": "nf-zoo101-organ-jobs",
+      "caption": "Key organs and their jobs"
+    },
+    {
+      "name": "nf-zoo101-numbers",
+      "caption": "Numbers to remember"
+    }
+  ],
+  "ZOO 101|Animals in medicine and research": [
+    {
+      "name": "nf-zoo101-animals-medicine",
+      "caption": "Animals and medicine"
+    },
+    {
+      "name": "nf-zoo101-venoms",
+      "caption": "Venoms and their targets"
+    }
   ]
 }
