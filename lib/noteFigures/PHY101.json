@@ -646,5 +646,293 @@
    "name": "nf-phy101-s-flight-time",
    "caption": "Height against time for a ball thrown up at 20 m/s"
   }
+ ],
+ "PHY 101|Problem practice: forces|Acceleration from force": [
+  {
+   "name": "nf-phy101-s-a-from-f",
+   "caption": "Acceleration against force for several masses"
+  }
+ ],
+ "PHY 101|Problem practice: forces|Mass from force": [
+  {
+   "name": "nf-phy101-s-m-from-f",
+   "caption": "Mass found from force and acceleration"
+  }
+ ],
+ "PHY 101|Problem practice: forces|Weight on the moon": [
+  {
+   "name": "nf-phy101-s-moon-weights",
+   "caption": "Weight of masses on the Moon and on Earth"
+  }
+ ],
+ "PHY 101|Problem practice: forces|Lift reading": [
+  {
+   "name": "nf-phy101-s-lift-readings",
+   "caption": "Scale readings in a lift for a 60 kg person"
+  }
+ ],
+ "PHY 101|Problem practice: momentum|Momentum values": [
+  {
+   "name": "nf-phy101-s-p-mv",
+   "caption": "Momentum against speed for three masses"
+  }
+ ],
+ "PHY 101|Problem practice: momentum|Impulse values": [
+  {
+   "name": "nf-phy101-s-impulse-bar",
+   "caption": "Force acting for a time on a trolley"
+  }
+ ],
+ "PHY 101|Problem practice: momentum|Sticking collision": [
+  {
+   "name": "nf-phy101-s-stick-trolleys",
+   "caption": "Two trolleys that stick together"
+  }
+ ],
+ "PHY 101|Problem practice: momentum|Force from momentum change": [
+  {
+   "name": "nf-phy101-s-f-dp-dt",
+   "caption": "Average force for a given momentum change"
+  }
+ ],
+ "PHY 101|Problem practice: work and power|Work done": [
+  {
+   "name": "nf-phy101-s-work-fd",
+   "caption": "Work against distance for a constant force"
+  }
+ ],
+ "PHY 101|Problem practice: work and power|Power output": [
+  {
+   "name": "nf-phy101-s-power-wt",
+   "caption": "Work done against time at constant power"
+  }
+ ],
+ "PHY 101|Problem practice: work and power|Potential energy gained": [
+  {
+   "name": "nf-phy101-s-pe-gain",
+   "caption": "Raising 2 kg through 4 m"
+  }
+ ],
+ "PHY 101|Problem practice: work and power|Efficiency": [
+  {
+   "name": "nf-phy101-s-efficiency-bars",
+   "caption": "Useful output and wasted energy for three machines"
+  }
+ ],
+ "PHY 101|Problem practice: circular motion|Centripetal acceleration": [
+  {
+   "name": "nf-phy101-s-ac-v2",
+   "caption": "Centripetal acceleration against speed on a 4 m circle"
+  }
+ ],
+ "PHY 101|Problem practice: circular motion|Centripetal force": [
+  {
+   "name": "nf-phy101-s-cp-force",
+   "caption": "A 1 kg body on a 2 m circle at 4 m/s"
+  }
+ ],
+ "PHY 101|Problem practice: circular motion|Linear speed": [
+  {
+   "name": "nf-phy101-s-v-wr",
+   "caption": "Linear speed against radius for a fixed angular speed"
+  }
+ ],
+ "PHY 101|Problem practice: circular motion|Period and frequency": [
+  {
+   "name": "nf-phy101-s-t-1f",
+   "caption": "Period against frequency"
+  }
+ ],
+ "PHY 101|Problem practice: moments|Balancing a beam": [
+  {
+   "name": "nf-phy101-s-balance-seesaw",
+   "caption": "A seesaw balanced with 5 N at 2 m and 10 N at 1 m"
+  }
+ ],
+ "PHY 101|Problem practice: moments|Couple torque": [
+  {
+   "name": "nf-phy101-s-couple-wheel",
+   "caption": "A couple turning a steering wheel"
+  }
+ ],
+ "PHY 101|Problem practice: moments|Centre of mass": [
+  {
+   "name": "nf-phy101-s-com-rod",
+   "caption": "Centre of mass of two equal masses"
+  }
+ ],
+ "PHY 101|Problem practice: moments|Support reactions": [
+  {
+   "name": "nf-phy101-s-support-reactions",
+   "caption": "A 40 N beam on two end supports"
+  }
+ ],
+ "PHY 101|Problem practice: springs|Extension": [
+  {
+   "name": "nf-phy101-s-spring-ext",
+   "caption": "Extension against load for k = 200 N/m"
+  }
+ ],
+ "PHY 101|Problem practice: springs|Spring constant": [
+  {
+   "name": "nf-phy101-s-spring-k",
+   "caption": "Force against extension of 0.1 m for stiffer springs"
+  }
+ ],
+ "PHY 101|Problem practice: springs|Stored energy": [
+  {
+   "name": "nf-phy101-s-spring-energy",
+   "caption": "Elastic energy stored at 5 cm and 20 cm"
+  }
+ ],
+ "PHY 101|Problem practice: springs|Springs in combination": [
+  {
+   "name": "nf-phy101-s-springs-combo",
+   "caption": "Two 50 N/m springs in parallel and in series"
+  }
+ ],
+ "PHY 101|Problem practice: density and pressure|Density": [
+  {
+   "name": "nf-phy101-s-density-graph",
+   "caption": "Mass against volume for three materials"
+  }
+ ],
+ "PHY 101|Problem practice: density and pressure|Pressure on a surface": [
+  {
+   "name": "nf-phy101-s-pressure-area",
+   "caption": "Pressure against area for a fixed force"
+  }
+ ],
+ "PHY 101|Problem practice: density and pressure|Upthrust": [
+  {
+   "name": "nf-phy101-s-upthrust-v",
+   "caption": "Upthrust against volume of water displaced"
+  }
+ ],
+ "PHY 101|Problem practice: density and pressure|Hydraulic press": [
+  {
+   "name": "nf-phy101-s-press-ratio",
+   "caption": "A hydraulic press with area ratio 20"
+  }
+ ],
+ "PHY 101|Problem practice: waves|Wave speed": [
+  {
+   "name": "nf-phy101-s-v-f-lambda",
+   "caption": "Wave speed against frequency for a 2 m wavelength"
+  }
+ ],
+ "PHY 101|Problem practice: waves|Period of a wave": [
+  {
+   "name": "nf-phy101-s-wave-period",
+   "caption": "Period in milliseconds against frequency"
+  }
+ ],
+ "PHY 101|Problem practice: waves|Echo depth": [
+  {
+   "name": "nf-phy101-s-echo",
+   "caption": "Sound going to a wall and back"
+  }
+ ],
+ "PHY 101|Problem practice: waves|Beat frequency": [
+  {
+   "name": "nf-phy101-s-beats",
+   "caption": "Beats from two tuning forks of 256 Hz and 260 Hz"
+  }
+ ],
+ "PHY 101|Problem practice: thermal|Temperature scales": [
+  {
+   "name": "nf-phy101-s-celsius-kelvin",
+   "caption": "Celsius and kelvin side by side"
+  }
+ ],
+ "PHY 101|Problem practice: thermal|Fahrenheit conversion": [
+  {
+   "name": "nf-phy101-s-c-to-f",
+   "caption": "Fahrenheit against Celsius"
+  }
+ ],
+ "PHY 101|Problem practice: thermal|Latent heat of fusion": [
+  {
+   "name": "nf-phy101-s-melt-ice",
+   "caption": "Heat to melt ice compared with warming water"
+  }
+ ],
+ "PHY 101|Problem practice: thermal|Expansion of a rod": [
+  {
+   "name": "nf-phy101-s-rod-expand",
+   "caption": "Increase in length against rod length for a 50 K rise"
+  }
+ ],
+ "PHY 101|Problem practice: electricity link|Ohm law current": [
+  {
+   "name": "nf-phy101-s-ohm-current",
+   "caption": "A 2 ohm resistor on 4 V"
+  }
+ ],
+ "PHY 101|Problem practice: electricity link|Electrical power": [
+  {
+   "name": "nf-phy101-s-p-vi-12",
+   "caption": "Power against current on a 12 V supply"
+  }
+ ],
+ "PHY 101|Problem practice: electricity link|Charge flow": [
+  {
+   "name": "nf-phy101-s-q-it",
+   "caption": "Charge moved against current in 30 s"
+  }
+ ],
+ "PHY 101|Problem practice: electricity link|Energy used": [
+  {
+   "name": "nf-phy101-s-e-pt",
+   "caption": "Energy used against power over 100 s"
+  }
+ ],
+ "PHY 101|Problem practice: vectors|Right angle resultant": [
+  {
+   "name": "nf-phy101-s-345",
+   "caption": "3-4-5 and 60-80-100 right-angle resultants"
+  }
+ ],
+ "PHY 101|Problem practice: vectors|Components at 60 degrees": [
+  {
+   "name": "nf-phy101-s-comp-60",
+   "caption": "A 6 N force at 60 degrees to the horizontal"
+  }
+ ],
+ "PHY 101|Problem practice: vectors|Opposite forces": [
+  {
+   "name": "nf-phy101-s-opposite-forces",
+   "caption": "A tug of war: 15 N east against 4 N west"
+  }
+ ],
+ "PHY 101|Problem practice: vectors|Dot product": [
+  {
+   "name": "nf-phy101-s-dot-work",
+   "caption": "Work as the dot product of force and displacement"
+  }
+ ],
+ "PHY 101|Problem practice: gravitation|Inverse square": [
+  {
+   "name": "nf-phy101-s-inv-sq-table",
+   "caption": "Force at d, 2d and 3d"
+  }
+ ],
+ "PHY 101|Problem practice: gravitation|Planet gravity": [
+  {
+   "name": "nf-phy101-s-planet-g",
+   "caption": "Weight of a 10 kg mass against g"
+  }
+ ],
+ "PHY 101|Problem practice: gravitation|Kepler scaling": [
+  {
+   "name": "nf-phy101-s-kepler-scale",
+   "caption": "Period growth when the orbit radius grows"
+  }
+ ],
+ "PHY 101|Problem practice: gravitation|Gravitational energy near ground": [
+  {
+   "name": "nf-phy101-s-mgh-drop",
+   "caption": "Energy released when a mass is lowered 3 m"
+  }
  ]
 }
