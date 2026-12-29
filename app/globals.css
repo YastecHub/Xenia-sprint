@@ -2111,3 +2111,9 @@ html[data-theme="dark"] .seg::before, html[data-theme="black"] .seg::before { ba
 }
 /* Installed to the home screen: fill the whole display, under the status bar too. */
 @media screen and (display-mode: standalone) { html[data-lock] { height: 100vh; } }
+
+/* Prize nudge: a small bee pointing at the prizes row */
+.pn { position: absolute; right: 38px; top: -34px; display: flex; align-items: flex-end; gap: 2px; pointer-events: none; animation: pn-in .45s cubic-bezier(.2,1.4,.4,1) both; }
+.pn-bubble { margin-bottom: 14px; padding: 4px 10px; border-radius: 12px; background: var(--color-ink); color: var(--color-paper); font-size: 12px; font-weight: 900; white-space: nowrap; }
+.pn-bee { display: block; animation: fs-sway 1.4s ease-in-out infinite; }
+@keyframes pn-in { from { opacity: 0; transform: translateY(10px) scale(.85); } to { opacity: 1; transform: none; } }

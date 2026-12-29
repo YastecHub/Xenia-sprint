@@ -7,6 +7,7 @@ import { Icon } from "@/components/Icons";
 import { LEAGUES, leagueTarget } from "@/lib/league";
 import { MonthLeft } from "@/components/MonthLeft";
 import { LeagueShield } from "@/components/LeagueShield";
+import { usePrizeNudge, PrizeNudgeBubble } from "@/components/PrizeNudge";
 import { PlanBadge, SeenTag } from "@/components/PaidTag";
 import { Avatar } from "@/components/Avatar";
 import { StatusAvatar, StatusSheet } from "@/components/StatusBadge";
@@ -29,10 +30,12 @@ export function LeagueBoard() {
   const [view, setView] = useState<"all" | "league">("all");
   const [speeds, setSpeeds] = useState<Record<string, number>>({});
   const router = useRouter();
+  const nudge = usePrizeNudge();
+  const [raceReady, setRaceReady] = useState(false);
   useEffect(() => { let on = true; const sb = supabaseBrowser();
     sb.rpc("league_me").then((r) => { if (on && r.data) setMe(r.data as Me); });
     sb.rpc("league_board").then((r) => { if (on) setRows((r.data ?? []) as Row[]); });
-    sb.rpc("month_board").then((r) => { if (on) setRace((r.data ?? []) as Racer[]); });
+    sb.rpc("month_board").then((r) => { if (on) setRace((r.data ?? []) as Racer[]); setRaceReady(true); });
     sb.rpc("week_speeds").then((r) => { if (on && r.data) setSpeeds(r.data as Record<string, number>); });
     return () => { on = false; }; }, []);
   if (!me || !rows) return <div className="space-y-3" aria-busy="true"><div className="skel h-24" /><div className="skel h-64" /></div>;
@@ -45,7 +48,7 @@ export function LeagueBoard() {
     <Link href="/match" aria-label="Match Madness" className="grid size-10 place-items-center rounded-xl text-white active:scale-95 transition-transform" style={{ background: "linear-gradient(#ff6a5c,#e8392b)" }}><Icon name="cards" size={20} /></Link>
   </div>);
   const strip = (<div className="space-y-2">
-    <Link href="/prizes" className="flex items-center gap-2.5 rounded-xl bg-snow px-3 py-2 active:opacity-80">
+    <Link href="/prizes" onClick={nudge.tapped} className="relative flex items-center gap-2.5 rounded-xl bg-snow px-3 py-2 active:opacity-80">{nudge.show && <PrizeNudgeBubble />}
       <Medal rank={1} /><span className="min-w-0 flex-1 text-sm font-black leading-tight">Top 3 this month win prizes<MonthLeft /></span><span className="set-chev" aria-hidden /></Link>
     <div className="seg" role="tablist" aria-label="Board">{([["all", "Everyone"], ["league", "My league"]] as const).map(([k, t]) => (
       <button key={k} type="button" role="tab" aria-selected={view === k} onClick={() => setView(k)} className={view === k ? "on" : ""}>{t}</button>))}</div>
@@ -61,7 +64,7 @@ export function LeagueBoard() {
         <LeagueShield league={LEAGUES[x.tier] ?? LEAGUES[0]} size={28} label={`${(LEAGUES[x.tier] ?? LEAGUES[0]).name} league`} />
         <span className="w-20 shrink-0 text-right"><span className="block"><PlanBadge username={x.username} name={x.name} /></span><span className="block font-black tabular-nums">{x.score != null ? Math.round(x.score) : x.xp} XP</span>{x.score != null && Math.round(x.score) > x.xp && <span className="block text-[11px] font-bold text-ok-dark tabular-nums">+{Math.round(x.score) - x.xp} bonus</span>}<span className="block"><SeenTag username={x.username} name={x.name} /></span></span>
       </Link></li>))}</ol>
-    {race.length === 0 && <p className="text-center font-bold text-muted py-6">No learners to show yet.</p>}
+    {raceReady && race.length === 0 && <p className="text-center font-bold text-muted py-6">No learners to show yet.</p>}
   </section>);
   return (<section aria-label="Your league">
     <div className="space-y-3 pt-1 pb-2">
