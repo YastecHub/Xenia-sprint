@@ -233,7 +233,7 @@ a.node:active { transform: translateY(7px); box-shadow: 0 1px 0 var(--t-d); }
 @keyframes m3d { 0%,100% { transform: translateY(0) rotateY(-14deg) rotateX(4deg); } 50% { transform: translateY(-8px) rotateY(14deg) rotateX(-2deg); } }
 
 /* No zoom / no sideways wobble: behave like an app */
-html, body { overflow-x: clip; touch-action: manipulation; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; touch-action: pan-x pan-y; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
 /* Subject wheel (coverflow) */
 .wheel-wrap { margin: 0 -16px; }
 .wheel { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 30px calc(50% - 82px) 18px; perspective: 700px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }

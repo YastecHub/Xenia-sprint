@@ -8,6 +8,7 @@ import { STARTUP } from "@/lib/startup";
 import RegisterSW from "@/components/RegisterSW";
 import { DesktopControls } from "@/components/DesktopControls";
 import { ImageZoom } from "@/components/ImageZoom";
+import NoPageZoom from "@/components/NoPageZoom";
 import { SafeStrip } from "@/components/SafeStrip";
 import { StudySoundKeeper } from "@/components/StudySound";
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PlayGuard />
         <DesktopControls />
         <ImageZoom />
+        <NoPageZoom />
         <script dangerouslySetInnerHTML={{ __html: `var w=function(){if(getComputedStyle(document.body).visibility!=="hidden")return;var k="xs-css";if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");(window.caches?caches.delete("xs-pages-v1"):Promise.resolve()).then(function(){location.reload()})}else{var b=document.createElement("button");b.textContent="TAP TO RELOAD";b.style.cssText="visibility:visible;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#FFC800;border:0;border-radius:16px;padding:14px 28px;font-weight:800;z-index:2147483647";b.onclick=function(){location.reload()};document.body.appendChild(b)}};setTimeout(w,4000);["copy","cut","dragstart"].forEach(function(n){document.addEventListener(n,function(e){var t=e.target&&e.target.nodeType===1?e.target:e.target&&e.target.parentElement;if(t&&t.closest("input,textarea,[contenteditable=true]"))return;e.preventDefault()},true)});document.addEventListener("visibilitychange",function(){document.documentElement.classList.toggle("xs-away",document.hidden)});` }} />
         <script dangerouslySetInnerHTML={{ __html: `document.addEventListener("contextmenu",function(e){var t=e.target;if(t&&t.closest&&t.closest("input,textarea,[contenteditable=true]"))return;e.preventDefault()},true);["copy","cut","selectstart","dragstart"].forEach(function(n){document.addEventListener(n,function(e){var t=e.target;t=t&&t.nodeType===3?t.parentElement:t;if(t&&t.closest&&t.closest("input,textarea,[contenteditable=true]"))return;e.preventDefault()},true)})` }} />
       </body>
