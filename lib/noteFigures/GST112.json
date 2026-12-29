@@ -6,5 +6,13 @@
  "GST 112|The Oyo empire": [{"name":"nf-gst112-oyo-gov","caption":"Sharing power in Oyo"},{"name":"nf-gst112-oyo-decline","caption":"Why the Oyo empire declined"}],
  "GST 112|The Benin kingdom": [{"name":"nf-gst112-benin-titles","caption":"Titles and guilds of Benin"},{"name":"nf-gst112-benin-timeline","caption":"The Benin Kingdom over time"}],
  "GST 112|Other precolonial states": [{"name":"nf-gst112-niger-benue","caption":"Peoples of the Niger-Benue area"},{"name":"nf-gst112-delta-states","caption":"Delta and Cross River peoples"}],
- "GST 112|Early contacts and colonial conquest": [{"name":"nf-gst112-contact","caption":"From early contact to the amalgamation of 1914"}]
+ "GST 112|Early contacts and colonial conquest": [{"name":"nf-gst112-contact","caption":"From early contact to the amalgamation of 1914"}],
+ "GST 112|Nationalism and independence": [{"name":"nf-gst112-leaders","caption":"Nationalist leaders and what they are known for"},{"name":"nf-gst112-constitutions","caption":"From the Richards Constitution to the republic"}],
+ "GST 112|National symbols": [{"name":"nf-gst112-flag","caption":"The national flag and what its colours mean"},{"name":"nf-gst112-arms","caption":"What the coat of arms stands for"},{"name":"nf-gst112-days","caption":"National days"}],
+ "GST 112|Citizenship and rights": [{"name":"nf-gst112-citizen","caption":"Ways of becoming a citizen"},{"name":"nf-gst112-rights","caption":"Some fundamental rights"}],
+ "GST 112|The Nigerian economy": [{"name":"nf-gst112-sectors","caption":"Primary, secondary and tertiary sectors"},{"name":"nf-gst112-econterms","caption":"Key economic terms"}],
+ "GST 112|Gender and development": [{"name":"nf-gst112-gender","caption":"Sex, gender, equality and equity"},{"name":"nf-gst112-women","caption":"Nigerian women in history"}],
+ "GST 112|Marriage systems": [{"name":"nf-gst112-marriage-forms","caption":"Customary, Islamic and statutory marriage"},{"name":"nf-gst112-marriage-steps","caption":"Steps in a traditional marriage"}],
+ "GST 112|Festivals and tourism": [{"name":"nf-gst112-festivals","caption":"Some Nigerian festivals"},{"name":"nf-gst112-sites","caption":"Tourist sites and where they are"}],
+ "GST 112|Languages of Nigeria": [{"name":"nf-gst112-families","caption":"Language families"},{"name":"nf-gst112-langjobs","caption":"What language does in society"}]
 }
