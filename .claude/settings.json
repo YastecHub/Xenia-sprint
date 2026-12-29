@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git add:*)", "Bash(git commit:*)",
+      "Bash(git pull:*)", "Bash(git push origin HEAD:main)", "Bash(git push -u origin:*)", "Bash(git fetch:*)",
+      "Bash(npm run:*)", "Bash(npm install:*)", "Bash(npx tsc:*)", "Bash(npx esbuild:*)", "Bash(npx next build:*)",
+      "Bash(node:*)", "Bash(python3:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(grep:*)", "Bash(sed:*)", "Bash(wc:*)", "Bash(sleep:*)",
+      "Bash(pdftoppm:*)", "Bash(mkdir:*)", "Bash(cp:*)", "Bash(mv:*)",
+      "mcp__Supabase__list_tables", "mcp__Supabase__get_advisors", "mcp__Supabase__query_logs",
+      "mcp__Vercel__list_deployments", "mcp__Vercel__get_deployment", "mcp__Vercel__list_deployment_events",
+      "mcp__claude-code-remote__send_message", "mcp__claude-code-remote__get_session", "mcp__claude-code-remote__list_sessions", "mcp__claude-code-remote__list_events"
+    ]
+  }
+}
