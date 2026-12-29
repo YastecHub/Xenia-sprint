@@ -276,5 +276,197 @@
       "name": "nf-chm102-carbon-s4",
       "caption": "Acids and bases in organic chemistry"
     }
+  ],
+  "CHM 102|Isolation and purification of organic compounds|Distillation methods": [
+    {
+      "name": "nf-chm102-iso-s1",
+      "caption": "Distillation methods"
+    }
+  ],
+  "CHM 102|Isolation and purification of organic compounds|Crystallisation and extraction": [
+    {
+      "name": "nf-chm102-iso-s2",
+      "caption": "Crystallisation and extraction"
+    }
+  ],
+  "CHM 102|Isolation and purification of organic compounds|Criteria of purity": [
+    {
+      "name": "nf-chm102-iso-s3",
+      "caption": "Criteria of purity"
+    }
+  ],
+  "CHM 102|Isolation and purification of organic compounds|Drying and storage of samples": [
+    {
+      "name": "nf-chm102-iso-s4",
+      "caption": "Drying and storage of samples"
+    }
+  ],
+  "CHM 102|Elemental and molecular analysis|Qualitative elemental analysis": [
+    {
+      "name": "nf-chm102-elem-s1",
+      "caption": "Qualitative elemental analysis"
+    }
+  ],
+  "CHM 102|Elemental and molecular analysis|Quantitative analysis": [
+    {
+      "name": "nf-chm102-elem-s2",
+      "caption": "Quantitative analysis"
+    }
+  ],
+  "CHM 102|Elemental and molecular analysis|Determining formulae": [
+    {
+      "name": "nf-chm102-elem-s3",
+      "caption": "Determining formulae"
+    }
+  ],
+  "CHM 102|Elemental and molecular analysis|Worked formula problems": [
+    {
+      "name": "nf-chm102-elem-s4",
+      "caption": "Worked formula problems"
+    }
+  ],
+  "CHM 102|Nomenclature in depth|Hydrocarbon naming": [
+    {
+      "name": "nf-chm102-nom-s1",
+      "caption": "Hydrocarbon naming"
+    }
+  ],
+  "CHM 102|Nomenclature in depth|Naming oxygen compounds": [
+    {
+      "name": "nf-chm102-nom-s2",
+      "caption": "Naming oxygen compounds"
+    }
+  ],
+  "CHM 102|Nomenclature in depth|Naming nitrogen and halogen compounds": [
+    {
+      "name": "nf-chm102-nom-s3",
+      "caption": "Naming nitrogen and halogen compounds"
+    }
+  ],
+  "CHM 102|Nomenclature in depth|Priority and suffix rules": [
+    {
+      "name": "nf-chm102-nom-s4",
+      "caption": "Priority and suffix rules"
+    }
+  ],
+  "CHM 102|Isomerism in depth|Structural isomerism": [
+    {
+      "name": "nf-chm102-isom-s1",
+      "caption": "Structural isomerism: the isomers of C6H14"
+    }
+  ],
+  "CHM 102|Isomerism in depth|Geometrical isomerism": [
+    {
+      "name": "nf-chm102-isom-s2",
+      "caption": "Geometrical isomerism"
+    }
+  ],
+  "CHM 102|Isomerism in depth|Conformational analysis": [
+    {
+      "name": "nf-chm102-isom-s3",
+      "caption": "Conformational analysis"
+    }
+  ],
+  "CHM 102|Isomerism in depth|Optical isomerism": [
+    {
+      "name": "nf-chm102-isom-s4",
+      "caption": "Optical isomerism"
+    }
+  ],
+  "CHM 102|Reaction mechanisms in depth|Nucleophilic substitution": [
+    {
+      "name": "nf-chm102-mech-s1",
+      "caption": "Nucleophilic substitution"
+    }
+  ],
+  "CHM 102|Reaction mechanisms in depth|Elimination reactions": [
+    {
+      "name": "nf-chm102-mech-s2",
+      "caption": "Elimination reactions"
+    }
+  ],
+  "CHM 102|Reaction mechanisms in depth|Addition reactions": [
+    {
+      "name": "nf-chm102-mech-s3",
+      "caption": "Addition reactions"
+    }
+  ],
+  "CHM 102|Reaction mechanisms in depth|Free radical and pericyclic reactions": [
+    {
+      "name": "nf-chm102-mech-s4",
+      "caption": "Free radical and pericyclic reactions"
+    }
+  ],
+  "CHM 102|Alkanes: reactions and mechanisms|Radical halogenation": [
+    {
+      "name": "nf-chm102-alkr-s1",
+      "caption": "Radical halogenation and selectivity"
+    }
+  ],
+  "CHM 102|Alkanes: reactions and mechanisms|Combustion and cracking": [
+    {
+      "name": "nf-chm102-alkr-s2",
+      "caption": "Combustion and cracking"
+    }
+  ],
+  "CHM 102|Alkanes: reactions and mechanisms|Physical properties trends": [
+    {
+      "name": "nf-chm102-alkr-s3",
+      "caption": "Physical properties trends"
+    }
+  ],
+  "CHM 102|Alkanes: reactions and mechanisms|Cycloalkane reactivity": [
+    {
+      "name": "nf-chm102-alkr-s4",
+      "caption": "Cycloalkane reactivity"
+    }
+  ],
+  "CHM 102|Alkenes: reactions and polymers|Electrophilic addition mechanisms": [
+    {
+      "name": "nf-chm102-alkenr-s1",
+      "caption": "Electrophilic addition mechanisms"
+    }
+  ],
+  "CHM 102|Alkenes: reactions and polymers|Oxidation of alkenes": [
+    {
+      "name": "nf-chm102-alkenr-s2",
+      "caption": "Oxidation of alkenes"
+    }
+  ],
+  "CHM 102|Alkenes: reactions and polymers|Polymerisation": [
+    {
+      "name": "nf-chm102-alkenr-s3",
+      "caption": "Polymerisation"
+    }
+  ],
+  "CHM 102|Alkenes: reactions and polymers|Dienes": [
+    {
+      "name": "nf-chm102-alkenr-s4",
+      "caption": "Dienes"
+    }
+  ],
+  "CHM 102|Alkynes and their reactions|Acidity and metal acetylides": [
+    {
+      "name": "nf-chm102-alkyn-s1",
+      "caption": "Acidity and metal acetylides"
+    }
+  ],
+  "CHM 102|Alkynes and their reactions|Addition to alkynes": [
+    {
+      "name": "nf-chm102-alkyn-s2",
+      "caption": "Addition to alkynes"
+    }
+  ],
+  "CHM 102|Alkynes and their reactions|Preparation and uses of alkynes": [
+    {
+      "name": "nf-chm102-alkyn-s3",
+      "caption": "Preparation and uses of alkynes"
+    }
+  ],
+  "CHM 102|Alkynes and their reactions|Alkyne synthesis problems": [
+    {
+      "name": "nf-chm102-alkyn-s4",
+      "caption": "Alkyne synthesis problems"
+    }
   ]
 }
