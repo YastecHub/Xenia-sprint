@@ -2,13 +2,12 @@
 import { useMemo, useState } from "react";
 import { sectionMap } from "@/lib/sectionMap";
 
-const COLORS = ["#1CB0F6", "#CE82FF", "#FF9600", "#00B894", "#FF4B4B", "#4C6EF5", "#FF6FB5", "#B98900"];
 const Chev = ({ up }: { up: boolean }) => (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ transform: up ? "rotate(180deg)" : undefined, transition: "transform .2s" }}><path d="m6 9 6 6 6-6" /></svg>);
 
-/** The picture of a section: where it sits in the lesson, then its ideas as colour-coded groups you can open and close. */
+/** The picture of a section: where it sits in the lesson, then its ideas as a short list you can open and close. */
 export function SectionMap({ title, body, before, next }: { title: string; body: string; before?: string; next?: string }) {
   const groups = useMemo(() => sectionMap(body), [body]);
-  const [open, setOpen] = useState<number[]>([0]);
+  const [open, setOpen] = useState<number[]>([]);
   const [full, setFull] = useState<string[]>([]);
   const flip = <T,>(a: T[], v: T) => (a.includes(v) ? a.filter((x) => x !== v) : [...a, v]);
   const all = open.length === groups.length;
@@ -19,7 +18,7 @@ export function SectionMap({ title, body, before, next }: { title: string; body:
         {groups.map((g, i) => {
           const on = open.includes(i);
           return (
-            <section key={i} className={`smap-branch ${on ? "open" : ""}`} style={{ ["--c" as string]: COLORS[i % COLORS.length] }}>
+            <section key={i} className={`smap-branch ${on ? "open" : ""}`}>
               <button type="button" className="smap-head" aria-expanded={on} onClick={() => setOpen((o) => flip(o, i))}>
                 <b>{i + 1}</b><span>{g.title}</span><em>{g.items.length + g.more}</em><Chev up={on} />
               </button>

@@ -10,7 +10,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Md } from "@/components/ui";
 import { SectionMap } from "@/components/SectionMap";
 import { splitArt, splitLead } from "@/lib/sectionMap";
-import { SectionPicture, SectionThumb } from "@/components/SectionPicture";
+import { SectionThumb } from "@/components/SectionPicture";
 import { Model3D } from "@/components/Model3D";
 import { sfx } from "@/lib/sfx";
 import { VideoFrame, warmVideo } from "@/components/VideoFrame";
@@ -190,17 +190,16 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
   const saveT = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tick = (k: string) => { const n = { ...ticks, [k]: !ticks[k] }; setTicks(n); if (saveT.current) clearTimeout(saveT.current); saveT.current = setTimeout(() => { saveChecksAction(lessonId, n); }, 700); };
   return (<div className="space-y-3">
-    <div className="flex items-center justify-between text-xs font-black uppercase tracking-widest text-muted"><span>{done.size} of {sections.length} sections done</span><span>+3 XP a section (5 min), +5 a video, +3 a deck</span></div>
+    <div className="flex items-center justify-between gap-3 text-xs font-bold text-muted"><span>{done.size} of {sections.length} sections done</span><span>XP: section +3, video +5, deck +3</span></div>
     {sections.map((s, n) => { const isOpen = open === s.id; const d = done.has(s.id); return (
       <section key={s.id} id={`sec-${s.id}`} className="sec" style={{ scrollMarginTop: 80 }}>
         <button type="button" className="sec-h" aria-expanded={isOpen} onClick={() => openSec(s.id)}>
-          <SectionThumb title={s.title} topic={topic} body={s.body} color={SEC_COLORS[n % SEC_COLORS.length]} n={n + 1} done={d} />
-          <span className="flex-1 min-w-0"><span className="block text-lg leading-tight">{s.title}</span>
+          <SectionThumb title={s.title} topic={topic} body={s.body} n={n + 1} done={d} />
+          <span className="flex-1 min-w-0"><span className="block text-base leading-tight">{s.title}</span>
             <span className="sec-chip">{SRC[s.source]}</span>{s.status && s.status !== "published" && <span className="sec-chip ml-1 !bg-gold-soft !text-gold-deep">Draft preview</span>}</span>
           <span className="text-muted font-black" aria-hidden>{isOpen ? "▲" : "▼"}</span></button>
         {isOpen && <div className="px-4 pb-4 space-y-4">
           {(() => { const sh = s.body.split("\n").filter((l) => /^@\[short(-admin)?\]/.test(l.trim())).join("\n\n"); const [lead, rest] = splitLead(s.body.split("\n").filter((l) => !/^@\[short(-admin)?\]/.test(l.trim())).join("\n")); const [art, words] = splitArt(lead); return (<>
-            <SectionPicture title={s.title} topic={topic} body={s.masked ? "" : rest} color={SEC_COLORS[n % SEC_COLORS.length]} />
             {words && <Md text={words} />}
             {art && <Md text={art} />}
             {sh && <Md text={sh} />}

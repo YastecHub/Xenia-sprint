@@ -1829,33 +1829,13 @@ html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: non
 
 /* Section preview pictures: drawings before words. */
 .pic { display: block; width: 100%; height: 100%; background: currentColor; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
-.sthumb { position: relative; flex: none; width: 4rem; height: 4rem; border-radius: 16px; border: 2px solid; display: grid; place-items: center; color: #fff; }
-.sthumb > .pic { width: 2.6rem; height: 2.6rem; }
-.sthumb > img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 13px; }
+.sthumb { position: relative; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 12px; border: 1px solid var(--color-line); background: var(--color-snow); display: grid; place-items: center; color: var(--color-muted); }
+.sthumb.art { background: #fff; }
+.sthumb > .pic { width: 1.5rem; height: 1.5rem; }
+.sthumb > img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 11px; }
 .sthumb > b { position: absolute; left: -.4rem; top: -.4rem; min-width: 1.35rem; height: 1.35rem; padding: 0 .25rem; display: grid; place-items: center; border-radius: 999px; background: #111; color: #fff; border: 2px solid #fff; font-size: .7rem; font-weight: 900; }
 .sthumb > b.done { background: #58A700; }
-.spic { margin: 0 0 1rem; border-radius: 22px; border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--color-paper)); padding: 1.1rem .7rem .8rem; text-align: center; }
-.spic-hero { display: grid; place-items: center; }
-.spic-hero > span { width: 9rem; height: 9rem; border-radius: 999px; display: grid; place-items: center; background: var(--c); color: #fff; box-shadow: 0 0 0 10px color-mix(in srgb, var(--c) 25%, transparent), 0 0 0 20px color-mix(in srgb, var(--c) 12%, transparent); margin: 12px 0 24px; }
-.spic-hero .pic { width: 6rem; height: 6rem; }
-.spic figcaption { font-weight: 900; font-size: 1rem; line-height: 1.25; }
-.spic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: .9rem !important; padding: 0 !important; list-style: none; }
-.spic-grid li { list-style: none; margin: 0; padding: 0; border-radius: 16px; background: var(--color-paper); border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); display: flex; flex-direction: column; align-items: center; gap: .3rem; }
-.spic-dot { position: relative; width: 3.4rem; height: 3.4rem; border-radius: 999px; display: grid; place-items: center; background: var(--c); color: #fff; }
-.spic-dot .pic { width: 2.2rem; height: 2.2rem; }
-.spic-dot b { position: absolute; right: -.25rem; top: -.25rem; width: 1.15rem; height: 1.15rem; display: grid; place-items: center; border-radius: 999px; background: #111; color: #fff; font-size: .65rem; }
-.spic-grid strong { font-size: .72rem; line-height: 1.2; overflow-wrap: anywhere; }
-.spic-grid small { font-size: .68rem; line-height: 1.2; font-weight: 700; color: var(--color-muted); }
 
-.spic-grid li > button { width: 100%; height: 100%; padding: .6rem .3rem; border-radius: 16px; background: var(--color-paper); border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); display: flex; flex-direction: column; align-items: center; gap: .3rem; color: inherit; transition: transform .12s, border-color .12s; }
-.spic-grid li > button:active { transform: scale(.97); }
-.spic-grid li > button.on { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent); }
-.spic-grid strong { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.spic-detail { margin-top: .7rem; text-align: left; border-radius: 16px; border-left: 6px solid var(--c); background: var(--color-paper); padding: .7rem .85rem; animation: spic-in .18s ease-out; }
-.spic-detail b { display: block; font-size: .95rem; line-height: 1.25; }
-.spic-detail p { margin: .35rem 0 0; font-size: .85rem; font-weight: 600; line-height: 1.45; white-space: pre-line; color: var(--color-ink); }
-@keyframes spic-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-.spic-grid li { border: 0; background: none; display: block; }
 
 /* Key words in the notes that open a quick read of the section that teaches them. */
 .term-link { display: inline; padding: 0 .05em; font: inherit; color: var(--color-info, #1CB0F6); background: none; border: 0; border-bottom: 2px dotted currentColor; cursor: pointer; font-weight: inherit; }
@@ -1961,18 +1941,6 @@ html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: non
 .reel-admin { font-size: .62rem; opacity: .7; }
 
 /* Calmer section pictures and notes: small, flat, no glow. */
-.spic { margin: 0 0 .75rem; border-radius: 16px; border: 1px solid var(--color-line); background: transparent; padding: .7rem .6rem .6rem; text-align: left; }
-.spic-hero { display: inline-grid; vertical-align: middle; margin-right: .6rem; }
-.spic-hero > span { width: 2.6rem; height: 2.6rem; box-shadow: none; }
-.spic-hero .pic { width: 1.6rem; height: 1.6rem; }
-.spic figcaption { display: inline; vertical-align: middle; font-size: .95rem; font-weight: 800; }
-.spic-grid { gap: .4rem; margin-top: .65rem !important; }
-.spic-dot { width: 2.1rem; height: 2.1rem; }
-.spic-dot .pic { width: 1.35rem; height: 1.35rem; }
-.spic-dot b { width: 1rem; height: 1rem; font-size: .58rem; right: -.35rem; top: -.35rem; }
-.spic-grid li > button { padding: .45rem .3rem; gap: .25rem; border-width: 1px; border-radius: 12px; }
-.spic-grid strong { font-size: .68rem; -webkit-line-clamp: 2; }
-.spic-grid small { font-size: .62rem; }
 .prose-lesson blockquote:not([class*="bq-"]), .sec blockquote:not([class*="bq-"]) { border-left: 3px solid var(--color-line); padding: .1rem 0 .1rem .85rem; background: transparent; border-radius: 0; color: var(--color-muted); font-weight: 600; font-size: .95rem; line-height: 1.55; }
 .prose-lesson blockquote:not([class*="bq-"]) strong, .sec blockquote:not([class*="bq-"]) strong { color: var(--color-ink); font-weight: 800; }
 .sv-box { max-width: 250px; margin: 0; }
@@ -2023,3 +1991,13 @@ html[data-noanim="1"] .bee-arm, html[data-noanim="1"] .st-point { animation: non
 .pdf-rail .bk-rail-menu { max-height: calc(100dvh - 160px); }
 .bk-rail.pdf-rail { transition: opacity .25s; }
 .bk-rail.pdf-rail[data-hidden="1"] { opacity: 0; pointer-events: none; }
+
+/* The list of a section's ideas: compact and plain, one colour, so the notes stay the main thing. */
+.smap-branch { margin-top: .35rem; }
+.smap-head { background: var(--color-snow); color: var(--color-ink); border: 1px solid var(--color-line); border-radius: 10px; padding: .45rem .65rem; min-height: 2.5rem; font-size: .85rem; }
+.smap-head b { background: transparent; color: var(--color-muted); width: auto; }
+.smap-head em { background: transparent; color: var(--color-muted); }
+.smap-parts { border-left: 2px solid var(--color-line); }
+.smap-parts li { margin-top: .3rem; border: 0; background: transparent; padding: .15rem 0; }
+.smap-parts li::before, .smap-parts.flow li + li::after { content: none; }
+.smap-item small { color: var(--color-muted); }
