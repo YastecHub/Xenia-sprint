@@ -476,5 +476,101 @@
    "name": "nf-mth101-s-roots-factorise",
    "caption": "Each bracket gives a root"
   }
+ ],
+ "MTH 101|Arithmetic progressions|nth term": [
+  {
+   "name": "nf-mth101-s-ap-nth",
+   "caption": "Finding the nth term of an AP"
+  }
+ ],
+ "MTH 101|Arithmetic progressions|Common difference": [
+  {
+   "name": "nf-mth101-s-ap-diff",
+   "caption": "Finding the common difference"
+  }
+ ],
+ "MTH 101|Arithmetic progressions|Sum of an AP": [
+  {
+   "name": "nf-mth101-s-ap-sum",
+   "caption": "Sum of an AP by pairing"
+  }
+ ],
+ "MTH 101|Arithmetic progressions|Arithmetic mean": [
+  {
+   "name": "nf-mth101-s-ap-mean",
+   "caption": "The arithmetic mean sits halfway"
+  }
+ ],
+ "MTH 101|Geometric progressions|nth term of GP": [
+  {
+   "name": "nf-mth101-s-gp-nth",
+   "caption": "Finding the nth term of a GP"
+  }
+ ],
+ "MTH 101|Geometric progressions|Common ratio": [
+  {
+   "name": "nf-mth101-s-gp-ratio",
+   "caption": "Finding the common ratio"
+  }
+ ],
+ "MTH 101|Geometric progressions|Sum to infinity": [
+  {
+   "name": "nf-mth101-s-gp-infinite",
+   "caption": "Sum to infinity on a number line"
+  }
+ ],
+ "MTH 101|Geometric progressions|Geometric mean": [
+  {
+   "name": "nf-mth101-s-gp-mean",
+   "caption": "The geometric mean"
+  }
+ ],
+ "MTH 101|Permutations|Factorials": [
+  {
+   "name": "nf-mth101-s-fact-table",
+   "caption": "Factorials in a table"
+  }
+ ],
+ "MTH 101|Permutations|Arranging two from n": [
+  {
+   "name": "nf-mth101-s-perm2",
+   "caption": "Arranging two from n"
+  }
+ ],
+ "MTH 101|Permutations|Arranging three from n": [
+  {
+   "name": "nf-mth101-s-perm3",
+   "caption": "Arranging three from n"
+  }
+ ],
+ "MTH 101|Permutations|Round table": [
+  {
+   "name": "nf-mth101-s-roundtable",
+   "caption": "Arrangements round a table"
+  }
+ ],
+ "MTH 101|Combinations|Choosing two": [
+  {
+   "name": "nf-mth101-s-comb2",
+   "caption": "Choosing teams of two"
+  }
+ ],
+ "MTH 101|Combinations|Symmetry of nCr": [
+  {
+   "name": "nf-mth101-s-comb-symmetry",
+   "caption": "The symmetry of nCr"
+  }
+ ],
+ "MTH 101|Combinations|Choosing all but one": [
+  {
+   "name": "nf-mth101-s-comb-allbutone",
+   "caption": "Choosing all but one"
+  }
+ ],
+ "MTH 101|Combinations|Handshakes": [
+  {
+   "name": "nf-mth101-s-handshakes",
+   "caption": "Handshakes are pairs"
+  }
  ]
 }
