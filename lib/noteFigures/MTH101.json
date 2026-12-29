@@ -66,5 +66,83 @@
    "name": "nf-mth101-synthetic-division",
    "caption": "Dividing a polynomial in a table"
   }
+ ],
+ "MTH 101|Quadratic functions": [
+  {
+   "name": "nf-mth101-discriminant",
+   "caption": "The discriminant decides how many roots a quadratic has"
+  },
+  {
+   "name": "nf-mth101-quadratic-inequality",
+   "caption": "A quadratic inequality read from the graph"
+  }
+ ],
+ "MTH 101|Arithmetic progressions": [
+  {
+   "name": "nf-mth101-ap-dots",
+   "caption": "An arithmetic progression plotted as dots on a line"
+  },
+  {
+   "name": "nf-mth101-ap-pairing",
+   "caption": "Adding an arithmetic progression by pairing terms"
+  }
+ ],
+ "MTH 101|Geometric progressions": [
+  {
+   "name": "nf-mth101-gp-bars",
+   "caption": "A geometric progression with first term 2 and ratio 3"
+  },
+  {
+   "name": "nf-mth101-gp-infinite",
+   "caption": "A series that adds up to 2"
+  }
+ ],
+ "MTH 101|Permutations": [
+  {
+   "name": "nf-mth101-permutation-tree",
+   "caption": "Tree of the 6 arrangements of A, B and C"
+  }
+ ],
+ "MTH 101|Combinations": [
+  {
+   "name": "nf-mth101-combination-grid",
+   "caption": "Choosing 2 from 4: six pairs, order ignored"
+  }
+ ],
+ "MTH 101|Binomial expansions": [
+  {
+   "name": "nf-mth101-binomial-table",
+   "caption": "Expanding (2 + 3x)^3 in a table"
+  }
+ ],
+ "MTH 101|Complex number arithmetic": [
+  {
+   "name": "nf-mth101-complex-addition",
+   "caption": "Adding complex numbers on an Argand diagram"
+  },
+  {
+   "name": "nf-mth101-complex-conjugate",
+   "caption": "The conjugate and dividing complex numbers"
+  }
+ ],
+ "MTH 101|Radians and degrees": [
+  {
+   "name": "nf-mth101-radian-meaning",
+   "caption": "What one radian is, with common conversions"
+  },
+  {
+   "name": "nf-mth101-sector",
+   "caption": "Arc length and area of a sector"
+  }
+ ],
+ "MTH 101|Trigonometric ratios": [
+  {
+   "name": "nf-mth101-trig-triangle",
+   "caption": "Sine, cosine and tangent in a 3-4-5 triangle"
+  },
+  {
+   "name": "nf-mth101-trig-graphs",
+   "caption": "Sine and cosine graphs with exact values"
+  }
  ]
 }
