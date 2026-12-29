@@ -28,5 +28,19 @@
  "COS 101|Binary logic on bit patterns": [{"name":"nf-cos101-bitlogic","caption":"AND, OR, XOR and NOT on 8 bit patterns"}],
  "COS 101|Scheduling and throughput arithmetic": [{"name":"nf-cos101-gantt","caption":"Three jobs run in order, with waiting times"}],
  "COS 101|Network protocols and addressing": [{"name":"nf-cos101-osi","caption":"The seven OSI layers"},{"name":"nf-cos101-ports","caption":"Common port numbers"}],
- "COS 101|Function and procedure tracing": [{"name":"nf-cos101-func","caption":"A function returns a value, a Sub does a job"}]
+ "COS 101|Function and procedure tracing": [{"name":"nf-cos101-func","caption":"A function returns a value, a Sub does a job"}],
+ "COS 101|Introduction to computers and their evolution|What a computer is": [{"name":"nf-cos101-s10-1","caption":"The information processing cycle with an example"}],
+ "COS 101|Introduction to computers and their evolution|History and generations": [{"name":"nf-cos101-s10-2","caption":"Early calculating aids and the people behind computing"},{"name":"nf-cos101-s10-2b","caption":"Generations and their main component"}],
+ "COS 101|Introduction to computers and their evolution|Types of computers": [{"name":"nf-cos101-s10-3","caption":"Three ways of grouping computers"}],
+ "COS 101|Introduction to computers and their evolution|Characteristics and uses": [{"name":"nf-cos101-s10-4","caption":"Six characteristics of a computer"},{"name":"nf-cos101-s10-4b","caption":"Garbage in, garbage out"}],
+ "COS 101|Components and information representation|Parts of a computer system": [{"name":"nf-cos101-s20-1","caption":"The parts of a computer system and their jobs"}],
+ "COS 101|Components and information representation|Number systems and data": [{"name":"nf-cos101-s20-2","caption":"Number system bases and data units"},{"name":"nf-cos101-s20-2b","caption":"Four worked conversions"}],
+ "COS 101|Components and information representation|Memory and storage": [{"name":"nf-cos101-s20-3","caption":"Memory hierarchy"},{"name":"nf-cos101-s20-3b","caption":"RAM and ROM compared"}],
+ "COS 101|Components and information representation|Input and output devices": [{"name":"nf-cos101-s20-4","caption":"Input, output and two-way devices"},{"name":"nf-cos101-s20-4b","caption":"Printer types"}],
+ "COS 101|Components and information representation|The processor": [{"name":"nf-cos101-s20-5","caption":"The fetch, decode, execute cycle"},{"name":"nf-cos101-s20-5b","caption":"CPU registers and buses"}],
+ "COS 101|Software, programming and control structures|Software and languages": [{"name":"nf-cos101-s30-1","caption":"Language levels and translators"}],
+ "COS 101|Software, programming and control structures|Programming with Visual Basic": [{"name":"nf-cos101-s30-2","caption":"Visual Basic data types"},{"name":"nf-cos101-s30-2b","caption":"Tracing a For loop"}],
+ "COS 101|Software, programming and control structures|Algorithms and flowcharts": [{"name":"nf-cos101-s30-3","caption":"A flowchart for pass or fail"},{"name":"nf-cos101-s30-3b","caption":"Three kinds of programming error"}],
+ "COS 101|Software, programming and control structures|Operating systems": [{"name":"nf-cos101-s30-4","caption":"Where the operating system sits"},{"name":"nf-cos101-s30-4b","caption":"Jobs of an operating system and examples"}],
+ "COS 101|Software, programming and control structures|Control structures": [{"name":"nf-cos101-s30-5","caption":"Kinds of loop compared"},{"name":"nf-cos101-s30-5b","caption":"Counter and accumulator"}]
 }
