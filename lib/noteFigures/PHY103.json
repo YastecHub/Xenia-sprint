@@ -262,5 +262,485 @@
    "name": "nf-phy103-map-gases",
    "caption": "Key formulas for gases and thermodynamics"
   }
+ ],
+ "PHY 103|Stress and strain numbers|Stress values": [
+  {
+   "name": "nf-phy103-s110-1",
+   "caption": "Stress values: worked example"
+  }
+ ],
+ "PHY 103|Stress and strain numbers|Strain values": [
+  {
+   "name": "nf-phy103-s110-2",
+   "caption": "Strain values: worked example"
+  }
+ ],
+ "PHY 103|Stress and strain numbers|Young modulus values": [
+  {
+   "name": "nf-phy103-s110-3",
+   "caption": "Young modulus values: worked example"
+  }
+ ],
+ "PHY 103|Stress and strain numbers|Extension values": [
+  {
+   "name": "nf-phy103-s110-4",
+   "caption": "Extension values: worked example"
+  }
+ ],
+ "PHY 103|Energy in stretched materials|Spring energy": [
+  {
+   "name": "nf-phy103-s120-1",
+   "caption": "Spring energy: worked example"
+  }
+ ],
+ "PHY 103|Energy in stretched materials|Energy per volume": [
+  {
+   "name": "nf-phy103-s120-2",
+   "caption": "Energy per volume: worked example"
+  }
+ ],
+ "PHY 103|Energy in stretched materials|Work to stretch further": [
+  {
+   "name": "nf-phy103-s120-3",
+   "caption": "Work to stretch further: worked example"
+  }
+ ],
+ "PHY 103|Energy in stretched materials|Springs in series": [
+  {
+   "name": "nf-phy103-s120-4",
+   "caption": "Springs in series: worked example"
+  }
+ ],
+ "PHY 103|Pressure and depth numbers|Water pressure": [
+  {
+   "name": "nf-phy103-s130-1",
+   "caption": "Water pressure: worked example"
+  }
+ ],
+ "PHY 103|Pressure and depth numbers|Mercury columns": [
+  {
+   "name": "nf-phy103-s130-2",
+   "caption": "Mercury columns: worked example"
+  }
+ ],
+ "PHY 103|Pressure and depth numbers|Absolute pressure": [
+  {
+   "name": "nf-phy103-s130-3",
+   "caption": "Absolute pressure: worked example"
+  }
+ ],
+ "PHY 103|Pressure and depth numbers|Force on a surface": [
+  {
+   "name": "nf-phy103-s130-4",
+   "caption": "Force on a surface: worked example"
+  }
+ ],
+ "PHY 103|Buoyancy numbers|Upthrust values": [
+  {
+   "name": "nf-phy103-s140-1",
+   "caption": "Upthrust values: worked example"
+  }
+ ],
+ "PHY 103|Buoyancy numbers|Relative density": [
+  {
+   "name": "nf-phy103-s140-2",
+   "caption": "Relative density: worked example"
+  }
+ ],
+ "PHY 103|Buoyancy numbers|Fraction submerged": [
+  {
+   "name": "nf-phy103-s140-3",
+   "caption": "Fraction submerged: worked example"
+  }
+ ],
+ "PHY 103|Buoyancy numbers|Floating loads": [
+  {
+   "name": "nf-phy103-s140-4",
+   "caption": "Floating loads: worked example"
+  }
+ ],
+ "PHY 103|Flow numbers|Continuity": [
+  {
+   "name": "nf-phy103-s150-1",
+   "caption": "Continuity: worked example"
+  }
+ ],
+ "PHY 103|Flow numbers|Volume flow": [
+  {
+   "name": "nf-phy103-s150-2",
+   "caption": "Volume flow: worked example"
+  }
+ ],
+ "PHY 103|Flow numbers|Efflux speed": [
+  {
+   "name": "nf-phy103-s150-3",
+   "caption": "Efflux speed: worked example"
+  }
+ ],
+ "PHY 103|Flow numbers|Radius effect": [
+  {
+   "name": "nf-phy103-s150-4",
+   "caption": "Radius effect: worked example"
+  }
+ ],
+ "PHY 103|Surface tension numbers|Force on a wire": [
+  {
+   "name": "nf-phy103-s160-1",
+   "caption": "Force on a wire: worked example"
+  }
+ ],
+ "PHY 103|Surface tension numbers|Drop excess pressure": [
+  {
+   "name": "nf-phy103-s160-2",
+   "caption": "Drop excess pressure: worked example"
+  }
+ ],
+ "PHY 103|Surface tension numbers|Bubble excess pressure": [
+  {
+   "name": "nf-phy103-s160-3",
+   "caption": "Bubble excess pressure: worked example"
+  }
+ ],
+ "PHY 103|Surface tension numbers|Surface energy": [
+  {
+   "name": "nf-phy103-s160-4",
+   "caption": "Surface energy: worked example"
+  }
+ ],
+ "PHY 103|Temperature numbers|Celsius to kelvin": [
+  {
+   "name": "nf-phy103-s170-1",
+   "caption": "Celsius to kelvin: worked example"
+  }
+ ],
+ "PHY 103|Temperature numbers|Kelvin to Celsius": [
+  {
+   "name": "nf-phy103-s170-2",
+   "caption": "Kelvin to Celsius: worked example"
+  }
+ ],
+ "PHY 103|Temperature numbers|Thermometer scale": [
+  {
+   "name": "nf-phy103-s170-3",
+   "caption": "Thermometer scale: worked example"
+  }
+ ],
+ "PHY 103|Temperature numbers|Fahrenheit values": [
+  {
+   "name": "nf-phy103-s170-4",
+   "caption": "Fahrenheit values: worked example"
+  }
+ ],
+ "PHY 103|Expansion numbers|Linear expansion": [
+  {
+   "name": "nf-phy103-s180-1",
+   "caption": "Linear expansion: worked example"
+  }
+ ],
+ "PHY 103|Expansion numbers|Area expansion": [
+  {
+   "name": "nf-phy103-s180-2",
+   "caption": "Area expansion: worked example"
+  }
+ ],
+ "PHY 103|Expansion numbers|Volume expansion": [
+  {
+   "name": "nf-phy103-s180-3",
+   "caption": "Volume expansion: worked example"
+  }
+ ],
+ "PHY 103|Expansion numbers|Finding final length": [
+  {
+   "name": "nf-phy103-s180-4",
+   "caption": "Finding final length: worked example"
+  }
+ ],
+ "PHY 103|Heat capacity numbers|Heating water": [
+  {
+   "name": "nf-phy103-s190-1",
+   "caption": "Heating water: worked example"
+  }
+ ],
+ "PHY 103|Heat capacity numbers|Heating metal": [
+  {
+   "name": "nf-phy103-s190-2",
+   "caption": "Heating metal: worked example"
+  }
+ ],
+ "PHY 103|Heat capacity numbers|Electrical heating": [
+  {
+   "name": "nf-phy103-s190-3",
+   "caption": "Electrical heating: worked example"
+  }
+ ],
+ "PHY 103|Heat capacity numbers|Mixing water": [
+  {
+   "name": "nf-phy103-s190-4",
+   "caption": "Mixing water: worked example"
+  }
+ ],
+ "PHY 103|Latent heat numbers|Melting ice": [
+  {
+   "name": "nf-phy103-s200-1",
+   "caption": "Melting ice: worked example"
+  }
+ ],
+ "PHY 103|Latent heat numbers|Boiling water": [
+  {
+   "name": "nf-phy103-s200-2",
+   "caption": "Boiling water: worked example"
+  }
+ ],
+ "PHY 103|Latent heat numbers|Time to melt": [
+  {
+   "name": "nf-phy103-s200-3",
+   "caption": "Time to melt: worked example"
+  }
+ ],
+ "PHY 103|Latent heat numbers|Sweat cooling": [
+  {
+   "name": "nf-phy103-s200-4",
+   "caption": "Sweat cooling: worked example"
+  }
+ ],
+ "PHY 103|Conduction numbers|Heat flow rate": [
+  {
+   "name": "nf-phy103-s210-1",
+   "caption": "Heat flow rate: worked example"
+  }
+ ],
+ "PHY 103|Conduction numbers|Temperature gradient": [
+  {
+   "name": "nf-phy103-s210-2",
+   "caption": "Temperature gradient: worked example"
+  }
+ ],
+ "PHY 103|Conduction numbers|Thickness effect": [
+  {
+   "name": "nf-phy103-s210-3",
+   "caption": "Thickness effect: worked example"
+  }
+ ],
+ "PHY 103|Conduction numbers|Heat over time": [
+  {
+   "name": "nf-phy103-s210-4",
+   "caption": "Heat over time: worked example"
+  }
+ ],
+ "PHY 103|Gas law numbers|Boyle": [
+  {
+   "name": "nf-phy103-s220-1",
+   "caption": "Boyle: worked example"
+  }
+ ],
+ "PHY 103|Gas law numbers|Charles": [
+  {
+   "name": "nf-phy103-s220-2",
+   "caption": "Charles: worked example"
+  }
+ ],
+ "PHY 103|Gas law numbers|Pressure law": [
+  {
+   "name": "nf-phy103-s220-3",
+   "caption": "Pressure law: worked example"
+  }
+ ],
+ "PHY 103|Gas law numbers|Moles": [
+  {
+   "name": "nf-phy103-s220-4",
+   "caption": "Moles: worked example"
+  }
+ ],
+ "PHY 103|First law numbers|Change in internal energy": [
+  {
+   "name": "nf-phy103-s230-1",
+   "caption": "Change in internal energy: worked example"
+  }
+ ],
+ "PHY 103|First law numbers|Gas expansion work": [
+  {
+   "name": "nf-phy103-s230-2",
+   "caption": "Gas expansion work: worked example"
+  }
+ ],
+ "PHY 103|First law numbers|Heat required": [
+  {
+   "name": "nf-phy103-s230-3",
+   "caption": "Heat required: worked example"
+  }
+ ],
+ "PHY 103|First law numbers|Entropy change": [
+  {
+   "name": "nf-phy103-s230-4",
+   "caption": "Entropy change: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: elasticity|Force from stress": [
+  {
+   "name": "nf-phy103-s240-1",
+   "caption": "Force from stress: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: elasticity|Area from stress": [
+  {
+   "name": "nf-phy103-s240-2",
+   "caption": "Area from stress: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: elasticity|Extension from strain": [
+  {
+   "name": "nf-phy103-s240-3",
+   "caption": "Extension from strain: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: elasticity|Modulus comparisons": [
+  {
+   "name": "nf-phy103-s240-4",
+   "caption": "Modulus comparisons: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: fluids|Density from mass": [
+  {
+   "name": "nf-phy103-s250-1",
+   "caption": "Density from mass: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: fluids|Hydraulic areas": [
+  {
+   "name": "nf-phy103-s250-2",
+   "caption": "Hydraulic areas: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: fluids|Oil pressure": [
+  {
+   "name": "nf-phy103-s250-3",
+   "caption": "Oil pressure: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: fluids|Submerged apparent weight": [
+  {
+   "name": "nf-phy103-s250-4",
+   "caption": "Submerged apparent weight: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: heat|Specific heat found": [
+  {
+   "name": "nf-phy103-s260-1",
+   "caption": "Specific heat found: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: heat|Mass found": [
+  {
+   "name": "nf-phy103-s260-2",
+   "caption": "Mass found: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: heat|Latent heat found": [
+  {
+   "name": "nf-phy103-s260-3",
+   "caption": "Latent heat found: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: heat|Heater power": [
+  {
+   "name": "nf-phy103-s260-4",
+   "caption": "Heater power: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: gases|Volume from Boyle": [
+  {
+   "name": "nf-phy103-s270-1",
+   "caption": "Volume from Boyle: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: gases|Temperature from Charles": [
+  {
+   "name": "nf-phy103-s270-2",
+   "caption": "Temperature from Charles: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: gases|Partial pressure": [
+  {
+   "name": "nf-phy103-s270-3",
+   "caption": "Partial pressure: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: gases|Molecules from moles": [
+  {
+   "name": "nf-phy103-s270-4",
+   "caption": "Molecules from moles: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: kinetic theory|Kinetic energy ratio": [
+  {
+   "name": "nf-phy103-s280-1",
+   "caption": "Kinetic energy ratio: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: kinetic theory|Speed ratio": [
+  {
+   "name": "nf-phy103-s280-2",
+   "caption": "Speed ratio: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: kinetic theory|Diffusion ratio": [
+  {
+   "name": "nf-phy103-s280-3",
+   "caption": "Diffusion ratio: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: kinetic theory|Density change": [
+  {
+   "name": "nf-phy103-s280-4",
+   "caption": "Density change: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: revision|Unit changes": [
+  {
+   "name": "nf-phy103-s290-1",
+   "caption": "Unit changes: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: revision|Area conversions": [
+  {
+   "name": "nf-phy103-s290-2",
+   "caption": "Area conversions: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: revision|Volume conversions": [
+  {
+   "name": "nf-phy103-s290-3",
+   "caption": "Volume conversions: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: revision|Power and energy": [
+  {
+   "name": "nf-phy103-s290-4",
+   "caption": "Power and energy: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: thermal and flow mix|Cooling rates": [
+  {
+   "name": "nf-phy103-s300-1",
+   "caption": "Cooling rates: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: thermal and flow mix|Flow time": [
+  {
+   "name": "nf-phy103-s300-2",
+   "caption": "Flow time: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: thermal and flow mix|Heat from fuel": [
+  {
+   "name": "nf-phy103-s300-3",
+   "caption": "Heat from fuel: worked example"
+  }
+ ],
+ "PHY 103|Problem practice: thermal and flow mix|Weight of liquid": [
+  {
+   "name": "nf-phy103-s300-4",
+   "caption": "Weight of liquid: worked example"
+  }
  ]
 }
