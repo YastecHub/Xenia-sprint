@@ -76,7 +76,7 @@ export function Exam({ modules }: { modules: Mod[] }) {
         <button type="button" aria-haspopup="dialog" onClick={() => setPicking(true)} className="relative block w-full overflow-hidden rounded-3xl border-2 border-b-4 border-line text-left active:translate-y-px">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={chosen.cover} alt="" className="h-52 w-full object-contain bg-snow p-3" />
-          <span aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(transparent 25%, rgba(0,0,0,.82))" }} />
+          <span aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(transparent 55%, rgba(0,0,0,.62))" }} />
           <span className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1.5 text-xs font-black text-white">Change course</span>
           <span className="absolute inset-x-4 bottom-3 text-white">{chosen.code && <span className="block text-xs font-black uppercase tracking-widest" style={{ color: "#FFC800" }}>{chosen.code}</span>}<span className="block text-xl font-black leading-tight">{chosen.title}</span></span>
         </button>

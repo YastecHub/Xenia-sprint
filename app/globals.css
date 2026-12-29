@@ -2046,3 +2046,10 @@ html .fig figcaption { border: 0; background: transparent; padding: .45rem 0 0; 
 .lib-tile-cov[data-solid][data-tone="Chemical"], html[data-theme] .lib-tile-cov[data-solid][data-tone="Chemical"] { --tone-s: linear-gradient(160deg, #8ADCFF, #2BB7F5); }
 .lib-tile-cov[data-solid][data-tone="Physical"], html[data-theme] .lib-tile-cov[data-solid][data-tone="Physical"] { --tone-s: linear-gradient(160deg, #D3ACFF, #A86BFA); }
 .lib-tile-cov[data-solid] .lib-cov-fg { inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); border-radius: 0; }
+
+/* 100 level course art carries its subject colour wherever it appears: biology green, chemistry blue, physical purple. */
+img[src*="/media/mod-l100-"] { background: linear-gradient(160deg, #D3ACFF, #A86BFA) !important; object-fit: contain !important; }
+img[src*="/media/mod-l100-bio"], img[src*="/media/mod-l100-zoo"] { background: linear-gradient(160deg, #A6E86B, #62CC1C) !important; }
+img[src*="/media/mod-l100-ch"], img[src*="/media/mod-l100-pcy"], img[src*="/media/mod-l100-pharmacy"] { background: linear-gradient(160deg, #8ADCFF, #2BB7F5) !important; }
+.lib-tile-cov[data-solid] img.lib-cov-fg { background: none !important; }
+.mc-art:has(img[src*="/media/mod-l100-"]) .mc-shade { display: none; }

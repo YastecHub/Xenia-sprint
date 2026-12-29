@@ -65,7 +65,7 @@ export function LibraryModules({ groups: given, recent, bySemester }: { groups: 
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     {!t.cover.includes("mod-l100") && <img src={t.cover} alt="" className="lib-cov-wm" aria-hidden />}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.cover.includes("mod-l100") ? `${t.cover}-w` : t.cover} alt="" className="lib-cov-fg" />
+                    <img src={t.cover} alt="" className="lib-cov-fg" />
                     <Ring pct={t.pct} />
                   </span>
                   <span className="lib-tile-tx"><span className="block font-black">{t.code}</span><span className="block text-xs font-semibold text-muted lib-tile-title">{t.title}</span></span>
