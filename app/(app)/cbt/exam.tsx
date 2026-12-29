@@ -7,7 +7,8 @@ type Mod = { id: string; code: string; title: string; cover: string };
 type Q = { id: string; stem: string; options: { id: string; text: string }[] };
 type Mark = { id: string; correct: string; why: string | null };
 const SIZES = [20, 40, 60];
-const PER_QUESTION = 45;
+/* Calculation papers (physics, maths) get one minute a question plus five; the rest get 45 seconds a question. */
+const seconds = (n: number, code: string) => /^(PHY|MTH)\b/i.test(code) ? (n + 5) * 60 : n * 45;
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 /** A timed paper like the school's computer test: move between questions freely, submit once, then review. */
@@ -37,8 +38,9 @@ export function Exam({ modules }: { modules: Mod[] }) {
     setBusy(false);
     const qs = (data as Q[] | null) ?? [];
     if (e || !qs.length) { setError(e ? "The exam could not be loaded. Please try again." : "There are no questions for this course yet."); return; }
-    ends.current = Date.now() + qs.length * PER_QUESTION * 1000;
-    setPaper(qs); setAt(0); setPicked({}); setMarks(null); setLeft(qs.length * PER_QUESTION);
+    const secs = seconds(qs.length, chosen?.code ?? "");
+    ends.current = Date.now() + secs * 1000;
+    setPaper(qs); setAt(0); setPicked({}); setMarks(null); setLeft(secs);
     window.scrollTo({ top: 0 });
   };
   const submit = useCallback(async () => {
@@ -84,12 +86,12 @@ export function Exam({ modules }: { modules: Mod[] }) {
             <button key={n} type="button" role="radio" aria-checked={on} onClick={() => setSize(n)} className="rounded-2xl border-2 border-b-4 px-1 py-3 text-center active:translate-y-px" style={{ borderColor: on ? "#FFC800" : "var(--color-line)", background: on ? "color-mix(in srgb, #FFC800 16%, var(--color-paper))" : "var(--color-paper)" }}>
               <span className="block text-3xl font-black leading-none">{n}</span>
               <span className="mt-1 block text-xs font-black">{["Quick", "Standard", "Full paper"][k]}</span>
-              <span className="block text-xs font-semibold text-muted">{Math.round((n * PER_QUESTION) / 60)} min</span>
+              <span className="block text-xs font-semibold text-muted">{Math.round(seconds(n, chosen.code) / 60)} min</span>
             </button>); })}</div>
         </div>
         {error && <p role="alert" className="font-bold text-bad">{error}</p>}
         <button type="button" className="btn btn-gold w-full !min-h-14 text-lg" style={{ color: "#3a2a00" }} disabled={busy} onClick={start}>{busy ? "Setting your paper" : "Start exam"}</button>
-        <p className="text-center text-sm font-bold text-muted">{size} questions in {clock(size * PER_QUESTION)}. Move back and forth, then submit.</p>
+        <p className="text-center text-sm font-bold text-muted">{size} questions in {clock(seconds(size, chosen.code))}. Move back and forth, then submit.</p>
       </>}
       {picking && <div className="confirm-back" onClick={() => setPicking(false)}>
         <div role="dialog" aria-modal="true" aria-label="Choose a course" onClick={(e) => e.stopPropagation()} className="mx-auto flex max-h-[80dvh] w-full max-w-xl flex-col rounded-t-3xl bg-paper p-4" style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}>
