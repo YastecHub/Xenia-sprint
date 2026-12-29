@@ -81,6 +81,9 @@ const ModCtx = createContext<string>("");
 /** Subject-colour tile: the topic written big and faint behind, the subject picture in the centre (same look as the Clinical Level tile). */
 function Watermark({ title, label }: { title: string; label: string }) {
   const art = useContext(ArtCtx);
+  // A 100 level course already has its own colour and lettering: fill the tile with it rather than pasting it onto a second background.
+  // eslint-disable-next-line @next/next/no-img-element
+  if (art && art.includes("/media/mod-l100-")) return <img src={art} alt="" decoding="async" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />;
   const w = title.replace(/\(.*?\)/g, "").split(/[:,\-–]/)[0].trim().split(/\s+/).filter((x) => x.length > 2 && !/^(and|the|of|in|to|for|with)$/i.test(x)).map((x) => x.toUpperCase());
   const lines = w.length <= 1 ? [w[0] ?? label.toUpperCase()] : [w[0], w.slice(1, 3).join(" ")];
   const svg = encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='200' height='130' viewBox='0 0 200 130' preserveAspectRatio='none'><g fill='white' fill-opacity='.26' font-family='Arial Black,Impact,Arial,sans-serif' font-weight='900' text-anchor='middle' letter-spacing='-2'>${lines.map((t, k) => `<text x='100' y='${lines.length === 1 ? 82 : 62 + k * 60}' font-size='${lines.length === 1 ? 70 : 60}' textLength='186' lengthAdjust='spacingAndGlyphs'>${t.slice(0, 14).replace(/[<>&']/g, "")}</text>`).join("")}</g></svg>`);
