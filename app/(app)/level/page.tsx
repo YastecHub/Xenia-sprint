@@ -4,14 +4,17 @@ import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/session";
 import { loadJupeb } from "./load";
 import { LevelChooser } from "./chooser";
+import { enrolAll100 } from "@/lib/enrol100";
 
 export const metadata = { title: "My level" };
 export const maxDuration = 300;
 
 async function choose(form: FormData) {
   "use server";
-  const { sb } = await requireUser();
-  const { error } = await sb.rpc("set_track", { p_track: String(form.get("track")) });
+  const { sb, user } = await requireUser();
+  const track = String(form.get("track"));
+  const { error } = await sb.rpc("set_track", { p_track: track });
+  if (!error && track === "100l") await enrolAll100(sb, user.id);
   if (!error) { revalidatePath("/", "layout"); redirect("/learn"); }
   redirect(`/level?problem=${encodeURIComponent(error.message.includes("too soon") ? "You have already changed level twice this month. It opens again next month." : "That level could not be opened.")}`);
 }

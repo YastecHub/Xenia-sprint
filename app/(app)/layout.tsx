@@ -4,6 +4,7 @@ import { PayRecheck } from "@/components/PayRecheck";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { LevelInvite } from "@/components/LevelInvite";
+import { enrolAll100 } from "@/lib/enrol100";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import { requireUser } from "@/lib/session";
@@ -41,9 +42,10 @@ import { DeviceGuard } from "@/components/DeviceGuard";
 
 async function openInvited() {
   "use server";
-  const { sb } = await requireUser();
+  const { sb, user } = await requireUser();
   const { error } = await sb.rpc("set_track", { p_track: "100l" });
   if (error) redirect("/level");
+  await enrolAll100(sb, user.id);
   revalidatePath("/", "layout");
   redirect("/learn");
 }
