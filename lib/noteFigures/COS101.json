@@ -22,5 +22,11 @@
  "COS 101|Network and processor arithmetic": [{"name":"nf-cos101-speed","caption":"Clock cycles and transfer time sums"}],
  "COS 101|Two's complement and signed numbers": [{"name":"nf-cos101-twos","caption":"Finding -5 in two's complement"}],
  "COS 101|Problem solving techniques": [{"name":"nf-cos101-solving","caption":"Steps in solving a problem with a program"},{"name":"nf-cos101-symbols","caption":"The four main flowchart symbols"}],
- "COS 101|Computers and society": [{"name":"nf-cos101-society","caption":"Benefits and concerns of computers"}]
+ "COS 101|Computers and society": [{"name":"nf-cos101-society","caption":"Benefits and concerns of computers"}],
+ "COS 101|Computer care and troubleshooting": [{"name":"nf-cos101-care","caption":"Four habits that protect a computer"},{"name":"nf-cos101-trouble","caption":"Troubleshooting step by step"}],
+ "COS 101|Spreadsheet formula practice": [{"name":"nf-cos101-formulas","caption":"SUM, AVERAGE, MAX, MIN, COUNT and IF"}],
+ "COS 101|Binary logic on bit patterns": [{"name":"nf-cos101-bitlogic","caption":"AND, OR, XOR and NOT on 8 bit patterns"}],
+ "COS 101|Scheduling and throughput arithmetic": [{"name":"nf-cos101-gantt","caption":"Three jobs run in order, with waiting times"}],
+ "COS 101|Network protocols and addressing": [{"name":"nf-cos101-osi","caption":"The seven OSI layers"},{"name":"nf-cos101-ports","caption":"Common port numbers"}],
+ "COS 101|Function and procedure tracing": [{"name":"nf-cos101-func","caption":"A function returns a value, a Sub does a job"}]
 }
