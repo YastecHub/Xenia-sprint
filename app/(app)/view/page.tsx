@@ -43,7 +43,25 @@ export default async function View({ searchParams }: { searchParams: Promise<{ a
   if (k === "video") return <VideoWatch id={id} back={back} sb={sb} autoplay={a === "1"} />;
   // Neighbours in the same folder (same module and kind), in library order, so a swipe moves to the next file.
   let prevHref: string | null = null, nextHref: string | null = null, prevTitle = "", nextTitle = ""; let docTitle = extract?.name ?? "";
-  if (!extract) {
+  // Opened from a lesson's section list: a swipe moves to the next section's notes in that lesson.
+  let fromLesson = false;
+  if (!extract && secId && /^[0-9a-f-]{36}$/i.test(secId)) {
+    const { data: me } = await sb.from("lesson_sections").select("lesson_id").eq("id", secId).maybeSingle();
+    if (me?.lesson_id) {
+      const { data: secs } = await sb.from("lesson_sections").select("id,position,slides").eq("lesson_id", me.lesson_id as string).order("position", { ascending: true }).limit(200);
+      const list: { id: string; title: string; sec: string }[] = [];
+      for (const sc of secs ?? []) for (const x of ((sc.slides as { id: string; kind?: string; title?: string; x?: string; page?: number }[] | null) ?? [])) { if (x.kind === "textbook" || x.x || x.page || x.id.startsWith("https://") || list.some((y) => y.id === x.id)) continue; list.push({ id: x.id, title: x.title ?? "", sec: sc.id as string }); }
+      const at = list.findIndex((y) => y.id === id);
+      if (at >= 0) {
+        fromLesson = true;
+        const link = (y: { id: string; sec: string }) => `/view?k=slides&id=${encodeURIComponent(y.id)}&s=${y.sec}&b=${encodeURIComponent(back)}`;
+        if (at > 0) { prevHref = link(list[at - 1]); prevTitle = list[at - 1].title; }
+        if (at < list.length - 1) { nextHref = link(list[at + 1]); nextTitle = list[at + 1].title; }
+        docTitle = list[at].title || docTitle;
+      }
+    }
+  }
+  if (!extract && !fromLesson) {
     const { data: cur } = await sb.from("library_items").select("module_code,title").eq("kind", k as string).eq("drive_id", id).limit(1);
     const mc = cur?.[0]?.module_code as string | undefined; docTitle = (cur?.[0]?.title as string | undefined) ?? "";
     if (mc) {
