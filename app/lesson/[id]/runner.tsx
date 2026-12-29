@@ -45,7 +45,7 @@ function ConceptIntro({ overview, concepts }: { overview: string; concepts: [str
   </section>);
 }
 
-export function LessonFlow({ intro, retLesson, lessonId, title, body, objectives, sourceRef, isSample, backHref, courseSlug, questions, alreadyDone, hearts, nextIn, sections, sectionsDone, lockedBy, saved, ticks, lessonNo, lessonTotal, cards, firstTrial = true }: Props) {
+export function LessonFlow({ intro, retLesson, lessonId, title, body, objectives, sourceRef, isSample, backHref, courseSlug, questions, alreadyDone, hearts, nextIn, sections, sectionsDone, lockedBy, saved, lessonNo, lessonTotal, cards, firstTrial = true }: Props) {
   const [outFold, setOutFold] = useState(false);
   const [lockFold, setLockFold] = useState(true); const [quizFold, setQuizFold] = useState(false); const [reviewMode, setReviewMode] = useState(false);
   useEffect(() => { try { setReviewMode(new URLSearchParams(window.location.search).get("review") === "1"); } catch { /* ignore */ } }, []);
@@ -62,7 +62,6 @@ export function LessonFlow({ intro, retLesson, lessonId, title, body, objectives
   const [hl, setHl] = useState(hearts);
   const [nx, setNx] = useState(nextIn);
   const [hit, setHit] = useState(false);
-  const [checksLeft, setChecksLeft] = useState(0);
   const [peek, setPeek] = useState<{ thumb: string | null; text: string } | null>(null);
   const [checking, setChecking] = useState(false);
   const [pending, start] = useTransition();
@@ -179,7 +178,7 @@ export function LessonFlow({ intro, retLesson, lessonId, title, body, objectives
     setStage(hl <= 0 ? "out" : "quiz"); window.scrollTo({ top: 0 });
   });
   // Draw the quiz in the background as soon as the checks are ticked, so Start opens at once.
-  useEffect(() => { if (stage === "read" && checksLeft === 0 && !pre.current) pre.current = quizStartAction(lessonId, false); }, [stage, checksLeft, lessonId]);
+  useEffect(() => { if (stage === "read" && !pre.current) pre.current = quizStartAction(lessonId, false); }, [stage, lessonId]);
   const next = () => {
     if (!cur || !fb) return;
     if (false) setCele({ n: streakN, xp: Number((fb as { streak_xp?: number }).streak_xp ?? 0) });
@@ -293,7 +292,7 @@ export function LessonFlow({ intro, retLesson, lessonId, title, body, objectives
       {isSample && <Notice>Sample content: unverified demonstration material, not official CCMAS teaching.</Notice>}
       {intro && <ConceptIntro {...intro} />}
       {objectives.length > 0 && <div className="rounded-2xl border border-line bg-paper px-4 py-3"><h2 className="text-xs font-black uppercase tracking-widest text-muted mb-1">You will learn</h2><ul className="list-disc pl-5 text-sm font-semibold leading-snug space-y-0.5">{objectives.map((o) => <li key={o}>{o}</li>)}</ul></div>}
-      {sections && sections.length > 0 ? <Sections lessonId={lessonId} topic={title} sections={sections} done={sectionsDone ?? []} ticks={ticks} cards={cards} onChecks={setChecksLeft} /> : <Md text={body} />}
+      {sections && sections.length > 0 ? <Sections lessonId={lessonId} topic={title} sections={sections} done={sectionsDone ?? []} cards={cards} /> : <Md text={body} />}
       {sourceRef && !/AI-written/i.test(sourceRef) && <p className="text-xs text-muted">Source: {sourceRef}</p>}
       {error && <Notice kind="bad">{/foreign key|violates|constraint/i.test(error) ? "Something went wrong saving your quiz. Please press Continue again." : error}</Notice>}
     </div>
@@ -304,10 +303,9 @@ export function LessonFlow({ intro, retLesson, lessonId, title, body, objectives
         <button type="button" onClick={() => setQuizFold((v) => !v)} aria-expanded={!quizFold} aria-label={quizFold ? "Show the quiz buttons" : "Hide the quiz buttons to read the notes"} className="mx-auto grid place-items-center h-6 w-16 text-muted"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ transform: quizFold ? "rotate(180deg)" : undefined }}><path d="m6 9 6 6 6-6" /></svg></button>
         {!quizFold && <>
         {rules && <QuizRules onClose={() => setRules(false)} onGo={() => { setRules(false); begin(false); }} />}
-        {checksLeft > 0 && <button type="button" className="btn w-full !min-h-14 !text-base" onClick={() => { const el = document.getElementById("check-yourself"); el?.scrollIntoView({ behavior: "auto", block: "start" }); (el?.querySelector('input[type="checkbox"]:not(:checked)') as HTMLInputElement | null)?.focus({ preventScroll: true }); }}>Go to “Check yourself” and tick every box · {checksLeft} left</button>}
-        {checksLeft === 0 && <button className="btn btn-theme w-full !min-h-14 !text-base relative overflow-hidden" disabled={pending} onClick={() => setRules(true)}>
+        <button className="btn btn-theme w-full !min-h-14 !text-base relative overflow-hidden" disabled={pending} onClick={() => setRules(true)}>
           {answeredN > 0 && <span className="absolute inset-y-0 left-0 bg-black/20 transition-all" style={{ width: `${pct}%` }} aria-hidden />}
-          <span className="relative">{pending ? "Loading…" : answeredN > 0 ? `Continue quiz · ${pct}% complete` : alreadyDone ? "Retake quiz" : "Start quiz"}</span></button>}
+          <span className="relative">{pending ? "Loading…" : answeredN > 0 ? `Continue quiz · ${pct}% complete` : alreadyDone ? "Retake quiz" : "Start quiz"}</span></button>
         {answeredN > 0 && <button type="button" className="w-full rounded-xl border-2 border-bad/40 py-2 text-sm font-black text-bad-dark" onClick={startOver}>Restart quiz</button>}</>}{overModal}</div>
       : <button className="btn btn-theme w-full !min-h-14 !text-base" disabled={pending} onClick={complete}>{pending ? "Saving…" : alreadyDone ? "Done (no extra XP)" : "Complete lesson"}</button>)}
   </div>);

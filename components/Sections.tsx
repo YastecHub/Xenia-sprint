@@ -15,7 +15,7 @@ import { Model3D } from "@/components/Model3D";
 import { sfx } from "@/lib/sfx";
 import { VideoFrame, warmVideo } from "@/components/VideoFrame";
 import { gradeXFast, sectionCheckFast } from "@/lib/quizClient";
-import { setSectionDoneAction, markLessonProgressAction, saveChecksAction, awardStudyAction, type Checked } from "@/app/(app)/actions";
+import { setSectionDoneAction, markLessonProgressAction, awardStudyAction, type Checked } from "@/app/(app)/actions";
 import { showXp, showXpNote } from "@/lib/xpToast";
 import { XAnswer, OptText } from "@/components/XQuestion";
 import { isX, xInit, xReady, xAnswerText } from "@/lib/xq";
@@ -120,7 +120,7 @@ export function Practice({ qs, extra = [], count = 20, xpRef }: { qs: SecQ[]; ex
   </div>);
 }
 
-/** Notes as drop-down sections with ticks, videos, optional practice, then summary and self-check. */
+/** Notes as drop-down sections with ticks, videos, optional practice, then the summary. */
 export type Card = { id: string; front: string; back: string; image?: string | null; image_back?: string | null; section_id?: string | null };
 
 export function Flashcards({ cards, xpRef }: { cards: Card[]; xpRef?: string }) {
@@ -152,12 +152,11 @@ export function Flashcards({ cards, xpRef }: { cards: Card[]; xpRef?: string }) 
   </div>);
 }
 
-export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks = {}, cards = [], onChecks, topic = "" }: { lessonId: string; topic?: string; sections: Sec[]; done: string[]; ticks?: Record<string, boolean>; cards?: Card[]; onChecks?: (left: number) => void }) {
+export function Sections({ lessonId, sections, done: doneIds, cards = [], topic = "" }: { lessonId: string; topic?: string; sections: Sec[]; done: string[]; cards?: Card[] }) {
   const [open, setOpen] = useState<string | null>(sections[0]?.id ?? null);
   const [done, setDone] = useState<Set<string>>(new Set(doneIds));
   const [practice, setPractice] = useState<string | null>(null);
   const [deck, setDeck] = useState<string | null>(null);
-  const [ticks, setTicks] = useState<Record<string, boolean>>(savedTicks);
   // Remember exactly where the learner was (open section and scroll) so coming back from a textbook, slide or video lands in the same place.
   const posKey = `xs-pos:${lessonId}`;
   const openRef = useRef(open); openRef.current = open;
@@ -185,10 +184,6 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
     if (out.length < 70 && rest.length) { const need = Math.min(70 - out.length, rest.length); const step = rest.length / need; for (let i = 0; i < need; i++) out.push(rest[Math.floor(i * step)]); }
     return out;
   }, [cards]);
-  const checksLeft = sections.reduce((a, x) => a + x.checks.filter((_, k) => !ticks[`${x.id}:${k}`]).length, 0);
-  useEffect(() => { onChecks?.(checksLeft); }, [checksLeft]); // eslint-disable-line react-hooks/exhaustive-deps
-  const saveT = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const tick = (k: string) => { const n = { ...ticks, [k]: !ticks[k] }; setTicks(n); if (saveT.current) clearTimeout(saveT.current); saveT.current = setTimeout(() => { saveChecksAction(lessonId, n); }, 700); };
   return (<div className="space-y-3">
     <div className="flex items-center justify-between gap-3 text-xs font-bold text-muted"><span>{done.size} of {sections.length} sections done</span><span>XP: section +3, video +5, deck +3</span></div>
     {sections.map((s, n) => { const isOpen = open === s.id; const d = done.has(s.id); return (
@@ -223,17 +218,15 @@ export function Sections({ lessonId, sections, done: doneIds, ticks: savedTicks 
           </div>}
       </section>); })}
     {finalCards.length > 0 && <section className="fc-sec"><div className="fc-head"><span className="fc-badge">{finalCards.length}</span><div><h2 className="text-xl text-white">Final flashcards</h2><p className="text-sm font-bold text-white/85">Every section together. Say the answer out loud, then flip to check. Repeat as often as you like.</p></div></div><div className="p-4"><Flashcards cards={finalCards} /></div></section>}
-    <section id="check-yourself" className="sec p-4 space-y-4" style={{ scrollMarginTop: 80 }}>
+    <section className="sec p-4 space-y-4">
       <h2 className="text-xl">Summary notes</h2>
       {sections.map((s) => s.summary && <div key={s.id}><div className="font-black text-sm uppercase tracking-widest text-muted mb-1">{s.title}</div><Md text={s.summary} /></div>)}
-      <h2 className="text-xl pt-2">Check yourself</h2>
-      <div className="space-y-2">{sections.map((s) => s.checks.map((c, k) => { const key = `${s.id}:${k}`; return (
-        <label key={key} className="flex items-start gap-3 font-bold cursor-pointer"><input type="checkbox" className="mt-1 size-5 accent-[var(--t,#58A700)]" checked={!!ticks[key]} onChange={() => tick(key)} /><span>{c}</span></label>); }))}</div>
+      {sections.some((s) => s.checks.length > 0) && <><h2 className="text-xl pt-2">You should now be able to</h2>
+      <ul className="list-disc pl-5 space-y-1 font-semibold">{sections.map((s) => s.checks.map((c, k) => <li key={`${s.id}:${k}`}>{c}</li>))}</ul></>}
       <a href="/library" className="flex items-center gap-3 rounded-2xl border-2 border-line p-3 font-bold hover:bg-snow">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/ccmas-ken.png" alt="" width={48} height={48} className="size-12 rounded-xl bg-white shrink-0" />
         <span className="min-w-0"><span className="block font-black">CCMAS with Ken videos</span><span className="block text-xs text-muted">Whiteboard videos for ANA, PHS and BCH, in the Library.</span></span></a>
-      <p className="text-sm font-semibold text-muted">{checksLeft > 0 ? `Tick every box above to show you can do each thing. ${checksLeft} left. The quiz opens when all are ticked.` : "All ticked. You can start the quiz below."}</p>
     </section>
   </div>);
 }
