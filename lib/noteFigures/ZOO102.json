@@ -150,5 +150,163 @@
    "name": "nf-zoo102-fish-classes",
    "caption": "The three classes of fish"
   }
+ ],
+ "ZOO 102|Amphibians and reptiles of West Africa": [
+  {
+   "name": "nf-zoo102-amph-rept",
+   "caption": "Amphibians and reptiles compared, with West African examples"
+  }
+ ],
+ "ZOO 102|Birds and their adaptations": [
+  {
+   "name": "nf-zoo102-beaks-feet",
+   "caption": "Beak and foot shapes of birds"
+  },
+  {
+   "name": "nf-zoo102-bird-flight",
+   "caption": "Features that let birds fly"
+  }
+ ],
+ "ZOO 102|Mammals of West Africa": [
+  {
+   "name": "nf-zoo102-mammals-wa",
+   "caption": "Mammal groups and some West African examples"
+  }
+ ],
+ "ZOO 102|Animal tissues and organisation": [
+  {
+   "name": "nf-zoo102-tissues",
+   "caption": "The four tissue types and the levels of organisation"
+  }
+ ],
+ "ZOO 102|Animal behaviour and ecology": [
+  {
+   "name": "nf-zoo102-energy-behaviour",
+   "caption": "Energy passed along a food chain"
+  }
+ ],
+ "ZOO 102|Economic zoology": [
+  {
+   "name": "nf-zoo102-economic",
+   "caption": "How animals help and harm people"
+  }
+ ],
+ "ZOO 102|Revision of animal diversity": [
+  {
+   "name": "nf-zoo102-phyla-review",
+   "caption": "Phyla of the animal kingdom at a glance"
+  },
+  {
+   "name": "nf-zoo102-taxonomy",
+   "caption": "Ranks of classification, shown for the lion"
+  }
+ ],
+ "ZOO 102|Adaptations of animals to environments": [
+  {
+   "name": "nf-zoo102-adaptations",
+   "caption": "Adaptations in different habitats"
+  }
+ ],
+ "ZOO 102|Human impact and animals": [
+  {
+   "name": "nf-zoo102-threats",
+   "caption": "Main threats to biodiversity"
+  },
+  {
+   "name": "nf-zoo102-biomagnification",
+   "caption": "Pollutants build up along a food chain"
+  }
+ ],
+ "ZOO 102|Animal development in detail": [
+  {
+   "name": "nf-zoo102-cleavage",
+   "caption": "Cleavage and the stages of early development"
+  }
+ ],
+ "ZOO 102|Aquatic invertebrates and plankton": [
+  {
+   "name": "nf-zoo102-plankton",
+   "caption": "Plankton, nekton and benthos"
+  }
+ ],
+ "ZOO 102|Vertebrate adaptations compared": [
+  {
+   "name": "nf-zoo102-vertebrates",
+   "caption": "The five vertebrate classes compared"
+  }
+ ],
+ "ZOO 102|Field methods in zoology": [
+  {
+   "name": "nf-zoo102-field-methods",
+   "caption": "Common sampling methods"
+  },
+  {
+   "name": "nf-zoo102-lincoln",
+   "caption": "Worked example: mark and recapture"
+  }
+ ],
+ "ZOO 102|Animal kingdom review and exam practice": [
+  {
+   "name": "nf-zoo102-key",
+   "caption": "A simple key to animal groups"
+  },
+  {
+   "name": "nf-zoo102-phyla-review",
+   "caption": "Phyla of the animal kingdom at a glance"
+  }
+ ],
+ "ZOO 102|Test 1: lessons 1 to 6": [
+  {
+   "name": "nf-zoo102-taxonomy",
+   "caption": "Ranks of classification, shown for the lion"
+  },
+  {
+   "name": "nf-zoo102-symmetry-coelom",
+   "caption": "Body symmetry and the body cavity"
+  }
+ ],
+ "ZOO 102|Test 2: lessons 7 to 12": [
+  {
+   "name": "nf-zoo102-vertebrates",
+   "caption": "The five vertebrate classes compared"
+  },
+  {
+   "name": "nf-zoo102-animal-tree",
+   "caption": "How the main animal groups are related"
+  }
+ ],
+ "ZOO 102|Test 3: lessons 13 to 18": [
+  {
+   "name": "nf-zoo102-realms",
+   "caption": "The zoogeographical realms"
+  },
+  {
+   "name": "nf-zoo102-iucn",
+   "caption": "IUCN Red List categories"
+  }
+ ],
+ "ZOO 102|Test 4: lessons 19 to 24": [
+  {
+   "name": "nf-zoo102-tissues",
+   "caption": "The four tissue types and the levels of organisation"
+  },
+  {
+   "name": "nf-zoo102-adaptations",
+   "caption": "Adaptations in different habitats"
+  }
+ ],
+ "ZOO 102|Final Boss: Animal Diversity": [
+  {
+   "name": "nf-zoo102-phyla-review",
+   "caption": "Phyla of the animal kingdom at a glance"
+  },
+  {
+   "name": "nf-zoo102-key",
+   "caption": "A simple key to animal groups"
+  },
+  {
+   "name": "nf-zoo102-taxonomy",
+   "caption": "Ranks of classification, shown for the lion"
+  }
  ]
 }
