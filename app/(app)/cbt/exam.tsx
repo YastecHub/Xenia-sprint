@@ -18,31 +18,27 @@ const pc = (g: number, n: number) => (n ? Math.round((g / n) * 100) : 0);
 const tone = (v: number) => (v >= 70 ? "#58CC02" : v >= 50 ? "#FFC800" : "#FF4B4B");
 const when = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 
-/** What the learner's past mock exams say: scores over time, and which topics are strong or weak. */
+/** What the learner's past mock exams say, kept small: one card with three tabs. */
 function Progress({ history, modules, mod }: { history: Hist[]; modules: Mod[]; mod: string }) {
+  const [tab, setTab] = useState(0);
   const mine = history.filter((h) => h.m === mod); // newest first
-  const name = modules.find((m) => m.id === mod);
-  if (!history.length) return (<div className="rounded-3xl border-2 border-line bg-snow p-5 text-center space-y-1"><p className="font-black">Your progress shows up here</p><p className="text-sm font-semibold text-muted">Finish a mock exam and you will see your scores over time, the topics you are strong in and the ones to work on.</p></div>);
-  const rows = (list: Hist[]) => { const tot = list.reduce((a, h) => a + h.n, 0), good = list.reduce((a, h) => a + h.g, 0); return { tot, good, avg: pc(good, tot), best: Math.max(0, ...list.map((h) => pc(h.g, h.n))) }; };
-  const per = modules.map((m) => { const l = history.filter((h) => h.m === m.id); return { m, k: l.length, ...rows(l) }; }).filter((x) => x.k > 0);
+  if (!history.length) return (<p className="rounded-2xl bg-snow px-4 py-3 text-center text-sm font-semibold text-muted">Finish an exam and your scores and weak topics show up here.</p>);
+  const tot = mine.reduce((a, h) => a + h.n, 0), good = mine.reduce((a, h) => a + h.g, 0);
   const topic = new Map<string, { g: number; n: number }>(); for (const h of mine) for (const t of h.topics) { const c = topic.get(t.t) ?? { g: 0, n: 0 }; c.g += t.g; c.n += t.n; topic.set(t.t, c); }
   const ts = [...topic.entries()].map(([t, v]) => ({ t, v: pc(v.g, v.n), n: v.n })).filter((x) => x.n >= 2).sort((a, b) => b.v - a.v);
-  const strong = ts.filter((x) => x.v >= 60).slice(0, 3), weak = [...ts].reverse().filter((x) => x.v < 70 && !strong.includes(x)).slice(0, 3);
-  const r = rows(mine); const series = mine.slice(0, 8).reverse();
-  const Bars = ({ list, c }: { list: { t: string; v: number }[]; c: string }) => (<ul className="space-y-2.5">{list.map((x) => (<li key={x.t}><div className="flex items-baseline justify-between gap-3 text-sm font-black"><span className="truncate">{x.t}</span><span style={{ color: c }}>{x.v}%</span></div><div className="mt-1 h-2.5 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full" style={{ width: `${Math.max(4, x.v)}%`, background: c }} /></div></li>))}</ul>);
-  return (<div className="space-y-3">
-    <p className="px-1 text-sm font-black uppercase tracking-wide text-muted">Your progress{name ? ` in ${name.code || name.title}` : ""}</p>
-    {mine.length > 0 ? <>
-      <div className="grid grid-cols-3 gap-2.5">{[["Exams", String(mine.length)], ["Average", `${r.avg}%`], ["Best", `${r.best}%`]].map(([a, b]) => (<div key={a} className="rounded-2xl border-2 border-b-4 border-line bg-paper px-2 py-3 text-center"><span className="block text-2xl font-black leading-none">{b}</span><span className="mt-1 block text-xs font-black text-muted">{a}</span></div>))}</div>
-      <div className="rounded-3xl border-2 border-line bg-paper p-4"><p className="mb-3 text-sm font-black">Last {series.length} score{series.length === 1 ? "" : "s"}</p>
-        <div className="flex h-28 items-end gap-2">{series.map((h, i) => { const v = pc(h.g, h.n); return (<div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1"><span className="text-[11px] font-black">{v}</span><div className="w-full rounded-t-lg" style={{ height: `${Math.max(6, v)}%`, background: tone(v) }} /><span className="text-[10px] font-bold text-muted">{when(h.at)}</span></div>); })}</div></div>
-      {(strong.length > 0 || weak.length > 0) && <div className="grid gap-3">
-        {strong.length > 0 && <div className="rounded-3xl border-2 border-line bg-paper p-4"><p className="mb-3 text-sm font-black" style={{ color: "#46a302" }}>Strongest topics</p><Bars list={strong} c="#58CC02" /></div>}
-        {weak.length > 0 && <div className="rounded-3xl border-2 border-line bg-paper p-4"><p className="mb-3 text-sm font-black" style={{ color: "#e03c3c" }}>Needs more work</p><Bars list={weak} c="#FF4B4B" /></div>}
-      </div>}
-    </> : <div className="rounded-3xl border-2 border-line bg-snow p-4 text-center text-sm font-bold text-muted">No exams in this course yet. Take one to see your scores and topics here.</div>}
-    {per.length > 1 && <div className="rounded-3xl border-2 border-line bg-paper p-4"><p className="mb-3 text-sm font-black">All your courses</p><Bars list={per.map((x) => ({ t: `${x.m.code || x.m.title} (${x.k})`, v: x.avg }))} c="#1CB0F6" /></div>}
-    <div className="rounded-3xl border-2 border-line bg-paper p-2"><p className="px-2 pb-1 pt-2 text-sm font-black">Recent exams</p><ul>{history.slice(0, 5).map((h, i) => { const m = modules.find((x) => x.id === h.m); const v = pc(h.g, h.n); return (<li key={i} className="flex items-center gap-3 px-2 py-2.5" style={i ? { borderTop: "2px solid var(--color-line)" } : undefined}><span className="min-w-0 flex-1"><span className="block truncate font-black">{m?.title ?? "Course"}</span><span className="block text-xs font-semibold text-muted">{when(h.at)} · {h.n} questions</span></span><span className="shrink-0 font-black" style={{ color: tone(v) }}>{h.g}/{h.n} · {v}%</span></li>); })}</ul></div>
+  const strong = ts.filter((x) => x.v >= 60).slice(0, 2), weak = [...ts].reverse().filter((x) => x.v < 70 && !strong.includes(x)).slice(0, 2);
+  const series = mine.slice(0, 8).reverse();
+  const Row = ({ t, v, c }: { t: string; v: number; c: string }) => (<li className="flex items-center gap-3"><span className="w-[46%] truncate text-sm font-bold">{t}</span><span className="h-1.5 flex-1 overflow-hidden rounded-full bg-line"><span className="block h-full rounded-full" style={{ width: `${Math.max(4, v)}%`, background: c }} /></span><span className="w-9 text-right text-xs font-black" style={{ color: c }}>{v}%</span></li>);
+  return (<div className="rounded-2xl border-2 border-line bg-paper p-3">
+    <div className="seg" role="tablist" aria-label="Progress">{["Scores", "Topics", "History"].map((l, i) => <button key={l} type="button" role="tab" aria-selected={tab === i} className={tab === i ? "on" : ""} onClick={() => setTab(i)}>{l}</button>)}</div>
+    <div className="px-1 pt-3">
+      {tab === 0 && (mine.length ? <div className="space-y-3">
+        <p className="text-sm font-bold text-muted"><b className="text-ink">{mine.length}</b> exam{mine.length === 1 ? "" : "s"} · <b className="text-ink">{pc(good, tot)}%</b> average · <b className="text-ink">{Math.max(...mine.map((h) => pc(h.g, h.n)))}%</b> best</p>
+        <div className="flex h-16 items-end gap-1.5">{series.map((h, i) => { const v = pc(h.g, h.n); return <div key={i} title={`${v}%`} className="flex-1 rounded-t-md" style={{ height: `${Math.max(8, v)}%`, background: tone(v) }} />; })}</div>
+      </div> : <p className="py-2 text-center text-sm font-semibold text-muted">No exams in this course yet.</p>)}
+      {tab === 1 && (strong.length || weak.length ? <ul className="space-y-2.5">{strong.map((x) => <Row key={x.t} t={x.t} v={x.v} c="#58CC02" />)}{weak.map((x) => <Row key={x.t} t={x.t} v={x.v} c="#FF4B4B" />)}</ul> : <p className="py-2 text-center text-sm font-semibold text-muted">Take a couple of exams to see your strong and weak topics.</p>)}
+      {tab === 2 && <ul className="space-y-2">{history.slice(0, 4).map((h, i) => { const m = modules.find((x) => x.id === h.m); const v = pc(h.g, h.n); return (<li key={i} className="flex items-center justify-between gap-3 text-sm"><span className="min-w-0 truncate font-bold">{m?.code || m?.title || "Course"} <span className="font-semibold text-muted">· {when(h.at)}</span></span><span className="shrink-0 font-black" style={{ color: tone(v) }}>{h.g}/{h.n}</span></li>); })}</ul>}
+    </div>
   </div>);
 }
 

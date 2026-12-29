@@ -2056,3 +2056,13 @@ img[src*="/media/mod-l100-ch"], img[src*="/media/mod-l100-pcy"], img[src*="/medi
 
 /* Reader pages run edge to edge: no gap under the last page. */
 .reader-full .pdf-pg:last-child { margin-bottom: 0 !important; }
+
+/* Segmented tabs: a quiet track with a thumb that slides to the tab tapped. */
+.seg { position: relative; padding: 3px; gap: 0; border-radius: 12px; background: color-mix(in srgb, var(--color-ink) 7%, var(--color-paper)); box-shadow: none; --n: 2; --i: 0; }
+.seg:has(> :nth-child(3)) { --n: 3; } .seg:has(> :nth-child(4)) { --n: 4; }
+.seg:has(> :nth-child(2).on) { --i: 1; } .seg:has(> :nth-child(3).on) { --i: 2; } .seg:has(> :nth-child(4).on) { --i: 3; }
+.seg::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / var(--n)); border-radius: 9px; background: var(--color-paper); box-shadow: 0 1px 3px rgba(0,0,0,.14), 0 0 0 1px rgba(0,0,0,.04); transform: translateX(calc(var(--i) * 100%)); transition: transform .26s cubic-bezier(.3,.8,.3,1); }
+html[data-theme="dark"] .seg::before, html[data-theme="black"] .seg::before { background: color-mix(in srgb, #fff 14%, var(--color-paper)); box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.seg button, .seg a { position: relative; z-index: 1; background: transparent !important; box-shadow: none !important; padding: 8px 6px; border-radius: 9px; font-size: 13px; font-weight: 800; letter-spacing: 0; color: var(--color-muted, #8a8a96); transition: color .2s; }
+.seg4 button { padding: 8px 2px; font-size: 12.5px; }
+.seg button.on, .seg a.on { color: var(--color-ink) !important; }
