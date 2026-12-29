@@ -42,5 +42,21 @@
  "COS 101|Software, programming and control structures|Programming with Visual Basic": [{"name":"nf-cos101-s30-2","caption":"Visual Basic data types"},{"name":"nf-cos101-s30-2b","caption":"Tracing a For loop"}],
  "COS 101|Software, programming and control structures|Algorithms and flowcharts": [{"name":"nf-cos101-s30-3","caption":"A flowchart for pass or fail"},{"name":"nf-cos101-s30-3b","caption":"Three kinds of programming error"}],
  "COS 101|Software, programming and control structures|Operating systems": [{"name":"nf-cos101-s30-4","caption":"Where the operating system sits"},{"name":"nf-cos101-s30-4b","caption":"Jobs of an operating system and examples"}],
- "COS 101|Software, programming and control structures|Control structures": [{"name":"nf-cos101-s30-5","caption":"Kinds of loop compared"},{"name":"nf-cos101-s30-5b","caption":"Counter and accumulator"}]
+ "COS 101|Software, programming and control structures|Control structures": [{"name":"nf-cos101-s30-5","caption":"Kinds of loop compared"},{"name":"nf-cos101-s30-5b","caption":"Counter and accumulator"}],
+ "COS 101|Networks, processing models and the internet|Processing models and networks": [{"name":"nf-cos101-s40-1","caption":"Processing models with an example of each"}],
+ "COS 101|Networks, processing models and the internet|The internet": [{"name":"nf-cos101-s40-2","caption":"From typed web address to page on screen"},{"name":"nf-cos101-s40-2b","caption":"Internet protocols and what they do"}],
+ "COS 101|Networks, processing models and the internet|Network types and devices": [{"name":"nf-cos101-s40-3","caption":"Connecting devices and network roles"},{"name":"nf-cos101-s40-3b","caption":"Peer to peer and client server"}],
+ "COS 101|Networks, processing models and the internet|Cyber security and ethics": [{"name":"nf-cos101-s40-4","caption":"Kinds of malware"},{"name":"nf-cos101-s40-4b","caption":"Attacks and protection"}],
+ "COS 101|Number systems: binary|Decimal to binary": [{"name":"nf-cos101-s50-1","caption":"Converting 45 to binary by dividing by 2"},{"name":"nf-cos101-s50-1b","caption":"Converting 80 to binary"}],
+ "COS 101|Number systems: binary|Binary to decimal": [{"name":"nf-cos101-s50-2","caption":"Reading binary 110001"},{"name":"nf-cos101-s50-2b","caption":"Reading binary 10110101"}],
+ "COS 101|Number systems: binary|Bits needed": [{"name":"nf-cos101-s50-3","caption":"Powers of two and the bits needed"}],
+ "COS 101|Number systems: binary|Binary place values": [{"name":"nf-cos101-s50-4","caption":"Place values double each step"}],
+ "COS 101|Number systems: octal and hexadecimal|Decimal to octal": [{"name":"nf-cos101-s60-1","caption":"Converting 80 to octal by dividing by 8"}],
+ "COS 101|Number systems: octal and hexadecimal|Octal to decimal": [{"name":"nf-cos101-s60-2","caption":"Reading octal 136"}],
+ "COS 101|Number systems: octal and hexadecimal|Decimal to hexadecimal": [{"name":"nf-cos101-s60-3","caption":"Converting 300 to hexadecimal by dividing by 16"}],
+ "COS 101|Number systems: octal and hexadecimal|Hexadecimal to decimal": [{"name":"nf-cos101-s60-4","caption":"Reading hexadecimal A4"},{"name":"nf-cos101-s60-4b","caption":"Reading hexadecimal 13F"}],
+ "COS 101|Binary arithmetic|Binary addition": [{"name":"nf-cos101-s70-1","caption":"Adding 1011 and 101 column by column"}],
+ "COS 101|Binary arithmetic|Binary subtraction": [{"name":"nf-cos101-s70-2","caption":"Subtracting 11 from 10001 with borrowing"}],
+ "COS 101|Binary arithmetic|Binary multiplication": [{"name":"nf-cos101-s70-3","caption":"Multiplying 101 by 11"}],
+ "COS 101|Binary arithmetic|Shifting bits": [{"name":"nf-cos101-s70-4","caption":"A left shift doubles the value"}]
 }
