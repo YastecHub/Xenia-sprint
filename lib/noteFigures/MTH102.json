@@ -1,1 +1,82 @@
-{}
+{
+ "MTH 102|The chain rule": [
+  {
+   "name": "nf-mth102-chain-layers",
+   "caption": "The chain rule: inner and outer functions"
+  },
+  {
+   "name": "nf-mth102-chain-examples",
+   "caption": "Chain rule worked examples"
+  }
+ ],
+ "MTH 102|Trigonometric differentiation": [
+  {
+   "name": "nf-mth102-sin-derivative",
+   "caption": "The gradient of sin x is the height of cos x"
+  },
+  {
+   "name": "nf-mth102-trig-derivatives",
+   "caption": "The trigonometric derivatives"
+  }
+ ],
+ "MTH 102|Exponential and log derivatives": [
+  {
+   "name": "nf-mth102-exp-graph",
+   "caption": "y = e^x with its tangents"
+  },
+  {
+   "name": "nf-mth102-ln-graph",
+   "caption": "y = ln x with its tangents"
+  }
+ ],
+ "MTH 102|Implicit differentiation": [
+  {
+   "name": "nf-mth102-implicit-circle",
+   "caption": "A tangent to a circle by implicit differentiation"
+  },
+  {
+   "name": "nf-mth102-implicit-steps",
+   "caption": "Implicit differentiation in four steps"
+  }
+ ],
+ "MTH 102|Higher derivatives": [
+  {
+   "name": "nf-mth102-three-curves",
+   "caption": "A function with its first and second derivatives"
+  },
+  {
+   "name": "nf-mth102-derivative-ladder",
+   "caption": "Higher derivatives of x^4 and what they mean"
+  }
+ ],
+ "MTH 102|Tangents and normals": [
+  {
+   "name": "nf-mth102-tangent-normal",
+   "caption": "The tangent and normal to y = x^2 at (1, 1)"
+  },
+  {
+   "name": "nf-mth102-tangent-steps",
+   "caption": "Tangent and normal in four steps"
+  }
+ ],
+ "MTH 102|Maxima and minima": [
+  {
+   "name": "nf-mth102-max-min-graph",
+   "caption": "A maximum and a minimum on one curve"
+  },
+  {
+   "name": "nf-mth102-sign-diagram",
+   "caption": "Sign diagram and second derivative test"
+  }
+ ],
+ "MTH 102|Rates of change": [
+  {
+   "name": "nf-mth102-related-rates",
+   "caption": "A growing circle: related rates"
+  },
+  {
+   "name": "nf-mth102-average-instant",
+   "caption": "Average rate and instantaneous rate"
+  }
+ ]
+}

@@ -224,5 +224,17 @@
    "name": "nf-mth101-cast-diagram",
    "caption": "Signs of sine, cosine and tangent by quadrant"
   }
+ ],
+ "MTH 101|Revision problems one": [
+  {
+   "name": "nf-mth101-revision-one",
+   "caption": "Four worked methods: equations, powers, averages and logs"
+  }
+ ],
+ "MTH 101|Revision problems two": [
+  {
+   "name": "nf-mth101-revision-two",
+   "caption": "Roots, term position, line value and set complements"
+  }
  ]
 }
