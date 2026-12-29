@@ -332,5 +332,149 @@
    "name": "nf-mth101-s-distance-points",
    "caption": "Distance from (0, 0) to (5, 12) is 13"
   }
+ ],
+ "MTH 101|Indices|Multiplying powers": [
+  {
+   "name": "nf-mth101-s-idx-multiply",
+   "caption": "Multiplying powers: add the indices"
+  }
+ ],
+ "MTH 101|Indices|Dividing powers": [
+  {
+   "name": "nf-mth101-s-idx-divide",
+   "caption": "Dividing powers by cancelling"
+  }
+ ],
+ "MTH 101|Indices|Power of a power": [
+  {
+   "name": "nf-mth101-s-idx-power",
+   "caption": "A power of a power: multiply the indices"
+  }
+ ],
+ "MTH 101|Indices|Negative indices": [
+  {
+   "name": "nf-mth101-s-idx-negative",
+   "caption": "Negative indices as reciprocals"
+  }
+ ],
+ "MTH 101|Logarithms|Powers of ten": [
+  {
+   "name": "nf-mth101-s-log-powers-ten",
+   "caption": "Powers of ten and their logarithms"
+  }
+ ],
+ "MTH 101|Logarithms|Product law": [
+  {
+   "name": "nf-mth101-s-log-product",
+   "caption": "The product law as adding lengths"
+  }
+ ],
+ "MTH 101|Logarithms|Quotient law": [
+  {
+   "name": "nf-mth101-s-log-quotient",
+   "caption": "The quotient law as a difference of lengths"
+  }
+ ],
+ "MTH 101|Logarithms|Power law": [
+  {
+   "name": "nf-mth101-s-log-power",
+   "caption": "The power law as repeated addition"
+  }
+ ],
+ "MTH 101|Surds|Simplifying surds": [
+  {
+   "name": "nf-mth101-s-surd-simplify",
+   "caption": "Pulling a square factor out of a root"
+  }
+ ],
+ "MTH 101|Surds|Adding surds": [
+  {
+   "name": "nf-mth101-s-surd-add",
+   "caption": "Adding like surds"
+  }
+ ],
+ "MTH 101|Surds|Multiplying surds": [
+  {
+   "name": "nf-mth101-s-surd-multiply",
+   "caption": "Multiplying surds step by step"
+  }
+ ],
+ "MTH 101|Surds|Difference of squares with surds": [
+  {
+   "name": "nf-mth101-s-surd-diff-squares",
+   "caption": "Difference of squares with surds"
+  }
+ ],
+ "MTH 101|Linear equations and inequalities|Solving linear equations": [
+  {
+   "name": "nf-mth101-s-linear-solve",
+   "caption": "Solving 2x + 4 = 10 with a bar model"
+  }
+ ],
+ "MTH 101|Linear equations and inequalities|Linear inequalities": [
+  {
+   "name": "nf-mth101-s-ineq-linear",
+   "caption": "A linear inequality on a number line"
+  }
+ ],
+ "MTH 101|Linear equations and inequalities|Negative coefficient inequalities": [
+  {
+   "name": "nf-mth101-s-ineq-negative",
+   "caption": "Dividing by a negative reverses the sign"
+  }
+ ],
+ "MTH 101|Linear equations and inequalities|Simultaneous equations": [
+  {
+   "name": "nf-mth101-s-simultaneous-solve",
+   "caption": "Two lines meet at the solution"
+  }
+ ],
+ "MTH 101|Polynomials|Remainder theorem": [
+  {
+   "name": "nf-mth101-s-remainder-thm",
+   "caption": "The remainder is the value f(a)"
+  }
+ ],
+ "MTH 101|Polynomials|Factor theorem": [
+  {
+   "name": "nf-mth101-s-factor-thm",
+   "caption": "A root of the graph gives a factor"
+  }
+ ],
+ "MTH 101|Polynomials|Degree of products": [
+  {
+   "name": "nf-mth101-s-degree-product",
+   "caption": "The degree of a product"
+  }
+ ],
+ "MTH 101|Polynomials|Evaluating polynomials": [
+  {
+   "name": "nf-mth101-s-poly-evaluate",
+   "caption": "Evaluating a polynomial at a value"
+  }
+ ],
+ "MTH 101|Quadratic functions|Discriminant": [
+  {
+   "name": "nf-mth101-s-discriminant-calc",
+   "caption": "Reading the discriminant from the graph"
+  }
+ ],
+ "MTH 101|Quadratic functions|Vertex position": [
+  {
+   "name": "nf-mth101-s-vertex-pos",
+   "caption": "Finding the vertex of x^2 - 4x + 7"
+  }
+ ],
+ "MTH 101|Quadratic functions|Completing the square": [
+  {
+   "name": "nf-mth101-s-complete-square",
+   "caption": "Completing the square with tiles"
+  }
+ ],
+ "MTH 101|Quadratic functions|Roots by factorising": [
+  {
+   "name": "nf-mth101-s-roots-factorise",
+   "caption": "Each bracket gives a root"
+  }
  ]
 }
