@@ -1,5 +1,5 @@
 /** Original figures drawn for the handwritten notes, by course and lesson. */
-export const NOTE_FIGURES: Record<string, { name: string; caption: string }[]> = {
+const BASE: Record<string, { name: string; caption: string }[]> = {
   "CHM 102|Introduction to organic chemistry": [{"name": "nf-org-intro-1", "caption": "Carbon forms single, double and triple bonds, chains and rings"}, {"name": "nf-org-intro-2", "caption": "Reactive intermediates from bond breaking"}],
   "CHM 102|Purification, analysis and nomenclature": [{"name": "nf-org-groups-1", "caption": "Functional groups and how they are named"}],
   "CHM 102|Nomenclature in depth": [{"name": "nf-org-naming-1", "caption": "Number the longest chain so substituents get the lowest numbers"}],
@@ -53,3 +53,15 @@ export const NOTE_FIGURES: Record<string, { name: string; caption: string }[]> =
   "MTH 102|Product and quotient rules": [{"name": "nf-m2-rules", "caption": "Differentiation rules"}],
   "MTH 102|Derivatives from first principles": [{"name": "nf-m2-firstp", "caption": "The chord becomes the tangent"}],
 };
+
+// Further figures live one file per course in lib/noteFigures/, so several people can add them without clashing.
+import bio101 from "./noteFigures/BIO101.json"; import bio102 from "./noteFigures/BIO102.json"; import chm101 from "./noteFigures/CHM101.json"; import chm102 from "./noteFigures/CHM102.json";
+import mth101 from "./noteFigures/MTH101.json"; import mth102 from "./noteFigures/MTH102.json"; import pcy101 from "./noteFigures/PCY101.json"; import phy101 from "./noteFigures/PHY101.json";
+import phy102 from "./noteFigures/PHY102.json"; import phy103 from "./noteFigures/PHY103.json"; import phy104 from "./noteFigures/PHY104.json"; import zoo101 from "./noteFigures/ZOO101.json";
+import zoo102 from "./noteFigures/ZOO102.json"; import cos101 from "./noteFigures/COS101.json"; import gst111 from "./noteFigures/GST111.json"; import gst112 from "./noteFigures/GST112.json";
+type Fig = { name: string; caption: string }[];
+export const NOTE_FIGURES: Record<string, Fig> = (() => {
+  const out: Record<string, Fig> = { ...BASE };
+  for (const f of [bio101, bio102, chm101, chm102, mth101, mth102, pcy101, phy101, phy102, phy103, phy104, zoo101, zoo102, cos101, gst111, gst112] as Record<string, Fig>[]) for (const [k, v] of Object.entries(f)) out[k] = [...(out[k] ?? []), ...v.filter((x) => !(out[k] ?? []).some((y) => y.name === x.name))];
+  return out;
+})();
