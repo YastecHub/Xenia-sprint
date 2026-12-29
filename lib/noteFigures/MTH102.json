@@ -158,5 +158,57 @@
    "name": "nf-mth102-between-curves-two",
    "caption": "Area between a parabola and a line"
   }
+ ],
+ "MTH 102|Volumes of revolution": [
+  {
+   "name": "nf-mth102-cone-revolution",
+   "caption": "A line spun about the x-axis makes a cone"
+  },
+  {
+   "name": "nf-mth102-sqrt-revolution",
+   "caption": "The curve y = sqrt(x) spun about the x-axis"
+  }
+ ],
+ "MTH 102|Calculus revision one": [
+  {
+   "name": "nf-mth102-revision-one",
+   "caption": "Derivative values, integrals, limits and turning points"
+  }
+ ],
+ "MTH 102|Calculus revision two": [
+  {
+   "name": "nf-mth102-revision-two",
+   "caption": "Speed, zero gradient, area strips and the second derivative test"
+  }
+ ],
+ "MTH 102|Kinematics with calculus": [
+  {
+   "name": "nf-mth102-position-graph",
+   "caption": "Position against time and where the particle stops"
+  },
+  {
+   "name": "nf-mth102-velocity-table",
+   "caption": "Velocity and acceleration from position"
+  }
+ ],
+ "MTH 102|Optimisation problems": [
+  {
+   "name": "nf-mth102-fence-optimise",
+   "caption": "Maximum area from a fixed length of fence"
+  },
+  {
+   "name": "nf-mth102-open-box",
+   "caption": "An open box of greatest volume"
+  }
+ ],
+ "MTH 102|Functions and graphs revision": [
+  {
+   "name": "nf-mth102-shift-graphs",
+   "caption": "Shifting the graph of y = x^2"
+  },
+  {
+   "name": "nf-mth102-stretch-reflect",
+   "caption": "Stretching and reflecting y = x^2, and function values"
+  }
  ]
 }
