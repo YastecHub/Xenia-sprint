@@ -26,7 +26,7 @@ export function LevelChooser({ tracks, current, admin, left, choose }: { tracks:
         </button>
       ))}
       <p className="px-1 text-sm font-bold opacity-60">Only want to study something from another level? <Link href="/subjects" className="font-black text-info">Add that subject</Link> and stay where you are.</p>
-      {!admin && <p className="px-1 text-sm font-bold opacity-60">{left > 0 ? `You can change your level ${left === 1 ? "once more" : "twice"} this month.` : "You have used both level changes this month. They come back next month."}</p>}
+      {!admin && left < 99 && <p className="px-1 text-sm font-bold opacity-60">{left > 0 ? `You can change your level ${left === 1 ? "once more" : "twice"} this month.` : "You have used both level changes this month. They come back next month."}</p>}
       {ask && createPortal(<div className="confirm-back" role="alertdialog" aria-modal="true" aria-label="Change level">
         <div className="confirm-sheet">
           <div className="flex items-center gap-3"><span className="shrink-0"><Bee pose="think" size={84} /></span><h2 className="text-2xl leading-tight">Move to {ask.title}?</h2></div>
@@ -36,7 +36,7 @@ export function LevelChooser({ tracks, current, admin, left, choose }: { tracks:
             <li>Your XP on {cur?.title ?? "this level"} stays saved. Come back any time and it is still there.</li>
             <li>Lessons, streak, badges and coins stay with you.</li>
             <li>No monthly prizes in the month you change.</li>
-            <li>Only 2 changes a month. This uses 1 of your {left} left.</li>
+            {left < 99 && <li>Only 2 changes a month. This uses 1 of your {left} left.</li>}
             <li>Want a subject from any other level? Add it any time and stay where you are.</li>
           </ul>
           <button type="button" disabled={secs > 0} onClick={() => go(ask.id)} className="btn btn-gold w-full !min-h-14 relative overflow-hidden disabled:opacity-100">
