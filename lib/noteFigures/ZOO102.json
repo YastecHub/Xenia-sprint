@@ -548,5 +548,245 @@
    "name": "nf-zoo102-t100-4",
    "caption": "Endocrine control in animals: figure"
   }
+ ],
+ "ZOO 102|Reproduction and development in animals|Asexual reproduction": [
+  {
+   "name": "nf-zoo102-t110-1",
+   "caption": "Asexual reproduction: figure"
+  }
+ ],
+ "ZOO 102|Reproduction and development in animals|Sexual reproduction": [
+  {
+   "name": "nf-zoo102-t110-2",
+   "caption": "Sexual reproduction: figure"
+  }
+ ],
+ "ZOO 102|Reproduction and development in animals|Cleavage and gastrulation": [
+  {
+   "name": "nf-zoo102-t110-3",
+   "caption": "Cleavage and gastrulation: figure"
+  }
+ ],
+ "ZOO 102|Reproduction and development in animals|Larvae and metamorphosis": [
+  {
+   "name": "nf-zoo102-t110-4",
+   "caption": "Larvae and metamorphosis: figure"
+  }
+ ],
+ "ZOO 102|Phylogeny and evolution of animals|Classification principles": [
+  {
+   "name": "nf-zoo102-t120-1",
+   "caption": "Classification principles: figure"
+  }
+ ],
+ "ZOO 102|Phylogeny and evolution of animals|Evidence of evolution": [
+  {
+   "name": "nf-zoo102-t120-2",
+   "caption": "Evidence of evolution: figure"
+  }
+ ],
+ "ZOO 102|Phylogeny and evolution of animals|Geological time": [
+  {
+   "name": "nf-zoo102-t120-3",
+   "caption": "Geological time: figure"
+  }
+ ],
+ "ZOO 102|Phylogeny and evolution of animals|Phylogenetic tree of animals": [
+  {
+   "name": "nf-zoo102-t120-4",
+   "caption": "Phylogenetic tree of animals: figure"
+  }
+ ],
+ "ZOO 102|Animal distribution and zoogeography|Zoogeographical regions": [
+  {
+   "name": "nf-zoo102-t130-1",
+   "caption": "Zoogeographical regions: figure"
+  }
+ ],
+ "ZOO 102|Animal distribution and zoogeography|Factors affecting distribution": [
+  {
+   "name": "nf-zoo102-t130-2",
+   "caption": "Factors affecting distribution: figure"
+  }
+ ],
+ "ZOO 102|Animal distribution and zoogeography|Biomes and habitats": [
+  {
+   "name": "nf-zoo102-t130-3",
+   "caption": "Biomes and habitats: figure"
+  }
+ ],
+ "ZOO 102|Animal distribution and zoogeography|Population ecology": [
+  {
+   "name": "nf-zoo102-t130-4",
+   "caption": "Population ecology: figure"
+  }
+ ],
+ "ZOO 102|Conservation of biodiversity|Threats to animals": [
+  {
+   "name": "nf-zoo102-t140-1",
+   "caption": "Threats to animals: figure"
+  }
+ ],
+ "ZOO 102|Conservation of biodiversity|Conservation methods": [
+  {
+   "name": "nf-zoo102-t140-2",
+   "caption": "Conservation methods: figure"
+  }
+ ],
+ "ZOO 102|Conservation of biodiversity|Conservation in Nigeria": [
+  {
+   "name": "nf-zoo102-t140-3",
+   "caption": "Conservation in Nigeria: figure"
+  }
+ ],
+ "ZOO 102|Conservation of biodiversity|Sustainable use": [
+  {
+   "name": "nf-zoo102-t140-4",
+   "caption": "Sustainable use: figure"
+  }
+ ],
+ "ZOO 102|Insects and their importance|Insect structure": [
+  {
+   "name": "nf-zoo102-t150-1",
+   "caption": "Insect structure: figure"
+  }
+ ],
+ "ZOO 102|Insects and their importance|Insect orders": [
+  {
+   "name": "nf-zoo102-t150-2",
+   "caption": "Insect orders: figure"
+  }
+ ],
+ "ZOO 102|Insects and their importance|Social insects": [
+  {
+   "name": "nf-zoo102-t150-3",
+   "caption": "Social insects: figure"
+  }
+ ],
+ "ZOO 102|Insects and their importance|Insects and humans": [
+  {
+   "name": "nf-zoo102-t150-4",
+   "caption": "Insects and humans: figure"
+  }
+ ],
+ "ZOO 102|Fish biology and fisheries|Fish anatomy": [
+  {
+   "name": "nf-zoo102-t160-1",
+   "caption": "Fish anatomy: figure"
+  }
+ ],
+ "ZOO 102|Fish biology and fisheries|Fish classes and examples": [
+  {
+   "name": "nf-zoo102-t160-2",
+   "caption": "Fish classes and examples: figure"
+  }
+ ],
+ "ZOO 102|Fish biology and fisheries|Fisheries and aquaculture": [
+  {
+   "name": "nf-zoo102-t160-3",
+   "caption": "Fisheries and aquaculture: figure"
+  }
+ ],
+ "ZOO 102|Fish biology and fisheries|Fish reproduction and migration": [
+  {
+   "name": "nf-zoo102-t160-4",
+   "caption": "Fish reproduction and migration: figure"
+  }
+ ],
+ "ZOO 102|Amphibians and reptiles of West Africa|Frogs and toads": [
+  {
+   "name": "nf-zoo102-t170-1",
+   "caption": "Frogs and toads: figure"
+  }
+ ],
+ "ZOO 102|Amphibians and reptiles of West Africa|Snakes of West Africa": [
+  {
+   "name": "nf-zoo102-t170-2",
+   "caption": "Snakes of West Africa: figure"
+  }
+ ],
+ "ZOO 102|Amphibians and reptiles of West Africa|Lizards, crocodiles and turtles": [
+  {
+   "name": "nf-zoo102-t170-3",
+   "caption": "Lizards, crocodiles and turtles: figure"
+  }
+ ],
+ "ZOO 102|Amphibians and reptiles of West Africa|Economic value and threats": [
+  {
+   "name": "nf-zoo102-t170-4",
+   "caption": "Economic value and threats: figure"
+  }
+ ],
+ "ZOO 102|Birds and their adaptations|Flight": [
+  {
+   "name": "nf-zoo102-t180-1",
+   "caption": "Flight: figure"
+  }
+ ],
+ "ZOO 102|Birds and their adaptations|Beaks and feet": [
+  {
+   "name": "nf-zoo102-t180-2",
+   "caption": "Beaks and feet: figure"
+  }
+ ],
+ "ZOO 102|Birds and their adaptations|Nesting and reproduction": [
+  {
+   "name": "nf-zoo102-t180-3",
+   "caption": "Nesting and reproduction: figure"
+  }
+ ],
+ "ZOO 102|Birds and their adaptations|Common Nigerian birds": [
+  {
+   "name": "nf-zoo102-t180-4",
+   "caption": "Common Nigerian birds: figure"
+  }
+ ],
+ "ZOO 102|Mammals of West Africa|Primates": [
+  {
+   "name": "nf-zoo102-t190-1",
+   "caption": "Primates: figure"
+  }
+ ],
+ "ZOO 102|Mammals of West Africa|Ungulates and elephants": [
+  {
+   "name": "nf-zoo102-t190-2",
+   "caption": "Ungulates and elephants: figure"
+  }
+ ],
+ "ZOO 102|Mammals of West Africa|Carnivores and small mammals": [
+  {
+   "name": "nf-zoo102-t190-3",
+   "caption": "Carnivores and small mammals: figure"
+  }
+ ],
+ "ZOO 102|Mammals of West Africa|Mammal adaptations": [
+  {
+   "name": "nf-zoo102-t190-4",
+   "caption": "Mammal adaptations: figure"
+  }
+ ],
+ "ZOO 102|Animal tissues and organisation|Epithelial and connective tissue in animals": [
+  {
+   "name": "nf-zoo102-t200-1",
+   "caption": "Epithelial and connective tissue in animals: figure"
+  }
+ ],
+ "ZOO 102|Animal tissues and organisation|Muscle and nerve tissue in animals": [
+  {
+   "name": "nf-zoo102-t200-2",
+   "caption": "Muscle and nerve tissue in animals: figure"
+  }
+ ],
+ "ZOO 102|Animal tissues and organisation|Organ systems overview": [
+  {
+   "name": "nf-zoo102-t200-3",
+   "caption": "Organ systems overview: figure"
+  }
+ ],
+ "ZOO 102|Animal tissues and organisation|Practical identification skills": [
+  {
+   "name": "nf-zoo102-t200-4",
+   "caption": "Practical identification skills: figure"
+  }
  ]
 }
