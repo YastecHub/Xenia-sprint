@@ -1,0 +1,3 @@
+# Tricky options pass (medical course)
+`public._tricky_options(lesson_id)` rewrites the 3 wrong options of glossary-style questions (stems starting "Which term fits/matches", "Name this", "Which of these goes with", "Which description fits/matches", "Which of these best describes") using the lesson's own terms/definitions ranked by trigram similarity to the correct answer. Skips questions already in `question_quality_bak`. Old options are saved there with note 'tricky options pass (similar terms from the same lesson)'.
+Not covered: true/false, "pairings", diagram questions and handwritten questions. Those need rewriting by hand or new MB-style questions.
