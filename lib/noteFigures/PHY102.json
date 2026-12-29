@@ -226,5 +226,101 @@
    "name": "nf-phy102-mixed",
    "caption": "Steady state of a circuit with resistors and a capacitor"
   }
+ ],
+ "PHY 102|Electrostatics, fields and potential|Charge and Coulomb's law": [
+  {
+   "name": "nf-phy102-s-coulomb-r",
+   "caption": "Coulomb force against separation for two charges"
+  }
+ ],
+ "PHY 102|Electrostatics, fields and potential|Electric field, potential and Gauss's law": [
+  {
+   "name": "nf-phy102-s-field-gauss",
+   "caption": "Field and potential of a point charge, and flux through a sphere"
+  }
+ ],
+ "PHY 102|Electrostatics, fields and potential|Coulomb force numbers": [
+  {
+   "name": "nf-phy102-s-coulomb-q",
+   "caption": "Coulomb force against one charge for a fixed separation"
+  }
+ ],
+ "PHY 102|Electrostatics, fields and potential|Field numbers": [
+  {
+   "name": "nf-phy102-s-field-r",
+   "caption": "Field of a 2 nC charge against distance"
+  }
+ ],
+ "PHY 102|Capacitance and DC circuits|Capacitors": [
+  {
+   "name": "nf-phy102-s-cap-numbers",
+   "caption": "A 2 μF capacitor charged to 10 V"
+  }
+ ],
+ "PHY 102|Capacitance and DC circuits|Current, resistance and Kirchhoff's laws": [
+  {
+   "name": "nf-phy102-s-parallel-load",
+   "caption": "A cell with internal resistance driving a parallel pair"
+  }
+ ],
+ "PHY 102|Capacitance and DC circuits|Charge on capacitors": [
+  {
+   "name": "nf-phy102-s-q-cv",
+   "caption": "Charge against voltage for three capacitors"
+  }
+ ],
+ "PHY 102|Capacitance and DC circuits|Series resistor sums": [
+  {
+   "name": "nf-phy102-s-series-r",
+   "caption": "Voltage across series resistors"
+  }
+ ],
+ "PHY 102|Magnetism and electromagnetic induction|Magnetic fields and forces": [
+  {
+   "name": "nf-phy102-s-proton-circle",
+   "caption": "A proton in a 0.50 T field"
+  }
+ ],
+ "PHY 102|Magnetism and electromagnetic induction|Electromagnetic induction": [
+  {
+   "name": "nf-phy102-s-rod-transformer",
+   "caption": "A moving rod and a transformer"
+  }
+ ],
+ "PHY 102|Magnetism and electromagnetic induction|Force on a wire": [
+  {
+   "name": "nf-phy102-s-bil",
+   "caption": "Force on a wire against current"
+  }
+ ],
+ "PHY 102|Magnetism and electromagnetic induction|Motional emf": [
+  {
+   "name": "nf-phy102-s-blv",
+   "caption": "Motional emf against speed"
+  }
+ ],
+ "PHY 102|Electric charge and materials|Charge basics": [
+  {
+   "name": "nf-phy102-s-rod-charge",
+   "caption": "A rod that has lost 2.0 × 10¹⁰ electrons"
+  }
+ ],
+ "PHY 102|Electric charge and materials|Coulomb's law ideas": [
+  {
+   "name": "nf-phy102-s-two-plus",
+   "caption": "Two positive charges, 4.0 μC and 1.0 μC"
+  }
+ ],
+ "PHY 102|Electric charge and materials|Static electricity in life": [
+  {
+   "name": "nf-phy102-s-lightning",
+   "caption": "Why a lightning rod protects a building"
+  }
+ ],
+ "PHY 102|Electric charge and materials|Counting charge": [
+  {
+   "name": "nf-phy102-s-count-e",
+   "caption": "Charge against number of electrons"
+  }
  ]
 }
