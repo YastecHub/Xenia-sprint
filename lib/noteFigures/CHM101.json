@@ -212,5 +212,149 @@
       "name": "nf-chm101-revision-organic-map",
       "caption": "Organic reaction map"
     }
+  ],
+  "CHM 101|Atoms, molecules and the structure of the atom|Atoms, elements and compounds": [
+    {
+      "name": "nf-chm101-atoms-s1",
+      "caption": "Atoms, elements and compounds"
+    }
+  ],
+  "CHM 101|Atoms, molecules and the structure of the atom|Modern electronic theory": [
+    {
+      "name": "nf-chm101-atoms-s2",
+      "caption": "Modern electronic theory"
+    }
+  ],
+  "CHM 101|Atoms, molecules and the structure of the atom|Isotopes and relative atomic mass": [
+    {
+      "name": "nf-chm101-atoms-s3",
+      "caption": "Isotopes and relative atomic mass"
+    }
+  ],
+  "CHM 101|Atoms, molecules and the structure of the atom|Quantum numbers and configuration": [
+    {
+      "name": "nf-chm101-atoms-s4",
+      "caption": "Quantum numbers and configuration"
+    }
+  ],
+  "CHM 101|Periodicity and chemical bonding|The periodic table": [
+    {
+      "name": "nf-chm101-period-s1",
+      "caption": "The periodic table: periods 1 to 3"
+    }
+  ],
+  "CHM 101|Periodicity and chemical bonding|Bonding and structure of solids": [
+    {
+      "name": "nf-chm101-period-s2",
+      "caption": "Bonding and structure of solids"
+    }
+  ],
+  "CHM 101|Periodicity and chemical bonding|Periodic trends": [
+    {
+      "name": "nf-chm101-period-s3",
+      "caption": "Periodic trends: first ionisation energy"
+    }
+  ],
+  "CHM 101|Periodicity and chemical bonding|Molecular shapes and intermolecular forces": [
+    {
+      "name": "nf-chm101-period-s4",
+      "caption": "Molecular shapes and intermolecular forces"
+    }
+  ],
+  "CHM 101|Chemical equations and stoichiometry|The mole and equations": [
+    {
+      "name": "nf-chm101-stoich-s1",
+      "caption": "The mole and equations"
+    }
+  ],
+  "CHM 101|Chemical equations and stoichiometry|Properties of gases": [
+    {
+      "name": "nf-chm101-stoich-s2",
+      "caption": "Properties of gases"
+    }
+  ],
+  "CHM 101|Chemical equations and stoichiometry|Empirical and molecular formulae": [
+    {
+      "name": "nf-chm101-stoich-s3",
+      "caption": "Empirical and molecular formulae"
+    }
+  ],
+  "CHM 101|Chemical equations and stoichiometry|Limiting reagent and yield": [
+    {
+      "name": "nf-chm101-stoich-s4",
+      "caption": "Limiting reagent and percentage yield"
+    }
+  ],
+  "CHM 101|Acids, bases, salts and redox|Acids, bases and salts": [
+    {
+      "name": "nf-chm101-acid-s1",
+      "caption": "Acids, bases and salts"
+    }
+  ],
+  "CHM 101|Acids, bases, salts and redox|Redox reactions and electrochemistry": [
+    {
+      "name": "nf-chm101-acid-s2",
+      "caption": "Redox and the Daniell cell"
+    }
+  ],
+  "CHM 101|Acids, bases, salts and redox|pH and buffers": [
+    {
+      "name": "nf-chm101-acid-s3",
+      "caption": "pH and buffers"
+    }
+  ],
+  "CHM 101|Acids, bases, salts and redox|Salts and solubility": [
+    {
+      "name": "nf-chm101-acid-s4",
+      "caption": "Salts and solubility"
+    }
+  ],
+  "CHM 101|Thermochemistry, thermodynamics, equilibrium and kinetics|Energy changes": [
+    {
+      "name": "nf-chm101-thermo-s1",
+      "caption": "Energy changes"
+    }
+  ],
+  "CHM 101|Thermochemistry, thermodynamics, equilibrium and kinetics|Equilibrium and reaction rates": [
+    {
+      "name": "nf-chm101-thermo-s2",
+      "caption": "Equilibrium and reaction rates"
+    }
+  ],
+  "CHM 101|Thermochemistry, thermodynamics, equilibrium and kinetics|Thermodynamic functions": [
+    {
+      "name": "nf-chm101-thermo-s3",
+      "caption": "Thermodynamic functions"
+    }
+  ],
+  "CHM 101|Thermochemistry, thermodynamics, equilibrium and kinetics|Chemical equilibrium": [
+    {
+      "name": "nf-chm101-thermo-s4",
+      "caption": "Chemical equilibrium"
+    }
+  ],
+  "CHM 101|Practical: safety and acid base titration|Laboratory safety and titration": [
+    {
+      "name": "nf-chm101-titr-s1",
+      "caption": "Laboratory safety and titration"
+    }
+  ],
+  "CHM 101|Practical: safety and acid base titration|Volumetric apparatus": [
+    {
+      "name": "nf-chm101-titr-s2",
+      "caption": "Volumetric apparatus"
+    }
+  ],
+  "CHM 101|Practical: safety and acid base titration|Indicators and calculations": [
+    {
+      "name": "nf-chm101-titr-s3",
+      "caption": "Indicators and titration calculations"
+    }
+  ],
+  "CHM 101|Practical: safety and acid base titration|Laboratory hazards and first aid": [
+    {
+      "name": "nf-chm101-titr-s4",
+      "caption": "Laboratory hazards and first aid"
+    }
   ]
 }
