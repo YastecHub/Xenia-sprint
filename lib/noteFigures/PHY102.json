@@ -802,5 +802,149 @@
    "name": "nf-phy102-s-leakage",
    "caption": "Leakage current against insulation resistance"
   }
+ ],
+ "PHY 102|Magnetism in medicine and technology|Magnetic resonance imaging": [
+  {
+   "name": "nf-phy102-s-mri-field",
+   "caption": "Why an MRI scanner is more than a big magnet"
+  }
+ ],
+ "PHY 102|Magnetism in medicine and technology|Other magnetic applications": [
+  {
+   "name": "nf-phy102-s-flow-meter",
+   "caption": "An electromagnetic flow meter on a blood vessel"
+  }
+ ],
+ "PHY 102|Magnetism in medicine and technology|Quantities and formulas recap": [
+  {
+   "name": "nf-phy102-s-flux-recap",
+   "caption": "Flux and flux linkage of a coil, step by step"
+  }
+ ],
+ "PHY 102|Magnetism in medicine and technology|Larmor numbers": [
+  {
+   "name": "nf-phy102-s-larmor",
+   "caption": "Larmor frequency of hydrogen against field"
+  }
+ ],
+ "PHY 102|Oscillating circuits and communication|LC oscillations": [
+  {
+   "name": "nf-phy102-s-lc-numbers",
+   "caption": "Resonant frequency for several capacitors with L = 1.0 mH"
+  }
+ ],
+ "PHY 102|Oscillating circuits and communication|Modulation and signals": [
+  {
+   "name": "nf-phy102-s-am-envelope",
+   "caption": "An AM signal: a 1 kHz tone on a 1 MHz carrier"
+  }
+ ],
+ "PHY 102|Oscillating circuits and communication|Measurement with oscilloscope": [
+  {
+   "name": "nf-phy102-s-scope",
+   "caption": "Reading a trace: 4 divisions per cycle at 5 ms per division"
+  }
+ ],
+ "PHY 102|Oscillating circuits and communication|Frequency and period": [
+  {
+   "name": "nf-phy102-s-f-1t",
+   "caption": "Frequency against period"
+  }
+ ],
+ "PHY 102|Atoms charges and fields review|Charge and field review": [
+  {
+   "name": "nf-phy102-s-electron-review",
+   "caption": "An electron in a field of 1.0×10⁴ N/C, then through 200 V"
+  }
+ ],
+ "PHY 102|Atoms charges and fields review|Circuits review": [
+  {
+   "name": "nf-phy102-s-tau-review",
+   "caption": "Three time constants and a lamp bill"
+  }
+ ],
+ "PHY 102|Atoms charges and fields review|Electromagnetism review": [
+  {
+   "name": "nf-phy102-s-em-review",
+   "caption": "Induction, force on a wire and the transformer in one picture"
+  }
+ ],
+ "PHY 102|Atoms charges and fields review|Review calculations": [
+  {
+   "name": "nf-phy102-s-review-table",
+   "caption": "Which formula for which question"
+  }
+ ],
+ "PHY 102|Cell membranes as circuits|Membrane capacitance and resistance": [
+  {
+   "name": "nf-phy102-s-membrane-rc",
+   "caption": "The membrane as a capacitor and resistor, with its time constant"
+  }
+ ],
+ "PHY 102|Cell membranes as circuits|Recording signals": [
+  {
+   "name": "nf-phy102-s-ecg-rate",
+   "caption": "Heart rate from R-wave spacing and the size of an ECG deflection"
+  }
+ ],
+ "PHY 102|Cell membranes as circuits|Therapeutic electricity": [
+  {
+   "name": "nf-phy102-s-defib",
+   "caption": "Defibrillator: energy stored in a capacitor"
+  }
+ ],
+ "PHY 102|Cell membranes as circuits|Heart rate from the trace": [
+  {
+   "name": "nf-phy102-s-bpm-table",
+   "caption": "Heart rate for different R-wave spacings"
+  }
+ ],
+ "PHY 102|Revision: electricity and magnetism formulas|Electrostatics formulas": [
+  {
+   "name": "nf-phy102-s-point-charge-sheet",
+   "caption": "A 4.0 nC charge: field, potential and force at 0.20 m"
+  }
+ ],
+ "PHY 102|Revision: electricity and magnetism formulas|Current formulas": [
+  {
+   "name": "nf-phy102-s-current-formulas",
+   "caption": "Temperature, parallel resistors and power in one table"
+  }
+ ],
+ "PHY 102|Revision: electricity and magnetism formulas|AC and induction formulas": [
+  {
+   "name": "nf-phy102-s-rlc-phasor",
+   "caption": "Series R, L and C: impedance and phase"
+  }
+ ],
+ "PHY 102|Revision: electricity and magnetism formulas|Formula practice": [
+  {
+   "name": "nf-phy102-s-q-cv-5",
+   "caption": "Charge of a 5 μF capacitor against voltage"
+  }
+ ],
+ "PHY 102|Problem practice: mixed circuits|Series current": [
+  {
+   "name": "nf-phy102-s-series-12v",
+   "caption": "12 V across 2 Ω and 4 Ω in series"
+  }
+ ],
+ "PHY 102|Problem practice: mixed circuits|Parallel current total": [
+  {
+   "name": "nf-phy102-s-parallel-total",
+   "caption": "12 V across 4 Ω and 6 Ω in parallel"
+  }
+ ],
+ "PHY 102|Problem practice: mixed circuits|Energy from a supply": [
+  {
+   "name": "nf-phy102-s-e-vit",
+   "caption": "Energy delivered against time at 12 V and 2 A"
+  }
+ ],
+ "PHY 102|Problem practice: mixed circuits|Power lost in cables": [
+  {
+   "name": "nf-phy102-s-cable-loss",
+   "caption": "Power lost in a 0.5 Ω cable against current"
+  }
  ]
 }
