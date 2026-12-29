@@ -62,5 +62,195 @@
    "name": "nf-phy104-halflife",
    "caption": "Radioactive decay over five half-lives"
   }
+ ],
+ "PHY 104|SHM numbers": [
+  {
+   "name": "nf-phy104-wk-shm",
+   "caption": "Worked example: period of a mass on a spring"
+  }
+ ],
+ "PHY 104|SHM energy numbers": [
+  {
+   "name": "nf-phy104-wk-shm-energy",
+   "caption": "Kinetic and potential energy against displacement"
+  }
+ ],
+ "PHY 104|Wave numbers": [
+  {
+   "name": "nf-phy104-wk-wave",
+   "caption": "Worked example: wave speed from frequency and wavelength"
+  }
+ ],
+ "PHY 104|Sound level numbers": [
+  {
+   "name": "nf-phy104-wk-soundlevel",
+   "caption": "Sound levels in decibels"
+  }
+ ],
+ "PHY 104|Refraction numbers": [
+  {
+   "name": "nf-phy104-wk-refraction",
+   "caption": "Worked example: angle of refraction in glass"
+  }
+ ],
+ "PHY 104|Lens numbers": [
+  {
+   "name": "nf-phy104-wk-lens",
+   "caption": "Worked example: image formed by a convex lens"
+  }
+ ],
+ "PHY 104|Mirror numbers": [
+  {
+   "name": "nf-phy104-wk-mirror",
+   "caption": "Worked example: image in a concave mirror"
+  }
+ ],
+ "PHY 104|Interference numbers": [
+  {
+   "name": "nf-phy104-wk-interference",
+   "caption": "Worked example: double slit fringe spacing"
+  }
+ ],
+ "PHY 104|Photon numbers": [
+  {
+   "name": "nf-phy104-wk-photon",
+   "caption": "Worked example: energy of a photon"
+  }
+ ],
+ "PHY 104|Half life numbers": [
+  {
+   "name": "nf-phy104-wk-halflife",
+   "caption": "Worked example: nuclei left after three half-lives"
+  }
+ ],
+ "PHY 104|Nuclear numbers": [
+  {
+   "name": "nf-phy104-wk-nuclear",
+   "caption": "Worked example: alpha decay and mass defect"
+  }
+ ],
+ "PHY 104|Graph practice": [
+  {
+   "name": "nf-phy104-graph-reading",
+   "caption": "Gradient and intercept of a straight line"
+  }
+ ],
+ "PHY 104|Optical instruments numbers": [
+  {
+   "name": "nf-phy104-wk-instruments",
+   "caption": "Worked example: telescope and magnifier"
+  }
+ ],
+ "PHY 104|Lasers and fibre optics": [
+  {
+   "name": "nf-phy104-laser",
+   "caption": "How a laser produces its beam"
+  },
+  {
+   "name": "nf-phy104-fibre",
+   "caption": "Light guided along an optical fibre"
+  }
+ ],
+ "PHY 104|Quantum ideas and photoelectric effect": [
+  {
+   "name": "nf-phy104-photoelectric",
+   "caption": "Photoelectric effect and the threshold frequency"
+  }
+ ],
+ "PHY 104|Vision and optical defects": [
+  {
+   "name": "nf-phy104-eye",
+   "caption": "Normal eye, short sight and long sight"
+  }
+ ],
+ "PHY 104|Problem practice: oscillations": [
+  {
+   "name": "nf-phy104-map-waves",
+   "caption": "Key formulas for oscillations, waves and sound"
+  }
+ ],
+ "PHY 104|Problem practice: waves and sound": [
+  {
+   "name": "nf-phy104-map-waves",
+   "caption": "Key formulas for oscillations, waves and sound"
+  }
+ ],
+ "PHY 104|Problem practice: optics": [
+  {
+   "name": "nf-phy104-map-optics",
+   "caption": "Key formulas for optics"
+  }
+ ],
+ "PHY 104|Problem practice: nuclear": [
+  {
+   "name": "nf-phy104-map-modern",
+   "caption": "Key formulas for modern physics"
+  }
+ ],
+ "PHY 104|Problem practice: photons and lasers": [
+  {
+   "name": "nf-phy104-map-modern",
+   "caption": "Key formulas for modern physics"
+  }
+ ],
+ "PHY 104|Problem practice: medical physics": [
+  {
+   "name": "nf-phy104-wk-echo",
+   "caption": "Worked example: depth from an ultrasound echo"
+  },
+  {
+   "name": "nf-phy104-eye",
+   "caption": "Normal eye, short sight and long sight"
+  }
+ ],
+ "PHY 104|Test 1: lessons 1 to 6": [
+  {
+   "name": "nf-phy104-map-waves",
+   "caption": "Key formulas for oscillations, waves and sound"
+  }
+ ],
+ "PHY 104|Test 2: lessons 7 to 12": [
+  {
+   "name": "nf-phy104-map-optics",
+   "caption": "Key formulas for optics"
+  },
+  {
+   "name": "nf-phy104-map-waves",
+   "caption": "Key formulas for oscillations, waves and sound"
+  }
+ ],
+ "PHY 104|Test 3: lessons 13 to 18": [
+  {
+   "name": "nf-phy104-map-optics",
+   "caption": "Key formulas for optics"
+  },
+  {
+   "name": "nf-phy104-map-modern",
+   "caption": "Key formulas for modern physics"
+  }
+ ],
+ "PHY 104|Test 4: lessons 19 to 24": [
+  {
+   "name": "nf-phy104-map-optics",
+   "caption": "Key formulas for optics"
+  },
+  {
+   "name": "nf-phy104-map-modern",
+   "caption": "Key formulas for modern physics"
+  }
+ ],
+ "PHY 104|Final Boss: Waves and Oscillations": [
+  {
+   "name": "nf-phy104-map-waves",
+   "caption": "Key formulas for oscillations, waves and sound"
+  },
+  {
+   "name": "nf-phy104-map-optics",
+   "caption": "Key formulas for optics"
+  },
+  {
+   "name": "nf-phy104-map-modern",
+   "caption": "Key formulas for modern physics"
+  }
  ]
 }
