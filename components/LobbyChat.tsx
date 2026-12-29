@@ -6,14 +6,14 @@ const QUICK = ["Ready up", "Start the game", "Give me a minute", "I am back"];
 export const AFTER_QUICK = ["Good game", "Play again?", "Rematch", "Another game?", "Well played"];
 
 /** Talk in the waiting room, so people can tell each other to get ready. */
-export function LobbyChat({ lines, me, say, quick = QUICK }: { lines: ChatLine[]; me: string; say: (t: string) => Promise<boolean>; quick?: string[] }) {
+export function LobbyChat({ lines, me, say, quick = QUICK, compact = false }: { lines: ChatLine[]; me: string; say: (t: string) => Promise<boolean>; quick?: string[]; compact?: boolean }) {
   const [t, setT] = useState(""); const [err, setErr] = useState("");
   const box = useRef<HTMLUListElement>(null);
   const last = lines[lines.length - 1]?.id;
   useEffect(() => { const b = box.current; if (b) b.scrollTop = b.scrollHeight; }, [last]);
   const send = async (text: string) => { if (!text.trim()) return; setErr(""); if (await say(text)) setT(""); else setErr("Not sent. Wait a few seconds and try again."); };
-  return (<section className="lchat" aria-label="Lobby chat">
-    <h2 className="lchat-h">Chat</h2>
+  return (<section className={`lchat${compact ? " lchat-c" : ""}`} aria-label="Lobby chat">
+    {!compact && <h2 className="lchat-h">Chat</h2>}
     <ul ref={box} className="lchat-list" aria-live="polite">
       {lines.length === 0 && <li className="lchat-empty">No messages yet. Say hello.</li>}
       {lines.map((l, i) => { const own = l.by === me; const first = lines[i - 1]?.by !== l.by; return (<li key={l.id} className={`lchat-row${own ? " own" : ""}${first ? " first" : ""}`}>

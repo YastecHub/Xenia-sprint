@@ -122,10 +122,20 @@ export function LobbyRoom({ code }: { code: string }) {
     {s.phase === "q" && <span className={`size-2.5 rounded-full ${p.answered ? "bg-ok" : "bg-line"}`} aria-label={p.answered ? "Answered" : "Thinking"} />}</li>))}</ul>);
 
   if (s.phase === "lobby") return (<div className="space-y-5 pb-10">{bar}
-    <div className="text-center space-y-1"><p className="text-sm font-black uppercase tracking-wide text-muted">Lobby code</p><p className="text-5xl font-black tracking-[0.25em] tabular-nums">{code}</p><p className="text-lg font-black">{gameOf(s.game).name}</p><p className="text-sm font-semibold text-muted">{gameOf(s.game).rule}</p><button type="button" onClick={() => setRules(true)} className="mt-1 inline-flex items-center gap-1.5 rounded-full border-2 border-line px-4 min-h-9 text-sm font-black text-info">How to play</button><p className="text-sm font-bold text-muted">{s.module ?? "Any module"} · up to {s.max} players</p></div>
+    <div className="rounded-3xl bg-snow p-4 space-y-3">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0"><p className="text-[11px] font-black uppercase tracking-[.14em] text-muted">Lobby code</p><p className="text-4xl font-black tracking-[0.18em] tabular-nums leading-tight">{code}</p></div>
+        {s.format !== "solo" && <div className="flex shrink-0 gap-2">
+          <button type="button" onClick={share} aria-label="Share the invite link" className="lb-act" style={{ background: "linear-gradient(160deg,#4AA8FF,#1B6EC2)" }}><Icon name="share" size={22} /><span>{copied ? "Copied" : "Share"}</span></button>
+          <button type="button" onClick={openInvite} aria-label="Invite players" className="lb-act" style={{ background: "linear-gradient(160deg,#B27BFF,#6A3FD0)" }}><Icon name="friends" size={22} /><span>Invite</span></button></div>}
+      </div>
+      <div className="flex items-center justify-between gap-3 border-t-2 border-line pt-3">
+        <div className="min-w-0"><p className="truncate font-black leading-tight">{gameOf(s.game).name}</p><p className="truncate text-xs font-bold text-muted">{s.module ?? "Any module"} · up to {s.max} players</p></div>
+        <button type="button" onClick={() => setRules(true)} className="shrink-0 rounded-full border-2 border-line bg-paper px-3 min-h-9 text-xs font-black text-info">How to play</button>
+      </div>
+    </div>
+    {s.format !== "solo" && <LobbyChat lines={x?.chat ?? []} me={s.me} say={say} compact />}
     {s.game === "team_battle" && <div className="grid grid-cols-2 gap-2">{(["Red", "Blue"] as const).map((t) => <button key={t} type="button" onClick={() => team(t)} aria-pressed={s.mine.team === t} className="rounded-2xl border-2 min-h-12 font-black text-white" style={{ background: t === "Red" ? "#E5484D" : "#1B6EC2", borderColor: s.mine.team === t ? "var(--color-ink)" : "transparent", opacity: s.mine.team === t ? 1 : 0.55 }}>{s.mine.team === t ? `You are on ${t}` : `Join ${t}`}</button>)}</div>}
-    {s.format !== "solo" && <button type="button" onClick={share} className="btn btn-info w-full">{copied ? "Link copied" : "Share the invite link"}</button>}
-    {s.format !== "solo" && <button type="button" onClick={openInvite} className="btn w-full">Invite players</button>}
     <div className="flex items-baseline justify-between"><h2 className="text-lg font-black">Players</h2><span className="text-sm font-black text-muted">{s.players.length} of {s.max}</span></div>
     {roster}
     {inv && (() => { const tabs = ["All", ...Array.from(new Set(inv.map((x) => x.tag)))]; const ql = invQ.trim().toLowerCase(); const shown = inv.filter((x) => (invTab === "All" || x.tag === invTab) && (!ql || x.name.toLowerCase().includes(ql))); return (<div className="confirm-back" onClick={() => setInv(null)} role="presentation"><div className="confirm-sheet !p-0 flex flex-col overflow-hidden" style={{ maxHeight: "86dvh", display: "flex", flexDirection: "column", gap: 0, textAlign: "left", justifyItems: "stretch" }} role="dialog" aria-label="Invite players" onClick={(e) => e.stopPropagation()}>
@@ -143,7 +153,6 @@ export function LobbyRoom({ code }: { code: string }) {
     {s.format !== "solo" && (() => { const waiting = s.players.filter((p) => !p.host && p.id !== "bot" && p.id !== s.me && !p.ready).length; return waiting > 0 ? <div className="flex items-center justify-between gap-2"><p className="text-sm font-black text-muted">{waiting} not ready yet</p><button type="button" onClick={nudge} className="rounded-full border-2 border-line px-3 min-h-9 text-xs font-black text-info">Remind them</button></div> : null; })()}
     {msg && <p role="status" className={`text-center text-sm font-black ${msg.startsWith("Reminder") || msg.startsWith("A reminder") ? "text-muted" : "text-bad"}`}>{msg}</p>}
     {canRun ? <button type="button" onClick={start} className={`btn w-full ${s.host || s.format === "solo" ? "btn-gold" : ""}`}>Start game</button> : <p className="text-center font-bold text-muted">The game starts when everyone is ready and the host taps Start.</p>}
-    {s.format !== "solo" && <LobbyChat lines={x?.chat ?? []} me={s.me} say={say} />}
     {s.format !== "solo" && !s.host && canRun && <p className="text-center text-xs font-bold text-muted">The host is away, so any player can start.</p>}
     {s.format !== "solo" && canRun && <button type="button" onClick={() => setPanel("game")} className="btn w-full">Change game</button>}
     {s.host && s.format !== "solo" && (<section className="space-y-3 rounded-3xl border-2 border-line bg-paper p-3.5" aria-label="Host controls">
