@@ -174,5 +174,57 @@
    "name": "nf-phy102-earthing",
    "caption": "How earthing and a fuse protect the user"
   }
+ ],
+ "PHY 102|Magnetism in medicine and technology": [
+  {
+   "name": "nf-phy102-mri",
+   "caption": "An MRI scanner and the proton resonance frequency"
+  }
+ ],
+ "PHY 102|Oscillating circuits and communication": [
+  {
+   "name": "nf-phy102-lc",
+   "caption": "Energy swinging between a capacitor and an inductor"
+  },
+  {
+   "name": "nf-phy102-modulation",
+   "caption": "Amplitude and frequency modulation of a carrier wave"
+  }
+ ],
+ "PHY 102|Atoms charges and fields review": [
+  {
+   "name": "nf-phy102-hydrogen",
+   "caption": "The electric force inside a hydrogen atom"
+  },
+  {
+   "name": "nf-phy102-levels",
+   "caption": "Energy levels of hydrogen and the photons from jumps"
+  }
+ ],
+ "PHY 102|Cell membranes as circuits": [
+  {
+   "name": "nf-phy102-membrane",
+   "caption": "A cell membrane modelled as capacitor, resistors and batteries"
+  },
+  {
+   "name": "nf-phy102-action",
+   "caption": "Shape of a nerve action potential"
+  }
+ ],
+ "PHY 102|Revision: electricity and magnetism formulas": [
+  {
+   "name": "nf-phy102-formulas-e",
+   "caption": "Key electricity formulas"
+  },
+  {
+   "name": "nf-phy102-formulas-m",
+   "caption": "Key magnetism and wave formulas"
+  }
+ ],
+ "PHY 102|Problem practice: mixed circuits": [
+  {
+   "name": "nf-phy102-mixed",
+   "caption": "Steady state of a circuit with resistors and a capacitor"
+  }
  ]
 }
