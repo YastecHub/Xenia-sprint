@@ -13,7 +13,7 @@ async function choose(form: FormData) {
   const { sb } = await requireUser();
   const { error } = await sb.rpc("set_track", { p_track: String(form.get("track")) });
   if (!error) { revalidatePath("/", "layout"); redirect("/learn"); }
-  redirect(`/level?problem=${encodeURIComponent(error.message.includes("too soon") ? "You changed level less than 90 days ago." : "That level could not be opened.")}`);
+  redirect(`/level?problem=${encodeURIComponent(error.message.includes("too soon") ? "You have already changed level twice this month. It opens again next month." : "That level could not be opened.")}`);
 }
 
 async function load() {
@@ -35,12 +35,12 @@ export default async function Level({ searchParams }: { searchParams: Promise<{ 
     sb.from("tracks").select("id,title,open").order("position"),
     sb.from("profiles").select("track").eq("id", user.id).single(),
   ]);
-  const [{ data: admin }, { problem }] = await Promise.all([sb.rpc("is_admin"), searchParams]);
+  const [{ data: admin }, { problem }, { data: left }] = await Promise.all([sb.rpc("is_admin"), searchParams, sb.rpc("level_changes_left")]);
   return (
     <div className="max-w-xl mx-auto -mt-4 pb-4">
       <header className="set-top"><h1>My level</h1><Link href="/settings" className="set-done">DONE</Link></header>
       {problem && !admin && <p role="alert" className="px-1 pt-3 text-sm font-black text-red-600">{problem}</p>}
-      <LevelChooser tracks={tracks ?? []} current={me?.track as string | undefined} admin={admin === true} choose={choose} />
+      <LevelChooser tracks={tracks ?? []} current={me?.track as string | undefined} admin={admin === true} left={typeof left === "number" ? left : 2} choose={choose} />
       {admin && (
         <form action={load} className="pt-5 space-y-2">
           <button className="w-full rounded-2xl bg-gold px-4 py-4 font-black text-black">LOAD AND PUBLISH JUPEB</button>
