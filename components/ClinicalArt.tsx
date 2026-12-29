@@ -1,4 +1,4 @@
-/** Picture for a clinical level on the map: the topic picture on a purple background, with a faint copy of the same picture behind it as a watermark. Same in every theme. */
+/** Picture for a clinical level or test on the map: the module picture fills the round medal, washed in purple so it reads as a test. Same in every theme. */
 export function ClinicalArt({ src, className = "" }: { src?: string; className?: string }) {
   return (
     <span className={className} aria-hidden style={{ position: "absolute", inset: 0, display: "block", overflow: "hidden", background: "linear-gradient(145deg,#B58BFF,#5B2FC0)" }}>
@@ -8,14 +8,14 @@ export function ClinicalArt({ src, className = "" }: { src?: string; className?:
       </svg>
       {src && (<>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" decoding="async" draggable={false} style={{ position: "absolute", left: "-18%", top: "-18%", width: "136%", height: "136%", objectFit: "cover", opacity: 0.16, filter: "grayscale(1) brightness(2)", mixBlendMode: "screen" }} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" decoding="async" draggable={false} style={{ position: "absolute", inset: "12%", width: "76%", height: "76%", objectFit: "contain", filter: "drop-shadow(0 2px 3px rgba(40,10,100,.45))" }} />
+        <img src={src} alt="" decoding="async" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: "saturate(.9)" }} />
+        <span style={{ position: "absolute", inset: 0, background: "linear-gradient(160deg,rgba(181,139,255,.55),rgba(91,47,192,.7))", mixBlendMode: "multiply" }} />
+        <span style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 40%,transparent 40%,rgba(60,20,140,.35))" }} />
       </>)}
     </span>);
 }
 
-/** Picture for the final boss: gold with white sunburst rays, the module picture in the middle and a faint copy behind it. The trophy floats above the node (see BossTrophy). Same in every theme. */
+/** Picture for the final boss: the module picture fills the round medal, washed in gold. The trophy floats above the node (see BossTrophy). Same in every theme. */
 export function BossArt({ src }: { src?: string }) {
   const rays = Array.from({ length: 12 }, (_, k) => { const a = (k * 30 * Math.PI) / 180, b = ((k * 30 + 13) * Math.PI) / 180; return `M50 50 L${(50 + 70 * Math.cos(a)).toFixed(1)} ${(50 + 70 * Math.sin(a)).toFixed(1)} L${(50 + 70 * Math.cos(b)).toFixed(1)} ${(50 + 70 * Math.sin(b)).toFixed(1)}Z`; }).join("");
   return (
@@ -26,9 +26,9 @@ export function BossArt({ src }: { src?: string }) {
       </svg>
       {src && (<>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" decoding="async" draggable={false} style={{ position: "absolute", left: "-18%", top: "-18%", width: "136%", height: "136%", objectFit: "cover", opacity: 0.14, filter: "grayscale(1) brightness(2)", mixBlendMode: "screen" }} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" decoding="async" draggable={false} style={{ position: "absolute", inset: "14%", width: "72%", height: "72%", objectFit: "contain", filter: "drop-shadow(0 2px 3px rgba(90,50,0,.55))" }} />
+        <img src={src} alt="" decoding="async" draggable={false} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: "saturate(.9)" }} />
+        <span style={{ position: "absolute", inset: 0, background: "linear-gradient(160deg,rgba(255,225,120,.55),rgba(201,138,0,.7))", mixBlendMode: "multiply" }} />
+        <span style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 40%,transparent 40%,rgba(120,70,0,.35))" }} />
       </>)}
     </span>);
 }
