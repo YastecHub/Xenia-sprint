@@ -2041,9 +2041,8 @@ html .fig figcaption { border: 0; background: transparent; padding: .45rem 0 0; 
 .lchat-form button:disabled { opacity: .35; }
 
 /* 100 level module tiles: the cut-out icon sits on one flat subject colour, and its course-code watermark stays sharp. Same in every theme. */
-.lib-tile-cov[data-solid], html[data-theme] .lib-tile-cov[data-solid] { --tone-s: #4A5578; height: 128px; overflow: hidden; }
+.lib-tile-cov[data-solid], html[data-theme] .lib-tile-cov[data-solid] { --tone-s: #4A5578; height: 140px; overflow: hidden; }
 .lib-tile-cov[data-solid][data-tone="Biological"], html[data-theme] .lib-tile-cov[data-solid][data-tone="Biological"] { --tone-s: #37801F; }
 .lib-tile-cov[data-solid][data-tone="Chemical"], html[data-theme] .lib-tile-cov[data-solid][data-tone="Chemical"] { --tone-s: #13679B; }
 .lib-tile-cov[data-solid][data-tone="Physical"], html[data-theme] .lib-tile-cov[data-solid][data-tone="Physical"] { --tone-s: #5B3A9E; }
-.lib-tile-cov[data-solid] .lib-cov-fg { inset: 22px 4px 2px; width: calc(100% - 8px); height: calc(100% - 24px); border-radius: 0; }
-.lib-cov-code { position: absolute; top: 6px; left: 0; right: 0; text-align: center; white-space: nowrap; font-size: 32px; font-weight: 900; line-height: 1; letter-spacing: -.01em; color: rgba(255,255,255,.3); }
+.lib-tile-cov[data-solid] .lib-cov-fg { inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); border-radius: 0; }
