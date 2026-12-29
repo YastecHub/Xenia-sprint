@@ -572,5 +572,125 @@
    "name": "nf-mth101-s-handshakes",
    "caption": "Handshakes are pairs"
   }
+ ],
+ "MTH 101|Binomial expansions|Number of terms": [
+  {
+   "name": "nf-mth101-s-bin-terms",
+   "caption": "Counting the terms of (a + b)^n"
+  }
+ ],
+ "MTH 101|Binomial expansions|Second term coefficient": [
+  {
+   "name": "nf-mth101-s-bin-second",
+   "caption": "The coefficient of x in (1 + x)^n"
+  }
+ ],
+ "MTH 101|Binomial expansions|With a constant inside": [
+  {
+   "name": "nf-mth101-s-bin-constant",
+   "caption": "A constant inside the bracket"
+  }
+ ],
+ "MTH 101|Binomial expansions|Sum of coefficients": [
+  {
+   "name": "nf-mth101-s-bin-sumcoef",
+   "caption": "The sum of the coefficients"
+  }
+ ],
+ "MTH 101|Complex number arithmetic|Adding complex numbers": [
+  {
+   "name": "nf-mth101-s-cx-add",
+   "caption": "Adding complex numbers"
+  }
+ ],
+ "MTH 101|Complex number arithmetic|Conjugates": [
+  {
+   "name": "nf-mth101-s-cx-conj",
+   "caption": "The conjugate is a mirror image"
+  }
+ ],
+ "MTH 101|Complex number arithmetic|Powers of i": [
+  {
+   "name": "nf-mth101-s-cx-powers-i",
+   "caption": "Powers of i repeat every four"
+  }
+ ],
+ "MTH 101|Complex number arithmetic|Product with conjugate": [
+  {
+   "name": "nf-mth101-s-cx-conjprod",
+   "caption": "Multiplying by the conjugate"
+  }
+ ],
+ "MTH 101|Radians and degrees|Degrees to radians": [
+  {
+   "name": "nf-mth101-s-rad-deg2rad",
+   "caption": "Degrees to radians"
+  }
+ ],
+ "MTH 101|Radians and degrees|Radians to degrees": [
+  {
+   "name": "nf-mth101-s-rad-rad2deg",
+   "caption": "Radians to degrees"
+  }
+ ],
+ "MTH 101|Radians and degrees|Sector area": [
+  {
+   "name": "nf-mth101-s-rad-sector-area",
+   "caption": "The area of a sector"
+  }
+ ],
+ "MTH 101|Radians and degrees|Sector perimeter": [
+  {
+   "name": "nf-mth101-s-rad-sector-perim",
+   "caption": "The perimeter of a sector"
+  }
+ ],
+ "MTH 101|Trigonometric ratios|Right triangle hypotenuse": [
+  {
+   "name": "nf-mth101-s-trig-hypotenuse",
+   "caption": "The hypotenuse from two legs"
+  }
+ ],
+ "MTH 101|Trigonometric ratios|Sine from sides": [
+  {
+   "name": "nf-mth101-s-trig-sine",
+   "caption": "Sine from the sides"
+  }
+ ],
+ "MTH 101|Trigonometric ratios|Shadow problems": [
+  {
+   "name": "nf-mth101-s-trig-shadow",
+   "caption": "A pole and its shadow"
+  }
+ ],
+ "MTH 101|Trigonometric ratios|Thirty degree triangles": [
+  {
+   "name": "nf-mth101-s-trig-30",
+   "caption": "The 30 degree triangle"
+  }
+ ],
+ "MTH 101|Straight lines|Gradient": [
+  {
+   "name": "nf-mth101-s-line-gradient2",
+   "caption": "The gradient of a line"
+  }
+ ],
+ "MTH 101|Straight lines|Intercept": [
+  {
+   "name": "nf-mth101-s-line-intercept",
+   "caption": "The y intercept and the equation of a line"
+  }
+ ],
+ "MTH 101|Straight lines|Midpoints": [
+  {
+   "name": "nf-mth101-s-line-midpoint",
+   "caption": "The midpoint of a segment"
+  }
+ ],
+ "MTH 101|Straight lines|Perpendicular gradients": [
+  {
+   "name": "nf-mth101-s-line-perp",
+   "caption": "Perpendicular gradients"
+  }
  ]
 }
