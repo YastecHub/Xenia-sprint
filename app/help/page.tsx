@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Tiles, Steps, ScoreBar, Glyph } from "@/components/Infographic";
+import { Tiles, Steps, Glyph } from "@/components/Infographic";
 
 export const metadata = { title: "Help & FAQ" };
 
@@ -27,13 +27,12 @@ export default function Help() {
     </Card>
 
     <Card id="ranking" title="Weekly league">
-      <Steps items={[{ icon: "bolt", text: "Earn XP this week" }, { icon: "target", text: "Reach the XP line" }, { icon: "trophy", text: "Move up a league" }]} />
-      <p className="text-center text-xs font-bold text-muted">In higher leagues, too little XP moves you down.</p>
+      <Steps items={[{ icon: "bolt", text: "Keep earning XP" }, { icon: "target", text: "Reach the XP line" }, { icon: "trophy", text: "Move up a league" }]} />
+      <p className="text-center text-xs font-bold text-muted">Your total XP sets your league. Be active every week: too little XP in a week moves you down.</p>
     </Card>
 
     <Card title="Monthly prizes: the top 3">
-      <ScoreBar />
-      <p className="text-center text-xs font-bold text-muted">Be faster and more accurate and you earn bonus XP. It counts the first time you answer a question. The full bonus needs 20 first answers.</p>
+      <p className="text-center text-xs font-bold text-muted">Ranked by the XP you earn in the month. The same XP counts on every leaderboard.</p>
       <ol data-noplay className="grid grid-cols-3 gap-2 text-center">{[["1st", "₦10,000", "#f5b800"], ["2nd", "₦7,000", "#9aa6b5"], ["3rd", "₦5,000", "#d07c34"]].map(([p, c, t]) => (<li key={p} className="rounded-2xl py-2" style={{ background: `color-mix(in srgb, ${t} 24%, transparent)`, borderTop: `5px solid ${t}` }}><span className="block text-lg font-black">{c}</span><span className="block text-[11px] font-black text-muted">{p}, plus plan reward</span></li>))}</ol>
       <Tiles cols={2} items={[{ icon: "bolt", tone: "gold", big: "No broken streak", small: "all month; a streak freeze counts" }, { icon: "calendar", tone: "blue", big: "2 weeks", small: "account age or more" }, { icon: "plan", tone: "green", big: "Paid plan", small: "when the month ends" }, { icon: "eye", tone: "purple", big: "Stay visible", small: "hidden 3 days in total at most; any longer rules you out" }]} />
     </Card>

@@ -19,7 +19,7 @@ export const requireUser = cache(async () => {
   for (const wait of [600, 1500]) { if (profile || perr?.code === "PGRST116") break; await new Promise((r) => setTimeout(r, wait)); [{ data: profile, error: perr }, { data: roleRows, error: guard }] = await load(); }
   if (!profile) { if (perr?.code === "PGRST116") redirect("/login"); throw new Error("Xenia Sprint is busy for a moment. Try again."); }
   const roles = (roleRows ?? []).map((r) => r.role as string);
-  return { sb, user, profile, roles, isStaff: roles.some((r) => r !== "student"), isAdmin: roles.some((r) => r === "admin" || r === "super_admin") };
+  return { sb, user, profile, roles, isStaff: roles.some((r) => r !== "student"), isSuper: roles.includes("super_admin"), isAdmin: roles.some((r) => r === "admin" || r === "super_admin") };
 });
 
 export type Stats = { total_xp: number; current_streak: number; best_streak: number; week_xp: number; today_lessons: number; daily_goal: number; goal_met: boolean; timezone: string };

@@ -31,7 +31,7 @@ import { Countdown } from "@/components/HeartsPill";
 type Q = { id: string; stem: string; image?: string | null; kind?: string; qtype?: string; payload?: XPayload | null; time_limit?: number; model3d?: { key: string; focus?: string[] } | null; options: { id: string; text: string }[] };
 type Result = { question_id: string; chosen: string | null; is_correct: boolean; correct_option_id: string; explanation: string };
 type Out = { score: number; total: number; xp_awarded: number; results: Result[]; passed?: boolean; boss?: boolean; clinical?: boolean; unlocked?: { id: string; title: string } | null; xp_today?: number; xp_cap?: number; first_trial?: boolean; speed_xp?: number; streak_xp?: number };
-type Props = { intro?: { overview: string; concepts: [string, string][] } | null; retLesson?: { id: string; title: string } | null; lessonId: string; title: string; body: string; objectives: string[]; sourceRef: string | null; isSample: boolean; backHref: string; courseSlug: string | null; questions: Q[]; alreadyDone: boolean; hearts: number; nextIn: number; sections?: Sec[]; sectionsDone?: string[]; lockedBy?: string | null; saved: QuizState | null; lessonNo?: number; lessonTotal?: number; firstTrial?: boolean; ticks?: Record<string, boolean>; cards?: { id: string; front: string; back: string; image?: string | null }[] };
+type Props = { intro?: { overview: string; concepts: [string, string][] } | null; retLesson?: { id: string; title: string } | null; lessonId: string; title: string; body: string; objectives: string[]; sourceRef: string | null; isSample: boolean; backHref: string; courseSlug: string | null; questions: Q[]; alreadyDone: boolean; hearts: number; nextIn: number; sections?: Sec[]; sectionsDone?: string[]; lockedBy?: string | null; saved: QuizState | null; lessonNo?: number; lessonTotal?: number; firstTrial?: boolean; ticks?: Record<string, boolean>; cards?: { id: string; front: string; back: string; image?: string | null }[]; preview?: boolean };
 
 const shuffle = <T,>(a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
@@ -45,7 +45,7 @@ function ConceptIntro({ overview, concepts }: { overview: string; concepts: [str
   </section>);
 }
 
-export function LessonFlow({ intro, retLesson, lessonId, title, body, objectives, sourceRef, isSample, backHref, courseSlug, questions, alreadyDone, hearts, nextIn, sections, sectionsDone, lockedBy, saved, lessonNo, lessonTotal, cards, firstTrial = true }: Props) {
+export function LessonFlow({ preview, intro, retLesson, lessonId, title, body, objectives, sourceRef, isSample, backHref, courseSlug, questions, alreadyDone, hearts, nextIn, sections, sectionsDone, lockedBy, saved, lessonNo, lessonTotal, cards, firstTrial = true }: Props) {
   const [outFold, setOutFold] = useState(false);
   const [lockFold, setLockFold] = useState(true); const [quizFold, setQuizFold] = useState(false); const [reviewMode, setReviewMode] = useState(false);
   useEffect(() => { try { setReviewMode(new URLSearchParams(window.location.search).get("review") === "1"); } catch { /* ignore */ } }, []);
@@ -267,8 +267,17 @@ export function LessonFlow({ intro, retLesson, lessonId, title, body, objectives
     if (r.error) { if (/completed by taking its quiz/i.test(r.error)) { setToast("This lesson has a quiz. Loading it…"); router.refresh(); } else setError(r.error); } else { setXp((r.data as { xp_awarded: number }).xp_awarded); setStage("result"); setBadges(r.badges ?? []); }
   });
 
+  /* Super admin only: open each finishing screen without taking the quiz. Nothing is saved and no XP is paid. */
+  const showFinish = (kind: "pass" | "perfect" | "clinical" | "clinicalFail" | "boss" | "bossFail" | "unlock") => {
+    const t = 20, ok = kind === "perfect" ? 20 : kind === "clinicalFail" || kind === "bossFail" ? 11 : 17;
+    const res: Out = { score: ok, total: t, xp_awarded: kind === "clinicalFail" || kind === "bossFail" ? 5 : kind === "perfect" ? 38 : 31, results: [], passed: !(kind === "clinicalFail" || kind === "bossFail"),
+      boss: kind === "boss" || kind === "bossFail", clinical: kind === "clinical" || kind === "clinicalFail", unlocked: kind === "unlock" ? { id: lessonId, title: "Next lesson (preview)" } : null, first_trial: true, speed_xp: 2, streak_xp: 6 };
+    setOut(res); setClaimed(false); setBadges([]); setStage(kind === "unlock" ? "unlock" : "result"); window.scrollTo({ top: 0 });
+  };
   const bar = (<>
     {exitUi}
+    {preview && stage === "read" && (<details className="fixed bottom-24 left-3 z-40 rounded-xl border-2 border-line bg-paper text-xs font-black shadow-lg"><summary className="cursor-pointer select-none px-3 py-2">Preview finish screens</summary>
+      <div className="grid gap-1 p-2 pt-0">{([["pass", "Quiz passed"], ["perfect", "Perfect score"], ["clinical", "Clinical level cleared"], ["clinicalFail", "Clinical level failed"], ["boss", "Boss defeated"], ["bossFail", "Boss lost"], ["unlock", "Next lesson unlocked"]] as const).map(([k, t]) => (<button key={k} type="button" className="rounded-lg bg-snow px-3 py-1.5 text-left" onClick={() => showFinish(k)}>{t}</button>))}</div></details>)}
     {toast && <div role="alert" className="fixed inset-x-0 bottom-28 z-50 flex justify-center px-6 pointer-events-none"><div className="rounded-2xl bg-black/60 backdrop-blur-sm text-white text-sm font-black text-center px-5 py-3 max-w-sm">{toast}</div></div>}
     <header className="sticky top-0 z-10 bg-paper border-b-2 border-line" >
       <div className="max-w-2xl mx-auto flex items-center gap-4 px-4 h-16">

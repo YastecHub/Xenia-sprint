@@ -69,7 +69,7 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
   const c = sp.c ?? (saved[0] || undefined);
   const { m: mParam, l: lParam, welcome } = sp;
   const sParam = sp.s ?? (sp.c ? undefined : saved[1]);
-  const { sb, user, profile } = await requireUser();
+  const { sb, user, profile, isSuper } = await requireUser();
   const [{ courses, doneIds }, s, { data: qp }] = await Promise.all([loadLearn(sb, user.id), getStats(), sb.rpc("my_quiz_progress")]);
   const quizPct = new Map(((qp ?? []) as { lesson_id: string; correct: number; total: number }[]).map((r) => [r.lesson_id, r.total ? Math.round((r.correct / r.total) * 100) : 0]));
   const mine = courses.filter((x) => x.enrolled);
@@ -152,7 +152,7 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
                     const clin = isCheck(l.title);
                     const num = activeMod.lessons.slice(0, i + 1).filter((x) => !isCheck(x.title)).length;
                     const paid = !!open && !open.has(l.id);
-                    const done = doneIds.has(l.id), locked = paid || (!!l.prerequisite_lesson_id && !doneIds.has(l.prerequisite_lesson_id)), current = !paid && next?.id === l.id;
+                    const done = doneIds.has(l.id), locked = paid || (!isSuper && !!l.prerequisite_lesson_id && !doneIds.has(l.prerequisite_lesson_id)), current = !paid && next?.id === l.id;
                     const off = OFFSETS[i % OFFSETS.length];
                     const boss = l.title.startsWith("Final Boss");
                     const cls = clin ? (done ? "node-done node-clin-done" : locked ? "node-locked node-clin-locked" : "node-clinical") : boss ? (done ? "node-boss node-done" : locked ? "node-boss node-locked" : "node-boss") : done ? "node-done" : current ? "node-current" : locked ? "node-locked" : "node-open";
@@ -209,7 +209,7 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
                         {(() => {
                           const { starts: sts } = sectionsOf(activeMod.lessons.map((x) => x.title));
                           const loc = i - sts[secOfAll[i]];
-                          const u0 = activeMod.lessons[sts[secOfAll[i]]]; const unitOpen = !u0.prerequisite_lesson_id || doneIds.has(u0.prerequisite_lesson_id);
+                          const u0 = activeMod.lessons[sts[secOfAll[i]]]; const unitOpen = isSuper || !u0.prerequisite_lesson_id || doneIds.has(u0.prerequisite_lesson_id);
                           if (clin || boss || !unitOpen || (loc !== 1 && loc !== 3) || i >= activeMod.lessons.length - 1) return null;
                           const ch = CHAR_NAMES[(secOfAll[i] * 2 + (loc === 3 ? 1 : 0) + activeMod.code.length) % CHAR_NAMES.length];
                           const onLeft = off > 0 ? true : off < 0 ? false : (secOfAll[i] * 2 + (loc === 3 ? 1 : 0)) % 2 === 0;

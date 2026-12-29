@@ -16,7 +16,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const { id } = await params;
   const retId = (await searchParams).ret; 
   const from = (await searchParams).from; const backTo = typeof from === "string" && /^\/(plan|library|learn|blitz|flashcards)(\/|\?|$)/.test(from) ? from : null;
-  const { sb, user } = await requireUser();
+  const { sb, user, isSuper } = await requireUser();
   const { data: lesson } = await sb.from("lessons").select("id,title,body,objectives,source_ref,is_sample,module_id,prerequisite_lesson_id,thumb").eq("id", id).maybeSingle();
   if (!lesson) notFound();
   const { data: access } = await sb.rpc("has_access");
@@ -46,7 +46,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const course = (mod as unknown as { courses: { slug: string; title: string } } | null)?.courses;
 
   let lockedBy: string | null = null;
-  if (lesson.prerequisite_lesson_id) {
+  if (lesson.prerequisite_lesson_id && !isSuper) {
     const { data: pre } = await sb.from("lesson_progress").select("lesson_id").eq("user_id", user.id).eq("lesson_id", lesson.prerequisite_lesson_id).maybeSingle();
     if (!pre) { const { data: pl } = await sb.from("lessons").select("title").eq("id", lesson.prerequisite_lesson_id).maybeSingle(); lockedBy = pl?.title ?? "the previous lesson"; }
   }
@@ -82,6 +82,6 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
       return { ...x, slides, videos, masked: true, locked: x.slides.length - slides.length + x.videos.length - videos.length };
     });
   }
-  return <LessonFlow retLesson={ret ? { id: ret.id as string, title: ret.title as string } : null} firstTrial={(tried ?? 0) === 0} cards={cardRows ?? []} lessonNo={lessonNo} lessonTotal={lessonTotal} lockedBy={lockedBy} sections={shown as never} sectionsDone={(sprog ?? []).map((r) => r.section_id)} lessonId={lesson.id} title={lesson.title} body={lesson.body || (isTest(lesson.title) ? "**This is a test.** It asks questions from the lessons before it. You need 70% to pass." : lesson.title.startsWith("Clinical Level") ? "**This is a clinical level.** It tests the last five lessons with clinical cases only: injuries, signs, nerve and vessel damage and what you would do. You need 70 percent to pass and unlock the next lessons. Revise the lessons before you start." : lesson.title.startsWith("Final Boss") ? "**This is the final boss.** It mixes everything in this module, including clinical cases. You need 70 percent to pass." : "Add approved class content here.")} intro={extra ? { overview: extra.overview, concepts: extra.concepts } : null} objectives={lesson.objectives?.length ? lesson.objectives : extra?.objectives ?? []}
+  return <LessonFlow preview={isSuper} retLesson={ret ? { id: ret.id as string, title: ret.title as string } : null} firstTrial={(tried ?? 0) === 0} cards={cardRows ?? []} lessonNo={lessonNo} lessonTotal={lessonTotal} lockedBy={lockedBy} sections={shown as never} sectionsDone={(sprog ?? []).map((r) => r.section_id)} lessonId={lesson.id} title={lesson.title} body={lesson.body || (isTest(lesson.title) ? "**This is a test.** It asks questions from the lessons before it. You need 70% to pass." : lesson.title.startsWith("Clinical Level") ? "**This is a clinical level.** It tests the last five lessons with clinical cases only: injuries, signs, nerve and vessel damage and what you would do. You need 70 percent to pass and unlock the next lessons. Revise the lessons before you start." : lesson.title.startsWith("Final Boss") ? "**This is the final boss.** It mixes everything in this module, including clinical cases. You need 70 percent to pass." : "Add approved class content here.")} intro={extra ? { overview: extra.overview, concepts: extra.concepts } : null} objectives={lesson.objectives?.length ? lesson.objectives : extra?.objectives ?? []}
     sourceRef={lesson.source_ref} isSample={lesson.is_sample} courseSlug={course?.slug ?? null} backHref={backTo ?? (course ? `/learn?c=${course.slug}&m=${lesson.module_id}&l=${lesson.id}` : "/learn")} questions={questions} saved={(qstate as QuizState | null) ?? null} ticks={(chk?.ticks as Record<string, boolean> | undefined) ?? {}} alreadyDone={!!done} hearts={hearts.hearts} nextIn={hearts.next_in} />;
 }

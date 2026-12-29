@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Medal } from "@/components/LeagueBoard";
 import { Gem, Gold } from "@/components/Currency";
-import { ScoreBar, type IconName } from "@/components/Infographic";
+import { type IconName } from "@/components/Infographic";
 import { MoreAwards } from "@/components/MoreAwards";
 import { requireUser } from "@/lib/session";
 
@@ -40,7 +40,6 @@ export default async function Page() {
       <ul className="space-y-1.5 text-sm font-bold text-muted">{rules.map((r) => (
         <li key={r.text} {...(r.noplay ? { "data-noplay": true } : {})} className="flex gap-2"><span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-line" />{r.text}</li>))}</ul></section>
     <p data-noplay className="text-sm font-bold text-muted">Cash is paid to your bank after the month ends.</p>
-    <details className="rounded-xl bg-snow px-3 py-2"><summary className="cursor-pointer text-sm font-black">How your score works</summary><div className="pt-2"><ScoreBar /></div></details>
     <details data-noplay className="rounded-xl bg-snow px-3 py-2"><summary className="cursor-pointer text-sm font-black">On a 3, 6 or 12 month plan?</summary>
       <p className="pt-1 text-sm font-semibold text-muted">30 free days are added after your plan ends. A ₦500 or ₦800 month replaces one month of your next plan.</p></details>
     <div className="flex gap-4 text-sm font-black text-info"><Link href="/help#ranking">How ranking works</Link><Link href="/winners">Last winners</Link><Link href="/compete" className="ml-auto">Back</Link></div>

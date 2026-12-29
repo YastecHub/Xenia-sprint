@@ -52,7 +52,7 @@ export function LeagueBoard() {
   </div>);
   const month = new Date().toLocaleDateString("en-GB", { month: "long", timeZone: "Africa/Lagos" });
   if (view === "all") return (<section aria-label="Everyone" className="space-y-3"><div className="flex items-center justify-between gap-3 pt-1"><h1 className="text-2xl">Leaderboard</h1>{games}</div>{strip}
-    <p className="text-[11px] font-bold text-muted text-center">Ranked by XP earned in {month}. Faster, more accurate answers earn bonus XP.</p>
+    <p className="text-[11px] font-bold text-muted text-center">Ranked by XP earned in {month}.</p>
     <ol className="-mx-1">{race.map((x) => (<li key={x.rank}>
       <Link href={x.is_me || !x.username ? "/profile" : `/u/${x.username}`} className="flex items-center gap-2.5 rounded-2xl px-3 py-2" style={x.is_me ? { background: "color-mix(in srgb, var(--color-info) 16%, transparent)", boxShadow: "inset 0 0 0 2px color-mix(in srgb, var(--color-info) 45%, transparent)" } : undefined}>
         <span className="grid w-9 shrink-0 place-items-center">{x.rank <= 3 && x.xp > 0 ? <Medal rank={x.rank} /> : <span className="font-black text-muted">{x.rank}</span>}</span>

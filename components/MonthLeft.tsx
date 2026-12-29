@@ -10,5 +10,5 @@ export function MonthLeft() {
   const total = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), left = total - day + 1;
   const month = new Date(Date.UTC(y, m, 1)).toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" });
   const soon = y < 2027;
-  return (<span className="block text-xs font-bold text-muted">{soon ? `Prizes start in ${left} ${left === 1 ? "day" : "days"}` : `${left} ${left === 1 ? "day" : "days"} left in ${month}`}</span>);
+  return (<span className="block text-xs font-bold text-muted">{`${left} ${left === 1 ? "day" : "days"} left in ${month}`}{soon ? " · prizes start in January" : " · prizes are given when it ends"}</span>);
 }
