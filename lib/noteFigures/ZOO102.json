@@ -705,10 +705,10 @@
    "caption": "Snakes of West Africa: figure"
   }
  ],
- "ZOO 102|Amphibians and reptiles of West Africa|Lizards, crocodiles and turtles": [
+ "ZOO 102|Amphibians and reptiles of West Africa|Lizards crocodiles and turtles": [
   {
    "name": "nf-zoo102-t170-3",
-   "caption": "Lizards, crocodiles and turtles: figure"
+   "caption": "Lizards crocodiles and turtles: figure"
   }
  ],
  "ZOO 102|Amphibians and reptiles of West Africa|Economic value and threats": [
@@ -787,6 +787,246 @@
   {
    "name": "nf-zoo102-t200-4",
    "caption": "Practical identification skills: figure"
+  }
+ ],
+ "ZOO 102|Animal behaviour and ecology|Feeding relationships": [
+  {
+   "name": "nf-zoo102-t210-1",
+   "caption": "Feeding relationships: figure"
+  }
+ ],
+ "ZOO 102|Animal behaviour and ecology|Communication": [
+  {
+   "name": "nf-zoo102-t210-2",
+   "caption": "Communication: figure"
+  }
+ ],
+ "ZOO 102|Animal behaviour and ecology|Social and mating systems": [
+  {
+   "name": "nf-zoo102-t210-3",
+   "caption": "Social and mating systems: figure"
+  }
+ ],
+ "ZOO 102|Animal behaviour and ecology|Parasitism and disease in animals": [
+  {
+   "name": "nf-zoo102-t210-4",
+   "caption": "Parasitism and disease in animals: figure"
+  }
+ ],
+ "ZOO 102|Economic zoology|Livestock and farming": [
+  {
+   "name": "nf-zoo102-t220-1",
+   "caption": "Livestock and farming: figure"
+  }
+ ],
+ "ZOO 102|Economic zoology|Pests and vectors": [
+  {
+   "name": "nf-zoo102-t220-2",
+   "caption": "Pests and vectors: figure"
+  }
+ ],
+ "ZOO 102|Economic zoology|Animal products and medicine": [
+  {
+   "name": "nf-zoo102-t220-3",
+   "caption": "Animal products and medicine: figure"
+  }
+ ],
+ "ZOO 102|Economic zoology|Careers and wider value": [
+  {
+   "name": "nf-zoo102-t220-4",
+   "caption": "Careers and wider value: figure"
+  }
+ ],
+ "ZOO 102|Revision of animal diversity|Phyla at a glance": [
+  {
+   "name": "nf-zoo102-t230-1",
+   "caption": "Phyla at a glance: figure"
+  }
+ ],
+ "ZOO 102|Revision of animal diversity|Distinguishing features": [
+  {
+   "name": "nf-zoo102-t230-2",
+   "caption": "Distinguishing features: figure"
+  }
+ ],
+ "ZOO 102|Revision of animal diversity|Examples to remember": [
+  {
+   "name": "nf-zoo102-t230-3",
+   "caption": "Examples to remember: figure"
+  }
+ ],
+ "ZOO 102|Revision of animal diversity|Numbers and records": [
+  {
+   "name": "nf-zoo102-t230-4",
+   "caption": "Numbers and records: figure"
+  }
+ ],
+ "ZOO 102|Adaptations of animals to environments|Aquatic adaptations": [
+  {
+   "name": "nf-zoo102-t240-1",
+   "caption": "Aquatic adaptations: figure"
+  }
+ ],
+ "ZOO 102|Adaptations of animals to environments|Terrestrial adaptations": [
+  {
+   "name": "nf-zoo102-t240-2",
+   "caption": "Terrestrial adaptations: figure"
+  }
+ ],
+ "ZOO 102|Adaptations of animals to environments|Aerial adaptations": [
+  {
+   "name": "nf-zoo102-t240-3",
+   "caption": "Aerial adaptations: figure"
+  }
+ ],
+ "ZOO 102|Adaptations of animals to environments|Extreme environments": [
+  {
+   "name": "nf-zoo102-t240-4",
+   "caption": "Extreme environments: figure"
+  }
+ ],
+ "ZOO 102|Human impact and animals|Domestication": [
+  {
+   "name": "nf-zoo102-t250-1",
+   "caption": "Domestication: figure"
+  }
+ ],
+ "ZOO 102|Human impact and animals|Pollution effects": [
+  {
+   "name": "nf-zoo102-t250-2",
+   "caption": "Pollution effects: figure"
+  }
+ ],
+ "ZOO 102|Human impact and animals|Climate change and fauna": [
+  {
+   "name": "nf-zoo102-t250-3",
+   "caption": "Climate change and fauna: figure"
+  }
+ ],
+ "ZOO 102|Human impact and animals|Ethics of animal use": [
+  {
+   "name": "nf-zoo102-t250-4",
+   "caption": "Ethics of animal use: figure"
+  }
+ ],
+ "ZOO 102|Animal development in detail|Gametogenesis": [
+  {
+   "name": "nf-zoo102-t260-1",
+   "caption": "Gametogenesis: figure"
+  }
+ ],
+ "ZOO 102|Animal development in detail|Egg types": [
+  {
+   "name": "nf-zoo102-t260-2",
+   "caption": "Egg types: figure"
+  }
+ ],
+ "ZOO 102|Animal development in detail|Induction and differentiation": [
+  {
+   "name": "nf-zoo102-t260-3",
+   "caption": "Induction and differentiation: figure"
+  }
+ ],
+ "ZOO 102|Animal development in detail|Comparative development": [
+  {
+   "name": "nf-zoo102-t260-4",
+   "caption": "Comparative development: figure"
+  }
+ ],
+ "ZOO 102|Aquatic invertebrates and plankton|Plankton": [
+  {
+   "name": "nf-zoo102-t270-1",
+   "caption": "Plankton: figure"
+  }
+ ],
+ "ZOO 102|Aquatic invertebrates and plankton|Corals and reefs": [
+  {
+   "name": "nf-zoo102-t270-2",
+   "caption": "Corals and reefs: figure"
+  }
+ ],
+ "ZOO 102|Aquatic invertebrates and plankton|Crustaceans": [
+  {
+   "name": "nf-zoo102-t270-3",
+   "caption": "Crustaceans: figure"
+  }
+ ],
+ "ZOO 102|Aquatic invertebrates and plankton|Marine worms and other groups": [
+  {
+   "name": "nf-zoo102-t270-4",
+   "caption": "Marine worms and other groups: figure"
+  }
+ ],
+ "ZOO 102|Vertebrate adaptations compared|Skin and coverings": [
+  {
+   "name": "nf-zoo102-t280-1",
+   "caption": "Skin and coverings: figure"
+  }
+ ],
+ "ZOO 102|Vertebrate adaptations compared|Skeletons of vertebrates": [
+  {
+   "name": "nf-zoo102-t280-2",
+   "caption": "Skeletons of vertebrates: figure"
+  }
+ ],
+ "ZOO 102|Vertebrate adaptations compared|Teeth and feeding in vertebrates": [
+  {
+   "name": "nf-zoo102-t280-3",
+   "caption": "Teeth and feeding in vertebrates: figure"
+  }
+ ],
+ "ZOO 102|Vertebrate adaptations compared|Senses across vertebrates": [
+  {
+   "name": "nf-zoo102-t280-4",
+   "caption": "Senses across vertebrates: figure"
+  }
+ ],
+ "ZOO 102|Field methods in zoology|Collecting and preserving": [
+  {
+   "name": "nf-zoo102-t290-1",
+   "caption": "Collecting and preserving: figure"
+  }
+ ],
+ "ZOO 102|Field methods in zoology|Microscopy": [
+  {
+   "name": "nf-zoo102-t290-2",
+   "caption": "Microscopy: figure"
+  }
+ ],
+ "ZOO 102|Field methods in zoology|Reporting results": [
+  {
+   "name": "nf-zoo102-t290-3",
+   "caption": "Reporting results: figure"
+  }
+ ],
+ "ZOO 102|Field methods in zoology|Safety in the field": [
+  {
+   "name": "nf-zoo102-t290-4",
+   "caption": "Safety in the field: figure"
+  }
+ ],
+ "ZOO 102|Animal kingdom review and exam practice|Choosing the right phylum": [
+  {
+   "name": "nf-zoo102-t300-1",
+   "caption": "Choosing the right phylum: figure"
+  }
+ ],
+ "ZOO 102|Animal kingdom review and exam practice|Trends in animal organisation": [
+  {
+   "name": "nf-zoo102-t300-2",
+   "caption": "Trends in animal organisation: figure"
+  }
+ ],
+ "ZOO 102|Animal kingdom review and exam practice|Common confusions": [
+  {
+   "name": "nf-zoo102-t300-3",
+   "caption": "Common confusions: figure"
+  }
+ ],
+ "ZOO 102|Animal kingdom review and exam practice|Exam technique for zoology": [
+  {
+   "name": "nf-zoo102-t300-4",
+   "caption": "Exam technique for zoology: figure"
   }
  ]
 }
