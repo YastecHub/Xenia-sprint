@@ -31,7 +31,7 @@ import { Countdown } from "@/components/HeartsPill";
 type Q = { id: string; stem: string; image?: string | null; kind?: string; qtype?: string; payload?: XPayload | null; time_limit?: number; model3d?: { key: string; focus?: string[] } | null; options: { id: string; text: string }[] };
 type Result = { question_id: string; chosen: string | null; is_correct: boolean; correct_option_id: string; explanation: string };
 type Out = { score: number; total: number; xp_awarded: number; results: Result[]; passed?: boolean; boss?: boolean; clinical?: boolean; unlocked?: { id: string; title: string } | null; xp_today?: number; xp_cap?: number; first_trial?: boolean; speed_xp?: number; streak_xp?: number };
-type Props = { intro?: { overview: string; concepts: [string, string][] } | null; retLesson?: { id: string; title: string } | null; lessonId: string; title: string; body: string; objectives: string[]; sourceRef: string | null; isSample: boolean; backHref: string; courseSlug: string | null; questions: Q[]; alreadyDone: boolean; hearts: number; nextIn: number; sections?: Sec[]; sectionsDone?: string[]; lockedBy?: string | null; saved: QuizState | null; lessonNo?: number; lessonTotal?: number; firstTrial?: boolean; ticks?: Record<string, boolean>; cards?: { id: string; front: string; back: string; image?: string | null }[]; preview?: boolean };
+type Props = { practice?: boolean; intro?: { overview: string; concepts: [string, string][] } | null; retLesson?: { id: string; title: string } | null; lessonId: string; title: string; body: string; objectives: string[]; sourceRef: string | null; isSample: boolean; backHref: string; courseSlug: string | null; questions: Q[]; alreadyDone: boolean; hearts: number; nextIn: number; sections?: Sec[]; sectionsDone?: string[]; lockedBy?: string | null; saved: QuizState | null; lessonNo?: number; lessonTotal?: number; firstTrial?: boolean; ticks?: Record<string, boolean>; cards?: { id: string; front: string; back: string; image?: string | null }[]; preview?: boolean };
 
 const shuffle = <T,>(a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
@@ -45,7 +45,7 @@ function ConceptIntro({ overview, concepts }: { overview: string; concepts: [str
   </section>);
 }
 
-export function LessonFlow({ intro, retLesson, lessonId, title, body, objectives, sourceRef, isSample, backHref, courseSlug, questions, alreadyDone, hearts, nextIn, sections, sectionsDone, lockedBy, saved, lessonNo, lessonTotal, cards, firstTrial = true }: Props) {
+export function LessonFlow({ practice, intro, retLesson, lessonId, title, body, objectives, sourceRef, isSample, backHref, courseSlug, questions, alreadyDone, hearts, nextIn, sections, sectionsDone, lockedBy, saved, lessonNo, lessonTotal, cards, firstTrial = true }: Props) {
   const [outFold, setOutFold] = useState(false);
   const [lockFold, setLockFold] = useState(true); const [quizFold, setQuizFold] = useState(false); const [reviewMode, setReviewMode] = useState(false);
   useEffect(() => { try { setReviewMode(new URLSearchParams(window.location.search).get("review") === "1"); } catch { /* ignore */ } }, []);
@@ -302,16 +302,16 @@ export function LessonFlow({ intro, retLesson, lessonId, title, body, objectives
     </div>
     {footer(lockedBy ? <div className="w-full text-center space-y-2"><button type="button" onClick={() => setLockFold((v) => !v)} aria-expanded={!lockFold} aria-label={lockFold ? "Show the locked quiz message" : "Hide the locked quiz message to read the notes"} className="w-full font-black flex items-center justify-center gap-2"><Icon name="lock" size={20} />Quiz locked<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ transform: lockFold ? "rotate(180deg)" : undefined }}><path d="m6 9 6 6 6-6" /></svg></button>{!lockFold && <><p className="text-sm text-muted font-semibold">You can read these notes now. Finish “{lockedBy}” first to unlock this quiz.</p><Link href={backHref} className="btn w-full !min-h-12">Back to the map</Link></>}</div>
       : hasQuiz && hl <= 0 ? <div className="w-full text-center"><div className="font-black text-bad flex items-center justify-center gap-2"><Icon name="heart" size={22} />Out of hearts</div><p className="text-sm text-muted font-semibold">{answeredN > 0 ? `Your quiz is saved at ${pct}%. ` : ""}You can keep reading. A heart is back in about {Math.max(1, Math.ceil(nx / 60))} min.</p><Link href="/practice" className="btn btn-theme w-full !min-h-12 mt-2">Practice to earn a heart</Link></div>
-      : hasQuiz && alreadyDone && reviewMode ? <div className="w-full space-y-1.5"><Link href={`/lesson/${lessonId}/replay?m=review`} className="btn btn-theme w-full !min-h-14 !text-base">Review quiz · +5 XP</Link></div>
+      : hasQuiz && alreadyDone && reviewMode ? <div className="w-full space-y-1.5"><Link href={`/lesson/${lessonId}/replay?m=review`} className="btn btn-theme w-full !min-h-14 !text-base">{practice ? "Practice quiz" : "Review quiz · +5 XP"}</Link></div>
       : hasQuiz ? <div className="w-full space-y-1.5">
         <button type="button" onClick={() => setQuizFold((v) => !v)} aria-expanded={!quizFold} aria-label={quizFold ? "Show the quiz buttons" : "Hide the quiz buttons to read the notes"} className="mx-auto grid place-items-center h-6 w-16 text-muted"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ transform: quizFold ? "rotate(180deg)" : undefined }}><path d="m6 9 6 6 6-6" /></svg></button>
         {!quizFold && <>
         {rules && <QuizRules onClose={() => setRules(false)} onGo={() => { setRules(false); begin(false); }} />}
         <button className="btn btn-theme w-full !min-h-14 !text-base relative overflow-hidden" disabled={pending} onClick={() => setRules(true)}>
           {answeredN > 0 && <span className="absolute inset-y-0 left-0 bg-black/20 transition-all" style={{ width: `${pct}%` }} aria-hidden />}
-          <span className="relative">{pending ? "Loading…" : answeredN > 0 ? `Continue quiz · ${pct}% complete` : alreadyDone ? "Retake quiz" : "Start quiz"}</span></button>
+          <span className="relative">{pending ? "Loading…" : answeredN > 0 ? `Continue quiz · ${pct}% complete` : practice ? "Practice quiz" : alreadyDone ? "Retake quiz" : "Start quiz"}</span></button>
         {answeredN > 0 && <button type="button" className="w-full rounded-xl border-2 border-bad/40 py-2 text-sm font-black text-bad-dark" onClick={startOver}>Restart quiz</button>}</>}{overModal}</div>
-      : <button className="btn btn-theme w-full !min-h-14 !text-base" disabled={pending} onClick={complete}>{pending ? "Saving…" : alreadyDone ? "Done (no extra XP)" : "Complete lesson"}</button>)}
+      : <button className="btn btn-theme w-full !min-h-14 !text-base" disabled={pending} onClick={complete}>{pending ? "Saving…" : practice ? "Mark as read" : alreadyDone ? "Done (no extra XP)" : "Complete lesson"}</button>)}
   </div>);
 
   /* ---------- QUIZ ---------- */

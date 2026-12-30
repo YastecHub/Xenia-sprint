@@ -73,6 +73,7 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
   const [{ courses, doneIds }, s, { data: qp }] = await Promise.all([loadLearn(sb, user.id), getStats(), sb.rpc("my_quiz_progress")]);
   const quizPct = new Map(((qp ?? []) as { lesson_id: string; correct: number; total: number }[]).map((r) => [r.lesson_id, r.total ? Math.round((r.correct / r.total) * 100) : 0]));
   const mine = courses.filter((x) => x.enrolled);
+  const myTrackNow = ((await sb.rpc("my_track")).data as string | null) ?? "mbbs";
   const course = courses.find((x) => x.slug === c) ?? mine[0] ?? null;
   const wantMod = mParam ?? (await cookies()).get("xs_mod")?.value;
   const nextAny = course ? nextLesson(course, doneIds) : null;
@@ -95,6 +96,7 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
   const scoped = course && activeMod ? { ...course, modules: [activeMod] } : course;
   const next = scoped ? nextLesson(scoped, doneIds) : null;
   const sem = [1, 2, 3].includes(Number(sParam)) ? Number(sParam) : (activeMod?.semester ?? 1);
+  const studyOnly = !!course && course.track !== myTrackNow;
   const goal = s?.daily_goal ?? 1, today = s?.today_lessons ?? 0;
 
   const upNextCard = (() => { if (!course || !activeMod || !activeMod.lessons.length) return null; const mods = course.modules.filter(inSem); const at = mods.findIndex((m) => m.id === activeMod.id); const nm = at >= 0 ? mods[at + 1] : null; if (!nm) return null;
@@ -182,7 +184,7 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
                             if (clin) { let a = i; while (a > 0 && !isCheck(activeMod.lessons[a - 1].title)) a--; const grp = activeMod.lessons.slice(a, i); const rem = grp.filter((x) => !doneIds.has(x.id)).length;
                               const test = isTest(l.title);
                               const cbody = done ? (test ? "Test passed" : "Clinical level complete") : locked ? `Finish ${rem} more lesson${rem === 1 ? "" : "s"} above to unlock this ${test ? "test" : "clinical level"}.` : test ? `Questions from the last ${grp.length} lessons. You need 70% to pass.` : `Patient cases that test the last ${grp.length} lesson${grp.length === 1 ? "" : "s"}. Take it when you are ready.`;
-                              return (<NodeStart href={`/lesson/${l.id}`} label={`${label}. ${test ? "Test" : "Clinical quiz"}`} className={`clin-node ${done ? "is-done" : locked ? "is-locked" : "is-open"}`} title={l.title} no={num} total={0} xp={15} state={locked ? "locked" : done ? "done" : "open"} off={off} body={cbody} noCta>
+                              return (<NodeStart study={studyOnly} href={`/lesson/${l.id}`} label={`${label}. ${test ? "Test" : "Clinical quiz"}`} className={`clin-node ${done ? "is-done" : locked ? "is-locked" : "is-open"}`} title={l.title} no={num} total={0} xp={15} state={locked ? "locked" : done ? "done" : "open"} off={off} body={cbody} noCta>
                               <svg className="clin-flag" viewBox="0 0 48 56" aria-hidden><defs>
                                 <linearGradient id={`cg-${l.id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF1A8" /><stop offset=".45" stopColor="#FFC93C" /><stop offset="1" stopColor="#C98A00" /></linearGradient>
                                 <linearGradient id={`ci-${l.id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--t-hi, #B07CFF)" /><stop offset="1" stopColor="var(--t-d, #6A3DE0)" /></linearGradient></defs>
@@ -192,7 +194,7 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
                               <span className="clin-medal">{done ? <span className="np-tick" aria-hidden><Icon name="check" size={46} /></span> : <ClinicalArt src={moduleCover(activeMod.code, course.slug)} />}</span>
                               {locked && <span className="clin-lock" aria-hidden><Icon name="lock" size={15} /></span>}
                             </NodeStart>); }
-                            return <NodeStart href={`/lesson/${l.id}`} label={locked ? (boss ? `${label}. Locked until you finish the lessons above` : `${label}. You can read the notes, but the quiz unlocks after the previous lesson`) : label} body={boss && locked ? `Finish the lessons and ${activeMod.lessons.some((x) => isTest(x.title)) ? "tests" : "clinical levels"} above to unlock the Final Boss.` : undefined} noCta={boss} className={`node node-pic ${cls}`} title={l.title} no={num} total={activeMod.lessons.filter((x) => !isCheck(x.title)).length} xp={15} state={locked ? "locked" : done ? "done" : "open"} off={off}>{inner}</NodeStart>;
+                            return <NodeStart study={studyOnly} href={`/lesson/${l.id}`} label={locked ? (boss ? `${label}. Locked until you finish the lessons above` : `${label}. You can read the notes, but the quiz unlocks after the previous lesson`) : label} body={boss && locked ? `Finish the lessons and ${activeMod.lessons.some((x) => isTest(x.title)) ? "tests" : "clinical levels"} above to unlock the Final Boss.` : undefined} noCta={boss} className={`node node-pic ${cls}`} title={l.title} no={num} total={activeMod.lessons.filter((x) => !isCheck(x.title)).length} xp={15} state={locked ? "locked" : done ? "done" : "open"} off={off}>{inner}</NodeStart>;
                           })()}
                         </div>
                         <span className="node-label">{l.title}</span>

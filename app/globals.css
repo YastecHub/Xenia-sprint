@@ -2127,3 +2127,10 @@ html[data-theme="dark"] .seg::before, html[data-theme="black"] .seg::before { ba
 body[data-reader-rot] .promo-fab { rotate: 90deg; }
 body[data-reader-rot] :is(.confirm-back, .rot-sheet) { inset: auto; top: 0; left: 100vw; width: 100dvh; height: 100vw; transform: rotate(90deg); transform-origin: top left; }
 body[data-reader-rot] :is(.confirm-back, .rot-sheet) > * { max-height: 94vw !important; overflow-y: auto; }
+
+/* Medicine covers keep their own light colours in every theme, with no second blurred copy behind them. */
+.lib-tile-cov[data-med] { overflow: hidden; --tone-s: #E6DCFF; }
+.lib-tile-cov[data-med="Physiology"] { --tone-s: #FFD9E8; }
+.lib-tile-cov[data-med="Biochemistry"] { --tone-s: #D3EFFD; }
+html[data-theme] .lib-tile-cov[data-med] { background: var(--tone-s); }
+.lib-tile-cov[data-med] .lib-cov-fg { inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }

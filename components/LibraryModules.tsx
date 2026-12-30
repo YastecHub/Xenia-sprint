@@ -66,9 +66,9 @@ export function LibraryModules({ groups: ownGroups, others = [], recent, bySemes
             {g.tiles.map((t) => (
               <li key={t.code}>
                 <Link href={href(t.code)} className="lib-tile">
-                  <span className="lib-tile-cov" data-tone={g.title} data-solid={t.cover.includes("mod-l100") || undefined}>
+                  <span className="lib-tile-cov" data-tone={g.title} data-solid={t.cover.includes("mod-l100") || undefined} data-med={["Anatomy", "Physiology", "Biochemistry"].includes(g.title) ? g.title : undefined}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {!t.cover.includes("mod-l100") && <img src={t.cover} alt="" className="lib-cov-wm" aria-hidden />}
+                    {!t.cover.includes("mod-l100") && !["Anatomy", "Physiology", "Biochemistry"].includes(g.title) && <img src={t.cover} alt="" className="lib-cov-wm" aria-hidden />}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={t.cover} alt="" className="lib-cov-fg" />
                     <Ring pct={t.pct} />

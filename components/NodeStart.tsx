@@ -6,7 +6,7 @@ import { startAmbient, stopAmbient } from "@/lib/ambient";
 import { currentSound } from "@/lib/studySound";
 
 /** A lesson on the map. Tapping it opens a card with the lesson number, the XP on offer and a Start button. */
-export function NodeStart({ href, className, label, title, no, total, xp, state, off, children, body, noCta }: { body?: string; noCta?: boolean; href: string; className: string; label: string; title: string; no: number; total: number; xp: number; state: "open" | "done" | "locked"; off: number; children: React.ReactNode }) {
+export function NodeStart({ href, className, label, title, no, total, xp, state, off, children, body, noCta, study }: { study?: boolean; body?: string; noCta?: boolean; href: string; className: string; label: string; title: string; no: number; total: number; xp: number; state: "open" | "done" | "locked"; off: number; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(false);   // stays mounted while the closing animation plays
   const ref = useRef<HTMLDivElement>(null);
@@ -18,7 +18,7 @@ export function NodeStart({ href, className, label, title, no, total, xp, state,
   }, [open]);
   // Ambient music plays while the lesson card is open and stops when it closes or you leave.
   useEffect(() => { if (currentSound() !== "off") return; if (open) startAmbient(true); else stopAmbient(); return () => { if (currentSound() === "off") stopAmbient(); }; }, [open]);
-  const cta = state === "locked" ? "READ THE NOTES" : `START +${xp} XP`;
+  const cta = state === "locked" ? "READ THE NOTES" : study ? "STUDY LESSON" : `START +${xp} XP`;
   const lessonId = href.split("/").pop();
   return (<div ref={ref} className="node-wrap">
     <button type="button" aria-label={label} aria-expanded={open} className={className} onClick={() => { setOpen((v) => !v); if (!open) { sfx.pop(); if (currentSound() === "off") startAmbient(true); } }}>{children}</button>
@@ -28,7 +28,7 @@ export function NodeStart({ href, className, label, title, no, total, xp, state,
       <div className="node-pop-s">{body ?? (state === "locked" ? "Pass the lesson before it to unlock the quiz" : `Lesson ${no} of ${total}`)}</div>
       {state === "done" ? <>
         <Link href={`/lesson/${lessonId}?review=1`} className="node-pop-go" onClick={() => sfx.tap()}>READ NOTES</Link>
-        <Link href={`/lesson/${lessonId}/replay?m=legendary`} className="node-pop-go node-pop-leg" onClick={() => sfx.tap()}>LEGENDARY +40 XP</Link>
+        {!study && <Link href={`/lesson/${lessonId}/replay?m=legendary`} className="node-pop-go node-pop-leg" onClick={() => sfx.tap()}>LEGENDARY +40 XP</Link>}
       </> : noCta && state === "locked" ? null : <Link href={href} className="node-pop-go" onClick={() => sfx.tap()}>{cta}</Link>}
     </div>}
   </div>);

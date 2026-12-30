@@ -15,7 +15,8 @@ type Other = { id: string; title: string; level_id: string; codes: { code: strin
 const codes = (mods: { code: string; semester: number }[]) => ["First", "Second", "Third"]
   .map((name, i) => { const here = mods.filter((m) => m.semester === i + 1).map((m) => m.code).filter(Boolean); return here.length ? `${name} semester: ${here.join(", ")}` : ""; })
   .filter(Boolean).join(" · ");
-export default async function Subjects() {
+export default async function Subjects({ searchParams }: { searchParams: Promise<{ level?: string }> }) {
+  const pick = (await searchParams).level;
   const { sb, user } = await requireUser();
   const { courses: all, doneIds } = await loadLearn(sb, user.id);
   const [{ data: mine }, { data: others }, { data: tracks }] = await Promise.all([sb.rpc("my_track"), sb.rpc("other_subjects"), sb.from("tracks").select("id,title").order("position")]);
@@ -28,28 +29,33 @@ export default async function Subjects() {
   return (
     <div className="max-w-xl mx-auto space-y-4">
       <div><h1 className="text-2xl">Subjects</h1><p className="text-sm text-muted">Pick what you study. Each subject has its own learning path.</p></div>
-      {isHundred(courses) ? <SemesterTabs panels={[1, 2].map((n) => semester(courses, n))} /> : <SemesterTabs panels={[1, 2, 3].map((n) => {
+      {!(pick && levels.some((l) => l.id === pick)) && (isHundred(courses) ? <SemesterTabs panels={[1, 2].map((n) => semester(courses, n))} /> : <SemesterTabs panels={[1, 2, 3].map((n) => {
         const list = courses.filter((c) => c.modules.some((m) => m.semester === n) || (n === 1 && c.modules.length === 0));
         return list.length ? card(list) : null;
-      })} />}
-      {levels.length > 0 && <section className="space-y-3 pt-2" aria-label="Subjects from other levels">
-        <div><h2 className="text-lg">From other levels</h2><p className="text-sm text-muted">For your own study, without changing level. They earn no XP and stay off that level&apos;s leaderboard.</p></div>
-        {levels.map((l) => (
-          <details key={l.id} className="card" open={l.added.length > 0}>
-            <summary className="cursor-pointer font-black">{l.title} <span className="text-xs font-bold text-muted">{l.added.length ? `${l.added.length} added` : `${l.more.length} subjects`}</span></summary>
-            <ul className="mt-2 divide-y divide-line">
-              {l.added.map((c) => (
-                <li key={c.id} className="flex items-center gap-2 py-3">
-                  <span className="min-w-0 flex-1"><span className="block font-black">{c.title}</span><span className="block text-xs font-bold text-muted">{codes(c.modules)}</span></span>
-                  <Link className="btn btn-gold !min-h-10 !px-4 shrink-0" href={`/learn?c=${c.slug}`}>Open</Link>
-                  <form action={enrolAction} className="shrink-0"><input type="hidden" name="course" value={c.id} /><input type="hidden" name="op" value="leave" /><SubmitButton busy="Removing" className="btn !min-h-10 !px-3">Remove</SubmitButton></form>
-                </li>))}
-              {l.more.map((o) => (
-                <li key={o.id}><form action={addOtherSubjectAction} className="flex items-center gap-3 py-3"><input type="hidden" name="course" value={o.id} />
-                  <span className="min-w-0 flex-1"><span className="block font-black">{o.title}</span><span className="block text-xs font-bold text-muted">{codes(o.codes)}</span></span>
-                  <SubmitButton busy="Adding" className="btn !min-h-10 !px-4 shrink-0">Add</SubmitButton></form></li>))}
-            </ul>
-          </details>))}
+      })} />)}
+      {pick && levels.find((l) => l.id === pick) ? (() => { const l = levels.find((x) => x.id === pick)!; return (
+        <section className="space-y-3" aria-label={l.title}>
+          <Link href="/subjects" className="font-black text-info text-sm">&larr; All levels</Link>
+          <div><h2 className="text-xl">{l.title}</h2><p className="text-sm text-muted">Study these without changing level. They earn no XP and stay off this level&apos;s leaderboard.</p></div>
+          <ul className="space-y-3">
+            {l.added.map((c) => (
+              <li key={c.id} className="card flex items-center gap-2">
+                <span className="min-w-0 flex-1"><span className="block font-black">{c.title}</span><span className="block text-xs font-bold text-muted">{codes(c.modules)}</span></span>
+                <Link className="btn btn-gold !min-h-10 !px-4 shrink-0" href={`/learn?c=${c.slug}`}>Open</Link>
+                <form action={enrolAction} className="shrink-0"><input type="hidden" name="course" value={c.id} /><input type="hidden" name="op" value="leave" /><SubmitButton busy="Removing" className="btn !min-h-10 !px-3">Remove</SubmitButton></form>
+              </li>))}
+            {l.more.map((o) => (
+              <li key={o.id} className="card"><form action={addOtherSubjectAction} className="flex items-center gap-3"><input type="hidden" name="course" value={o.id} />
+                <span className="min-w-0 flex-1"><span className="block font-black">{o.title}</span><span className="block text-xs font-bold text-muted">{codes(o.codes)}</span></span>
+                <SubmitButton busy="Adding" className="btn !min-h-10 !px-4 shrink-0">Add</SubmitButton></form></li>))}
+          </ul>
+        </section>); })() : levels.length > 0 && <section className="space-y-3 pt-2" aria-label="Other levels">
+        <div><h2 className="text-lg">Other levels</h2><p className="text-sm text-muted">Pick a level, then the subjects you want. No change of level, no XP.</p></div>
+        <ul className="grid grid-cols-1 gap-3">
+          {levels.map((l) => (<li key={l.id}><Link href={`/subjects?level=${l.id}`} className="card flex items-center gap-3">
+            <span className="min-w-0 flex-1"><span className="block font-black">{l.title}</span><span className="block text-xs font-bold text-muted">{l.more.length + l.added.length} subjects{l.added.length ? ` · ${l.added.length} added` : ""}</span></span>
+            <span className="set-chev" aria-hidden /></Link></li>))}
+        </ul>
       </section>}
     </div>);
 }

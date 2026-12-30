@@ -24,7 +24,7 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const [{ data: qsRaw, error: qsErr }, { data: done }, { data: mod }, { data: secs }, { data: sprog }, { data: qstate }, { data: chk }, { data: cardRows }] = await Promise.all([
     sb.rpc("lesson_pool", { p_lesson: id }),
     sb.from("lesson_progress").select("lesson_id").eq("user_id", user.id).eq("lesson_id", id).maybeSingle(),
-    sb.from("modules").select("code,course_id,courses(slug,title)").eq("id", lesson.module_id).single(),
+    sb.from("modules").select("code,course_id,courses(slug,title,track)").eq("id", lesson.module_id).single(),
     sb.from("lesson_sections").select("id,position,title,body,source,textbook_ref,videos,slides,summary,checks,models,status").eq("lesson_id", id).order("position"),
     sb.from("section_progress").select("section_id").eq("user_id", user.id),
     sb.rpc("quiz_state", { p_lesson: id }),
@@ -43,7 +43,8 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
   const { data: sibs } = await sb.from("lessons").select("id,title").eq("module_id", lesson.module_id).eq("on_map", true).order("position");
   const sibIds = (sibs ?? []).filter((r) => !isCheck(r.title)).map((r) => r.id);
   const lessonNo = Math.max(1, sibIds.indexOf(lesson.id) + 1), lessonTotal = Math.max(sibIds.length, lessonNo);
-  const course = (mod as unknown as { courses: { slug: string; title: string } } | null)?.courses;
+  const course = (mod as unknown as { courses: { slug: string; title: string; track: string } } | null)?.courses;
+  const practice = !!course && course.track !== (((await sb.rpc("my_track")).data as string | null) ?? "mbbs");
 
   let lockedBy: string | null = null;
   if (lesson.prerequisite_lesson_id && !isSuper) {
@@ -82,6 +83,6 @@ export default async function LessonPage({ params, searchParams }: { params: Pro
       return { ...x, slides, videos, masked: true, locked: x.slides.length - slides.length + x.videos.length - videos.length };
     });
   }
-  return <LessonFlow retLesson={ret ? { id: ret.id as string, title: ret.title as string } : null} firstTrial={(tried ?? 0) === 0} cards={cardRows ?? []} lessonNo={lessonNo} lessonTotal={lessonTotal} lockedBy={lockedBy} sections={shown as never} sectionsDone={(sprog ?? []).map((r) => r.section_id)} lessonId={lesson.id} title={lesson.title} body={lesson.body || (isTest(lesson.title) ? "**This is a test.** It asks questions from the lessons before it. You need 70% to pass." : lesson.title.startsWith("Clinical Level") ? "**This is a clinical level.** It tests the last five lessons with clinical cases only: injuries, signs, nerve and vessel damage and what you would do. You need 70 percent to pass and unlock the next lessons. Revise the lessons before you start." : lesson.title.startsWith("Final Boss") ? "**This is the final boss.** It mixes everything in this module, including clinical cases. You need 70 percent to pass." : "Add approved class content here.")} intro={extra ? { overview: extra.overview, concepts: extra.concepts } : null} objectives={lesson.objectives?.length ? lesson.objectives : extra?.objectives ?? []}
+  return <LessonFlow practice={practice} retLesson={ret ? { id: ret.id as string, title: ret.title as string } : null} firstTrial={(tried ?? 0) === 0} cards={cardRows ?? []} lessonNo={lessonNo} lessonTotal={lessonTotal} lockedBy={lockedBy} sections={shown as never} sectionsDone={(sprog ?? []).map((r) => r.section_id)} lessonId={lesson.id} title={lesson.title} body={lesson.body || (isTest(lesson.title) ? "**This is a test.** It asks questions from the lessons before it. You need 70% to pass." : lesson.title.startsWith("Clinical Level") ? "**This is a clinical level.** It tests the last five lessons with clinical cases only: injuries, signs, nerve and vessel damage and what you would do. You need 70 percent to pass and unlock the next lessons. Revise the lessons before you start." : lesson.title.startsWith("Final Boss") ? "**This is the final boss.** It mixes everything in this module, including clinical cases. You need 70 percent to pass." : "Add approved class content here.")} intro={extra ? { overview: extra.overview, concepts: extra.concepts } : null} objectives={lesson.objectives?.length ? lesson.objectives : extra?.objectives ?? []}
     sourceRef={lesson.source_ref} isSample={lesson.is_sample} courseSlug={course?.slug ?? null} backHref={backTo ?? (course ? `/learn?c=${course.slug}&m=${lesson.module_id}&l=${lesson.id}` : "/learn")} questions={questions} saved={(qstate as QuizState | null) ?? null} ticks={(chk?.ticks as Record<string, boolean> | undefined) ?? {}} alreadyDone={!!done} hearts={hearts.hearts} nextIn={hearts.next_in} />;
 }
