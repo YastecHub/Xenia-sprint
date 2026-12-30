@@ -57,7 +57,7 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
   const [error, setError] = useState("");
   const ends = useRef(0);
   const [picking, setPicking] = useState(false);
-  const [nav, setNav] = useState(false);
+  const [counted, setCounted] = useState(true);
   const [leaving, setLeaving] = useState(false);
   const [view, setView] = useState<"mine" | "other">(() => (modules.find((m) => m.id === (modules[0]?.id ?? ""))?.own === false ? "other" : "mine"));
   const hasOther = modules.some((m) => m.own === false), hasMine = modules.some((m) => m.own !== false);
@@ -104,8 +104,15 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
     const all = [...marked, ...typed];
     setMarks(new Map(all.map((m) => [m.id, m])));
     const good = all.filter((m) => m.ok).length;
-    if (!mixedNow) void supabaseBrowser().rpc("cbt_record", { p_module: mod, p_answers: answers, p_secs: Math.max(0, seconds(paper.length, chosen?.code ?? "") - left) });
-    void supabaseBrowser().rpc("award_exam", { p_module: mod, p_n: paper.length, p_good: good, p_secs: Math.max(0, seconds(paper.length, chosen?.code ?? "") - left), p_limit: seconds(paper.length, chosen?.code ?? "") }).then((r) => { if (typeof r.data === "number" && r.data > 0) showXp(r.data, "Mock exam finished"); });
+    const answeredN = paper.filter((q) => (picked[q.id] ?? "").trim() !== "").length;
+    // An exam only counts, and only pays XP, when at least half of the paper was answered.
+    const ok = answeredN * 2 >= paper.length;
+    setCounted(ok);
+    if (ok) {
+      const used = Math.max(0, seconds(paper.length, chosen?.code ?? "") - left);
+      if (!mixedNow) void supabaseBrowser().rpc("cbt_record", { p_module: mod, p_answers: answers, p_secs: used });
+      void supabaseBrowser().rpc("award_exam", { p_module: mod, p_n: paper.length, p_good: good, p_secs: used, p_limit: seconds(paper.length, chosen?.code ?? ""), p_answered: answeredN }).then((r) => { if (typeof r.data === "number" && r.data > 0) showXp(r.data, "Mock exam finished"); });
+    }
     window.scrollTo({ top: 0 });
   }, [paper, picked, mod, left, chosen]);
   const send = useRef(submit);
@@ -171,6 +178,7 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
     return (
       <div className="max-w-xl mx-auto space-y-3">
         <div className="card text-center space-y-2"><h1 className="text-3xl">{score} of {paper.length}</h1><p className="font-bold text-muted">{Math.round((score / paper.length) * 100)}%</p>
+          {!counted && <p className="rounded-xl bg-snow px-3 py-2 text-sm font-bold text-muted">This exam was not counted. Answer at least half of the questions for it to count and earn XP.</p>}
           <button type="button" className="btn btn-gold w-full" onClick={() => { setPaper(null); setMarks(null); router.refresh(); }}>Take another</button></div>
         {paper.map((q, i) => { const m = marks.get(q.id), mine = picked[q.id]; return (
           <div key={q.id} className="card space-y-2"><p className="font-black">{i + 1}. {q.stem}</p>
@@ -197,12 +205,10 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
       </div>}
       <div className="flex gap-2"><button type="button" className="btn flex-1" disabled={at === 0} onClick={() => setAt(at - 1)}>Back</button>
         <button type="button" className="btn flex-1" disabled={at === paper.length - 1} onClick={() => setAt(at + 1)}>Next</button></div>
-      <button type="button" aria-haspopup="dialog" onClick={() => setNav(true)} className="flex w-full items-center justify-between rounded-2xl border-2 border-b-4 border-line px-4 py-3 font-black active:translate-y-px"><span>Go to question</span><span className="flex items-center gap-2 text-sm text-muted">{answered} of {paper.length} answered<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg></span></button>
-      {nav && <div className="confirm-back" onClick={() => setNav(false)}><div role="dialog" aria-modal="true" aria-label="Jump to question" onClick={(e) => e.stopPropagation()} className="mx-auto w-full max-w-xl rounded-t-3xl bg-paper p-4" style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}>
-        <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-black">Questions</h2><button type="button" className="font-black text-info" onClick={() => setNav(false)}>Close</button></div>
-        <div className="grid max-h-[50dvh] grid-cols-6 gap-2 overflow-y-auto p-0.5">{paper.map((x, i) => <button key={x.id} type="button" aria-label={`Question ${i + 1}${picked[x.id] ? ", answered" : ""}`} aria-current={i === at} onClick={() => { setAt(i); setNav(false); }}
-          className={`h-11 rounded-xl border-2 text-sm font-black ${i === at ? "border-info" : "border-line"} ${picked[x.id] ? "bg-info-soft" : ""}`}>{i + 1}</button>)}</div>
-        <p className="pt-3 text-center text-xs font-bold text-muted">Blue means answered.</p></div></div>}
+      <div className="rounded-2xl border-2 border-line p-3">
+        <div className="mb-2 flex items-center justify-between text-xs font-black text-muted"><span>Questions</span><span>{answered} of {paper.length} answered</span></div>
+        <div className="grid grid-cols-10 gap-1.5">{paper.map((x, i) => <button key={x.id} type="button" aria-label={`Question ${i + 1}${picked[x.id] ? ", answered" : ""}`} aria-current={i === at} onClick={() => setAt(i)}
+          className={`grid h-8 place-items-center rounded-lg border-2 text-xs font-black ${i === at ? "border-ink" : picked[x.id] ? "border-info" : "border-line"} ${picked[x.id] ? "bg-info-soft text-info" : "text-muted"}`}>{i + 1}</button>)}</div></div>
       {error && <p role="alert" className="font-bold text-bad">{error}</p>}
       <button type="button" className="btn btn-gold w-full" disabled={busy} onClick={() => { if (answered === paper.length || window.confirm(`You have answered ${answered} of ${paper.length}. Submit anyway?`)) void submit(); }}>{busy ? "Marking" : "Submit exam"}</button>
       {leaving && <div className="confirm-back" onClick={() => setLeaving(false)}><div role="alertdialog" aria-modal="true" aria-label="Leave the exam" onClick={(e) => e.stopPropagation()} className="mx-auto w-full max-w-xl space-y-3 rounded-t-3xl bg-paper p-5" style={{ paddingBottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}>

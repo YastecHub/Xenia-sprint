@@ -2132,3 +2132,9 @@ body[data-reader-rot] :is(.confirm-back, .rot-sheet) > * { max-height: 94vw !imp
 html[data-theme] .lib-tile-cov[data-med] { background: var(--tone-s); }
 .lib-tile-cov[data-med] .lib-cov-fg { inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
 html .lib-tile-cov[data-med] .lib-cov-wm { display: none !important; }
+
+/* The subject chips are a grid of several rows: no sliding thumb, the chosen one is simply lit. */
+.seg4::before { display: none; }
+.seg4 { gap: 4px; }
+.seg4 button.on { background: var(--color-paper) !important; box-shadow: 0 1px 3px rgba(0,0,0,.14), 0 0 0 1px rgba(0,0,0,.04) !important; }
+html[data-theme="dark"] .seg4 button.on, html[data-theme="black"] .seg4 button.on { background: color-mix(in srgb, #fff 14%, var(--color-paper)) !important; }

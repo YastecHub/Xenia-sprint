@@ -29,8 +29,21 @@ export function ClassBoardView() {
   const [modules, setModules] = useState<{ id: string; code: string; title: string; course_id: string }[]>([]);
   const [help, setHelp] = useState(false);
   useEffect(() => {
-    sb.from("courses").select("id,slug,title").order("title").then((r) => setSubjects((r.data ?? []) as typeof subjects));
-    sb.from("modules").select("id,code,title,course_id").order("code").then((r) => setModules(((r.data ?? []) as typeof modules).filter((m) => m.code)));
+    // Only the subjects this student studies: their own level plus any they added. Never another level's copy of a subject.
+    (async () => {
+      const { data: u } = await sb.auth.getUser();
+      const [{ data: tr }, { data: en }, { data: cs }, { data: ms }] = await Promise.all([
+        sb.rpc("my_track"),
+        u.user ? sb.from("course_enrollments").select("course_id").eq("user_id", u.user.id) : Promise.resolve({ data: [] as { course_id: string }[] }),
+        sb.from("courses").select("id,slug,title,track,status").order("title"),
+        sb.from("modules").select("id,code,title,course_id").order("code"),
+      ]);
+      const mine = new Set(((en ?? []) as { course_id: string }[]).map((e) => e.course_id));
+      const keep = ((cs ?? []) as { id: string; slug: string; title: string; track: string; status: string }[]).filter((c) => (c.track === tr && c.status === "published") || mine.has(c.id));
+      const ids = new Set(keep.map((c) => c.id));
+      setSubjects(keep.map(({ id, slug, title }) => ({ id, slug, title })));
+      setModules(((ms ?? []) as typeof modules).filter((m) => m.code && ids.has(m.course_id)));
+    })();
   }, [sb]);
   const q = useRef({ scope, course, mod }); q.current = { scope, course, mod };
   const load = useCallback((id: string, o?: { scope: string; course: string | null; mod: string | null }) => { const f = o ?? q.current; setRows(null); sb.rpc("class_board_scoped", { p_cohort: id, p_scope: f.scope, p_course: f.course, p_module: f.mod }).then((r) => setRows((r.data ?? []) as Row[])); }, [sb]);

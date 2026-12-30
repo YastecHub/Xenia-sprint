@@ -1,0 +1,2 @@
+-- A mock exam only counts, and only pays XP, when at least half of the paper was answered. XP follows accuracy over the whole paper.
+-- (Applied live; see function public.award_exam with the new p_answered argument.)

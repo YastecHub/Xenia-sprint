@@ -482,7 +482,7 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
           <div className="text-xs font-bold text-muted">{pc != null ? `${pc}%${left != null ? ` · about ${left >= 60 ? `${Math.round(left / 60)} min` : `${left} s`} left` : ""}` : "Getting the file ready"}</div>
         </div>); })()}
         <div ref={content} style={{ width: "max-content", minWidth: "100%", height: mode === "page" ? "100%" : undefined, ...(zoom < 1 && mode === "scroll" ? { display: "flex", flexDirection: "column", alignItems: "center" } : {}) }}>
-        {doc && mode === "page" && n && <div style={{ display: "flex", justifyContent: "center", alignItems: landscape ? "flex-start" : "center", minHeight: "100%" }}><Pg key={`${n}-${width}`} doc={doc} n={n} width={width} eager center asp={asp} /></div>}
+        {doc && mode === "page" && n && <div style={{ display: "flex", justifyContent: "center", alignItems: landscape ? "flex-start" : "center", minHeight: "min(100%, 100dvh)" }}><Pg key={`${n}-${width}`} doc={doc} n={n} width={width} eager center asp={asp} /></div>}
         {doc && mode === "scroll" && vis.map((p) => <Pg key={`${p}-${width}`} doc={doc} n={p} width={width} asp={asp} eager={Math.abs(p - (n ?? 1)) < 3} />)}
         </div>
       </div>
