@@ -16,13 +16,14 @@ export default async function LibraryHome({ searchParams }: { searchParams: Prom
   const tab = (await searchParams).tab === "quiz" ? "quiz" : "library";
   const { sb, user, isStaff } = await requireUser();
   for (const n of ["practice", "exam", "friends", "own"]) preload(`/quiz/${n}.webp`, { as: "image" });
-  const [{ data: courses }, { data: mods }, { data: enr }] = await Promise.all([
-    sb.from("courses").select("id,slug,title,description,position").order("position"),
+  const [{ data: courses }, { data: mods }, { data: enr }, { data: track }] = await Promise.all([
+    sb.from("courses").select("id,slug,title,description,position,track").order("position"),
     sb.from("modules").select("id,course_id,code,title,position,status,semester").order("position"),
     sb.from("course_enrollments").select("course_id").eq("user_id", user.id),
+    sb.rpc("my_track"),
   ]);
   const mine = new Set((enr ?? []).map((e) => e.course_id as string));
-  const list = (courses ?? []).filter((c) => isStaff || mine.has(c.id as string));
+  const list = (courses ?? []).filter((c) => isStaff || mine.has(c.id as string)).sort((a, b) => Number(a.track !== track) - Number(b.track !== track));
   const codes = (mods ?? []).filter((m) => list.some((c) => c.id === m.course_id) && m.code && m.status !== "archived").map((m) => m.code as string);
   const { data: li } = codes.length ? await sb.from("library_items").select("kind,drive_id,title,topic,module_code").in("module_code", codes) : { data: [] };
   const [{ data: pr }, { data: tt }] = await Promise.all([sb.from("library_progress").select("module_code,created_at").eq("user_id", user.id).not("item_key", "like", "textbook-%").not("item_key", "like", "slides-bk-%").order("created_at", { ascending: false }).limit(500), sb.from("library_totals").select("module_code,total").eq("user_id", user.id)]);

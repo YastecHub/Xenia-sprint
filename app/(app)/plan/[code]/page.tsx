@@ -1,3 +1,4 @@
+import { moduleByCode } from "@/lib/moduleByCode";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/session";
@@ -11,7 +12,7 @@ export default async function PlanPage({ params }: { params: Promise<{ code: str
   const plan = STUDY_PLAN[code];
   if (!plan) notFound();
   const { sb, user } = await requireUser();
-  const { data: mod } = await sb.from("modules").select("id,title,course:courses!inner(track)").eq("code", code).eq("course.track", ((await sb.rpc("my_track")).data as string) ?? "mbbs").maybeSingle();
+  const mod = await moduleByCode(sb, code);
   const { data: lessons } = mod ? await sb.from("lessons").select("id,title").eq("module_id", mod.id).eq("status", "published") : { data: [] };
   const byTitle = new Map((lessons ?? []).map((l) => [l.title as string, l.id as string]));
   const { data: prog } = await sb.from("lesson_progress").select("lesson_id").eq("user_id", user.id);

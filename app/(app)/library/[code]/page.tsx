@@ -1,3 +1,4 @@
+import { moduleByCode } from "@/lib/moduleByCode";
 import { NOTE_FIGURES } from "@/lib/noteFigures";
 import { bankVideos } from "@/lib/videoBank";
 import { classFiles } from "@/lib/classFiles";
@@ -29,7 +30,7 @@ const LESSON_ART: Record<string, string> = { ...LESSON_ART_NEW, ...LESSON_ART_BA
 export default async function ModuleLibrary({ params }: { params: Promise<{ code: string }> }) {
   const code = decodeURIComponent((await params).code);
   const { sb, user, isStaff } = await requireUser();
-  const { data: mod } = await sb.from("modules").select("id,code,title,course:courses!inner(track)").eq("code", code).eq("course.track", ((await sb.rpc("my_track")).data as string) ?? "mbbs").maybeSingle();
+  const mod = await moduleByCode(sb, code);
   if (!mod) notFound();
   const noBooks = await textbooksHidden(sb);
   if ((await sb.rpc("has_access")).data === false) {
@@ -64,7 +65,7 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
   let sets = 0;
   const autoPref = new Map<string, number>();
   // 100 level reads from the class slides and past questions on the Drive; only a few handwritten notes sit beside them.
-  const hundred = (((await sb.rpc("my_track")).data as string) ?? "") === "100l";
+  const hundred = mod.course.track === "100l";
   // One handwritten note for each topic that has class slides or drawn figures, taken from a section that shows a picture.
   const pictured = new Set<string>();
   if (hundred) for (const r of (await sb.from("lesson_sections").select("lesson_id,position").in("lesson_id", ids).like("body", "%](/media/%")).data ?? []) pictured.add(`${r.lesson_id}|${r.position}`);
@@ -97,7 +98,7 @@ export default async function ModuleLibrary({ params }: { params: Promise<{ code
   const KEY = OWN_KEY;
   // Match a slide to the lesson it is about by its words, so it never lands under an unrelated lesson.
   const byWords = (title: string) => { for (const re of Object.values(KEY)) if (re.test(title)) { const l = (lessons ?? []).find((x) => re.test(x.title as string) && (!/bone/i.test(x.title as string) || re.source.includes("bone") || /clavicle|scapula|humer/.test(re.source))); if (l) return l; } return undefined; };
-  for (const e of [...(extra ?? []), ...classFiles(((await sb.rpc("my_track")).data as string) ?? "mbbs", code)]) {
+  for (const e of [...(extra ?? []), ...classFiles(mod.course.track, code)]) {
     const k = `${e.kind}-${e.drive_id}`;
     if (e.kind === "textbook" && /^Harper: .*(newer|older) edition$/i.test(e.title as string)) continue; // duplicate Harper entries are hidden
     if (e.kind === "textbook") { const it = upsert({ key: k, kind: "textbook", title: e.title as string, id: e.drive_id as string, topic: "Textbooks", sort: 0, where: "", blurb: e.blurb as string, fallback: fb(null) }); it.blurb = it.blurb ?? (e.blurb as string); it.title = e.title as string; it.sort = e.sort as number; }

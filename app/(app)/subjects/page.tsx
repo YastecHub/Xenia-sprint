@@ -10,11 +10,21 @@ import { SemesterTabs } from "@/components/SemesterTabs";
 import { AREAS, areaOf, isHundred } from "@/lib/areas";
 
 export const metadata = { title: "Subjects" };
+type Other = { id: string; title: string; level_id: string; codes: { code: string; semester: number }[] };
+/** "First semester: BIO 101, CHM 101 · Second semester: BIO 102" */
+const codes = (mods: { code: string; semester: number }[]) => ["First", "Second", "Third"]
+  .map((name, i) => { const here = mods.filter((m) => m.semester === i + 1).map((m) => m.code).filter(Boolean); return here.length ? `${name} semester: ${here.join(", ")}` : ""; })
+  .filter(Boolean).join(" · ");
 export default async function Subjects() {
   const { sb, user } = await requireUser();
   const { courses: all, doneIds } = await loadLearn(sb, user.id);
-  const courses = all.map((c) => ({ ...c, doneIds }));
-  const other = ((await sb.rpc("other_subjects")).data as { id: string; title: string; level: string }[] | null) ?? [];
+  const [{ data: mine }, { data: others }, { data: tracks }] = await Promise.all([sb.rpc("my_track"), sb.rpc("other_subjects"), sb.from("tracks").select("id,title").order("position")]);
+  const track = (mine as string | null) ?? "mbbs";
+  const courses = all.filter((c) => c.track === track).map((c) => ({ ...c, doneIds }));
+  const added = all.filter((c) => c.track !== track && c.enrolled);
+  const other = (others as Other[] | null) ?? [];
+  const levels = (tracks ?? []).map((t) => ({ id: t.id as string, title: t.title as string, added: added.filter((c) => c.track === t.id), more: other.filter((o) => o.level_id === t.id) }))
+    .filter((l) => l.added.length + l.more.length > 0);
   return (
     <div className="max-w-xl mx-auto space-y-4">
       <div><h1 className="text-2xl">Subjects</h1><p className="text-sm text-muted">Pick what you study. Each subject has its own learning path.</p></div>
@@ -22,12 +32,24 @@ export default async function Subjects() {
         const list = courses.filter((c) => c.modules.some((m) => m.semester === n) || (n === 1 && c.modules.length === 0));
         return list.length ? card(list) : null;
       })} />}
-      {other.length > 0 && <section className="space-y-3" aria-label="Subjects from other levels">
-        <div><h2 className="text-lg">From other levels</h2><p className="text-sm text-muted">Study these without changing level. Their XP does not count on your leaderboard.</p></div>
-        {other.map((o) => (
-          <form key={o.id} action={addOtherSubjectAction} className="card flex items-center gap-3"><input type="hidden" name="course" value={o.id} />
-            <span className="min-w-0 flex-1"><span className="block font-black">{o.title}</span><span className="block text-xs font-bold text-muted">{o.level}</span></span>
-            <SubmitButton busy="Adding" className="btn !min-h-10 !px-4 shrink-0">Add</SubmitButton></form>))}
+      {levels.length > 0 && <section className="space-y-3 pt-2" aria-label="Subjects from other levels">
+        <div><h2 className="text-lg">From other levels</h2><p className="text-sm text-muted">For your own study, without changing level. They earn no XP and stay off that level&apos;s leaderboard.</p></div>
+        {levels.map((l) => (
+          <details key={l.id} className="card" open={l.added.length > 0}>
+            <summary className="cursor-pointer font-black">{l.title} <span className="text-xs font-bold text-muted">{l.added.length ? `${l.added.length} added` : `${l.more.length} subjects`}</span></summary>
+            <ul className="mt-2 divide-y divide-line">
+              {l.added.map((c) => (
+                <li key={c.id} className="flex items-center gap-2 py-3">
+                  <span className="min-w-0 flex-1"><span className="block font-black">{c.title}</span><span className="block text-xs font-bold text-muted">{codes(c.modules)}</span></span>
+                  <Link className="btn btn-gold !min-h-10 !px-4 shrink-0" href={`/learn?c=${c.slug}`}>Open</Link>
+                  <form action={enrolAction} className="shrink-0"><input type="hidden" name="course" value={c.id} /><input type="hidden" name="op" value="leave" /><SubmitButton busy="Removing" className="btn !min-h-10 !px-3">Remove</SubmitButton></form>
+                </li>))}
+              {l.more.map((o) => (
+                <li key={o.id}><form action={addOtherSubjectAction} className="flex items-center gap-3 py-3"><input type="hidden" name="course" value={o.id} />
+                  <span className="min-w-0 flex-1"><span className="block font-black">{o.title}</span><span className="block text-xs font-bold text-muted">{codes(o.codes)}</span></span>
+                  <SubmitButton busy="Adding" className="btn !min-h-10 !px-4 shrink-0">Add</SubmitButton></form></li>))}
+            </ul>
+          </details>))}
       </section>}
     </div>);
 }

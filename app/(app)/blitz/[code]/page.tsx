@@ -1,3 +1,4 @@
+import { moduleByCode } from "@/lib/moduleByCode";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/session";
@@ -11,7 +12,7 @@ export const metadata = { title: "Blitz" };
 export default async function BlitzPage({ params }: { params: Promise<{ code: string }> }) {
   const code = decodeURIComponent((await params).code);
   const { sb, profile } = await requireUser();
-  const { data: mod } = await sb.from("modules").select("id,code,title,course:courses!inner(slug,track)").eq("code", code).eq("course.track", ((await sb.rpc("my_track")).data as string) ?? "mbbs").maybeSingle();
+  const mod = await moduleByCode(sb, code);
   if (!mod) notFound();
   const [{ data: ls }, { data: cs }, { data: tc }] = await Promise.all([
     sb.from("lessons").select("id,title,position").eq("module_id", mod.id).eq("status", "published").order("position"),

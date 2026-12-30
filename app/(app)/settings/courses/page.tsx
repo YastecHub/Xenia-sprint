@@ -35,6 +35,7 @@ export default async function ManageCourses() {
         return n === 1 ? <div className="set-card"><p className="font-bold text-muted">You have added every first semester course.</p></div> : null;
       })} />}
     </section>
+    <Link href="/subjects" className="btn w-full">Add subjects from other levels</Link>
     <p className="text-xs text-muted text-center">Removing a course hides it from your map. Your progress is kept if you add it back.</p>
   </div>);
 }

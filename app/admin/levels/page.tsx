@@ -81,7 +81,7 @@ export default async function Levels({ searchParams }: { searchParams: Promise<{
           <button className="adm-btn" name="to" value="learn">See it as a learner</button>
           {me?.track === l.id && <span className="self-center text-xs font-black text-muted">You are on this level</span>}
         </form>
-        {l.id !== "mbbs" && l.id !== "jupeb" && !l.open && <details><summary className="cursor-pointer text-sm font-black">Publish all its subjects</summary>
+        {l.id !== "mbbs" && l.id !== "jupeb" && <details><summary className="cursor-pointer text-sm font-black">Publish all its subjects</summary>
           <form action={publishAll} className="mt-2 space-y-2"><input type="hidden" name="level" value={l.id} />
             <p className="text-sm font-bold text-muted">Publishes every draft lesson and question on this level. It can take a few minutes, so stay on this page. Press it again if it stops.</p>
             <button className="adm-btn">Yes, publish everything</button></form></details>}
