@@ -36,7 +36,7 @@ export function LevelChooser({ tracks, current, admin, left, choose }: { tracks:
             <li>Your XP on {cur?.title ?? "this level"} stays saved. Come back any time and it is still there.</li>
             <li>Lessons, streak, badges and coins stay with you.</li>
             <li>No monthly prizes in the month you change.</li>
-            {left < 99 && <li>Only 2 changes a month. This uses 1 of your {left} left.</li>}
+            <li className="font-black text-ink">You can only change your level twice a month.{left < 99 ? ` This uses 1 of your ${left} left.` : ""}</li>
             <li>Want a subject from any other level? Add it any time and stay where you are.</li>
           </ul>
           <button type="button" disabled={secs > 0} onClick={() => go(ask.id)} className="btn btn-gold w-full !min-h-14 relative overflow-hidden disabled:opacity-100">

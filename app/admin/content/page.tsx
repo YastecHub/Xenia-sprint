@@ -1,3 +1,4 @@
+import { allRows } from "@/lib/allRows";
 import { Fragment } from "react";
 import Link from "next/link";
 import { requireUser } from "@/lib/session";
@@ -19,7 +20,7 @@ export default async function Content({ searchParams }: { searchParams: Promise<
   const [{ data: courses }, { data: modules }, { data: lessons }] = await Promise.all([
     sb.from("courses").select("*").order("position"),
     sb.from("modules").select("*").order("semester").order("position"),
-    sb.from("lessons").select("id,title,status,module_id,position,is_sample").order("position")]);
+    allRows<{ id: string; title: string; status: string; module_id: string; position: number; is_sample: boolean }>((a, b) => sb.from("lessons").select("id,title,status,module_id,position,is_sample").order("position").order("id").range(a, b))]);
   const mods = modules ?? [], ls = lessons ?? [];
   const bucket = (m: (typeof mods)[number]): Tab => (m.status === "archived" ? "archived" : m.status === "published" && ls.some((l) => l.module_id === m.id && l.status === "published") && !ls.some((l) => l.module_id === m.id && l.status !== "published" && l.status !== "archived") ? "live" : "drafts");
   const counts: Record<Tab, number> = { live: 0, drafts: 0, archived: 0 };

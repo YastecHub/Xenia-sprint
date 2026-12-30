@@ -99,7 +99,7 @@ const Pg = memo(function Pg({ doc, n, width, eager, center, asp }: { doc: any; n
     })();
     return () => { dead = true; try { task?.cancel(); } catch { /* ignore */ } };
   }, [on, doc, n, width, eager]);
-  return (<div ref={box} id={`pg-${n}`} className="pdf-pg" style={{ width, height: h ?? width / asp, overflowAnchor: "none", overflow: "hidden", contain: "strict", background: "#fff", margin: center ? "auto" : "0 auto 10px", boxShadow: "0 1px 6px rgba(0,0,0,.18)", position: "relative" }}><canvas ref={cv} style={{ display: "block", width: "100%", height: "auto", maxWidth: "100%" }} /><canvas ref={ov} className="pdf-keep" aria-hidden style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", pointerEvents: "none" }} /></div>);
+  return (<div ref={box} id={`pg-${n}`} className="pdf-pg" data-center={center ? "1" : undefined} style={{ width, height: h ?? width / asp, overflowAnchor: "none", overflow: "hidden", contain: "strict", background: "#fff", margin: center ? "auto" : "0 auto 10px", boxShadow: "0 1px 6px rgba(0,0,0,.18)", position: "relative" }}><canvas ref={cv} style={{ display: "block", width: "100%", height: "auto", maxWidth: "100%" }} /><canvas ref={ov} className="pdf-keep" aria-hidden style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", pointerEvents: "none" }} /></div>);
 });
 
 

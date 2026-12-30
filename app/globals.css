@@ -2052,7 +2052,7 @@ img[src*="/media/mod-l100-ch"], img[src*="/media/mod-l100-pcy"], img[src*="/medi
 .mc-art:has(img[src*="/media/mod-l100-"]) .mc-shade { display: none; }
 
 /* Reader pages run edge to edge: no gap under the last page. */
-.reader-full .pdf-pg:last-child { margin-bottom: 0 !important; }
+.reader-full .pdf-pg:not([data-center]):last-child { margin-bottom: 0 !important; }
 
 /* Segmented tabs: a quiet track with a thumb that slides to the tab tapped. */
 .seg { position: relative; padding: 3px; gap: 0; border-radius: 12px; background: color-mix(in srgb, var(--color-ink) 7%, var(--color-paper)); box-shadow: none; --n: 2; --i: 0; }

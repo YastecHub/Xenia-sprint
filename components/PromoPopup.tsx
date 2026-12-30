@@ -68,13 +68,17 @@ export function PromoPopup() {
       if (!live || !o?.show) return;
       setOffer(o);
       void sb.rpc("promo_mark_seen"); // the offer price holds from the moment it has been shown
-      try { if (localStorage.getItem(SHOWN)) return; } catch { /* show it */ }
+      // In the last three days of the free trial the offer opens by itself once a day, showing the days left.
+      const endDays = typeof o.days_left === "number" && o.days_left <= 3 ? Math.max(0, o.days_left) : null;
+      const key = endDays !== null ? `xs-trial-end:${endDays}` : SHOWN;
+      try { if (localStorage.getItem(key)) return; } catch { /* show it */ }
       // First time only: new learners meet the tour and the crew first, then the offer opens by itself.
       const tryShow = () => {
         const g = gate.get();
         if (g.tour || g.party || g.push || document.querySelector('[aria-modal="true"]')) return false;
-        setAuto(true); setLeft(SKIP_AFTER); setOpened(false); setOpen(true);
-        try { localStorage.setItem(SHOWN, "1"); } catch { /* ignore */ }
+        if (endDays !== null) { setAuto(false); setOpened(true); } else { setAuto(true); setLeft(SKIP_AFTER); setOpened(false); }
+        setOpen(true);
+        try { localStorage.setItem(key, "1"); localStorage.setItem(SHOWN, "1"); } catch { /* ignore */ }
         return true;
       };
       if (tryShow()) return;
@@ -138,13 +142,14 @@ export function PromoPopup() {
           <span className="promo-zen"><Bee pose="celebrate" size={128} /></span>
           {opened && <span className="promo-burst" aria-hidden>{Array.from({ length: 10 }).map((_, i) => <i key={i} style={{ ["--a" as string]: `${i * 36}deg`, ["--c" as string]: ["#FFC800", "#1CB0F6", "#FF4B4B", "#58CC02", "#CE82FF"][i % 5] }} />)}</span>}
         </div>
+        {opened && days <= 3 && <h2 className="promo-title">{days <= 0 ? "Your free trial ends today" : `${days} day${days === 1 ? "" : "s"} left in your free trial`}</h2>}
         {!opened ? (<>
           <h2 className="promo-title">A gift for you</h2>
           <p className="promo-sub">Tap to open it</p>
         </>) : (<div className="promo-reveal">
           <p className="promo-price"><s>{naira(offer.normal)}</s><b>{naira(offer.price)}</b></p>
           {offer.referred && <p className="promo-chip">Friend&apos;s code applied</p>}
-          <p className="promo-sub">Your first month, if you pay before your free trial ends. It starts counting after the trial.</p>
+          <p className="promo-sub">{days <= 3 ? `Pay ${naira(offer.price)} now instead of ${naira(offer.normal)} next month. ` : ""}Your first month, if you pay before your free trial ends. It starts counting after the trial.</p>
           {err && <p className="promo-err" role="alert">{err}</p>}
         </div>)}
       </div>
