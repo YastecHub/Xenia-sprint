@@ -24,9 +24,12 @@ export default async function Cbt() {
   const titles = new Map((courses ?? []).map((c) => [c.id as string, c.title as string]));
   const all = (modules ?? []).filter((m) => slugs.has(m.course_id as string));
   const enrolled = all.filter((m) => mine.has(m.course_id as string));
-  const pool = enrolled.length ? enrolled : all;
+  const pool0 = enrolled.length ? enrolled : all;
+  // Medicine: one entry per subject, and its paper draws from every module of that subject.
+  const seenC = new Set<string>();
+  const pool = pool0.filter((m) => { if (['100l', 'jupeb'].includes(trackOf.get(m.course_id as string) ?? '')) return true; const k = m.course_id as string; if (seenC.has(k)) return false; seenC.add(k); return true; });
   const medIds = pool.filter((m) => !["100l", "jupeb"].includes(trackOf.get(m.course_id as string) ?? "")).map((m) => m.id as string);
   const { data: lrows } = medIds.length ? await sb.from("lessons").select("id,module_id").in("module_id", medIds).eq("status", "published").eq("on_map", true) : { data: [] as { id: string; module_id: string }[] };
   const lessonsBy = new Map<string, string[]>(); for (const l of lrows ?? []) lessonsBy.set(l.module_id as string, [...(lessonsBy.get(l.module_id as string) ?? []), l.id as string]);
-  return <Exam history={history} modules={pool.map((m) => ({ own: trackOf.get(m.course_id as string) === myTrack, level: lvTitle.get(trackOf.get(m.course_id as string) ?? "") ?? "", lessons: lessonsBy.get(m.id as string) ?? [], mixed: medIds.includes(m.id as string), id: m.id as string, code: (m.code as string) || "", title: m.title as string, cover: moduleCover((m.code as string) || "", slugs.get(m.course_id as string) ?? ""), sem: (m.semester as number) || 1, group: titles.get(m.course_id as string) ?? "" }))} />;
+  return <Exam history={history} modules={pool.map((m) => ({ own: trackOf.get(m.course_id as string) === myTrack, level: lvTitle.get(trackOf.get(m.course_id as string) ?? "") ?? "", lessons: lessonsBy.get(m.id as string) ?? [], mixed: medIds.includes(m.id as string), id: m.id as string, code: medIds.includes(m.id as string) ? (titles.get(m.course_id as string) ?? "") : (m.code as string) || "", title: medIds.includes(m.id as string) ? `Every ${titles.get(m.course_id as string) ?? ""} module, questions from anywhere` : m.title as string, cover: moduleCover((m.code as string) || "", slugs.get(m.course_id as string) ?? ""), sem: medIds.includes(m.id as string) ? 1 : (m.semester as number) || 1, group: titles.get(m.course_id as string) ?? "" }))} />;
 }

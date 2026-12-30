@@ -72,10 +72,8 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
 
   const start = async () => {
     setError("");
-    /* Medicine papers mix question styles (true or false, matching, typing and more), so they run in the exam player. */
-    if (chosen?.mixed && chosen.lessons?.length) { setBusy(true); router.push(`/blitz/all/play?l=${chosen.lessons.join(",")}&lv=mixed&ty=all&n=${size}&o=random&st=all&s=45&x=1`); return; }
-    setBusy(true);
-    const { data, error: e } = await supabaseBrowser().rpc("cbt_paper", { p_module: mod, p_count: size });
+        setBusy(true);
+    const { data, error: e } = await supabaseBrowser().rpc(chosen?.mixed ? "cbt_paper_c" : "cbt_paper", { p_module: mod, p_count: size });
     setBusy(false);
     const qs = (data as Q[] | null) ?? [];
     if (e || !qs.length) { setError(e ? "The exam could not be loaded. Please try again." : "There are no questions for this course yet."); return; }
@@ -87,14 +85,15 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
   const submit = useCallback(async () => {
     if (!paper) return;
     setBusy(true); setError("");
+    const mixedNow = !!chosen?.mixed;
     const answers = Object.fromEntries(paper.map((q) => [q.id, picked[q.id] ?? ""]));
-    const { data, error: e } = await supabaseBrowser().rpc("cbt_mark", { p_module: mod, p_answers: answers });
+    const { data, error: e } = await supabaseBrowser().rpc(mixedNow ? "cbt_mark_c" : "cbt_mark", { p_module: mod, p_answers: answers });
     setBusy(false);
     if (e) { setError("Your paper could not be marked. Check your network and submit again."); return; }
     const marked = (data as Mark[] | null) ?? [];
     setMarks(new Map(marked.map((m) => [m.id, m])));
     const good = marked.filter((m) => picked[m.id] === m.correct).length;
-    void supabaseBrowser().rpc("cbt_record", { p_module: mod, p_answers: answers, p_secs: Math.max(0, seconds(paper.length, chosen?.code ?? "") - left) });
+    if (!mixedNow) void supabaseBrowser().rpc("cbt_record", { p_module: mod, p_answers: answers, p_secs: Math.max(0, seconds(paper.length, chosen?.code ?? "") - left) });
     void supabaseBrowser().rpc("award_exam", { p_module: mod, p_n: paper.length, p_good: good, p_secs: Math.max(0, seconds(paper.length, chosen?.code ?? "") - left), p_limit: seconds(paper.length, chosen?.code ?? "") }).then((r) => { if (typeof r.data === "number" && r.data > 0) showXp(r.data, "Mock exam finished"); });
     window.scrollTo({ top: 0 });
   }, [paper, picked, mod, left, chosen]);
@@ -144,7 +143,7 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
           <div className="min-h-0 overflow-y-auto space-y-3 p-0.5">{[...new Set(shown.map((m) => (view === "other" ? m.level ?? "" : "")))].map((lv) => (<div key={lv} className="space-y-2">{lv && <h3 className="px-1 font-black">{lv}</h3>}
           <ul className="lib-grid content-start p-0">{shown.filter((m) => (sems.length < 2 || (m.sem ?? 1) === sem) && (view !== "other" || (m.level ?? "") === lv)).map((m) => { const on = m.id === mod; const solid = m.cover.includes("mod-l100"); return (
             <li key={m.id}><button type="button" aria-pressed={on} onClick={() => { setMod(m.id); setPicking(false); setError(""); }} className="lib-tile w-full text-left" style={on ? { outline: "3px solid #FFC800" } : undefined}>
-              <span className="lib-tile-cov" data-tone={m.group} data-solid={solid || undefined} data-med={MED.includes(m.group ?? "") ? m.group : undefined}>
+              <span className="lib-tile-cov" data-tone={/^(Biology|Zoology)$/.test(m.group ?? "") ? "Biological" : /^(Chemistry|Pharmacy)$/.test(m.group ?? "") ? "Chemical" : /^(Physics|Mathematics|Computing|General)$/.test(m.group ?? "") ? "Physical" : m.group} data-solid={solid || undefined} data-med={MED.includes(m.group ?? "") ? m.group : undefined}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {!solid && !MED.includes(m.group ?? "") && <img src={m.cover} alt="" className="lib-cov-wm" aria-hidden />}
                 {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -22,7 +22,7 @@ export default async function LibraryHome({ searchParams }: { searchParams: Prom
     sb.rpc("my_track"),
   ]);
   const mine = new Set((enr ?? []).map((e) => e.course_id as string));
-  const list = (courses ?? []).filter((c) => isStaff || mine.has(c.id as string)).sort((a, b) => Number(a.track !== track) - Number(b.track !== track));
+  const list = (courses ?? []).filter((c) => (isStaff && c.track === track) || mine.has(c.id as string)).sort((a, b) => Number(a.track !== track) - Number(b.track !== track));
   const ownList = list.filter((c) => c.track === track), restList = list.filter((c) => c.track !== track);
   const codes = (mods ?? []).filter((m) => list.some((c) => c.id === m.course_id) && m.code && m.status !== "archived").map((m) => m.code as string);
   const { data: li } = codes.length ? await sb.from("library_items").select("kind,drive_id,title,topic,module_code").in("module_code", codes) : { data: [] };

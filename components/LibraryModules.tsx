@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { areaOf } from "@/lib/areas";
 import { useEffect, useMemo, useState } from "react";
 
 export type Tile = { code: string; title: string; cover: string; pct: number; sem?: number };
@@ -50,9 +51,11 @@ export function LibraryModules({ groups: ownGroups, others = [], recent, bySemes
               </Link>))}
           </div>
         </section>)}
-      {others.length > 0 && <div className="seg" role="tablist" aria-label="Level"><button type="button" role="tab" aria-selected={!other} className={!other ? "on" : ""} onClick={() => { setLvl("mine"); setF("all"); }}>My level</button><button type="button" role="tab" aria-selected={other} className={other ? "on" : ""} onClick={() => { setLvl("other"); setF("all"); }}>Other levels</button></div>}
-      {bySemester && !other && (
-        <div className="seg" role="tablist" aria-label="Semester">{[1, 2].map((n) => <button key={n} type="button" role="tab" aria-selected={sem === n} className={sem === n ? "on" : ""} onClick={() => { setSem(n); try { sessionStorage.setItem("xs-lib-sem", String(n)); } catch { /* ignore */ } }}>{n === 1 ? "First" : "Second"} semester</button>)}</div>)}
+      {(others.length > 0 || (bySemester && !other)) && (
+        <div className="flex gap-2">
+          {others.length > 0 && <select aria-label="Level" className="input !min-h-11 flex-1 !py-1 font-black" value={other ? "other" : "mine"} onChange={(e) => { setLvl(e.target.value === "other" ? "other" : "mine"); setF("all"); }}><option value="mine">My level</option><option value="other">Other levels</option></select>}
+          {bySemester && !other && <select aria-label="Semester" className="input !min-h-11 flex-1 !py-1 font-black" value={sem} onChange={(e) => { const n = Number(e.target.value); setSem(n); try { sessionStorage.setItem("xs-lib-sem", String(n)); } catch { /* ignore */ } }}><option value={1}>First semester</option><option value={2}>Second semester</option></select>}
+        </div>)}
       {showChips && (
         <div className="lib-chips" role="group" aria-label="Filter modules">
           {[{ id: "all", title: "All" }, ...groups.map((g) => ({ id: g.id, title: g.title })), { id: "progress", title: "In progress" }].map((c) => (
@@ -66,7 +69,7 @@ export function LibraryModules({ groups: ownGroups, others = [], recent, bySemes
             {g.tiles.map((t) => (
               <li key={t.code}>
                 <Link href={href(t.code)} className="lib-tile">
-                  <span className="lib-tile-cov" data-tone={g.title} data-solid={t.cover.includes("mod-l100") || undefined} data-med={["Anatomy", "Physiology", "Biochemistry"].includes(g.title) ? g.title : undefined}>
+                  <span className="lib-tile-cov" data-tone={g.title === "Biology" || g.title === "Zoology" ? "Biological" : g.title === "Chemistry" || g.title === "Pharmacy" ? "Chemical" : g.title === "Physics" || g.title === "Mathematics" || g.title === "Computing" || g.title === "General" ? "Physical" : areaOf(t.code)} data-solid={t.cover.includes("mod-l100") || undefined} data-med={["Anatomy", "Physiology", "Biochemistry"].includes(g.title) ? g.title : undefined}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     {!t.cover.includes("mod-l100") && !["Anatomy", "Physiology", "Biochemistry"].includes(g.title) && <img src={t.cover} alt="" className="lib-cov-wm" aria-hidden />}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
