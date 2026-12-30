@@ -1278,8 +1278,7 @@ html:not([data-pdf-dark]) .pdf-keep { display: none; }
 
 /* Anatomy module covers: a cut-out picture on a plain theme backdrop (no glow). */
 :root { --hero-bg: linear-gradient(135deg, #D6CBFA 0%, #A796EE 100%); }
-html[data-theme="dark"] { --hero-bg: linear-gradient(135deg, #43357F 0%, #271D52 100%); }
-html[data-theme="black"] { --hero-bg: linear-gradient(135deg, #251C47 0%, #0F0B20 100%); }
+/* medicine cover colours stay the same light colours in every theme */
 :has(> img[src*="/media/mod-ana"]):not(.lib-cont-item) { background: var(--hero-bg) !important; }
 img[src*="/media/mod-ana"] { object-fit: contain !important; object-position: center; padding: 6%; box-sizing: border-box; filter: none !important; mix-blend-mode: normal; }
 
@@ -1521,8 +1520,6 @@ html[data-theme="dark"] .fb-ok .fb-icon, html[data-theme="black"] .fb-ok .fb-ico
 
 /* Physiology (peach / golden pink) and Biochemistry (light blue): one cut-out picture per module on a theme backdrop with its own watermark. */
 :root { --phs-bg: linear-gradient(135deg, #FFDDBD 0%, #F6A58C 100%); --bch-bg: linear-gradient(135deg, #CFE9FF 0%, #86C1F4 100%); }
-html[data-theme="dark"] { --phs-bg: linear-gradient(135deg, #7E4B3B 0%, #4C2B2B 100%); --bch-bg: linear-gradient(135deg, #2C5280 0%, #1B3150 100%); }
-html[data-theme="black"] { --phs-bg: linear-gradient(135deg, #4C2C26 0%, #1E1010 100%); --bch-bg: linear-gradient(135deg, #1B3050 0%, #0B1424 100%); }
 :has(> img[src*="/media/mod-phs"]):not(.lib-cont-item):not(.lib-item-cov):not(.lib-mini) { background: var(--phs-bg) !important; }
 :has(> img[src*="/media/mod-bch"]):not(.lib-cont-item):not(.lib-item-cov):not(.lib-mini) { background: var(--bch-bg) !important; }
 img[src*="/media/mod-phs"], img[src*="/media/mod-bch"] { object-fit: contain !important; object-position: center; padding: 6%; box-sizing: border-box; filter: none !important; mix-blend-mode: normal; }
@@ -2134,5 +2131,4 @@ body[data-reader-rot] :is(.confirm-back, .rot-sheet) > * { max-height: 94vw !imp
 .lib-tile-cov[data-med="Biochemistry"] { --tone-s: #D3EFFD; }
 html[data-theme] .lib-tile-cov[data-med] { background: var(--tone-s); }
 .lib-tile-cov[data-med] .lib-cov-fg { inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
-html .lib-tile-cov[data-med] { background: var(--tone-s) !important; }
 html .lib-tile-cov[data-med] .lib-cov-wm { display: none !important; }

@@ -27,7 +27,7 @@ export function LibraryModules({ groups: ownGroups, others = [], recent, bySemes
   const all = useMemo(() => [...ownGroups, ...others].flatMap((g) => g.tiles), [ownGroups, others]);
   const byCode = useMemo(() => new Map(all.map((t) => [t.code, t])), [all]);
   const cont = recent.map((c) => byCode.get(c)).filter((t): t is Tile => !!t).slice(0, 4);
-  const showChips = all.length > 6 || groups.length > 1;
+  const showChips = false;
   const shown = groups
     .filter((g) => f === "all" || f === "progress" || g.id === f)
     .map((g) => ({ ...g, tiles: f === "progress" ? g.tiles.filter((t) => t.pct > 0 && t.pct < 100) : g.tiles }))

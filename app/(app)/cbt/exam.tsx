@@ -56,6 +56,7 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
   const [error, setError] = useState("");
   const ends = useRef(0);
   const [picking, setPicking] = useState(false);
+  const [nav, setNav] = useState(false);
   const [view, setView] = useState<"mine" | "other">(() => (modules.find((m) => m.id === (modules[0]?.id ?? ""))?.own === false ? "other" : "mine"));
   const hasOther = modules.some((m) => m.own === false), hasMine = modules.some((m) => m.own !== false);
   const shown = modules.filter((m) => (view === "other") === (m.own === false));
@@ -182,10 +183,12 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
       </div>
       <div className="flex gap-2"><button type="button" className="btn flex-1" disabled={at === 0} onClick={() => setAt(at - 1)}>Back</button>
         <button type="button" className="btn flex-1" disabled={at === paper.length - 1} onClick={() => setAt(at + 1)}>Next</button></div>
-      <div className="grid grid-cols-8 gap-1.5" aria-label="Jump to question">
-        {paper.map((x, i) => <button key={x.id} type="button" aria-label={`Question ${i + 1}${picked[x.id] ? ", answered" : ""}`} aria-current={i === at} onClick={() => setAt(i)}
-          className={`h-9 rounded-lg border-2 text-xs font-black ${i === at ? "border-info" : "border-line"} ${picked[x.id] ? "bg-info-soft" : ""}`}>{i + 1}</button>)}
-      </div>
+      <button type="button" aria-haspopup="dialog" onClick={() => setNav(true)} className="flex w-full items-center justify-between rounded-2xl border-2 border-b-4 border-line px-4 py-3 font-black active:translate-y-px"><span>Go to question</span><span className="flex items-center gap-2 text-sm text-muted">{answered} of {paper.length} answered<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg></span></button>
+      {nav && <div className="confirm-back" onClick={() => setNav(false)}><div role="dialog" aria-modal="true" aria-label="Jump to question" onClick={(e) => e.stopPropagation()} className="mx-auto w-full max-w-xl rounded-t-3xl bg-paper p-4" style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}>
+        <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-black">Questions</h2><button type="button" className="font-black text-info" onClick={() => setNav(false)}>Close</button></div>
+        <div className="grid max-h-[50dvh] grid-cols-6 gap-2 overflow-y-auto p-0.5">{paper.map((x, i) => <button key={x.id} type="button" aria-label={`Question ${i + 1}${picked[x.id] ? ", answered" : ""}`} aria-current={i === at} onClick={() => { setAt(i); setNav(false); }}
+          className={`h-11 rounded-xl border-2 text-sm font-black ${i === at ? "border-info" : "border-line"} ${picked[x.id] ? "bg-info-soft" : ""}`}>{i + 1}</button>)}</div>
+        <p className="pt-3 text-center text-xs font-bold text-muted">Blue means answered.</p></div></div>}
       {error && <p role="alert" className="font-bold text-bad">{error}</p>}
       <button type="button" className="btn btn-gold w-full" disabled={busy} onClick={() => { if (answered === paper.length || window.confirm(`You have answered ${answered} of ${paper.length}. Submit anyway?`)) void submit(); }}>{busy ? "Marking" : "Submit exam"}</button>
     </div>);

@@ -1,4 +1,3 @@
-import { PracticeButton } from "@/components/PracticeButton";
 import Link from "next/link";
 import { requireUser } from "@/lib/session";
 import { LibrarySearch, type SItem } from "@/components/LibrarySearch";
@@ -48,7 +47,6 @@ export default async function LibraryHome({ searchParams }: { searchParams: Prom
       <h1 className="text-2xl font-black flex-1 min-w-0">Library and Quiz</h1>
       {list.length > 0 && <ProgressRing pct={overall} done={allD} total={allT} />}
       <Link href="/subjects" aria-label="Add a subject" className="grid size-9 shrink-0 place-items-center rounded-full bg-gold text-black"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" aria-hidden><path d="M12 5v14M5 12h14" /></svg></Link>
-      {list.length > 0 && <PracticeButton label="all modules" blitzHref="/blitz" flashHref="/flashcards" />}
     </header>);
   return (<LibraryShell initial={tab} topLibrary={libTop} topQuiz={quizTop} quiz={<QuizHub />} library={<>
     {list.length > 0 && <LibrarySearch items={items} />}

@@ -181,7 +181,7 @@ function FeedList({ items, sug = [], resume = [] }: { items: F[]; sug?: P[]; res
     <ul className="divide-y divide-line">{rows.map((r, i) => {
       if ("sug" in r) { const start = (r.sug * 3) % Math.max(1, sug.length); const pick = [0, 1, 2].map((k) => sug[(start + k) % sug.length]).filter((p, k, a) => p && a.indexOf(p) === k);
         return (<li key={`sg${i}`} className="py-4"><div className="rounded-3xl border-2 border-line p-3 space-y-2"><h3 className="font-black px-1">People you may know</h3>
-          <ul className="flex gap-3 overflow-x-auto pb-1 snap-x">{pick.map((p) => <li key={p.id} className="snap-start shrink-0 w-[140px] rounded-2xl border-2 border-line p-3 text-center space-y-2">
+          <ul className="flex gap-3 overflow-x-auto pb-1 snap-x">{pick.map((p) => <li key={p.id} className="snap-start shrink-0 w-[140px] rounded-2xl border-2 border-line p-3 text-center space-y-2 [&_button]:w-full [&_button]:!px-1 [&_button]:!text-[11px]">
             <Link href={`/u/${p.username}`} className="grid justify-items-center gap-1"><Avatar avatar={p.avatar} name={p.name} size={56} /><span className="font-black truncate w-full text-sm">{p.name}</span></Link>
             <FollowButton id={p.id} initial={!!p.i_follow} small /></li>)}</ul></div></li>); }
       if ("card" in r) { const k = cards[r.card % cards.length]; return <Promo key={`pm${i}`} card={k.c} tone={k.tone} />; }
@@ -219,7 +219,7 @@ export function FriendsClient({ me, suggestions, feed, following, followers, res
       <label className="flex items-center gap-3 rounded-2xl border-2 border-b-4 border-line px-4 h-14 focus-within:border-info">
         <span className="text-info"><Icon name="atlas" size={26} /></span>
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name" aria-label="Search by name or username" className="flex-1 bg-transparent font-black text-base !outline-none focus:!outline-none focus-visible:!outline-none" style={{ outline: "none", boxShadow: "none" }} /></label>
-      {!q.trim() && suggestions.filter((p) => !gone.includes(p.id)).length > 0 && <ul className="flex gap-2 overflow-x-auto snap-x -mx-1 px-1 pb-1" aria-label="People you may know">{suggestions.filter((p) => !gone.includes(p.id)).slice(0, 12).map((p) => <li key={p.id} className="snap-start shrink-0 w-[118px] rounded-2xl border-2 border-line p-2 text-center space-y-1.5">
+      {!q.trim() && suggestions.filter((p) => !gone.includes(p.id)).length > 0 && <ul className="flex gap-2 overflow-x-auto snap-x -mx-1 px-1 pb-1" aria-label="People you may know">{suggestions.filter((p) => !gone.includes(p.id)).slice(0, 12).map((p) => <li key={p.id} className="snap-start shrink-0 w-[128px] rounded-2xl border-2 border-line p-2 text-center space-y-1.5 [&_button]:w-full [&_button]:!px-1 [&_button]:!text-[11px] [&_button]:whitespace-nowrap">
         <Link href={`/u/${p.username}`} className="grid justify-items-center gap-1"><Avatar avatar={p.avatar} name={p.name} size={44} /><span className="font-black truncate w-full text-xs">{p.name}</span></Link>
         <FollowButton id={p.id} initial={!!p.i_follow} small /></li>)}</ul>}
     </div>
