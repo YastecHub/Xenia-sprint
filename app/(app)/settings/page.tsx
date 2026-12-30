@@ -27,6 +27,8 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 
 export default async function Settings() {
   const { sb, isStaff } = await requireUser();
+  const [{ data: myTrack }, { data: trackRows }] = await Promise.all([sb.rpc("my_track"), sb.from("tracks").select("id,title")]);
+  const levelName = (trackRows ?? []).find((t) => t.id === myTrack)?.title as string | undefined;
   const plan = isStaff ? null : ((await sb.rpc("my_plan")).data as MyPlan | null);
   const paidPlan = plan?.state === "active" ? PLANS.find((p) => p.id === plan.plan) : undefined;
   const tag = paidPlan ? <span className="inline-flex items-center gap-1.5 text-sm font-black"><LeagueShield league={LEAGUES.find((l) => l.key === paidPlan.id)!} size={30} shield label={`${paidPlan.name} plan`} />{paidPlan.name}</span>
@@ -42,7 +44,7 @@ export default async function Settings() {
         <Group title="Account">
           <div data-noplay><Row href="/plans" title="Your plan and upgrade" extra={tag} /></div>
           <Row href="/referrals" title="Invite friends" />
-          {isStaff && <Row href="/level" title="My level" />}
+          <Row href="/level" title="My level" extra={levelName ? <span className="text-sm font-bold text-muted truncate max-w-[45%]">{levelName}</span> : undefined} />
           <Row href="/settings/preferences" title="Preferences" />
           <Row href="/settings/profile" title="Profile" />
           <Row href="/settings/notifications" title="Notifications" />
