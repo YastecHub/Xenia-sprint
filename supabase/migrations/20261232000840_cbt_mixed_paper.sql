@@ -1,0 +1,2 @@
+-- Medicine mock exam: one module at a time, about three quarters multiple choice and a quarter typed answers.
+-- Function cbt_paper_m(p_module uuid, p_count integer) is live in the database (same shape as cbt_paper, adds qtype and typed questions).

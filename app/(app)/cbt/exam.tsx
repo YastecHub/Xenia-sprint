@@ -3,11 +3,12 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { showXp } from "@/lib/xpToast";
+import { gradeXFast } from "@/lib/quizClient";
 
 type Mod = { id: string; code: string; title: string; cover: string; sem?: number; group?: string; own?: boolean; level?: string; lessons?: string[]; mixed?: boolean };
 const MED = ["Anatomy", "Physiology", "Biochemistry"];
-type Q = { id: string; stem: string; options: { id: string; text: string }[] };
-type Mark = { id: string; correct: string; why: string | null };
+type Q = { id: string; stem: string; qtype?: string; options: { id: string; text: string }[] };
+type Mark = { id: string; correct: string; why: string | null; ok?: boolean; key?: string };
 const SIZES = [20, 40, 60];
 /* Calculation papers (physics, maths) get one minute a question plus five; the rest get 45 seconds a question. */
 const seconds = (n: number, code: string) => /^(PHY|MTH)\b/i.test(code) ? (n + 5) * 60 : n * 45;
@@ -57,6 +58,7 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
   const ends = useRef(0);
   const [picking, setPicking] = useState(false);
   const [nav, setNav] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [view, setView] = useState<"mine" | "other">(() => (modules.find((m) => m.id === (modules[0]?.id ?? ""))?.own === false ? "other" : "mine"));
   const hasOther = modules.some((m) => m.own === false), hasMine = modules.some((m) => m.own !== false);
   const shown = modules.filter((m) => (view === "other") === (m.own === false));
@@ -73,7 +75,7 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
   const start = async () => {
     setError("");
         setBusy(true);
-    const { data, error: e } = await supabaseBrowser().rpc(chosen?.mixed ? "cbt_paper_c" : "cbt_paper", { p_module: mod, p_count: size });
+    const { data, error: e } = await supabaseBrowser().rpc(chosen?.mixed ? "cbt_paper_m" : "cbt_paper", { p_module: mod, p_count: size });
     setBusy(false);
     const qs = (data as Q[] | null) ?? [];
     if (e || !qs.length) { setError(e ? "The exam could not be loaded. Please try again." : "There are no questions for this course yet."); return; }
@@ -87,12 +89,21 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
     setBusy(true); setError("");
     const mixedNow = !!chosen?.mixed;
     const answers = Object.fromEntries(paper.map((q) => [q.id, picked[q.id] ?? ""]));
-    const { data, error: e } = await supabaseBrowser().rpc(mixedNow ? "cbt_mark_c" : "cbt_mark", { p_module: mod, p_answers: answers });
+    const mcqAns = Object.fromEntries(paper.filter((q) => q.qtype !== "type").map((q) => [q.id, picked[q.id] ?? ""]));
+    const { data, error: e } = await supabaseBrowser().rpc("cbt_mark", { p_module: mod, p_answers: mcqAns });
+    if (e) { setBusy(false); setError("Your paper could not be marked. Check your network and submit again."); return; }
+    const marked = ((data as Mark[] | null) ?? []).map((m) => ({ ...m, ok: picked[m.id] === m.correct }));
+    // Typed answers are marked one by one, the same way as in lessons.
+    const typed = await Promise.all(paper.filter((q) => q.qtype === "type").map(async (q) => {
+      const t = (picked[q.id] ?? "").trim();
+      if (!t) return { id: q.id, correct: "", why: null, ok: false } as Mark;
+      const g = await gradeXFast(q.id, t);
+      return { id: q.id, correct: "", why: g?.explanation ?? null, ok: !!g?.correct, key: g && !g.correct ? String(g.key ?? "") : t } as Mark;
+    }));
     setBusy(false);
-    if (e) { setError("Your paper could not be marked. Check your network and submit again."); return; }
-    const marked = (data as Mark[] | null) ?? [];
-    setMarks(new Map(marked.map((m) => [m.id, m])));
-    const good = marked.filter((m) => picked[m.id] === m.correct).length;
+    const all = [...marked, ...typed];
+    setMarks(new Map(all.map((m) => [m.id, m])));
+    const good = all.filter((m) => m.ok).length;
     if (!mixedNow) void supabaseBrowser().rpc("cbt_record", { p_module: mod, p_answers: answers, p_secs: Math.max(0, seconds(paper.length, chosen?.code ?? "") - left) });
     void supabaseBrowser().rpc("award_exam", { p_module: mod, p_n: paper.length, p_good: good, p_secs: Math.max(0, seconds(paper.length, chosen?.code ?? "") - left), p_limit: seconds(paper.length, chosen?.code ?? "") }).then((r) => { if (typeof r.data === "number" && r.data > 0) showXp(r.data, "Mock exam finished"); });
     window.scrollTo({ top: 0 });
@@ -156,13 +167,15 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
     </div>);
 
   if (marks) {
-    const score = paper.filter((q) => picked[q.id] && marks.get(q.id)?.correct === picked[q.id]).length;
+    const score = paper.filter((q) => marks.get(q.id)?.ok).length;
     return (
       <div className="max-w-xl mx-auto space-y-3">
         <div className="card text-center space-y-2"><h1 className="text-3xl">{score} of {paper.length}</h1><p className="font-bold text-muted">{Math.round((score / paper.length) * 100)}%</p>
           <button type="button" className="btn btn-gold w-full" onClick={() => { setPaper(null); setMarks(null); router.refresh(); }}>Take another</button></div>
         {paper.map((q, i) => { const m = marks.get(q.id), mine = picked[q.id]; return (
           <div key={q.id} className="card space-y-2"><p className="font-black">{i + 1}. {q.stem}</p>
+            {q.qtype === "type" && <p className={`rounded-xl px-3 py-2 text-sm font-bold ${m?.ok ? "bg-ok-soft text-ok" : "bg-bad-soft text-bad-dark"}`}>{m?.ok ? "Correct: " : "Your answer: "}{mine || "(blank)"}</p>}
+            {q.qtype === "type" && !m?.ok && m?.key && <p className="rounded-xl bg-ok-soft px-3 py-2 text-sm font-bold text-ok">Correct answer: {m.key}</p>}
             {q.options.filter((o) => o.id === m?.correct || o.id === mine).map((o) => (
               <p key={o.id} className={`rounded-xl px-3 py-2 text-sm font-bold ${o.id === m?.correct ? "bg-ok-soft text-ok" : "bg-bad-soft text-bad-dark"}`}>{o.id === m?.correct ? "Correct answer: " : "Your answer: "}{o.text}</p>))}
             {!mine && <p className="text-sm font-bold text-muted">You did not answer this one.</p>}
@@ -173,13 +186,15 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
 
   const q = paper[at], answered = paper.filter((x) => picked[x.id]).length;
   return (
-    <div className="max-w-xl mx-auto space-y-4">
-      <div className="flex items-center justify-between font-black"><span>Question {at + 1} of {paper.length}</span><span className={`sec-chip ${left < 60 ? "!bg-bad-soft !text-bad-dark" : ""}`} role="timer">{clock(left)}</span></div>
+    <div className="fixed inset-0 z-[120] overflow-y-auto bg-[var(--page-bg,var(--color-snow))]" style={{ paddingTop: "env(safe-area-inset-top, 0px)", paddingBottom: "env(safe-area-inset-bottom, 0px)" }}>
+    <div className="max-w-xl mx-auto space-y-4 p-4">
+      <div className="flex items-center gap-3 font-black"><button type="button" aria-label="Leave the exam" onClick={() => setLeaving(true)} className="grid size-9 place-items-center text-muted"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button><span className="flex-1">Question {at + 1} of {paper.length}</span><span className={`sec-chip ${left < 60 ? "!bg-bad-soft !text-bad-dark" : ""}`} role="timer">{clock(left)}</span></div>
       <h1 className="text-xl leading-snug">{q.stem}</h1>
+      {q.qtype === "type" ? <textarea aria-label="Your answer" rows={4} className="input w-full" placeholder="Type your answer" value={picked[q.id] ?? ""} onChange={(e) => setPicked((p) => ({ ...p, [q.id]: e.target.value }))} /> :
       <div className="space-y-2" role="radiogroup" aria-label="Answers">
         {q.options.map((o) => <button key={o.id} type="button" role="radio" aria-checked={picked[q.id] === o.id} onClick={() => setPicked((p) => ({ ...p, [q.id]: o.id }))}
           className={`w-full text-left rounded-2xl border-2 border-b-4 p-4 font-bold ${picked[q.id] === o.id ? "border-info bg-info-soft" : "border-line"}`}>{o.text}</button>)}
-      </div>
+      </div>}
       <div className="flex gap-2"><button type="button" className="btn flex-1" disabled={at === 0} onClick={() => setAt(at - 1)}>Back</button>
         <button type="button" className="btn flex-1" disabled={at === paper.length - 1} onClick={() => setAt(at + 1)}>Next</button></div>
       <button type="button" aria-haspopup="dialog" onClick={() => setNav(true)} className="flex w-full items-center justify-between rounded-2xl border-2 border-b-4 border-line px-4 py-3 font-black active:translate-y-px"><span>Go to question</span><span className="flex items-center gap-2 text-sm text-muted">{answered} of {paper.length} answered<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg></span></button>
@@ -190,5 +205,9 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
         <p className="pt-3 text-center text-xs font-bold text-muted">Blue means answered.</p></div></div>}
       {error && <p role="alert" className="font-bold text-bad">{error}</p>}
       <button type="button" className="btn btn-gold w-full" disabled={busy} onClick={() => { if (answered === paper.length || window.confirm(`You have answered ${answered} of ${paper.length}. Submit anyway?`)) void submit(); }}>{busy ? "Marking" : "Submit exam"}</button>
-    </div>);
+      {leaving && <div className="confirm-back" onClick={() => setLeaving(false)}><div role="alertdialog" aria-modal="true" aria-label="Leave the exam" onClick={(e) => e.stopPropagation()} className="mx-auto w-full max-w-xl space-y-3 rounded-t-3xl bg-paper p-5" style={{ paddingBottom: "calc(1.25rem + env(safe-area-inset-bottom, 0px))" }}>
+        <h2 className="text-xl font-black">Leave the exam?</h2><p className="font-semibold text-muted">Your paper is marked now and you see your score.</p>
+        <button type="button" className="btn btn-gold w-full" disabled={busy} onClick={() => { setLeaving(false); void submit(); }}>Leave and see my score</button>
+        <button type="button" className="w-full min-h-11 font-black text-muted" onClick={() => setLeaving(false)}>Keep going</button></div></div>}
+    </div></div>);
 }
