@@ -75,7 +75,8 @@ export function PromoPopup() {
       // First time only: new learners meet the tour and the crew first, then the offer opens by itself.
       const tryShow = () => {
         const g = gate.get();
-        if (g.tour || g.party || g.push || document.querySelector('[aria-modal="true"]')) return false;
+        // In the last three days nothing else holds it back, except a quiz page or another open pop-up.
+        if (endDays !== null ? (QUIET.some((q) => location.pathname.startsWith(q)) || document.querySelector('[aria-modal="true"]')) : (g.tour || g.party || g.push || document.querySelector('[aria-modal="true"]'))) return false;
         if (endDays !== null) { setAuto(false); setOpened(true); } else { setAuto(true); setLeft(SKIP_AFTER); setOpened(false); }
         setOpen(true);
         try { localStorage.setItem(key, "1"); localStorage.setItem(SHOWN, "1"); } catch { /* ignore */ }
