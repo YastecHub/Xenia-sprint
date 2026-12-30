@@ -62,7 +62,7 @@ export function PromoPopup() {
     const t = setTimeout(async () => {
       if (document.documentElement.hasAttribute("data-play")) return; // no payments in the Play Store app
       const sb = supabaseBrowser();
-      if (new URLSearchParams(location.search).get("promo") === "preview") { { const q = new URLSearchParams(location.search); setOffer({ show: true, price: Number(q.get("price")) || 800, normal: Number(q.get("normal")) || 1600, days_left: 3, referred: q.get("referred") === "1", seen: true }); return; } } // owner preview: nothing is saved
+      if (new URLSearchParams(location.search).get("promo") === "preview") { { const q = new URLSearchParams(location.search); const dl = q.get("days") === null ? 3 : Math.max(0, Math.min(3, Number(q.get("days")) || 0)); setOffer({ show: true, price: Number(q.get("price")) || 800, normal: Number(q.get("normal")) || 1600, days_left: dl, referred: q.get("referred") === "1", seen: true }); setAuto(false); setOpened(true); setOpen(true); return; } } // owner preview: nothing is saved
       const { data } = await sb.rpc("promo_offer");
       const o = data as Offer | null;
       if (!live || !o?.show) return;
