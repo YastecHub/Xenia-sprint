@@ -37,7 +37,7 @@ export default async function Subjects({ searchParams }: { searchParams: Promise
         <section className="space-y-3" aria-label={l.title}>
           <Link href="/subjects" className="font-black text-info text-sm">&larr; All levels</Link>
           <div><h2 className="text-xl">{l.title}</h2><p className="text-sm text-muted">Study these without changing level. They earn no XP and stay off this level&apos;s leaderboard.</p></div>
-          <SemesterTabs panels={[1, 2, 3].map((n) => {
+          <SemesterTabs panels={[1, 2, 3].filter((n) => n < 3 || l.added.some((c) => c.modules.some((m) => m.semester === 3)) || l.more.some((o) => o.codes.some((m) => m.semester === 3))).map((n) => {
             const sems = (x: { code: string; semester: number }[]) => x.filter((m) => m.semester === n).map((m) => m.code).filter(Boolean).join(", ");
             const has = (x: { code: string; semester: number }[]) => x.some((m) => m.semester === n) || (n === 1 && x.length === 0);
             const added = l.added.filter((c) => has(c.modules)), more = l.more.filter((o) => has(o.codes));
