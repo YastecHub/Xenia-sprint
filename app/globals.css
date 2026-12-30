@@ -2134,3 +2134,5 @@ body[data-reader-rot] :is(.confirm-back, .rot-sheet) > * { max-height: 94vw !imp
 .lib-tile-cov[data-med="Biochemistry"] { --tone-s: #D3EFFD; }
 html[data-theme] .lib-tile-cov[data-med] { background: var(--tone-s); }
 .lib-tile-cov[data-med] .lib-cov-fg { inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+html .lib-tile-cov[data-med] { background: var(--tone-s) !important; }
+html .lib-tile-cov[data-med] .lib-cov-wm { display: none !important; }
