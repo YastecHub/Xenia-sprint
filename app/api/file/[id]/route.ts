@@ -1,4 +1,4 @@
-import { PDFDocument, PDFDict, PDFName, PDFNumber } from "pdf-lib";
+import { PDFDocument, PDFDict, PDFName, PDFNumber, rgb } from "pdf-lib";
 import { isFreeNote } from "@/lib/freeNotes";
 import { HIDDEN } from "@/lib/driveProbe";
 import { supabaseServer } from "@/lib/supabase/server";
@@ -37,6 +37,27 @@ async function withDiagrams(made: Uint8Array, stored: URL, cookie: string) {
   return doc.save();
 }
 
+/** A landscape slide deck as tall pages: three slides under one another on paper, so it fills a phone screen like the written notes. */
+async function stacked(stored: URL, cookie: string) {
+  const file = await readAsset("own", stored.pathname.slice("/own/".length)).catch(async () => {
+    const res = await fetch(stored, { headers: { cookie } }); if (!res.ok) throw new Error(`file ${stored.pathname} ${res.status}`);
+    return res.arrayBuffer();
+  });
+  const old = await PDFDocument.load(file);
+  const out = await PDFDocument.create();
+  const pages = await out.embedPages(old.getPages());
+  const W = 480, M = 12, GAP = 10, PER = 3;
+  const w = W - M * 2, hs = pages.map((p) => (p.height * w) / p.width);
+  for (let i = 0; i < pages.length; i += PER) {
+    const group = pages.slice(i, i + PER), H = M * 2 + group.reduce((n, _, k) => n + hs[i + k], 0) + GAP * (PER - 1);
+    const pg = out.addPage([W, H]);
+    pg.drawRectangle({ x: 0, y: 0, width: W, height: H, color: rgb(1, 0.992, 0.958) });
+    let y = H - M;
+    group.forEach((p, k) => { const h = hs[i + k]; y -= h; pg.drawPage(p, { x: M, y, width: w, height: h }); y -= GAP; });
+  }
+  return out.save();
+}
+
 /** A written deck as tall pages. Diagram pages of the ready-made file are kept at the end. */
 async function written(note: HandData, stored?: URL, cookie = "") {
   let out = await handPdf(note);
@@ -68,6 +89,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   if (id.startsWith("own-")) {
     const stored = new URL(`/own/${id.slice(4)}.pdf`, req.url);
     try { const note = await loadDeck(sb, id); if (note) return await written(note, stored, req.headers.get("cookie") ?? ""); } catch (e) { console.error("hand-notes", id, e); }
+    // Ready-made landscape decks (anatomy, PHS 201a) come as tall pages too.
+    try { const out = await stacked(stored, req.headers.get("cookie") ?? ""); return new Response(Buffer.from(out), { headers: { "Content-Type": "application/pdf", "Cache-Control": "private, max-age=3600", "Content-Disposition": "inline" } }); } catch (e) { console.error("stack", id, e); }
     return Response.redirect(stored, 307);
   }
   const [a, b] = await Promise.all([
