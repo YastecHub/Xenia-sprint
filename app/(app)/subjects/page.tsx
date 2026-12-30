@@ -37,18 +37,24 @@ export default async function Subjects({ searchParams }: { searchParams: Promise
         <section className="space-y-3" aria-label={l.title}>
           <Link href="/subjects" className="font-black text-info text-sm">&larr; All levels</Link>
           <div><h2 className="text-xl">{l.title}</h2><p className="text-sm text-muted">Study these without changing level. They earn no XP and stay off this level&apos;s leaderboard.</p></div>
-          <ul className="space-y-3">
-            {l.added.map((c) => (
-              <li key={c.id} className="card flex items-center gap-2">
-                <span className="min-w-0 flex-1"><span className="block font-black">{c.title}</span><span className="block text-xs font-bold text-muted">{codes(c.modules)}</span></span>
-                <Link className="btn btn-gold !min-h-10 !px-4 shrink-0" href={`/learn?c=${c.slug}`}>Open</Link>
-                <form action={enrolAction} className="shrink-0"><input type="hidden" name="course" value={c.id} /><input type="hidden" name="op" value="leave" /><SubmitButton busy="Removing" className="btn !min-h-10 !px-3">Remove</SubmitButton></form>
-              </li>))}
-            {l.more.map((o) => (
-              <li key={o.id} className="card"><form action={addOtherSubjectAction} className="flex items-center gap-3"><input type="hidden" name="course" value={o.id} />
-                <span className="min-w-0 flex-1"><span className="block font-black">{o.title}</span><span className="block text-xs font-bold text-muted">{codes(o.codes)}</span></span>
-                <SubmitButton busy="Adding" className="btn !min-h-10 !px-4 shrink-0">Add</SubmitButton></form></li>))}
-          </ul>
+          <SemesterTabs panels={[1, 2, 3].map((n) => {
+            const sems = (x: { code: string; semester: number }[]) => x.filter((m) => m.semester === n).map((m) => m.code).filter(Boolean).join(", ");
+            const has = (x: { code: string; semester: number }[]) => x.some((m) => m.semester === n) || (n === 1 && x.length === 0);
+            const added = l.added.filter((c) => has(c.modules)), more = l.more.filter((o) => has(o.codes));
+            if (!added.length && !more.length) return null;
+            return (<ul className="space-y-3">
+              {added.map((c) => (
+                <li key={c.id} className="card flex items-center gap-2">
+                  <span className="min-w-0 flex-1"><span className="block font-black">{c.title}</span><span className="block text-xs font-bold text-muted">{sems(c.modules)}</span></span>
+                  <Link className="btn btn-gold !min-h-10 !px-4 shrink-0" href={`/learn?c=${c.slug}`}>Open</Link>
+                  <form action={enrolAction} className="shrink-0"><input type="hidden" name="course" value={c.id} /><input type="hidden" name="op" value="leave" /><SubmitButton busy="Removing" className="btn !min-h-10 !px-3">Remove</SubmitButton></form>
+                </li>))}
+              {more.map((o) => (
+                <li key={o.id} className="card"><form action={addOtherSubjectAction} className="flex items-center gap-3"><input type="hidden" name="course" value={o.id} />
+                  <span className="min-w-0 flex-1"><span className="block font-black">{o.title}</span><span className="block text-xs font-bold text-muted">{sems(o.codes)}</span></span>
+                  <SubmitButton busy="Adding" className="btn !min-h-10 !px-4 shrink-0">Add</SubmitButton></form></li>))}
+            </ul>);
+          })} />
         </section>); })() : levels.length > 0 && <section className="space-y-3 pt-2" aria-label="Other levels">
         <div><h2 className="text-lg">Other levels</h2><p className="text-sm text-muted">Pick a level, then the subjects you want. No change of level, no XP.</p></div>
         <ul className="grid grid-cols-1 gap-3">

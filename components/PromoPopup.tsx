@@ -5,7 +5,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { gate } from "@/lib/promptGate";
 import { Bee } from "@/components/Bee";
 
-type Offer = { show: boolean; price?: number; normal?: number; days_left?: number; referred?: boolean; seen?: boolean };
+type Offer = { show: boolean; price?: number; normal?: number; days_left?: number; referred?: boolean; seen?: boolean; renew?: boolean };
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 const SKIP_AFTER = 4; // seconds before Skip appears
 
@@ -64,13 +64,19 @@ export function PromoPopup() {
       const sb = supabaseBrowser();
       if (new URLSearchParams(location.search).get("promo") === "preview") { { const q = new URLSearchParams(location.search); const dl = q.get("days") === null ? 3 : Math.max(0, Math.min(3, Number(q.get("days")) || 0)); setOffer({ show: true, price: Number(q.get("price")) || 800, normal: Number(q.get("normal")) || 1600, days_left: dl, referred: q.get("referred") === "1", seen: true }); setAuto(false); setOpened(true); setOpen(true); return; } } // owner preview: nothing is saved
       const { data } = await sb.rpc("promo_offer");
-      const o = data as Offer | null;
+      let o = data as Offer | null;
+      if (!o?.show) {
+        // Someone who has paid gets the same reminder in the last three days of their plan, unless a saved card renews it by itself.
+        const { data: pl } = await sb.rpc("my_plan");
+        const p = pl as { state?: string; days_left?: number; auto_renew?: boolean; card?: unknown; prices?: { bronze?: number } } | null;
+        if (p?.state === "active" && typeof p.days_left === "number" && p.days_left <= 3 && !(p.auto_renew && p.card) && p.prices?.bronze) o = { show: true, price: p.prices.bronze, normal: p.prices.bronze, days_left: p.days_left, renew: true };
+      }
       if (!live || !o?.show) return;
       setOffer(o);
-      void sb.rpc("promo_mark_seen"); // the offer price holds from the moment it has been shown
+      if (!o.renew) void sb.rpc("promo_mark_seen"); // the offer price holds from the moment it has been shown
       // In the last three days of the free trial the offer opens by itself once a day, showing the days left.
       const endDays = typeof o.days_left === "number" && o.days_left <= 3 ? Math.max(0, o.days_left) : null;
-      const key = endDays !== null ? `xs-trial-end:${endDays}` : SHOWN;
+      const key = endDays !== null ? `${o.renew ? "xs-plan-end" : "xs-trial-end"}:${endDays}` : SHOWN;
       try { if (localStorage.getItem(key)) return; } catch { /* show it */ }
       // First time only: new learners meet the tour and the crew first, then the offer opens by itself.
       const tryShow = () => {
@@ -91,7 +97,7 @@ export function PromoPopup() {
 
   // A friend's code used while the gift is on screen changes the price: look again when the learner moves around or comes back to the app.
   useEffect(() => {
-    if (!offer?.show || new URLSearchParams(location.search).get("promo") === "preview") return;
+    if (!offer?.show || offer.renew || new URLSearchParams(location.search).get("promo") === "preview") return;
     let live = true;
     const look = async () => { const { data } = await supabaseBrowser().rpc("promo_offer"); const o = data as Offer | null; if (!live) return; if (!o?.show) { setOpen(false); setOffer(null); return; } if (o.price !== offer.price) setOffer((cur) => (cur ? { ...cur, ...o } : cur)); };
     void look();
@@ -128,7 +134,7 @@ export function PromoPopup() {
   const days = offer.days_left ?? 0;
   const quiet = QUIET.some((q) => path?.startsWith(q));
   return (<>
-    {!open && !quiet && pos && (
+    {!open && !quiet && pos && !offer.renew && (
       <button type="button" aria-label={`Bonus offer: pay ${naira(offer.price)} for your first month`} className={`promo-fab ${drag ? "drag" : ""}`} style={{ left: pos.x, top: pos.y }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
         <span className="promo-fab-art"><Gift /></span><span className="promo-fab-tag">{naira(offer.price)}</span>
       </button>)}
@@ -143,21 +149,21 @@ export function PromoPopup() {
           <span className="promo-zen"><Bee pose="celebrate" size={128} /></span>
           {opened && <span className="promo-burst" aria-hidden>{Array.from({ length: 10 }).map((_, i) => <i key={i} style={{ ["--a" as string]: `${i * 36}deg`, ["--c" as string]: ["#FFC800", "#1CB0F6", "#FF4B4B", "#58CC02", "#CE82FF"][i % 5] }} />)}</span>}
         </div>
-        {opened && days <= 3 && <h2 className="promo-title">{days <= 0 ? "Your free trial ends today" : `${days} day${days === 1 ? "" : "s"} left in your free trial`}</h2>}
+        {opened && days <= 3 && <h2 className="promo-title">{offer.renew ? (days <= 0 ? "Your plan ends today" : `${days} day${days === 1 ? "" : "s"} left on your plan`) : days <= 0 ? "Your free trial ends today" : `${days} day${days === 1 ? "" : "s"} left in your free trial`}</h2>}
         {!opened ? (<>
           <h2 className="promo-title">A gift for you</h2>
           <p className="promo-sub">Tap to open it</p>
         </>) : (<div className="promo-reveal">
-          <p className="promo-price"><s>{naira(offer.normal)}</s><b>{naira(offer.price)}</b></p>
+          <p className="promo-price">{!offer.renew && <s>{naira(offer.normal)}</s>}<b>{naira(offer.price)}</b></p>
           {offer.referred && <p className="promo-chip">Friend&apos;s code applied</p>}
-          <p className="promo-sub">{days <= 3 ? `Pay ${naira(offer.price)} now instead of ${naira(offer.normal)} next month. ` : ""}Your first month, if you pay before your free trial ends. It starts counting after the trial.</p>
+          <p className="promo-sub">{offer.renew ? "Renew now so you keep learning without a break. It adds a month after your current plan ends." : null}{!offer.renew && days <= 3 ? `Pay ${naira(offer.price)} now instead of ${naira(offer.normal)} next month. ` : ""}Your first month, if you pay before your free trial ends. It starts counting after the trial.</p>
           {err && <p className="promo-err" role="alert">{err}</p>}
         </div>)}
       </div>
       <div className="promo-foot">
         {!opened
           ? <button type="button" className="promo-pay" onClick={() => setOpened(true)}>Open it</button>
-          : <><button type="button" className="promo-pay" disabled={busy} onClick={pay}>{busy ? "Opening payment…" : `Pay ${naira(offer.price)} now`}</button>
+          : <><button type="button" className="promo-pay" disabled={busy} onClick={pay}>{busy ? "Opening payment…" : `${offer.renew ? "Renew for" : "Pay"} ${naira(offer.price)} now`}</button>
             <p className="promo-fine">One month. No automatic renewal.</p></>}
       </div>
     </div>)}
