@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { showXp } from "@/lib/xpToast";
 
-type Mod = { id: string; code: string; title: string; cover: string; sem?: number; group?: string };
+type Mod = { id: string; code: string; title: string; cover: string; sem?: number; group?: string; own?: boolean; level?: string; lessons?: string[]; mixed?: boolean };
+const MED = ["Anatomy", "Physiology", "Biochemistry"];
 type Q = { id: string; stem: string; options: { id: string; text: string }[] };
 type Mark = { id: string; correct: string; why: string | null };
 const SIZES = [20, 40, 60];
@@ -55,7 +56,10 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
   const [error, setError] = useState("");
   const ends = useRef(0);
   const [picking, setPicking] = useState(false);
-  const sems = [...new Set(modules.map((x) => x.sem ?? 1))].sort();
+  const [view, setView] = useState<"mine" | "other">(() => (modules.find((m) => m.id === (modules[0]?.id ?? ""))?.own === false ? "other" : "mine"));
+  const hasOther = modules.some((m) => m.own === false), hasMine = modules.some((m) => m.own !== false);
+  const shown = modules.filter((m) => (view === "other") === (m.own === false));
+  const sems = [...new Set(shown.map((x) => x.sem ?? 1))].sort();
   const [sem, setSem] = useState(1);
   const chosen = modules.find((m) => m.id === mod);
   useEffect(() => {
@@ -66,7 +70,10 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
   }, [picking]);
 
   const start = async () => {
-    setBusy(true); setError("");
+    setError("");
+    /* Medicine papers mix question styles (true or false, matching, typing and more), so they run in the exam player. */
+    if (chosen?.mixed && chosen.lessons?.length) { setBusy(true); router.push(`/blitz/all/play?l=${chosen.lessons.join(",")}&lv=mixed&ty=all&n=${size}&o=random&st=all&s=45&x=1`); return; }
+    setBusy(true);
     const { data, error: e } = await supabaseBrowser().rpc("cbt_paper", { p_module: mod, p_count: size });
     setBusy(false);
     const qs = (data as Q[] | null) ?? [];
@@ -131,17 +138,19 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
       {picking && <div className="confirm-back" onClick={() => setPicking(false)}>
         <div role="dialog" aria-modal="true" aria-label="Choose a course" onClick={(e) => e.stopPropagation()} className="mx-auto flex max-h-[80dvh] w-full max-w-xl flex-col rounded-t-3xl bg-paper p-4" style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}>
           <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-black">Choose a course</h2><button type="button" className="font-black text-info" onClick={() => setPicking(false)}>Close</button></div>
+          {hasOther && hasMine && <div className="seg mb-3" role="tablist" aria-label="Level"><button type="button" role="tab" aria-selected={view === "mine"} className={view === "mine" ? "on" : ""} onClick={() => { setView("mine"); setSem(1); }}>My level</button><button type="button" role="tab" aria-selected={view === "other"} className={view === "other" ? "on" : ""} onClick={() => { setView("other"); setSem(1); }}>Other levels</button></div>}
           {sems.length > 1 && <div className="seg mb-3" role="tablist" aria-label="Semester">{sems.map((n) => <button key={n} type="button" role="tab" aria-selected={sem === n} className={sem === n ? "on" : ""} onClick={() => setSem(n)}>{["First", "Second", "Third"][n - 1]} semester</button>)}</div>}
-          <ul className="lib-grid min-h-0 content-start overflow-y-auto p-0.5">{modules.filter((m) => sems.length < 2 || (m.sem ?? 1) === sem).map((m) => { const on = m.id === mod; const solid = m.cover.includes("mod-l100"); return (
+          <div className="min-h-0 overflow-y-auto space-y-3 p-0.5">{[...new Set(shown.map((m) => (view === "other" ? m.level ?? "" : "")))].map((lv) => (<div key={lv} className="space-y-2">{lv && <h3 className="px-1 font-black">{lv}</h3>}
+          <ul className="lib-grid content-start p-0">{shown.filter((m) => (sems.length < 2 || (m.sem ?? 1) === sem) && (view !== "other" || (m.level ?? "") === lv)).map((m) => { const on = m.id === mod; const solid = m.cover.includes("mod-l100"); return (
             <li key={m.id}><button type="button" aria-pressed={on} onClick={() => { setMod(m.id); setPicking(false); setError(""); }} className="lib-tile w-full text-left" style={on ? { outline: "3px solid #FFC800" } : undefined}>
-              <span className="lib-tile-cov" data-tone={m.group} data-solid={solid || undefined}>
+              <span className="lib-tile-cov" data-tone={m.group} data-solid={solid || undefined} data-med={MED.includes(m.group ?? "") ? m.group : undefined}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {!solid && <img src={m.cover} alt="" className="lib-cov-wm" aria-hidden />}
+                {!solid && !MED.includes(m.group ?? "") && <img src={m.cover} alt="" className="lib-cov-wm" aria-hidden />}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={m.cover} alt="" className="lib-cov-fg" />
               </span>
               <span className="lib-tile-tx"><span className="block font-black">{m.code}</span><span className="block text-xs font-semibold text-muted lib-tile-title">{m.title}</span></span>
-            </button></li>); })}</ul>
+            </button></li>); })}</ul></div>))}</div>
         </div>
       </div>}
     </div>);

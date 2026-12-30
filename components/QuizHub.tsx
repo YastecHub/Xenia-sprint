@@ -5,7 +5,7 @@ export function QuizHub() {
   const tile = "flex flex-col rounded-3xl border-2 border-b-4 border-line bg-paper overflow-hidden active:translate-y-px";
   const tiles = [
     { href: "/blitz", bg: "linear-gradient(135deg,#6FD916,#3FA300)", art: "practice", k: "Practice", t: "Learn as you go", d: "Pick topics, number and level. Each answer is explained." },
-    { href: "/blitz?mode=exam", bg: "linear-gradient(135deg,#FFD84D,#FFAE00)", art: "exam", k: "Exam", t: "Sit it for real", d: "Timed, random, and nothing explained until the end." },
+    { href: "/cbt", bg: "linear-gradient(135deg,#FFD84D,#FFAE00)", art: "exam", k: "Exam", t: "Sit it for real", d: "Timed, random, and nothing explained until the end." },
     { href: "/lobby", bg: "linear-gradient(135deg,#FF86B8,#FF4B91)", art: "friends", k: "Play with friends", t: "Lobby games", d: "Open a lobby, share the code and compete." },
     { href: "/blitz/mine", bg: "linear-gradient(135deg,#3DDBC4,#0FA897)", art: "own", k: "Create your own", t: "Quiz from your slides", d: "Upload a PDF, slides or notes, or paste text. Get a quiz and flashcards." },
   ];
