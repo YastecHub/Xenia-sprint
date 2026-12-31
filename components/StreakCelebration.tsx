@@ -11,6 +11,7 @@ import { StreakMilestone } from "@/components/StreakMilestone";
 type Ev =
   | { kind: "saved"; days: number; streak: number; freezes: number }
   | { kind: "broken"; lost: number; freezes: number }
+  | { kind: "restored"; what: "freeze" | "streak" | "both"; streak: number; freezes: number }
   | { kind: "milestone"; milestone: number; streak: number; freezes: number; earned: boolean };
 
 const LINE: Record<number, string> = {
@@ -50,7 +51,13 @@ export function StreakCelebration() {
       if (data && typeof data === "object") setEv(data as Ev);
     } finally { busy.current = false; }
   }, []);
-  useEffect(() => { const fromLesson = prevPath.current.startsWith("/lesson"); prevPath.current = path ?? ""; void check(fromLesson); }, [path, check]);
+  /* ?streakPreview=freeze|streak|both shows the restored screen without touching anything. */
+  const preview = useRef<string | null>(null);
+  useEffect(() => {
+    const p = new URLSearchParams(location.search).get("streakPreview");
+    if (p === "freeze" || p === "streak" || p === "both") { preview.current = p; setEv({ kind: "restored", what: p, streak: 5, freezes: p === "streak" ? 1 : 2 }); }
+  }, []);
+  useEffect(() => { if (preview.current) return; const fromLesson = prevPath.current.startsWith("/lesson"); prevPath.current = path ?? ""; void check(fromLesson); }, [path, check]);
   useEffect(() => { void supabaseBrowser().auth.getUser().then(async ({ data }) => { if (!data.user) return; const { data: p } = await supabaseBrowser().from("profiles").select("display_name").eq("id", data.user.id).maybeSingle(); setName((p?.display_name as string) ?? ""); }); }, []);
   useEffect(() => {
     const on = () => { if (document.visibilityState === "visible") void check(); };
@@ -66,8 +73,31 @@ export function StreakCelebration() {
   const done = () => {
     const m = ev.kind === "milestone" ? ev.milestone : 0;
     setEv(null);
+    if (preview.current) return;
     void supabaseBrowser().rpc("streak_ack", { p_milestone: m }).then(() => check(true));
   };
+  if (ev.kind === "restored") {
+    const f = ev.what === "freeze" || ev.what === "both", st = ev.what === "streak" || ev.what === "both";
+    const title = ev.what === "both" ? "Streak and freeze restored" : st ? "Streak restored" : "Streak freeze restored";
+    const line = ev.what === "both" ? `The app was very busy yesterday and your streak was cut short and a freeze was used. We have put both back. Your streak is ${ev.streak}.`
+      : st ? `The app was very busy yesterday and your streak was cut short. We have put it back. Your streak is ${ev.streak}.`
+      : "The app was very busy yesterday and a streak freeze was used up. We have given it back to you.";
+    return createPortal(
+      <div className="sc-overlay" role="dialog" aria-modal="true" aria-label={title}>
+        <div className="sc-glow" aria-hidden="true" />
+        <div className="sc-body">
+          <Bee pose="celebrate" size={150} />
+          {st ? (<div className="sc-count"><span className="sc-flame"><Icon name="fire" size={92} /></span><span className="sc-num">{ev.streak}</span></div>) : <FreezeIcon size={64} className="sc-freeze" />}
+          <h1 className="sc-title">{title}</h1>
+          <p className="sc-line">{line}</p>
+          <div className="sc-freeze-note">
+            <FreezeIcon size={22} />
+            <span>{f ? `You have ${ev.freezes} streak freeze${ev.freezes === 1 ? "" : "s"} ready.` : `${ev.freezes} freeze${ev.freezes === 1 ? "" : "s"} ready. You earn one for every 7 days in a row.`}</span>
+          </div>
+          <button type="button" className="sc-go" onClick={done} aria-label="Continue" autoFocus><Icon name="check" size={34} /></button>
+        </div>
+      </div>, document.body);
+  }
   if (ev.kind === "broken") return createPortal(
     <div className="sc-overlay sc-sad" role="dialog" aria-modal="true" aria-label="Streak ended">
       <div className="sc-glow sc-glow-dim" aria-hidden="true" />
