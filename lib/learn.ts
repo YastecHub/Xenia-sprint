@@ -5,20 +5,23 @@ export type Module = { id: string; title: string; position: number; course_id: s
 export type Course = { track: string; id: string; slug: string; title: string; description: string; color: string; modules: Module[]; total: number; done: number; enrolled: boolean };
 
 /** Every lesson on the map. The database hands back at most 1000 rows a request and there are more than that, so the later lessons of every subject (tests, final boss) used to be cut off: read it in pages. */
-async function allMapLessons(sb: SupabaseClient): Promise<{ data: Record<string, unknown>[] }> {
+async function allMapLessons(sb: SupabaseClient, moduleIds: string[]): Promise<{ data: Record<string, unknown>[] }> {
   const rows: Record<string, unknown>[] = [];
+  if (!moduleIds.length) return { data: rows };
   for (let from = 0; from < 20000; from += 1000) {
-    const { data } = await sb.from("lessons").select("id,title,position,module_id,prerequisite_lesson_id,is_sample,thumb").eq("on_map", true).order("position").order("id").range(from, from + 999);
+    const { data } = await sb.from("lessons").select("id,title,position,module_id,prerequisite_lesson_id,is_sample,thumb").eq("on_map", true).in("module_id", moduleIds).order("position").order("id").range(from, from + 999);
     rows.push(...((data ?? []) as Record<string, unknown>[]));
     if (!data || data.length < 1000) break;
   }
   return { data: rows };
 }
 export async function loadLearn(sb: SupabaseClient, userId: string): Promise<{ courses: Course[]; doneIds: Set<string> }> {
+  // Lessons are asked for by the modules this learner can see, so other levels are never read.
+  const mods = sb.from("modules").select("id,title,position,course_id,semester,code,summary").not("title", "like", "[SAMPLE]%").order("semester").order("position").then((r) => r);
   const [{ data: cs }, { data: ms }, { data: ls }, { data: lp }, { data: en }, { data: mine }] = await Promise.all([
     sb.from("courses").select("id,slug,title,description,color,track,status").order("position"),
-    sb.from("modules").select("id,title,position,course_id,semester,code,summary").not("title", "like", "[SAMPLE]%").order("semester").order("position"),
-    allMapLessons(sb),
+    mods,
+    mods.then(({ data }) => allMapLessons(sb, (data ?? []).map((m) => m.id as string))),
     sb.from("lesson_progress").select("lesson_id").eq("user_id", userId),
     sb.from("course_enrollments").select("course_id").eq("user_id", userId),
     sb.rpc("my_track"),

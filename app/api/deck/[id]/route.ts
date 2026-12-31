@@ -1,3 +1,4 @@
+import { slideVisible } from "@/lib/slideVisible";
 import { readPrivate } from "@/lib/assets";
 import { supabaseServer } from "@/lib/supabase/server";
 
@@ -14,8 +15,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const { data: access } = await sb.rpc("has_access");
   if (access === false && !((await sb.rpc("free_open_ids")).data as string[] | null)?.includes(id)) return new Response("Not found", { status: 404 });
   // The row policies decide who may see a lesson, so a file is served only to someone who can open a lesson that lists it.
-  const { data } = await sb.from("lesson_sections").select("id").contains("slides", JSON.stringify([{ id }])).limit(1);
-  if (!data?.length) return new Response("Not found", { status: 404 });
+  if (!(await slideVisible(sb, { id }))) return new Response("Not found", { status: 404 });
   const buf = await readPrivate(`jdeck/${id}.pdf`).catch(() => null);
   if (!buf) return new Response("Not found", { status: 404 });
   const h = new Headers({ "Content-Type": "application/pdf", "Accept-Ranges": "bytes", "Cache-Control": "private, max-age=3600", "Content-Disposition": "inline" });

@@ -1,3 +1,4 @@
+import { slideVisible } from "@/lib/slideVisible";
 import { PDFDocument, PDFDict, PDFName, PDFNumber, rgb } from "pdf-lib";
 import { isFreeNote } from "@/lib/freeNotes";
 import { HIDDEN } from "@/lib/driveProbe";
@@ -95,9 +96,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   }
   const [a, b] = await Promise.all([
     sb.from("library_items").select("drive_id").eq("drive_id", id).limit(1),
-    sb.from("lesson_sections").select("id").contains("slides", JSON.stringify([{ id }])).limit(1),
+    slideVisible(sb, { id }),
   ]);
-  if (!CLASS_IDS.has(id) && !a.data?.length && !b.data?.length) return new Response("Not found", { status: 404 });
+  if (!CLASS_IDS.has(id) && !a.data?.length && !b) return new Response("Not found", { status: 404 });
   if (PHOTO_SETS[id]) {
     const made = await photoPdf(PHOTO_SETS[id]);
     if (!made) return new Response("Unavailable", { status: 415 });
