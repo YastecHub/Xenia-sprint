@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { BOOKS, HISTO_BOOKS, BOOK_PAGES } from "@/lib/ownSlides";
 import { DRIVE_COPIES } from "@/lib/driveCopies";
+import { slideVisible } from "@/lib/slideVisible";
 
 /** Textbooks are locked for everyone except admins. Set to false to open them again (and drop the textbook_lock policy). */
 export const TEXTBOOKS_LOCKED = true;
@@ -32,6 +33,5 @@ for (const [from, to] of Object.entries(DRIVE_COPIES)) if (KNOWN.has(from)) KNOW
 export async function textbookLocked(sb: SupabaseClient, id: string) {
   if (!(await textbooksHidden(sb))) return false;
   if (KNOWN.has(id)) return true;
-  const { data } = await sb.from("lesson_sections").select("id").contains("slides", JSON.stringify([{ id, kind: "textbook" }])).limit(1);
-  return !!data?.length;
+  return slideVisible(sb, { id, kind: "textbook" });
 }
