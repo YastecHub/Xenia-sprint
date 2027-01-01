@@ -13,7 +13,7 @@ import { SafeStrip } from "@/components/SafeStrip";
 import { StudySoundKeeper } from "@/components/StudySound";
 import { SCREEN_LOCK } from "@/lib/screenLock";
 
-const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito", weight: ["500", "600", "700", "800", "900"], display: "swap" });
+const nunito = Nunito({ subsets: ["latin", "latin-ext"], variable: "--font-nunito", weight: ["500", "600", "700", "800", "900"], display: "swap" });
 export const metadata: Metadata = { title: { default: `${BRAND.name} | ${BRAND.tagline}`, template: `%s | ${BRAND.name}` }, description: BRAND.tagline, metadataBase: new URL("https://xeniasprint.com"), icons: { icon: [{ url: "/icons/favicon-64.png", sizes: "64x64", type: "image/png" }, { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/icons/apple-touch-icon.png" }, openGraph: { title: BRAND.name, description: BRAND.tagline, siteName: BRAND.name, type: "website", images: [{ url: "/og-cover-v3.jpg", width: 1200, height: 630, alt: "Xenia Sprint: keep the mind buzzing, at xeniasprint.com" }] }, twitter: { card: "summary_large_image", title: BRAND.name, description: BRAND.tagline, images: ["/og-cover-v3.jpg"] }, appleWebApp: { capable: true, title: "Xenia Sprint", statusBarStyle: "black-translucent" }, other: { "mobile-web-app-capable": "yes" } };
 export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1, maximumScale: 1, minimumScale: 1, userScalable: false, viewportFit: "cover", interactiveWidget: "resizes-content" };
 
