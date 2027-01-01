@@ -6,15 +6,15 @@ import { gate, useGate } from "@/lib/promptGate";
 import { BITS } from "@/components/NewYear";
 
 const KEY = "xs-sprint-2027-01";
-const ART = "/sprint/run.webp";
+const ART = "/sprint/zen-run.webp";
 const ENDS = Date.parse("2027-02-01T00:00:00+01:00");
 const QUIET = ["/lesson", "/lobby", "/cbt", "/match", "/germ-patrol", "/plans", "/quiz"];
 const TOP = [
-  { place: 2, cash: "₦7,000", xp: "+350 XP", days: "" },
-  { place: 1, cash: "₦10,000", xp: "+500 XP", days: "30 days free" },
-  { place: 3, cash: "₦5,000", xp: "+250 XP", days: "" },
+  { place: 1, cash: "₦10,000", days: "30 days free" },
+  { place: 2, cash: "₦7,000", days: "20 days free" },
+  { place: 3, cash: "₦5,000", days: "15 days free" },
 ];
-const MORE: [string, string][] = [["Sharpshooter", "200 XP · 3 gems"], ["Marathoner", "150 XP · 2 gems"], ["Explorer", "150 XP · 2 gems"], ["Top Referrer", "150 XP · 3 gems"], ["Speedster", "100 XP · 2 gems"], ["3 Subject Champions", "100 XP · 2 gems each"]];
+const MORE = ["Sharpshooter", "Marathoner", "Explorer", "Top Referrer", "Speedster", "3 Subject Champions"];
 
 /** January's race: opens once per device, and whenever /learn?sprint=1 is opened (the notification links there). */
 export function Sprint() {
@@ -60,15 +60,17 @@ export function Sprint() {
         <h2>The sprint is on!</h2>
         <img className="sp-art" src={ART} alt="Zen and friends racing" />
         <p>Start now. Winners are named at the end of January.</p>
-        <div className="sp-top">{TOP.map((t) => (
-          <div key={t.place} className={`sp-p sp-${t.place}`}>
-            <b>{t.place === 1 ? "1st" : t.place === 2 ? "2nd" : "3rd"}</b>
+        <ol className="sp-top">{TOP.map((t) => (
+          <li key={t.place}>
+            <b className={`sp-medal sp-${t.place}`}>{t.place}</b>
             <strong data-noplay>{t.cash}</strong>
-            <span>{t.xp}</span>
-            {t.days && <span>{t.days}</span>}
-          </div>))}</div>
-        <h3 className="sp-h">8 more awards, each with 3 free days</h3>
-        <ul className="sp-more">{MORE.map(([name, prize]) => <li key={name}>{name}<em>{prize}</em></li>)}</ul>
+            <em>{t.days}</em>
+          </li>))}</ol>
+        <div className="sp-more">
+          <h3>8 more awards</h3>
+          <em>2 extra weeks free for each winner</em>
+          <p>{MORE.join(" · ")}</p>
+        </div>
         <p className="sp-rule">To qualify: study every day this month<span data-noplay> and be on a paid plan</span>.</p>
         <button type="button" className="btn btn-gold ny-go" onClick={() => close()}>Start sprinting</button>
         <button type="button" className="sp-link" onClick={() => close("/prizes")}>See all prizes and rules</button>

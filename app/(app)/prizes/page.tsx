@@ -8,9 +8,9 @@ import { requireUser } from "@/lib/session";
 export const metadata = { title: "Monthly prizes and awards" };
 // Shown in podium order: second, first, third.
 const PODIUM = [
-  { rank: 2, xp: 350, cash: "₦7,000", extra: "A month for ₦500", gold: 20, gems: 7, tint: "#9aa6b5" },
+  { rank: 2, xp: 350, cash: "₦7,000", extra: "20 days free", gold: 20, gems: 7, tint: "#9aa6b5" },
   { rank: 1, xp: 500, cash: "₦10,000", extra: "30 days free", gold: 35, gems: 15, tint: "#f5b800" },
-  { rank: 3, xp: 250, cash: "₦5,000", extra: "A month for ₦800", gold: 15, gems: 3, tint: "#d07c34" },
+  { rank: 3, xp: 250, cash: "₦5,000", extra: "15 days free", gold: 15, gems: 3, tint: "#d07c34" },
 ];
 
 export default async function Page() {
@@ -42,7 +42,7 @@ export default async function Page() {
         <li key={r.text} {...(r.noplay ? { "data-noplay": true } : {})} className="flex gap-2"><span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-line" />{r.text}</li>))}</ul></section>
     <p data-noplay className="text-sm font-bold text-muted">Cash is paid to your bank after the month ends.</p>
     <details data-noplay className="rounded-xl bg-snow px-3 py-2"><summary className="cursor-pointer text-sm font-black">On a 3, 6 or 12 month plan?</summary>
-      <p className="pt-1 text-sm font-semibold text-muted">30 free days are added after your plan ends. A ₦500 or ₦800 month replaces one month of your next plan.</p></details>
+      <p className="pt-1 text-sm font-semibold text-muted">Free days are added after your plan ends.</p></details>
     <div className="flex gap-4 text-sm font-black text-info"><Link href="/help#ranking">How ranking works</Link><Link href="/winners">Last winners</Link><Link href="/compete" className="ml-auto">Back</Link></div>
   </div>);
 }

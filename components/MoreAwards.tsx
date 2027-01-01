@@ -24,7 +24,7 @@ export function MoreAwards({ sciences = false }: { sciences?: boolean }) {
   return (<section className="space-y-2" aria-label="Awards">
     <div className="flex items-baseline justify-between gap-2">
       <h2 className="text-base font-black">8 more awards</h2>
-      <span className="text-xs font-black text-muted">Plus 3 free days each</span>
+      <span className="text-xs font-black text-muted">2 extra weeks free each</span>
     </div>
     <ul className="overflow-hidden rounded-2xl border-2 border-line divide-y divide-line">{list.map((a) => (
       <li key={a.key} className="flex items-center gap-3 px-3 py-2">
@@ -35,6 +35,6 @@ export function MoreAwards({ sciences = false }: { sciences?: boolean }) {
         </span>
         <span className="shrink-0 text-right text-xs font-black leading-tight tabular-nums">+{a.xp} XP<span className="block text-muted">{a.gems} gems</span></span>
       </li>))}</ul>
-    <p className="text-[11px] font-bold text-muted">One award per person. Each award also gives XP, coins, gems and 3 free days. <span data-noplay>Winners must be on a paid plan.</span></p>
+    <p className="text-[11px] font-bold text-muted">One award per person. Each award also gives XP, coins, gems and 2 extra weeks free. <span data-noplay>Winners must be on a paid plan.</span></p>
   </section>);
 }

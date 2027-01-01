@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 /** Re-reads the page from the server every few seconds while it is on screen, and when you come back to it, so changes such as a private account switching show at once. */
-export function LiveRefresh({ every = 8000 }: { every?: number }) {
+export function LiveRefresh({ every = 90000 }: { every?: number }) {
   const r = useRouter();
   useEffect(() => {
     const go = () => { if (document.visibilityState === "visible") r.refresh(); };
