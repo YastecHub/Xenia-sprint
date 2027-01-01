@@ -7,7 +7,7 @@ const INK = rgb(0.1, 0.11, 0.15), MUTED = rgb(0.42, 0.45, 0.52), LINE = rgb(0.86
 const text = (s: string) => s.normalize("NFKC").replace(/[^\x20-\x7e\xa0-\xff\u2013\u2014\u2018\u2019\u201c\u201d]/g, "").replace(/\s+/g, " ").trim();
 const day = (d: string | Date) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Lagos" });
 
-export async function schoolsPdf(r: ReturnType<typeof buildReport>, on = new Date()) {
+export async function schoolsPdf(r: ReturnType<typeof buildReport>, on = new Date(), names = true) {
   const doc = await PDFDocument.create();
   doc.setTitle("Xenia Sprint: schools and levels");
   const reg = await doc.embedFont(StandardFonts.Helvetica), bold = await doc.embedFont(StandardFonts.HelveticaBold);
@@ -64,11 +64,12 @@ export async function schoolsPdf(r: ReturnType<typeof buildReport>, on = new Dat
   r.list.forEach(([s, rows], i) => row(s, rows, i));
   row("All schools", r.people, r.list.length, true);
 
-  // Names under each school
-  add();
-  put("Who joined from each school", M, y - 14, 16, bold); y -= 36;
+  // Names under each school, unless only the breakdown is wanted.
+  if (names) add();
+  if (names) put("Who joined from each school", M, y - 14, 16, bold);
+  y -= 36;
   const cols = [M + 8, M + 34, M + 300];
-  for (const [school, rows] of r.list) {
+  for (const [school, rows] of names ? r.list : []) {
     const bar = (more = false) => {
       box(M, y - 22, CW, 22, TINT); box(M, y - 22, 3, 22, GOLD);
       put(fit(school + (more ? " (continued)" : ""), bold, 10.5, CW - 90), M + 12, y - 15, 10.5, bold);
