@@ -41,7 +41,7 @@ export function VideoSearch({ items, back }: { items: VItem[]; back: string }) {
     </div>
     {open && q.trim() && <ul className="absolute left-4 right-4 top-full -mt-1 z-30 max-h-[70dvh] overflow-y-auto rounded-2xl border-2 border-line bg-paper shadow-lg divide-y divide-line">
       {res.length === 0 && <li className="px-4 py-4 text-center text-sm font-bold text-muted">No video matches. Try another word.</li>}
-      {res.map((i) => <li key={i.id}><Link replace href={`/view?k=video&id=${i.id}&b=${encodeURIComponent(back)}&a=1`} onClick={() => setOpen(false)} className="flex items-center gap-3 p-2.5">
+      {res.map((i) => <li key={i.id}><Link prefetch={false} replace href={`/view?k=video&id=${i.id}&b=${encodeURIComponent(back)}&a=1`} onClick={() => setOpen(false)} className="flex items-center gap-3 p-2.5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`https://i.ytimg.com/vi/${i.id}/default.jpg`} alt="" loading="lazy" className="w-24 aspect-video object-cover rounded-lg bg-line shrink-0" />
         <span className="min-w-0"><span className="block text-sm font-bold leading-snug line-clamp-2">{i.title}</span><span className="block text-xs text-muted mt-0.5 line-clamp-1">{[i.channel, i.tag].filter(Boolean).join(" · ")}</span></span></Link></li>)}

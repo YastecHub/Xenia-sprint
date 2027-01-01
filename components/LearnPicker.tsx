@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { themeFor } from "@/lib/theme";
 import { moduleCover, subjectCover } from "@/lib/moduleArt";
@@ -14,6 +15,7 @@ export type PCourse = { id: string; slug: string; title: string; enrolled: boole
 const SEM = ["First", "Second", "Third"];
 
 export function LearnPicker({ courses, initialSlug, initialSem }: { courses: PCourse[]; initialSlug: string; initialSem: number }) {
+  const router = useRouter();
   const [slug, setSlug] = useState(initialSlug);
   const [sem, setSem] = useState(initialSem);
   const course = courses.find((c) => c.slug === slug) ?? courses[0];
@@ -87,7 +89,8 @@ export function LearnPicker({ courses, initialSlug, initialSem }: { courses: PCo
                 </span>
               </span></>);
             return m.locked || soon ? <div key={m.id} className="mcard is-locked" aria-disabled>{inner}</div>
-              : <Link key={m.id} prefetch href={`/learn?c=${slug}&m=${m.id}`} className="mcard">{inner}</Link>;
+              : /* Loaded when a finger or the mouse reaches it. Loading every module ahead made the server build the whole Learn page once per card. */
+                <Link key={m.id} prefetch={false} onPointerEnter={() => router.prefetch(`/learn?c=${slug}&m=${m.id}`)} href={`/learn?c=${slug}&m=${m.id}`} className="mcard">{inner}</Link>;
           })}
         </div>)}
     </div>

@@ -9,6 +9,7 @@ import { createElement as h } from "react";
 import { loadNote, autoSectionId } from "@/lib/autoNotesLoad";
 import { OWN_DECKS } from "@/lib/ownSlides";
 import { readPrivate } from "@/lib/assets";
+import { savedFile } from "@/lib/savedFile";
 
 export const dynamic = "force-dynamic";
 const ID = /^[A-Za-z0-9_-]{10,80}$/;
@@ -17,6 +18,10 @@ const font = (n: string) => readPrivate(`fonts/${n}`);
 
 /** The first page of a set of handwritten notes, so it is never mistaken for a lecturer's slide. */
 async function notebook(module: string, title: string) {
+  const png = await savedFile(`cover|${module}|${title}`, "image/png", async () => new Uint8Array(await (await drawNotebook(module, title)).arrayBuffer()));
+  return new Response(Buffer.from(png), { headers: { "Content-Type": "image/png", "Cache-Control": "private, max-age=604800" } });
+}
+async function drawNotebook(module: string, title: string) {
   const [hand, head] = await Promise.all([font("hand.ttf"), font("head.ttf")]);
   const t = title.length > 60 ? title.slice(0, 57) + "..." : title;
   const rule = (y: number) => h("div", { key: y, style: { position: "absolute", left: 0, top: y, width: 640, height: 2, background: "#D9E3F5" } });
@@ -26,7 +31,7 @@ async function notebook(module: string, title: string) {
     h("div", { style: { display: "flex", fontFamily: "Head", fontSize: 40, color: "#2154CC" } }, module),
     h("div", { style: { display: "flex", fontFamily: "Head", fontSize: 68, lineHeight: 1.05, color: "#1C1C21", marginTop: 14 } }, t),
     h("div", { style: { display: "flex", position: "absolute", left: 70, bottom: 30, background: "#FFC800", borderRadius: 14, padding: "8px 22px", fontFamily: "Hand", fontSize: 38, color: "#111" } }, "Handwritten notes")),
-    { width: 640, height: 400, fonts: [{ name: "Hand", data: hand, weight: 400 }, { name: "Head", data: head, weight: 700 }], headers: { "Cache-Control": "private, max-age=86400" } });
+    { width: 640, height: 400, fonts: [{ name: "Hand", data: hand, weight: 400 }, { name: "Head", data: head, weight: 700 }] });
 }
 
 /** First-page preview of a library file, fetched once and cached by the browser and the CDN. */
@@ -35,8 +40,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   if (HIDDEN.has(id)) return new Response("Not found", { status: 404 });
   if (!ID.test(id)) return new Response("Not found", { status: 404 });
   const sb = await supabaseServer();
-  const { data: u } = await sb.auth.getUser();
-  if (!u.user) return new Response("Unauthorized", { status: 401 });
+  const { data: u } = await sb.auth.getClaims();   // checked here, without asking the database's sign-in server for every picture
+  if (!u?.claims) return new Response("Unauthorized", { status: 401 });
   if (await textbookLocked(sb, id)) return new Response("Not found", { status: 404 });
   const auto = autoSectionId(id);
   if (auto) { const note = await loadNote(sb, auto); if (!note) return new Response("Not found", { status: 404 }); return notebook(note.module, note.title); }

@@ -18,7 +18,7 @@ export default async function Links() {
       : list.map((l) => (<section key={l.code} className="rounded-3xl border-2 border-line p-4 space-y-2">
         <div className="flex items-center justify-between gap-2"><h2 className="text-lg truncate">{l.label || "Shared Blitz"}</h2><span className="text-xs font-black text-muted shrink-0">{l.plays} played</span></div>
         {l.results.length === 0 ? <p className="text-sm font-bold text-muted">No shared results yet.</p>
-          : <ul className="divide-y divide-line">{l.results.map((r, i) => <li key={i} className="flex items-center justify-between py-2"><Link href={`/u/${r.username}`} className="font-black">{r.name}</Link><span className="font-black">{r.score}/{r.total}</span></li>)}</ul>}
+          : <ul className="divide-y divide-line">{l.results.map((r, i) => <li key={i} className="flex items-center justify-between py-2"><Link prefetch={false} href={`/u/${r.username}`} className="font-black">{r.name}</Link><span className="font-black">{r.score}/{r.total}</span></li>)}</ul>}
       </section>))}
   </div>);
 }

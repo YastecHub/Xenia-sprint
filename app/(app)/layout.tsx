@@ -64,7 +64,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const invited = (profile as { track?: string }).track !== "100l" && !!(await sb.from("track_access").select("track").eq("user_id", profile.id).eq("track", "100l").maybeSingle()).data;
   return (
     <div className="side-room">
-      <Suspense fallback={null}><NavProgress /></Suspense><PayRecheck /><WinnersGate /><CoursePrompt userId={profile.id} />
+      <Suspense fallback={null}><NavProgress /></Suspense><PayRecheck due={locked && !!plan?.card && plan.auto_renew} /><WinnersGate /><CoursePrompt userId={profile.id} />
       <Suspense fallback={null}><UsagePing /></Suspense>
       <NotifyWatcher /><SchoolPrompt /><PhonePrompt /><AnnouncementPop /><IntroScreens /><Milestone />
       <NetworkBanner />

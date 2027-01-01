@@ -1,4 +1,5 @@
 "use client";
+import { markPaying } from "@/lib/payMark";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -129,7 +130,7 @@ export function PromoPopup() {
     await supabaseBrowser().rpc("promo_mark_seen");
     const r = await fetch("/api/pay/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: "bronze", auto: false }) }).catch(() => null);
     const j = r ? ((await r.json().catch(() => null)) as { url?: string; error?: string } | null) : null;
-    if (j?.url) { location.href = j.url; return; }
+    if (j?.url) { markPaying(); location.href = j.url; return; }
     setBusy(false); setErr(j?.error ?? "Could not start the payment. Try again.");
   };
   const clamp = (x: number, y: number) => ({ x: Math.min(window.innerWidth - 72, Math.max(4, x)), y: Math.min(window.innerHeight - 150, Math.max(60, y)) });

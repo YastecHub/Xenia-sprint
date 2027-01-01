@@ -1,4 +1,5 @@
 "use client";
+import { markPaying } from "@/lib/payMark";
 import { Mascot, pickChar } from "@/components/Mascot";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -48,7 +49,7 @@ export function PlanClient({ plan, paid }: { plan: MyPlan; paid: string | null }
     setBusy(true); setMsg("");
     const r = await fetch("/api/pay/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: pick, auto: plan.card ? plan.auto_renew : auto }) }).catch(() => null);
     const j = r ? ((await r.json().catch(() => null)) as { url?: string; error?: string } | null) : null;
-    if (j?.url) { window.location.href = j.url; return; }
+    if (j?.url) { markPaying(); window.location.href = j.url; return; }
     setMsg(j?.error ?? "Could not start the payment. Check your connection."); setBusy(false);
   };
   const renew = async (v: boolean) => { await sb.rpc("sub_set_auto", { p_on: v }); router.refresh(); };

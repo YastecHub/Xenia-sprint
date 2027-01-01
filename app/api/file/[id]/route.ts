@@ -5,6 +5,7 @@ import { HIDDEN } from "@/lib/driveProbe";
 import { supabaseServer } from "@/lib/supabase/server";
 import { textbookLocked } from "@/lib/textbookLock";
 import { readAsset } from "@/lib/assets";
+import { savedFile } from "@/lib/savedFile";
 import { driveId } from "@/lib/driveCopies";
 import { autoSectionId, autoPart } from "@/lib/autoNotesLoad";
 import { handPdf, type HandData } from "@/lib/handNotes";
@@ -61,8 +62,11 @@ async function stacked(stored: URL, cookie: string) {
 
 /** A written deck as tall pages. Diagram pages of the ready-made file are kept at the end. */
 async function written(note: HandData, stored?: URL, cookie = "") {
-  let out = await handPdf(note);
-  if (stored) out = await withDiagrams(out, stored, cookie).catch(() => out);
+  // The key holds the whole text of the note, so editing a section makes a new file at once.
+  const out = await savedFile(`written|${stored?.pathname ?? ""}|${JSON.stringify(note)}`, "application/pdf", async () => {
+    const made = await handPdf(note);
+    return stored ? withDiagrams(made, stored, cookie) : made;
+  }).catch(() => handPdf(note));   // the diagrams could not be added: send the notes alone and do not keep that copy
   return new Response(Buffer.from(out), { headers: { "Content-Type": "application/pdf", "Cache-Control": "private, max-age=3600", "Content-Disposition": "inline" } });
 }
 
@@ -80,10 +84,13 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   if (access === false) {
     if (!isFreeNote(id)) return new Response("Not found", { status: 404 });
     // The first three pages of the one free note of a module. The rest is never sent.
-    const full = await PDFDocument.load(await readAsset("own", `${id.slice(4)}.pdf`));
-    const cut = await PDFDocument.create();
-    for (const p of await cut.copyPages(full, full.getPageIndices().slice(0, 3))) cut.addPage(p);
-    return new Response(Buffer.from(await cut.save()), { headers: { "Content-Type": "application/pdf", "Cache-Control": "private, no-store", "Content-Disposition": "inline" } });
+    const three = await savedFile(`first3|${id}`, "application/pdf", async () => {
+      const full = await PDFDocument.load(await readAsset("own", `${id.slice(4)}.pdf`));
+      const cut = await PDFDocument.create();
+      for (const p of await cut.copyPages(full, full.getPageIndices().slice(0, 3))) cut.addPage(p);
+      return cut.save();
+    });
+    return new Response(Buffer.from(three), { headers: { "Content-Type": "application/pdf", "Cache-Control": "private, no-store", "Content-Disposition": "inline" } });
   }
   const auto = autoSectionId(id);
   if (auto) { const note = await loadSection(sb, auto, autoPart(id)); if (!note) return new Response("Not found", { status: 404 }); return written(note); }
@@ -91,7 +98,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     const stored = new URL(`/own/${id.slice(4)}.pdf`, req.url);
     try { const note = await loadDeck(sb, id); if (note) return await written(note, stored, req.headers.get("cookie") ?? ""); } catch (e) { console.error("hand-notes", id, e); }
     // Ready-made landscape decks (anatomy, PHS 201a) come as tall pages too.
-    try { const out = await stacked(stored, req.headers.get("cookie") ?? ""); return new Response(Buffer.from(out), { headers: { "Content-Type": "application/pdf", "Cache-Control": "private, max-age=3600", "Content-Disposition": "inline" } }); } catch (e) { console.error("stack", id, e); }
+    try { const out = await savedFile(`stacked|${stored.pathname}`, "application/pdf", () => stacked(stored, req.headers.get("cookie") ?? "")); return new Response(Buffer.from(out), { headers: { "Content-Type": "application/pdf", "Cache-Control": "private, max-age=3600", "Content-Disposition": "inline" } }); } catch (e) { console.error("stack", id, e); }
     return Response.redirect(stored, 307);
   }
   const [a, b] = await Promise.all([

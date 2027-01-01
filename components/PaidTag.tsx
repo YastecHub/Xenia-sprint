@@ -4,10 +4,11 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { PLANS } from "@/lib/pay/plans";
 
 type Paid = { username: string | null; name: string | null; plan: string | null; until: string | null; seen: string | null; trial?: string | null };
-let cache: Promise<Paid[]> | null = null, at = 0;
+let cache: Promise<Paid[]> | null = null, at = 0, life = 60000;
 /** One shared read for every badge on the page, refreshed after a minute so "Online now" does not go stale. */
 const load = () => {
-  if (!cache || Date.now() - at > 60000) { at = Date.now(); cache = Promise.resolve(supabaseBrowser().rpc("paid_plans")).then((r) => (Array.isArray(r.data) ? (r.data as Paid[]) : [])).catch(() => []); }
+  if (!cache || Date.now() - at > life) { at = Date.now(); cache = Promise.resolve(supabaseBrowser().rpc("paid_plans")).then((r) => { const l = Array.isArray(r.data) ? (r.data as Paid[]) : []; life = l.length ? 60000 : 1_800_000; return l; })   // students get an empty list: do not ask every minute
+    .catch(() => []); }
   return cache;
 };
 
