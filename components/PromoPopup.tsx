@@ -152,6 +152,7 @@ export function PromoPopup() {
         <h2 className="promo-title" style={{ textWrap: "balance" }}>{days <= 0 ? "Your free trial ends today" : `Your free trial ends in ${days} day${days === 1 ? "" : "s"}`}</h2>
         <p className="promo-price">{offer.normal > offer.price && <s>{naira(offer.normal)}</s>}<b>{naira(offer.price)}</b></p>
         <p className="promo-sub">For your next month.</p>
+        <p className="promo-fine">It starts counting after your free trial ends.</p>
         {err && <p className="promo-err" role="alert">{err}</p>}
       </div>
       <div className="promo-foot">
