@@ -14,7 +14,7 @@ const TOP = [
   { place: 1, cash: "₦10,000", xp: "+500 XP", days: "30 days free" },
   { place: 3, cash: "₦5,000", xp: "+250 XP", days: "" },
 ];
-const MORE: [string, string][] = [["Sharpshooter", "₦2,000"], ["Marathoner", "₦1,500"], ["Explorer", "₦1,500"], ["Top Referrer", "₦1,000"], ["Speedster", "₦1,000"], ["3 Subject Champions", "₦1,000 each"]];
+const MORE: [string, string][] = [["Sharpshooter", "200 XP · 3 gems"], ["Marathoner", "150 XP · 2 gems"], ["Explorer", "150 XP · 2 gems"], ["Top Referrer", "150 XP · 3 gems"], ["Speedster", "100 XP · 2 gems"], ["3 Subject Champions", "100 XP · 2 gems each"]];
 
 /** January's race: opens once per device, and whenever /learn?sprint=1 is opened (the notification links there). */
 export function Sprint() {
@@ -67,8 +67,8 @@ export function Sprint() {
             <span>{t.xp}</span>
             {t.days && <span>{t.days}</span>}
           </div>))}</div>
-        <h3 className="sp-h">8 more awards</h3>
-        <ul className="sp-more">{MORE.map(([name, cash]) => <li key={name}>{name}<em data-noplay>{cash}</em></li>)}</ul>
+        <h3 className="sp-h">8 more awards, each with 3 free days</h3>
+        <ul className="sp-more">{MORE.map(([name, prize]) => <li key={name}>{name}<em>{prize}</em></li>)}</ul>
         <p className="sp-rule">To qualify: study every day this month<span data-noplay> and be on a paid plan</span>.</p>
         <button type="button" className="btn btn-gold ny-go" onClick={() => close()}>Start sprinting</button>
         <button type="button" className="sp-link" onClick={() => close("/prizes")}>See all prizes and rules</button>
