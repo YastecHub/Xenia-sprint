@@ -240,11 +240,12 @@ export function LessonFlow({ practice, intro, retLesson, lessonId, title, body, 
   const keepLearning = () => {
     setExitSheet(false);
     if (!cur) return;
-    quizHarderAction(lessonId, cur.id).then((r) => {
-      if (r.error || !r.state) return;
-      setState(r.state);
-      const qu = buildQueue(r.state);
+    const was = cur.id;
+    quizHarderAction(lessonId, was).then((r) => {
+      if (!r.error && r.state) setState(r.state);
+      let qu = !r.error && r.state ? buildQueue(r.state) : queue;
       if (!qu.length) return;
+      if (qu[0] === was && qu.length > 1) qu = [...qu.slice(1), was];
       setSqueeze((n) => n + 1); setQueue(qu); setFb(null); setChosen(null); setTimedOut(false);
       setOpts(keepOrder(pool[qu[0]].options) ? pool[qu[0]].options : shuffle(pool[qu[0]].options));
       setToast("Harder question, and less time for it.");
@@ -256,8 +257,8 @@ export function LessonFlow({ practice, intro, retLesson, lessonId, title, body, 
     quizSetbackAction(lessonId, "quit").finally(() => router.push(backHref));
   };
   const exitUi = exitSheet ? (
-    <div className="fixed inset-0 z-[90] flex flex-col justify-end" role="dialog" aria-modal="true" aria-label="Leave quiz" style={{ background: "rgba(0,0,0,.55)" }} onClick={() => setExitSheet(false)}>
-      <div className="mx-auto w-full max-w-2xl rounded-t-3xl bg-paper px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-4" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-[90] flex flex-col justify-end" role="dialog" aria-modal="true" aria-label="Leave quiz" style={{ background: "rgba(0,0,0,.55)" }}>
+      <div className="mx-auto w-full max-w-2xl rounded-t-3xl bg-paper px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-4">
         <div className="flex items-center gap-4"><Mascot name={pickChar("id]/runner.tsx1")} size={96} /><div><div className="text-xl font-black">Wait, do not leave now</div><p className="text-sm font-bold text-muted mt-1">If you leave now you will be moved back 10 questions, and the next ones will be harder.</p></div></div>
         <button type="button" className="btn btn-theme w-full !min-h-14" onClick={keepLearning}>Keep learning</button>
         <button type="button" className="w-full rounded-xl border-2 border-line py-3 font-black text-bad-dark" onClick={quitQuiz}>Quit</button>
