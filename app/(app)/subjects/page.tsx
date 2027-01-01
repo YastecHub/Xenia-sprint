@@ -29,7 +29,7 @@ export default async function Subjects({ searchParams }: { searchParams: Promise
   return (
     <div className="max-w-xl mx-auto space-y-4">
       <div><h1 className="text-2xl">Subjects</h1><p className="text-sm text-muted">Pick what you study. Each subject has its own learning path.</p></div>
-      {!(pick && levels.some((l) => l.id === pick)) && (isHundred(courses) ? <SemesterTabs panels={[1, 2].map((n) => semester(courses, n))} /> : <SemesterTabs panels={[1, 2, 3].map((n) => {
+      {!(pick && levels.some((l) => l.id === pick)) && (track === "jamb" ? card(courses) : isHundred(courses) ? <SemesterTabs panels={[1, 2].map((n) => semester(courses, n))} /> : <SemesterTabs panels={[1, 2, 3].map((n) => {
         const list = courses.filter((c) => c.modules.some((m) => m.semester === n) || (n === 1 && c.modules.length === 0));
         return list.length ? card(list) : null;
       })} />)}

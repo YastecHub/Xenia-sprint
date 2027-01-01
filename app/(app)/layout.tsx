@@ -33,6 +33,7 @@ import { StreakCelebration } from "@/components/StreakCelebration";
 import { XpToast } from "@/components/XpToast";
 import { PromoPopup } from "@/components/PromoPopup";
 import { NewYear } from "@/components/NewYear";
+import { GiftPrice } from "@/components/GiftPrice";
 import { FiveHundred } from "@/components/FiveHundred";
 import { Sprint } from "@/components/Sprint";
 import { DailyChest } from "@/components/DailyChest";
@@ -68,7 +69,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <NetworkBanner />
       <LeagueUpWatcher /><AppTour tests={["100l", "jupeb", "jamb"].includes((profile as { track?: string }).track ?? "")} userId={profile.id} fresh={Date.now() - new Date((profile as { created_at?: string }).created_at ?? 0).getTime() < 3 * 86400000} />
       <GlobalHaptics /><DeviceGuard userId={profile.id} />
-      <NewYear /><Sprint /><FiveHundred /><PromoPopup /><StreakCelebration /><XpToast /><DailyChest /><ChestUnlocked /><InviteApply />
+      <NewYear /><Sprint /><GiftPrice /><FiveHundred /><PromoPopup /><StreakCelebration /><XpToast /><DailyChest /><ChestUnlocked /><InviteApply />
       <PushPrompt userId={profile.id} /><InstallPrompt />
       <StreakGuideOnce />
       {invited && <LevelInvite userId={profile.id} open={openInvited} />}

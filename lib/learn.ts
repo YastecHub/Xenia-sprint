@@ -34,7 +34,7 @@ export async function loadLearn(sb: SupabaseClient, userId: string): Promise<{ c
   const courses = [...(cs ?? [])].filter((c) => c.status === "published" || enrolled.has(c.id) || (c.track === "jamb" && mine === "jamb")).sort((a, b) => Number(a.track !== mine) - Number(b.track !== mine)).map((c) => {
     const modules = (ms ?? []).filter((m) => m.course_id === c.id).map((m) => ({ ...m, lessons: (ls ?? []).filter((l) => l.module_id === m.id) as Lesson[] }));
     const all = modules.flatMap((m) => m.lessons);
-    return { ...c, modules, total: all.length, done: all.filter((l) => done.has(l.id)).length, enrolled: enrolled.has(c.id) || (c.track === "jamb" && mine === "jamb") } as Course;
+    return { ...c, modules, total: all.length, done: all.filter((l) => done.has(l.id)).length, enrolled: enrolled.has(c.id) } as Course;
   });
   return { courses, doneIds: done };
 }
