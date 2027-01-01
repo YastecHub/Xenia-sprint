@@ -1,12 +1,13 @@
 import { preload } from "react-dom";
 import { avatarUrl, splitAv } from "@/components/Avatar";
+import { invitePrices } from "@/lib/pay/plans";
 
 /** The invite card drawn on the screen itself, so it shows at once. Link previews use the same design from /og/invite. */
 export function InviteCard({ name, avatar, code }: { name: string; avatar?: string | null; code: string }) {
   preload("/og-mascot/invite-bg.png", { as: "image", fetchPriority: "high" });
   const photo = avatarUrl(avatar), base = splitAv(avatar).base, pose = /^bee-[a-z]{2,12}$/.test(base) ? base.slice(4) : "";
   const t = (n: number) => `${n / 12}cqw`;
-  return (<div role="img" aria-label="Your invite card: 20% off the first month, ₦1,280 instead of ₦1,600" className="w-full overflow-hidden rounded-3xl border-2 border-line" style={{ containerType: "inline-size", background: "#FFC800" }}>
+  return (<div role="img" aria-label={`Your invite card: 20% off the first month, ${invitePrices().first} instead of ${invitePrices().month}`} className="w-full overflow-hidden rounded-3xl border-2 border-line" style={{ containerType: "inline-size", background: "#FFC800" }}>
     <div className="relative font-black text-black" style={{ aspectRatio: "1200 / 630", background: "url(/og-mascot/invite-bg.png) center / cover", lineHeight: 1.15 }}>
       <span className="absolute grid place-items-center overflow-hidden rounded-full" style={{ left: t(36), top: t(190), width: t(250), height: t(250), border: `${t(9)} solid #fff`, background: "#FFF6CC" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -18,7 +19,7 @@ export function InviteCard({ name, avatar, code }: { name: string; avatar?: stri
         <div style={{ fontSize: t(100), lineHeight: 1, marginTop: t(10) }}>xenia</div>
         <div className="text-white" style={{ fontSize: t(100), lineHeight: 0.96, textShadow: `0 ${t(7)} 0 #C99A00` }}>sprint</div>
         <div className="flex items-center whitespace-nowrap" style={{ gap: t(14), marginTop: t(18) }}>
-          <s style={{ fontSize: t(32), color: "#6E5600" }}>₦1,600</s><span style={{ fontSize: t(60) }}>₦1,280</span>
+          <s style={{ fontSize: t(32), color: "#6E5600" }}>{invitePrices().month}</s><span style={{ fontSize: t(60) }}>{invitePrices().first}</span>
         </div>
         <div className="flex items-center whitespace-nowrap" style={{ gap: t(12) }}>
           <span className="rounded-full bg-black" style={{ fontSize: t(26), color: "#FFC800", padding: `${t(6)} ${t(16)}` }}>20% OFF</span>

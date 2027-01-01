@@ -10,3 +10,6 @@ export type MyPlan = {
   state: "staff" | "off" | "trial" | "active" | "locked"; ends: string | null; days_left: number; plan: PlanId | null; auto_renew: boolean;
   card: { brand: string | null; last4: string | null; exp: string | null } | null; class_rate: boolean; ref_off?: number; prices: Record<PlanId, number>;
 };
+
+/** January 2027: everyone is on the class rate (see _class_rate). The printed invite prices follow it. */
+export const invitePrices = () => Date.now() < Date.parse("2027-02-01T00:00:00+01:00") ? { month: "₦800", first: "₦640" } : { month: "₦1,600", first: "₦1,280" };

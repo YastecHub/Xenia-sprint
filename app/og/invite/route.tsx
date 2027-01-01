@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import { readPublic } from "@/lib/assets";
+import { invitePrices } from "@/lib/pay/plans";
 
 const PHOTO = /^[0-9a-f-]{36}\/[0-9]{10,16}\.jpg$/;
 const data = async (file: string, origin: string) => {
@@ -18,7 +19,7 @@ export async function GET(req: NextRequest) {
   const av = (q.get("av") ?? "").split("|")[0];
   const photo = PHOTO.test(av) ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/avatars/${av}` : "";
   const pose = /^bee-[a-z]{2,12}$/.test(av) ? await data(`og-mascot/av/${av.slice(4)}.png`, origin) : "";
-  const month = 1600, naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
+  const price = invitePrices();
   const load = (f: string) => readPublic(`og-mascot/${f}`, origin);
   const [bg, latin, ext] = await Promise.all([data("og-mascot/invite-bg.png", origin), load("latin.woff"), load("latin-ext.woff")]);
   const face = { width: 250, height: 250, borderRadius: 125, border: "9px solid #FFFFFF", background: "#FFF6CC", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" } as const;
@@ -32,8 +33,8 @@ export async function GET(req: NextRequest) {
         <div style={{ display: "flex", fontSize: 100, lineHeight: 1, marginTop: 10, letterSpacing: -2 }}>xenia</div>
         <div style={{ display: "flex", fontSize: 100, lineHeight: 0.96, color: "#FFFFFF", letterSpacing: -2, textShadow: "0 7px 0 #C99A00" }}>sprint</div>
         <div style={{ display: "flex", alignItems: "center", marginTop: 18 }}>
-          <div style={{ display: "flex", position: "relative", fontSize: 32, color: "#6E5600" }}>{naira(month)}<div style={{ position: "absolute", left: -4, right: -4, top: 21, height: 5, borderRadius: 3, background: "#111111" }} /></div>
-          <div style={{ display: "flex", fontSize: 60, marginLeft: 14 }}>{naira(month * 0.8)}</div>
+          <div style={{ display: "flex", position: "relative", fontSize: 32, color: "#6E5600" }}>{price.month}<div style={{ position: "absolute", left: -4, right: -4, top: 21, height: 5, borderRadius: 3, background: "#111111" }} /></div>
+          <div style={{ display: "flex", fontSize: 60, marginLeft: 14 }}>{price.first}</div>
         </div>
         <div style={{ display: "flex", alignItems: "center" }}>
           <div style={{ display: "flex", fontSize: 26, whiteSpace: "nowrap", padding: "6px 16px", borderRadius: 999, background: "#111111", color: "#FFC800" }}>20% OFF</div>
