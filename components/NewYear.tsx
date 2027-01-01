@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { gate, useGate } from "@/lib/promptGate";
 import { sfxOn } from "@/lib/sfx";
 
-const KEY = "xs-newyear-2027-b"; // a new key shows the screen to everyone once more
+const KEY = "xs-newyear-2027-c"; // a new key shows the screen to everyone once more
 const FRIENDS = ["bunny", "panda", "bear", "girl"].map((n) => `/mascot/cast/${n}.webp`);
 const PICTURES = ["/brand/wordmark.png", "/newyear/zen.webp", ...FRIENDS];
 const ENDS = Date.parse("2027-02-01T00:00:00+01:00");
