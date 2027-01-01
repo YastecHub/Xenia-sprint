@@ -23,8 +23,6 @@ import { SchoolPrompt } from "@/components/SchoolPrompt";
 import { PhonePrompt } from "@/components/PhonePrompt";
 import { NotifyWatcher } from "@/components/NotifyWatcher";
 import { AnnouncementPop } from "@/components/AnnouncementPop";
-import { IntroScreens } from "@/components/IntroScreens";
-import { Milestone } from "@/components/Milestone";
 import { ReminderRunner } from "@/components/ReminderRunner";
 import NetworkBanner from "@/components/NetworkBanner";
 import { StreakNudge } from "@/components/StreakNudge";
@@ -66,7 +64,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <div className="side-room">
       <Suspense fallback={null}><NavProgress /></Suspense><PayRecheck /><WinnersGate /><CoursePrompt userId={profile.id} />
       <Suspense fallback={null}><UsagePing /></Suspense>
-      <NotifyWatcher /><SchoolPrompt /><PhonePrompt /><AnnouncementPop /><IntroScreens /><Milestone />
+      <NotifyWatcher /><SchoolPrompt /><PhonePrompt /><AnnouncementPop />
       <NetworkBanner />
       <LeagueUpWatcher /><AppTour tests={["100l", "jupeb", "jamb"].includes((profile as { track?: string }).track ?? "")} userId={profile.id} fresh={Date.now() - new Date((profile as { created_at?: string }).created_at ?? 0).getTime() < 3 * 86400000} />
       <GlobalHaptics /><DeviceGuard userId={profile.id} />
