@@ -9,6 +9,9 @@ type Offer = { show: boolean; price?: number; normal?: number; days_left?: numbe
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 const SKIP_AFTER = 4; // seconds before Skip appears
 
+/** Our own Naira sign: the app font's N with two rounded bars, because the font's ₦ falls back to a sharp system one. */
+const Naira = ({ n }: { n: number }) => <span className="whitespace-nowrap" aria-label={naira(n)}><span className="ngn" aria-hidden>N</span><span aria-hidden>{n.toLocaleString("en-NG")}</span></span>;
+
 /** Gift picture on white: a box, a bow, coins and stars. */
 function Gift({ opened = false }: { opened?: boolean }) {
   return (
@@ -138,26 +141,24 @@ export function PromoPopup() {
   return (<>
     {!open && !quiet && pos && !offer.renew && (
       <button type="button" aria-label={`Bonus offer: pay ${naira(offer.price)} for your first month`} className={`promo-fab ${drag ? "drag" : ""}`} style={{ left: pos.x, top: pos.y }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
-        <span className="promo-fab-art"><Gift /></span><span className="promo-fab-tag">{naira(offer.price)}</span>
+        <span className="promo-fab-art"><Gift /></span><span className="promo-fab-tag"><Naira n={offer.price} /></span>
       </button>)}
     {open && ending && (
-    <div className="promo-wrap" role="dialog" aria-modal="true" aria-label="Your free trial is ending">
+    <div className="promo-wrap te" role="dialog" aria-modal="true" aria-label="Your free trial is ending">
       <button type="button" className="promo-skip" onClick={() => setOpen(false)}>Close</button>
       <div className="promo-body">
         {/* eslint-disable @next/next/no-img-element */}
         <div className="ny-crew" aria-hidden>
-          {CREW.map((n, i) => <img key={n} className="ny-friend" style={i < 2 ? { left: `${i * 13}%` } : { right: `${(i - 2) * 13}%` }} src={`/mascot/cast/${n}.webp`} alt="" />)}
+          {CREW.map((n, i) => <img key={n} className="ny-friend" style={i < 2 ? { left: `${i * 14}%` } : { right: `${(i - 2) * 14}%` }} src={`/mascot/cast/${n}.webp`} alt="" />)}
           <img className="ny-zen" src="/newyear/zen.webp" alt="" />
         </div>
-        <h2 className="promo-title" style={{ textWrap: "balance" }}>{days <= 0 ? "Your free trial ends today" : `Your free trial ends in ${days} day${days === 1 ? "" : "s"}`}</h2>
-        <p className="promo-price">{offer.normal > offer.price && <s>{naira(offer.normal)}</s>}<b>{naira(offer.price)}</b></p>
-        <p className="promo-sub">For your next month.</p>
-        <p className="promo-fine">It starts counting after your free trial ends.</p>
+        <h2 className="te-title">{days <= 0 ? "Your free trial ends today" : `Your free trial ends in ${days} day${days === 1 ? "" : "s"}`}</h2>
+        <p className="te-price">{offer.normal > offer.price && <s><Naira n={offer.normal} /></s>}<b><Naira n={offer.price} /></b></p>
+        <p className="te-sub">For your next month.</p>
         {err && <p className="promo-err" role="alert">{err}</p>}
       </div>
       <div className="promo-foot">
-        <button type="button" className="promo-pay" disabled={busy} onClick={pay}>{busy ? "Opening payment…" : `Pay ${naira(offer.price)} now`}</button>
-        <p className="promo-fine">No automatic renewal.</p>
+        <button type="button" className="promo-pay" disabled={busy} onClick={pay}>{busy ? "Opening payment…" : <>Pay <Naira n={offer.price} /> now</>}</button>
       </div>
     </div>)}
     {open && !ending && (
@@ -176,7 +177,7 @@ export function PromoPopup() {
           <h2 className="promo-title">A gift for you</h2>
           <p className="promo-sub">Tap to open it</p>
         </>) : (<div className="promo-reveal">
-          <p className="promo-price">{!offer.renew && <s>{naira(offer.normal)}</s>}<b>{naira(offer.price)}</b></p>
+          <p className="promo-price">{!offer.renew && <s><Naira n={offer.normal} /></s>}<b><Naira n={offer.price} /></b></p>
           {offer.referred && <p className="promo-chip">Friend&apos;s code applied</p>}
           <p className="promo-sub">{offer.renew ? "Renew now so you keep learning without a break. It adds a month after your current plan ends." : null}{!offer.renew && days <= 3 ? `Pay ${naira(offer.price)} now instead of ${naira(offer.normal)} next month. ` : ""}Your first month, if you pay before your free trial ends. It starts counting after the trial.</p>
           {err && <p className="promo-err" role="alert">{err}</p>}
@@ -185,7 +186,7 @@ export function PromoPopup() {
       <div className="promo-foot">
         {!opened
           ? <button type="button" className="promo-pay" onClick={() => setOpened(true)}>Open it</button>
-          : <><button type="button" className="promo-pay" disabled={busy} onClick={pay}>{busy ? "Opening payment…" : `${offer.renew ? "Renew for" : "Pay"} ${naira(offer.price)} now`}</button>
+          : <><button type="button" className="promo-pay" disabled={busy} onClick={pay}>{busy ? "Opening payment…" : <>{offer.renew ? "Renew for" : "Pay"} <Naira n={offer.price} /> now</>}</button>
             <p className="promo-fine">One month. No automatic renewal.</p></>}
       </div>
     </div>)}
