@@ -6,7 +6,7 @@ import { gate, useGate } from "@/lib/promptGate";
 import { BITS } from "@/components/NewYear";
 
 const KEY = "xs-sprint-2027-01";
-const ART = "/sprint/race.webp";
+const ART = "/sprint/run.webp";
 const ENDS = Date.parse("2027-02-01T00:00:00+01:00");
 const QUIET = ["/lesson", "/lobby", "/cbt", "/match", "/germ-patrol", "/plans", "/quiz"];
 const TOP = [

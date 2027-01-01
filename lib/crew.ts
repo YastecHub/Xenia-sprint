@@ -28,6 +28,7 @@ export const CREW: Crew[] = [
   { id: "girl", name: "Amina", line: "Hi, I'm Amina! Ready to learn something new?", plan: ["point", "happy", "point", "shy", "point", "dance"] },
   { id: "elephant", name: "Tembo the elephant", line: "Hello, I'm Tembo! I never forget what I study!", plan: ["happy", "proud", "cheer"] },
   { id: "boy", name: "Tobi", line: "Hey, I'm Tobi! Race you to the top of the league!", plan: ["cheer", "victory", "happy"] },
+  { id: "braids", name: "Ada", line: "Hi, I'm Ada! One more question, and then another!", plan: ["happy", "cheer", "proud"] },
   { id: "lion", name: "Leo the lion", line: "I am Leo! Level cleared, victory is ours!", plan: ["proud", "victory", "happy"] },
   { id: "pig", name: "Rosie the pig", line: "Oink, I'm Rosie! Streak saved, time to dance!", plan: ["cheer", "dance", "happy"] },
   { id: "koala", name: "Kiko the koala", line: "G'day, I'm Kiko. No worries, we'll get there together.", plan: ["curious", "happy", "spin"] },
