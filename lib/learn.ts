@@ -30,7 +30,8 @@ export async function loadLearn(sb: SupabaseClient, userId: string): Promise<{ c
   const enrolled = new Set((en ?? []).map((r) => r.course_id as string));
   // Own level first; subjects added from other levels follow.
   // Courses that are not released yet (radiography, physiotherapy) stay out of every list, even for the owner, unless they were added.
-  const courses = [...(cs ?? [])].filter((c) => c.status === "published" || enrolled.has(c.id)).sort((a, b) => Number(a.track !== mine) - Number(b.track !== mine)).map((c) => {
+  // JAMB drafts show while you are on the JAMB level; the database only lets admins onto it.
+  const courses = [...(cs ?? [])].filter((c) => c.status === "published" || enrolled.has(c.id) || (c.track === "jamb" && mine === "jamb")).sort((a, b) => Number(a.track !== mine) - Number(b.track !== mine)).map((c) => {
     const modules = (ms ?? []).filter((m) => m.course_id === c.id).map((m) => ({ ...m, lessons: (ls ?? []).filter((l) => l.module_id === m.id) as Lesson[] }));
     const all = modules.flatMap((m) => m.lessons);
     return { ...c, modules, total: all.length, done: all.filter((l) => done.has(l.id)).length, enrolled: enrolled.has(c.id) } as Course;

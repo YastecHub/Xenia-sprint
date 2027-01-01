@@ -2178,3 +2178,7 @@ html[data-theme="dark"] .seg4 button.on, html[data-theme="black"] .seg4 button.o
 @keyframes ny-bounce { 50% { transform: translateY(-7px); } }
 @keyframes ny-fall { from { transform: translate3d(0, -5vh, 0) rotate(0); } to { transform: translate3d(24px, 108vh, 0) rotate(420deg); } }
 @media (prefers-reduced-motion: reduce) { .ny, .ny * { animation: none !important; } .ny-rain { display: none; } }
+
+/* 500 learners screen: shares the New Year layout */
+.m5-num { font-size: clamp(84px, 30vw, 132px); line-height: 1; font-weight: 1000; color: #FFC800; text-shadow: 0 6px 0 #D9A400; animation: ny-pop .5s cubic-bezier(.2,1.5,.4,1) both; position: relative; }
+.m5-art { width: min(100%, 390px, 46dvh); height: auto; animation: ny-pop .55s .1s cubic-bezier(.2,1.5,.4,1) both; }
