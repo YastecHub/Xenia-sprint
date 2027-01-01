@@ -2191,8 +2191,10 @@ html[data-theme="dark"] .seg4 button.on, html[data-theme="black"] .seg4 button.o
 .sp-1 { background: #FFC800; box-shadow: 0 3px 0 #D9A400; }
 .sp-2 { background: #DDE3EA; box-shadow: 0 3px 0 #B8C2CE; }
 .sp-3 { background: #F2B48C; box-shadow: 0 3px 0 #D08A5C; }
-.sp-top strong { flex: 1; text-align: left; font-size: 22px; font-weight: 1000; }
-html[data-play] .sp-top em { margin-right: auto; }
+.sp-win { flex: 1; display: flex; flex-direction: column; text-align: left; line-height: 1.2; }
+.sp-top strong { font-size: 22px; font-weight: 1000; }
+.sp-win small { font-size: 12px; font-weight: 900; color: #8a8a90; }
+.sp-more b { font-size: 13px; font-weight: 900; }
 .sp-top em, .sp-more em { font-style: normal; font-size: 14px; font-weight: 900; color: #3C8C00; background: #EAF8DD; border-radius: 99px; padding: 5px 12px; }
 .sp-more { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; border-radius: 20px; background: #F7F7F9; padding: 14px 12px; }
 .sp-more h3 { font-size: 17px; font-weight: 1000; }

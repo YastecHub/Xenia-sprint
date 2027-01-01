@@ -10,9 +10,9 @@ const ART = "/sprint/zen-run.webp";
 const ENDS = Date.parse("2027-02-01T00:00:00+01:00");
 const QUIET = ["/lesson", "/lobby", "/cbt", "/match", "/germ-patrol", "/plans", "/quiz"];
 const TOP = [
-  { place: 1, cash: "₦10,000", days: "30 days free" },
-  { place: 2, cash: "₦7,000", days: "20 days free" },
-  { place: 3, cash: "₦5,000", days: "15 days free" },
+  { place: 1, cash: "₦10,000", days: "30 days free", extra: "500 XP · 35 coins · 15 gems" },
+  { place: 2, cash: "₦7,000", days: "20 days free", extra: "350 XP · 20 coins · 7 gems" },
+  { place: 3, cash: "₦5,000", days: "15 days free", extra: "250 XP · 15 coins · 3 gems" },
 ];
 const MORE = ["Sharpshooter", "Marathoner", "Explorer", "Top Referrer", "Speedster", "3 Subject Champions"];
 
@@ -63,12 +63,13 @@ export function Sprint() {
         <ol className="sp-top">{TOP.map((t) => (
           <li key={t.place}>
             <b className={`sp-medal sp-${t.place}`}>{t.place}</b>
-            <strong data-noplay>{t.cash}</strong>
+            <span className="sp-win"><strong data-noplay>{t.cash}</strong><small>{t.extra}</small></span>
             <em>{t.days}</em>
           </li>))}</ol>
         <div className="sp-more">
           <h3>8 more awards</h3>
           <em>2 extra weeks free for each winner</em>
+          <b>Plus XP, coins, gems and your name on the Winners page</b>
           <p>{MORE.join(" · ")}</p>
         </div>
         <p className="sp-rule">To qualify: study every day this month<span data-noplay> and be on a paid plan</span>.</p>
