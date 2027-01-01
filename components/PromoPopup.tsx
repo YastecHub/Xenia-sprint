@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { gate } from "@/lib/promptGate";
 import { Bee } from "@/components/Bee";
+import { BITS } from "@/components/NewYear";
 
 type Offer = { show: boolean; price?: number; normal?: number; days_left?: number; referred?: boolean; seen?: boolean; renew?: boolean };
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
@@ -80,7 +81,7 @@ export function PromoPopup() {
       if (!o.renew) void sb.rpc("promo_mark_seen"); // the offer price holds from the moment it has been shown
       // In the last three days of the free trial the offer opens by itself once a day, showing the days left.
       const endDays = typeof o.days_left === "number" && o.days_left <= 3 ? Math.max(0, o.days_left) : null;
-      const key = endDays !== null ? `${o.renew ? "xs-plan-end" : "xs-trial-end-ny"}:${endDays}` : SHOWN;
+      const key = endDays !== null ? `${o.renew ? "xs-plan-end" : "xs-trial-end-ny2"}:${endDays}` : SHOWN;
       try { if (localStorage.getItem(key)) return; } catch { /* show it */ }
       // First time only: new learners meet the tour and the crew first, then the offer opens by itself.
       const tryShow = () => {
@@ -145,6 +146,8 @@ export function PromoPopup() {
       </button>)}
     {open && ending && (
     <div className="promo-wrap te" role="dialog" aria-modal="true" aria-label="Your free trial is ending">
+      <div className="ny-rain" aria-hidden>{BITS.map((b, i) => (
+        <i key={i} style={{ left: `${b.left}%`, width: b.bar ? b.size * 0.6 : b.size, height: b.bar ? b.size * 1.8 : b.size, background: b.colour, animationDelay: `${b.delay}s`, animationDuration: `${b.time}s` }} />))}</div>
       <button type="button" className="promo-skip" onClick={() => setOpen(false)}>Close</button>
       <div className="promo-body">
         {/* eslint-disable @next/next/no-img-element */}

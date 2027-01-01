@@ -12,7 +12,7 @@ const ENDS = Date.parse("2027-02-01T00:00:00+01:00");
 const QUIET = ["/lesson", "/lobby", "/cbt", "/match", "/germ-patrol", "/plans", "/quiz"]; // never on top of a quiz or the payment page
 const COLOURS = ["#FFC800", "#1c1c1e", "#4DB8FF", "#FF7A59", "#FFC800"];
 // Fixed spread, so the server and the phone draw the same pieces.
-const BITS = Array.from({ length: 46 }, (_, i) => ({ left: (i * 37) % 100, size: 7 + ((i * 13) % 9), bar: i % 3 === 0, colour: COLOURS[i % COLOURS.length], delay: -((i * 29) % 70) / 10, time: 4.5 + ((i * 17) % 40) / 10 }));
+export const BITS = Array.from({ length: 46 }, (_, i) => ({ left: (i * 37) % 100, size: 7 + ((i * 13) % 9), bar: i % 3 === 0, colour: COLOURS[i % COLOURS.length], delay: -((i * 29) % 70) / 10, time: 4.5 + ((i * 17) % 40) / 10 }));
 
 /** The New Year screen: opens once per device during January 2027. /learn?newyear=1 shows it again. */
 export function NewYear() {
