@@ -1,6 +1,6 @@
 // Service worker: installable app + offline practice. Pages, scripts, pictures and downloaded books are kept for offline use;
 // scores, XP and the map always go to the network. Lessons and questions for offline practice live in IndexedDB (lib/offline.ts).
-const CACHE = "xenia-offline-v24", PAGES = "xs-pages-v1", MEDIA = "xs-media-v1";
+const CACHE = "xenia-offline-v25", PAGES = "xs-pages-v1", MEDIA = "xs-media-v1";
 const FILES = "xs-files-v1", CHUNKS = "xs-chunks-v1";
 // Scripts, styles and fonts live in a cache that survives version bumps: saved pages keep pointing at the hashed files they were built with.
 const ASSETS = "xs-assets-v1";
@@ -29,6 +29,7 @@ async function precache() {
   for (const m of html.matchAll(/\/_next\/static\/[^"'\\\s)]+\.(?:css|js|woff2)/g)) assets.add(m[0]);
   ["practice", "exam", "friends", "own"].forEach((n) => assets.add(`/quiz/${n}.webp`));
   assets.add("/fonts/nunito-latin.woff2");
+  assets.add("/splash/crew.webp");
   const ac = await caches.open(ASSETS);
   await Promise.all([...assets].map((a) => ac.add(a).catch(() => {})));
 }
@@ -42,8 +43,7 @@ async function cacheFirst(r, name) {
   if (res.ok && res.status === 200) c.put(r, res.clone()).catch(() => {});
   return res;
 }
-const SHELL = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script>["gesturestart","gesturechange","touchmove"].forEach(function(n){document.addEventListener(n,function(e){if((n!=="touchmove"||e.touches.length>1)&&e.cancelable)e.preventDefault()},{passive:false})})<\/script><meta name="theme-color" content="#FFC800"><title>Xenia Sprint</title><style>@font-face{font-family:Nunito;font-weight:600 900;font-display:swap;src:url(/fonts/nunito-latin.woff2) format("woff2")}html,body{margin:0;height:100%;background:#FFC800;overflow:hidden;touch-action:none;overscroll-behavior:none}body{display:grid;place-items:center;font-family:Nunito,ui-rounded,system-ui,sans-serif;color:#111;text-align:center}.m{display:flex;align-items:flex-end;justify-content:center}.m img{height:140px;width:auto}.m img.z{height:200px;margin:0 -14px}h1{margin:10px 0 4px;font-size:34px;font-weight:900;letter-spacing:-1px}p{margin:0;font-weight:700;opacity:.75;min-height:1.4em}</style></head><body><div><div class="m"><img src="/mascot/cast/bear.webp" alt=""><img class="z" src="/mascot/wave.webp" alt=""><img src="/mascot/cast/girl.webp" alt=""></div><h1>Xenia Sprint</h1><p id="m">Connecting</p></div><script>var m=document.getElementById("m"),n=0;function go(){if(!navigator.onLine){m.textContent="No internet connection. Waiting to reconnect";return setTimeout(go,2000)}m.textContent=n++>1?"Slow connection. Still trying":"Connecting";var c=new AbortController(),t=setTimeout(function(){c.abort()},20000);fetch(location.href,{cache:"no-store",signal:c.signal}).then(function(r){clearTimeout(t);if(r.status<500)location.replace(location.href);else setTimeout(go,3000)}).catch(function(){clearTimeout(t);m.textContent="Slow connection. Still trying";setTimeout(go,3000)})}addEventListener("online",go);go();<\/script></body></html>';
-const NOCONN = '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"><style>@font-face{font-family:Nunito;font-weight:600 900;font-display:swap;src:url(/fonts/nunito-latin.woff2) format("woff2")}html,body{touch-action:pan-x pan-y}</style><script>["gesturestart","gesturechange","touchmove"].forEach(function(n){document.addEventListener(n,function(e){if((n!=="touchmove"||e.touches.length>1)&&e.cancelable)e.preventDefault()},{passive:false})})<\/script><title>No connection</title><body style="margin:0;min-height:100dvh;display:grid;place-items:center;background:#000;color:#fff;font-family:Nunito,ui-rounded,system-ui,sans-serif;text-align:center"><div style="padding:24px"><p style="font-size:20px;font-weight:800;margin:0 0 8px">No internet connection</p><p style="color:#aaa;margin:0 0 20px">Check your data or Wi-Fi, then try again.</p><button onclick="location.reload()" style="background:#FFC800;color:#000;font-weight:800;border:0;border-radius:14px;padding:14px 28px;font-size:16px">Try again</button></div><script>addEventListener("online",function(){location.reload()});setInterval(function(){if(!navigator.onLine)return;fetch(location.href,{cache:"no-store"}).then(function(r){if(r.status<500)location.reload()}).catch(function(){})},2500)<\/script>';
+const SHELL = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><script>["gesturestart","gesturechange","touchmove"].forEach(function(n){document.addEventListener(n,function(e){if((n!=="touchmove"||e.touches.length>1)&&e.cancelable)e.preventDefault()},{passive:false})})<\/script><meta name="theme-color" content="#FFFFFF"><title>Xenia Sprint</title><style>@font-face{font-family:Nunito;font-weight:600 900;font-display:swap;src:url(/fonts/nunito-latin.woff2) format("woff2")}html,body{margin:0;height:100%;background:#fff;overflow:hidden;touch-action:none;overscroll-behavior:none}body{display:grid;place-items:center;font-family:Nunito,ui-rounded,system-ui,sans-serif;color:#111;text-align:center}img{width:min(92vw,440px);height:auto;display:block;margin:0 auto}h1 b{color:#E5AE00}h1{margin:10px 0 4px;font-size:34px;font-weight:900;letter-spacing:-1px}p{margin:0;font-weight:700;opacity:.75;min-height:1.4em}</style></head><body><div><img src="/splash/crew.webp" alt=""><h1>Xenia <b>Sprint</b></h1><p id="m">Connecting</p></div><script>var m=document.getElementById("m"),n=0;function go(){if(!navigator.onLine){m.textContent="No internet connection. Waiting to reconnect";return setTimeout(go,2000)}m.textContent=n++>1?"Slow connection. Still trying":"Connecting";var c=new AbortController(),t=setTimeout(function(){c.abort()},20000);fetch(location.href,{cache:"no-store",signal:c.signal}).then(function(r){clearTimeout(t);if(r.status<500)location.replace(location.href);else setTimeout(go,3000)}).catch(function(){clearTimeout(t);m.textContent="Slow connection. Still trying";setTimeout(go,3000)})}addEventListener("online",go);go();<\/script></body></html>';
 self.addEventListener("fetch", (e) => {
   const r = e.request;
   if (r.method !== "GET") return;
@@ -53,9 +53,12 @@ self.addEventListener("fetch", (e) => {
       // Only when the app is first opened: never leave a blank screen. If the page has not started in 2.5 seconds, show the Xenia Sprint screen and keep trying behind it.
       // Anything else (a reload or jump while someone is using the app) is never covered, so a quiz is not interrupted.
       const real = fetch(r).catch(async () => { await new Promise((ok) => setTimeout(ok, 900)); return fetch(r); });
-      if (r.referrer) {
+      if (r.referrer && new URL(r.referrer).origin === u.origin) {
+        // No network in the middle of using the app: answer "nothing new", so the page on screen stays exactly as it is
+        // (a test in progress is not lost) and the red bar says why.
         try { return await real; } catch {
-          return new Response(NOCONN, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
+          self.clients.get(e.clientId).then((c) => c && c.postMessage({ type: "xs-offline", url: r.url }));
+          return new Response(null, { status: 204 });
         }
       }
       const late = new Promise((ok) => setTimeout(() => ok(null), 2500));
@@ -65,7 +68,7 @@ self.addEventListener("fetch", (e) => {
       real.catch(() => {});
       return new Response(SHELL, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
     })());
-  } else if (u.origin === location.origin && (u.pathname.startsWith("/_next/static/") || u.pathname.startsWith("/mascot/") || u.pathname.startsWith("/icons/") || u.pathname.startsWith("/quiz/") || u.pathname === "/og-mascot/invite-bg.png")) {
+  } else if (u.origin === location.origin && (u.pathname.startsWith("/_next/static/") || u.pathname.startsWith("/mascot/") || u.pathname.startsWith("/icons/") || u.pathname.startsWith("/quiz/") || u.pathname === "/splash/crew.webp" || u.pathname === "/og-mascot/invite-bg.png")) {
     e.respondWith(caches.match(r, { ignoreVary: true }).then((hit) => hit || cacheFirst(r, ASSETS)));
   } else if (u.origin === location.origin && u.pathname.startsWith("/media/")) {
     e.respondWith(cacheFirst(r, MEDIA).catch(() => Response.error()));

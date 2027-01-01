@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "any",
-    background_color: "#FFC800",
+    background_color: "#FFFFFF",
     theme_color: "#12141D",
     related_applications: [{ platform: "play", id: "com.xeniasprint.app", url: "https://play.google.com/store/apps/details?id=com.xeniasprint.app" }],
     icons: [

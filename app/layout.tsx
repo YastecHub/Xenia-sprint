@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Nunito } from "next/font/google";
 import "./globals.css";
 import { BRAND } from "@/lib/brand";
+import NetworkBanner from "@/components/NetworkBanner";
 import { Splash } from "@/components/Splash";
 import { STARTUP } from "@/lib/startup";
 import RegisterSW from "@/components/RegisterSW";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head><style dangerouslySetInnerHTML={{ __html: "body{visibility:hidden}" }} /><script dangerouslySetInnerHTML={{ __html: SCREEN_LOCK }} /><link rel="preload" as="image" href="/mascot/wave-body.webp" /><link rel="preload" as="image" href="/mascot/wave-hand.webp" />{STARTUP.map(([w, h, d]) => <link key={`${w}${h}${d}`} rel="apple-touch-startup-image" media={`(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${d}) and (orientation: portrait)`} href={`/splash/ios-${w * d}x${h * d}.png`} />)}<script dangerouslySetInnerHTML={{ __html: `["gesturestart","gesturechange","touchmove"].forEach(function(n){document.addEventListener(n,function(e){if((n!=="touchmove"||e.touches.length>1)&&e.cancelable)e.preventDefault()},{passive:false,capture:true})});try{if(document.referrer.indexOf("android-app://com.xeniasprint.app")===0)sessionStorage.setItem("xs-play","1");if(sessionStorage.getItem("xs-play"))document.documentElement.dataset.play="1"}catch(e){}try{if(sessionStorage.getItem("xs-splash"))document.documentElement.dataset.seen="1"}catch(e){}try{var t=localStorage.getItem("xs-theme");if(t==="dark"||t==="black")document.documentElement.dataset.theme="dark"}catch(e){}` }} /></head>
       <body>
         <Splash />
+        <NetworkBanner />
         <SafeStrip />
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:p-3 focus:bg-white">Skip to content</a>
         <StudySoundKeeper />

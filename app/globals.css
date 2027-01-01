@@ -1692,7 +1692,7 @@ html[data-theme="dark"] .bk-page .note-body mark, html[data-theme="black"] .bk-p
 html[data-seen] .xs-splash { display: none; }
 .xs-bob { animation: xs-bob .9s ease-in-out infinite alternate; }
 @keyframes xs-bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
-.xs-splash { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; background: #FFC800; animation: xs-splash-out .4s 2s ease-in forwards; }
+.xs-splash { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; background: #fff; animation: xs-splash-out .4s 2s ease-in forwards; }
 @keyframes xs-splash-out { to { opacity: 0; visibility: hidden; } }
 @keyframes xs-wave { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
 @keyframes xs-pop { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
@@ -2213,3 +2213,39 @@ html[data-theme="dark"] .seg4 button.on, html[data-theme="black"] .seg4 button.o
 .gf-months { display: flex; gap: 10px; width: 100%; list-style: none; margin: 6px 0 0; padding: 0; }
 .gf-months li { flex: 1; border: 2px solid #e9e9ee; border-bottom-width: 5px; border-radius: 18px; padding: 10px 0; font-size: 16px; font-weight: 1000; }
 .gf-months em { display: block; font-style: normal; font-size: 13px; color: #3C8C00; }
+
+/* The network bar (components/NetworkBanner.tsx): the whole page moves down under it. */
+.net-bar { position: fixed; left: 0; right: 0; top: 0; z-index: 2000; height: calc(env(safe-area-inset-top, 0px) + 30px); padding-top: env(safe-area-inset-top, 0px); display: grid; place-items: center; background: #E5484D; color: #fff; font-size: 13px; font-weight: 900; transform: translateY(-100%); visibility: hidden; transition: transform .25s ease, visibility .25s, background-color .25s; }
+.net-bar.on { transform: none; visibility: visible; }
+.net-bar.back { background: #3FA800; }
+body { transition: margin-top .25s ease; }
+html[data-net] body { margin-top: calc(env(safe-area-inset-top, 0px) + 30px); }
+html[data-net] .fixed.inset-0, html[data-net] .topbar-flat, html[data-net] .ny { top: calc(env(safe-area-inset-top, 0px) + 30px); }
+
+/* Mock exams. Laptops get the question beside the number grid. */
+.cbt-run { max-width: 36rem; }
+.cbt-cols { display: grid; gap: 16px; }
+.cbt-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+.cbt-tabs button { flex: 1 0 auto; border: 2px solid var(--color-line); border-bottom-width: 4px; border-radius: 16px; padding: 6px 14px; text-align: center; }
+.cbt-tabs button.on { border-color: #1CB0F6; background: rgba(28,176,246,.12); }
+.cbt-tabs b { display: block; font-size: 13px; font-weight: 900; white-space: nowrap; }
+.cbt-tabs small { display: block; font-size: 11px; font-weight: 800; color: var(--color-muted); }
+.cbt-sub { position: relative; display: flex; width: 100%; flex-direction: column; align-items: center; gap: 6px; border: 2px solid var(--color-line); border-bottom-width: 5px; border-radius: 20px; padding: 14px 8px 12px; font-weight: 900; }
+.cbt-sub img { height: 64px; width: 64px; object-fit: contain; }
+.cbt-sub.on { border-color: #1CB0F6; background: rgba(28,176,246,.12); }
+.cbt-sub:disabled { opacity: .45; }
+.cbt-sub i { position: absolute; right: 8px; top: 8px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; border: 2px solid var(--color-line); font-style: normal; font-size: 12px; }
+.cbt-sub.on i { border-color: #1CB0F6; background: #1CB0F6; color: #fff; }
+@media (min-width: 1024px) {
+  .cbt-run { max-width: 66rem; }
+  .cbt-cols { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; gap: 28px; }
+  .cbt-grid { position: sticky; top: 16px; border: 2px solid var(--color-line); border-radius: 20px; padding: 14px; }
+}
+
+/* Laptops and PCs: reading columns are wider than a phone, and full-screen messages stay a comfortable size. */
+@media (min-width: 1024px) {
+  main#main .max-w-xl:not([role="dialog"]) { max-width: 46rem; }
+  main#main .max-w-xl.lg\:max-w-5xl { max-width: 64rem; }
+  .ny-body { max-width: 30rem; margin-inline: auto; }
+  .confirm-back > * { max-width: 32rem; }
+}

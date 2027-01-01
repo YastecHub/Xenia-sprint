@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { SplashMark } from "@/components/SplashMark";
 
-/** Opening screen: golden yellow with the Xenia Sprint mark. Shown once each time the app is opened, for about a second and a half. */
+/** Opening screen: white with the Xenia Sprint mark. Shown once each time the app is opened, for about a second and a half. */
 export function Splash() {
   const [gone, setGone] = useState(false);
   useEffect(() => {

@@ -27,7 +27,7 @@ export default async function Subjects({ searchParams }: { searchParams: Promise
   const levels = (tracks ?? []).map((t) => ({ id: t.id as string, title: t.title as string, added: added.filter((c) => c.track === t.id), more: other.filter((o) => o.level_id === t.id) }))
     .filter((l) => l.added.length + l.more.length > 0);
   return (
-    <div className="max-w-xl mx-auto space-y-4">
+    <div className="max-w-xl lg:max-w-5xl mx-auto space-y-4">
       <div><h1 className="text-2xl">Subjects</h1><p className="text-sm text-muted">Pick what you study. Each subject has its own learning path.</p></div>
       {!(pick && levels.some((l) => l.id === pick)) && (track === "jamb" ? card(courses) : isHundred(courses) ? <SemesterTabs panels={[1, 2].map((n) => semester(courses, n))} /> : <SemesterTabs panels={[1, 2, 3].map((n) => {
         const list = courses.filter((c) => c.modules.some((m) => m.semester === n) || (n === 1 && c.modules.length === 0));
@@ -92,7 +92,7 @@ function semester(courses: (Awaited<ReturnType<typeof loadLearn>>["courses"][num
 }
 function card(list: Awaited<ReturnType<typeof loadLearn>>["courses"]) {
   return (
-      <div className="space-y-3">
+      <div className="grid gap-3 lg:grid-cols-2">
         {list.map((c) => (
           <div key={c.id} className="card flex items-center gap-4">
             <span className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-2xl border-2 border-line bg-white" style={{ boxShadow: `0 4px 0 ${(THEMES[c.slug] ?? THEMES.default).d}` }}>

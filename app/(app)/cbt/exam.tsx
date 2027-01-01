@@ -5,23 +5,24 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { showXp } from "@/lib/xpToast";
 import { gradeXFast } from "@/lib/quizClient";
 
-type Mod = { id: string; code: string; title: string; cover: string; sem?: number; group?: string; own?: boolean; level?: string; lessons?: string[]; mixed?: boolean };
+export type Mod = { id: string; code: string; title: string; cover: string; sem?: number; group?: string; own?: boolean; level?: string; lessons?: string[]; mixed?: boolean };
 const MED = ["Anatomy", "Physiology", "Biochemistry"];
 type Q = { id: string; stem: string; qtype?: string; options: { id: string; text: string }[] };
 type Mark = { id: string; correct: string; why: string | null; ok?: boolean; key?: string };
 const SIZES = [20, 40, 60];
 /* Calculation papers (physics, maths) get one minute a question plus five; the rest get 45 seconds a question. */
 const seconds = (n: number, code: string) => /^(PHY|MTH)\b/i.test(code) ? (n + 5) * 60 : n * 45;
+const SAVED = "xs-cbt";
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 /** A timed paper like the school's computer test: move between questions freely, submit once, then review. */
-type Hist = { m: string; n: number; g: number; at: string; topics: { t: string; g: number; n: number }[] };
+export type Hist = { m: string; n: number; g: number; at: string; topics: { t: string; g: number; n: number }[] };
 const pc = (g: number, n: number) => (n ? Math.round((g / n) * 100) : 0);
 const tone = (v: number) => (v >= 70 ? "#58CC02" : v >= 50 ? "#FFC800" : "#FF4B4B");
 const when = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 
 /** What the learner's past mock exams say, kept small: one card with three tabs. */
-function Progress({ history, modules, mod }: { history: Hist[]; modules: Mod[]; mod: string }) {
+export function Progress({ history, modules, mod }: { history: Hist[]; modules: Mod[]; mod: string }) {
   const [tab, setTab] = useState(0);
   const mine = history.filter((h) => h.m === mod); // newest first
   if (!history.length) return (<p className="rounded-2xl bg-snow px-4 py-3 text-center text-sm font-semibold text-muted">Finish an exam and your scores and weak topics show up here.</p>);
@@ -72,6 +73,18 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
     return () => { document.removeEventListener("keydown", esc); document.body.style.overflow = ""; };
   }, [picking]);
 
+  // A paper in progress is kept on the phone, so a lost network or a closed app does not lose it.
+  useEffect(() => {
+    try {
+      const s = JSON.parse(localStorage.getItem(SAVED) ?? "null") as { mod: string; paper: Q[]; picked: Record<string, string>; ends: number; at: number } | null;
+      if (!s?.paper?.length || Date.now() - s.ends > 86400000 || !modules.some((m) => m.id === s.mod)) return;
+      ends.current = s.ends; setMod(s.mod); setPicked(s.picked ?? {}); setAt(s.at ?? 0); setLeft(Math.max(0, Math.round((s.ends - Date.now()) / 1000))); setPaper(s.paper);
+    } catch { /* nothing saved */ }
+  }, [modules]);
+  useEffect(() => {
+    try { if (paper && !marks) localStorage.setItem(SAVED, JSON.stringify({ mod, paper, picked, at, ends: ends.current })); else if (marks) localStorage.removeItem(SAVED); } catch { /* private window */ }
+  }, [mod, paper, picked, at, marks]);
+
   const start = async () => {
     setError("");
         setBusy(true);
@@ -118,6 +131,18 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
   const send = useRef(submit);
   useEffect(() => { send.current = submit; }, [submit]);
   const running = !!paper && !marks;
+  useEffect(() => {
+    if (!running) return;
+    document.documentElement.setAttribute("data-exam", "");
+    return () => document.documentElement.removeAttribute("data-exam");
+  }, [running]);
+  // Time ran out while there was no network: send the paper as soon as it returns.
+  useEffect(() => {
+    if (!running) return;
+    const again = () => { if (Date.now() >= ends.current) void send.current(); };
+    window.addEventListener("xs-back", again);
+    return () => window.removeEventListener("xs-back", again);
+  }, [running]);
   useEffect(() => {
     if (!running) return;
     const t = setInterval(() => {
@@ -195,7 +220,7 @@ export function Exam({ modules, history }: { modules: Mod[]; history: Hist[] }) 
   const q = paper[at], answered = paper.filter((x) => picked[x.id]).length;
   return (
     <div className="fixed inset-0 z-[120] overflow-y-auto bg-[var(--page-bg,var(--color-snow))]" style={{ paddingTop: "env(safe-area-inset-top, 0px)", paddingBottom: "env(safe-area-inset-bottom, 0px)" }}>
-    <div className="max-w-xl mx-auto space-y-4 p-4">
+    <div className="cbt-run mx-auto space-y-4 p-4">
       <div className="flex items-center gap-3 font-black"><button type="button" aria-label="Leave the exam" onClick={() => setLeaving(true)} className="grid size-9 place-items-center text-muted"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button><span className="flex-1">Question {at + 1} of {paper.length}</span><span className={`sec-chip ${left < 60 ? "!bg-bad-soft !text-bad-dark" : ""}`} role="timer">{clock(left)}</span></div>
       <h1 className="text-xl leading-snug">{q.stem}</h1>
       {q.qtype === "type" ? <textarea aria-label="Your answer" rows={4} className="input w-full" placeholder="Type your answer" value={picked[q.id] ?? ""} onChange={(e) => setPicked((p) => ({ ...p, [q.id]: e.target.value }))} /> :

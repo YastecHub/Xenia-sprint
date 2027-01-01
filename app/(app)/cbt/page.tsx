@@ -1,13 +1,14 @@
 import { requireUser } from "@/lib/session";
 import { Exam } from "./exam";
+import { JambExam } from "./jamb";
 import { moduleCover } from "@/lib/moduleArt";
 
 export const metadata = { title: "CBT mock exam" };
 export default async function Cbt() {
-  const { sb, user } = await requireUser();
+  const { sb, user, isStaff } = await requireUser();
   const [{ data: courses }, { data: modules }, { data: en }] = await Promise.all([
     sb.from("courses").select("id,slug,title,track").order("position"),
-    sb.from("modules").select("id,code,title,course_id,semester").eq("status", "published").order("semester").order("position"),
+    sb.from("modules").select("id,code,title,course_id,semester,status").order("semester").order("position"),
     sb.from("course_enrollments").select("course_id").eq("user_id", user.id),
   ]);
   const { data: att } = await sb.from("cbt_attempts").select("module_id,n,good,topics,at").eq("user_id", user.id).order("at", { ascending: false }).limit(80);
@@ -22,7 +23,16 @@ export default async function Cbt() {
   const mine = new Set((en ?? []).map((e) => e.course_id as string));
   const slugs = new Map((courses ?? []).map((c) => [c.id as string, c.slug as string]));
   const titles = new Map((courses ?? []).map((c) => [c.id as string, c.title as string]));
-  const all = (modules ?? []).filter((m) => slugs.has(m.course_id as string));
+  // JAMB sits up to four subjects on one paper. Drafts reach only staff (the database decides), who see every subject before release.
+  if (myTrack === "jamb") {
+    const own = (modules ?? []).filter((m) => trackOf.get(m.course_id as string) === "jamb" && m.status !== "archived");
+    const enrolledOwn = own.filter((m) => mine.has(m.course_id as string));
+    const order = [...slugs.keys()];
+    const subjects = (enrolledOwn.length || !isStaff ? enrolledOwn : own).sort((a, b) => order.indexOf(a.course_id as string) - order.indexOf(b.course_id as string))
+      .map((m) => ({ id: m.id as string, code: (m.code as string) ?? "", title: titles.get(m.course_id as string) ?? "", cover: moduleCover((m.code as string) ?? "", slugs.get(m.course_id as string) ?? "") }));
+    return <JambExam subjects={subjects} history={history} />;
+  }
+  const all = (modules ?? []).filter((m) => slugs.has(m.course_id as string) && m.status === "published");
   const enrolled = all.filter((m) => mine.has(m.course_id as string));
   const pool = enrolled.length ? enrolled : all;
   const medIds = pool.filter((m) => !["100l", "jupeb", "jamb"].includes(trackOf.get(m.course_id as string) ?? "")).map((m) => m.id as string);

@@ -1,19 +1,11 @@
-import { Bee } from "@/components/Bee";
-
-/** Opening mark: the 3D Zen waving next to a lively crew member, with the name underneath. Black on golden yellow. */
-export function SplashMark({ animate = true }: { animate?: boolean }) {
-  void animate;
+/** Opening mark: Zen running with Tembo, Tobi, Ada and the fox, and the name underneath. Black and gold on white. */
+export function SplashMark() {
   return (
     <div style={{ display: "grid", justifyItems: "center", gap: 14, textAlign: "center" }}>
-      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", gap: 4 }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="xs-bob" src="/mascot/cast/bear.webp" alt="" draggable={false} style={{ height: 150, width: "auto", marginRight: -18 }} />
-        <Bee pose="wave" size={220} label="Zen the Xenia bee" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="xs-bob" src="/mascot/cast/girl.webp" alt="" draggable={false} style={{ height: 150, width: "auto", marginLeft: -18, animationDelay: ".3s" }} />
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/splash/crew.webp" alt="Zen running with friends" draggable={false} style={{ width: "min(92vw, 440px)", height: "auto" }} />
       <div style={{ fontFamily: "var(--font-nunito), system-ui, sans-serif", fontWeight: 900, fontSize: 44, lineHeight: 1, color: "#111", letterSpacing: "-1px" }}>
-        Xenia <span style={{ color: "#fff", WebkitTextStroke: "3px #111", paintOrder: "stroke fill" }}>Sprint</span>
+        Xenia <span style={{ color: "#E5AE00" }}>Sprint</span>
       </div>
     </div>
   );
