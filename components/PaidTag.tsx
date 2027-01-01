@@ -4,12 +4,16 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { PLANS } from "@/lib/pay/plans";
 
 type Paid = { username: string | null; name: string | null; plan: string | null; until: string | null; seen: string | null };
-let cache: Promise<Paid[]> | null = null;
-const load = () => (cache ??= Promise.resolve(supabaseBrowser().rpc("paid_plans")).then((r) => (Array.isArray(r.data) ? (r.data as Paid[]) : [])).catch(() => []));
+let cache: Promise<Paid[]> | null = null, at = 0;
+/** One shared read for every badge on the page, refreshed after a minute so "Online now" does not go stale. */
+const load = () => {
+  if (!cache || Date.now() - at > 60000) { at = Date.now(); cache = Promise.resolve(supabaseBrowser().rpc("paid_plans")).then((r) => (Array.isArray(r.data) ? (r.data as Paid[]) : [])).catch(() => []); }
+  return cache;
+};
 
 function usePaid(username?: string | null, name?: string | null) {
   const [list, setList] = useState<Paid[]>([]);
-  useEffect(() => { let on = true; void load().then((l) => { if (on) setList(l); }); return () => { on = false; }; }, []);
+  useEffect(() => { let on = true; const read = () => void load().then((l) => { if (on) setList(l); }); read(); const t = setInterval(read, 61000); return () => { on = false; clearInterval(t); }; }, []);
   return list.find((p) => (username && p.username === username) || (!username && name && p.name === name));
 }
 

@@ -10,6 +10,7 @@ import { ClassLogo } from "@/components/ClassManager";
 import { Medal } from "@/components/LeagueBoard";
 import { Mascot } from "@/components/Mascot";
 import { themeFor } from "@/lib/theme";
+import { PlanBadge, SeenTag } from "@/components/PaidTag";
 
 type Cls = { id: string; name: string; avatar?: string | null; members: number; active: boolean; owner?: boolean };
 type Row = { rank: number; name: string; username?: string | null; avatar: string | null; xp: number; is_me: boolean; hidden?: boolean; status?: string | null; school?: string | null; tier?: number | null };
@@ -107,7 +108,7 @@ export function ClassBoardView() {
           <span className="w-9 grid place-items-center shrink-0">{r.rank <= 3 ? <Medal rank={r.rank} /> : <span className="font-black text-muted">{r.rank}</span>}</span>
           <StatusAvatar avatar={r.avatar} name={r.name} status={r.status} size={48} />
           <span className="flex-1 min-w-0"><span className="flex items-center gap-1.5 min-w-0"><span className="truncate font-black">{r.name}{r.is_me ? " (you)" : ""}</span>{r.hidden && <span className="shrink-0 rounded-md border border-line bg-snow px-1.5 text-[10px] font-black uppercase leading-4 text-muted">Hidden</span>}{r.tier != null && LEAGUES[r.tier] && <span className="shrink-0 -mt-0.5" title={`${LEAGUES[r.tier].name} league`}><LeagueShield league={LEAGUES[r.tier]} size={20} /></span>}</span>{r.school && <span className="block truncate text-[11px] font-bold leading-tight text-muted">{r.school}</span>}</span>
-          <span className="font-black tabular-nums text-muted">{r.xp} XP</span>
+          <span className="shrink-0 text-right"><span className="block"><PlanBadge username={r.username} name={r.name} /></span><span className="block font-black tabular-nums text-muted">{r.xp} XP</span><span className="block"><SeenTag username={r.username} name={r.name} /></span></span>
         </div></li>))}
     </ol>}
   </div>);

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PlanBadge, SeenTag } from "@/components/PaidTag";
 import { HELD_BOOKS } from "@/lib/textbookLock";
 import { Suspense } from "react";
 import { cookies } from "next/headers";
@@ -271,7 +272,7 @@ async function MiniBoard({ mod, course }: { mod: string | null; course: string |
       {rows.length ? <ol className="space-y-1">{rows.slice(0, 3).map((r) => (
         <li key={r.rank} className={`flex items-center gap-3 rounded-xl px-2 py-1.5 ${r.is_me ? "bg-gold-soft" : ""}`}>
           <span className="w-5 text-center font-black text-muted">{r.rank}</span><Avatar avatar={r.avatar} name={r.display_name} size={32} />
-          <span className="flex-1 truncate font-extrabold">{r.display_name}</span><span className="text-sm font-black text-muted">{r.xp} XP</span></li>))}</ol>
+          <span className="flex-1 truncate font-extrabold">{r.display_name}</span><span className="grid justify-items-end"><PlanBadge name={r.display_name} /><span className="text-sm font-black text-muted">{r.xp} XP</span><SeenTag name={r.display_name} /></span></li>))}</ol>
         : <p className="text-sm text-muted">Finish a lesson to appear on this week&apos;s board.</p>}
     </section>);
 }
