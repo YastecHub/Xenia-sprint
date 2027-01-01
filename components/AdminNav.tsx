@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 const GROUPS: { k: string; label: string; items: [string, string][] }[] = [
   { k: "overview", label: "Overview", items: [["/admin", "Overview"]] },
   { k: "content", label: "Content", items: [["/admin/content", "Modules and lessons"], ["/admin/levels", "Levels"], ["/admin/students", "Students"], ["/admin/review", "Review queue"], ["/admin/suggestions", "Student questions"]] },
-  { k: "people", label: "People", items: [["/admin/people", "Learners"], ["/admin/classes", "Classes"], ["/admin/schools", "Schools"], ["/admin/flags", "Flagged accounts"], ["/admin/phones", "Shared phones"], ["/admin/reports", "Reports"]] },
+  { k: "people", label: "People", items: [["/admin/people", "Learners"], ["/admin/classes", "Classes"], ["/admin/schools", "Schools and levels"], ["/admin/flags", "Flagged accounts"], ["/admin/phones", "Shared phones"], ["/admin/reports", "Reports"]] },
   { k: "money", label: "Finance", items: [["/admin/subscriptions", "Subscriptions"], ["/admin/referrals", "Referrals"], ["/admin/wallet", "Wallet"], ["/admin/purchases", "Purchases"]] },
   { k: "community", label: "Community", items: [["/admin/announcements", "Announcements"]] },
   { k: "activity", label: "Activity", items: [["/admin/activity", "Learner activity"], ["/admin/audit", "Audit log"]] },

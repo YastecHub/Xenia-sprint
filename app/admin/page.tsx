@@ -55,7 +55,7 @@ export default async function Admin() {
 
     <Block title="Go to">
       <div className="grid grid-cols-2 gap-2 md:grid-cols-4 text-sm font-black">
-        {[["/admin/content", "Modules and lessons"], ["/admin/review", "Review queue"], ["/admin/people", "Learners"], ["/admin/subscriptions", "Subscriptions"], ["/admin/wallet", "Wallet"], ["/admin/purchases", "Purchases"], ["/admin/reports", "Reports"], ["/admin/settings", "Settings"]].map(([h, l]) =>
+        {[["/admin/content", "Modules and lessons"], ["/admin/review", "Review queue"], ["/admin/people", "Learners"], ["/admin/schools", "Schools and levels"], ["/admin/subscriptions", "Subscriptions"], ["/admin/wallet", "Wallet"], ["/admin/purchases", "Purchases"], ["/admin/reports", "Reports"], ["/admin/settings", "Settings"]].map(([h, l]) =>
           <Link key={h} href={h} className="rounded-2xl border-2 border-b-4 border-line px-3 py-3 text-center">{l}</Link>)}
       </div>
     </Block>

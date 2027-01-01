@@ -1732,6 +1732,16 @@ html:not([data-play]) [data-playonly] { display: none !important; }
 html body { visibility: visible !important; }
 /* Nothing can be printed or saved as a PDF from the app. */
 @media print { html body { display: none !important; } }
+/* The one exception: the admin's schools report. Only the report itself is on the paper, in black on white. */
+@media print {
+  html[data-report] body { display: block !important; background: #fff !important; }
+  html[data-report] body * { visibility: hidden; color: #000 !important; }
+  html[data-report] #report, html[data-report] #report * { visibility: visible; }
+  html[data-report] #report button { display: none; }
+  html[data-report] #report { position: absolute; left: 0; top: 0; width: 100%; }
+  html[data-report] #report .overflow-x-auto { overflow: visible; }
+  html[data-report] #report tr { break-inside: avoid; }
+}
 /* Covered while the app is in the background, so the app switcher shows nothing. */
 html.xs-away body { filter: blur(28px); }
 
