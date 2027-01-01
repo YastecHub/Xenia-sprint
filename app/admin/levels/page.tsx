@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/session";
 import { loadJupeb } from "../../(app)/level/load";
+import { loadFile } from "./loadFile";
 
 export const metadata = { title: "Levels" };
 export const dynamic = "force-dynamic";
@@ -26,6 +27,21 @@ async function load() {
   if (!admin) return;
   const { error } = await sb.rpc("set_track", { p_track: "jupeb" });
   const problem = error ? error.message : await loadJupeb(sb);
+  revalidatePath("/", "layout");
+  back(problem);
+}
+/** Adds the JAMB lessons from a content file on the admin's own device, so the book's questions never sit in the code. */
+async function loadJamb(form: FormData) {
+  "use server";
+  const { sb } = await requireUser();
+  const { data: admin } = await sb.rpc("is_admin");
+  if (!admin) return;
+  const file = form.get("file");
+  if (!(file instanceof File) || !file.size) back("choose the JAMB file first");
+  const { data: have } = await sb.from("tracks").select("id").eq("id", "jamb").maybeSingle();
+  const made = have ? null : (await sb.rpc("admin_level_add", { p_title: "JAMB" })).error;
+  const switched = made ?? (await sb.rpc("set_track", { p_track: "jamb" })).error;
+  const problem = switched ? switched.message : await loadFile(sb, Buffer.from(await (file as File).arrayBuffer()), "jamb");
   revalidatePath("/", "layout");
   back(problem);
 }
@@ -90,6 +106,12 @@ export default async function Levels({ searchParams }: { searchParams: Promise<{
             <p className="text-sm font-bold text-muted">{l.open ? "Learners will no longer be able to pick this level." : "Every learner will be able to pick this level. Check its lessons first."}</p>
             <button className="adm-btn">{l.open ? "Yes, hide it" : "Yes, open it"}</button></form></details>}
       </section>))}
+    <form action={loadJamb} className="card space-y-2">
+      <label htmlFor="jamb-file" className="block font-black">Load JAMB lessons</label>
+      <input id="jamb-file" name="file" type="file" accept=".gz" required className="block w-full text-sm font-bold" />
+      <button className="w-full rounded-2xl bg-gold px-4 py-3 font-black text-black">LOAD JAMB</button>
+      <p className="text-sm font-bold text-muted">Choose the jamb file. Everything loads as drafts on a hidden level. It takes a few minutes, so stay on this page. Safe to press again.</p>
+    </form>
     <form action={add} className="card space-y-2">
       <label htmlFor="level-title" className="block font-black">Add a new level</label>
       <div className="flex gap-2"><input id="level-title" name="title" required minLength={2} placeholder="e.g. 100 Level" className="min-w-0 flex-1 rounded-xl border-2 border-line bg-paper px-3 py-2 text-sm font-bold text-ink placeholder:text-muted" />

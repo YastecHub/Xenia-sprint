@@ -15,6 +15,11 @@ export const THEMES: Record<string, { t: string; d: string; s: string; deep: str
   "jupeb-chemistry": { t: "#1CB0F6", d: "#1899D6", s: "#E2F5FE", deep: "#0B5C82", hi: "#7FD3FB" },
   "jupeb-physics": { t: "#A560FF", d: "#8549BA", s: "#F3E9FF", deep: "#52267F", hi: "#C9A0FF" },
   "jupeb-mathematics": { t: "#FF9600", d: "#D97F00", s: "#FFF0D9", deep: "#8A5100", hi: "#FFC266" },
+  "jamb-english": { t: "#E64980", d: "#C2255C", s: "#FDE7EF", deep: "#83103A", hi: "#F59AB8" },
+  "jamb-mathematics": { t: "#FF9600", d: "#D97F00", s: "#FFF0D9", deep: "#8A5100", hi: "#FFC266" },
+  "jamb-physics": { t: "#A560FF", d: "#8549BA", s: "#F3E9FF", deep: "#52267F", hi: "#C9A0FF" },
+  "jamb-chemistry": { t: "#1CB0F6", d: "#1899D6", s: "#E2F5FE", deep: "#0B5C82", hi: "#7FD3FB" },
+  "jamb-biology": { t: "#58CC02", d: "#46A302", s: "#EAF9DC", deep: "#2E6B01", hi: "#9BE04F" },
   default: { t: "#FFC800", d: "#D9A600", s: "#FFF6CF", deep: "#8A6500", hi: "#FFE680" },
 };
 export function themeFor(slug?: string | null): CSSProperties {

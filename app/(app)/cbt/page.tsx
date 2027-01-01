@@ -25,7 +25,7 @@ export default async function Cbt() {
   const all = (modules ?? []).filter((m) => slugs.has(m.course_id as string));
   const enrolled = all.filter((m) => mine.has(m.course_id as string));
   const pool = enrolled.length ? enrolled : all;
-  const medIds = pool.filter((m) => !["100l", "jupeb"].includes(trackOf.get(m.course_id as string) ?? "")).map((m) => m.id as string);
+  const medIds = pool.filter((m) => !["100l", "jupeb", "jamb"].includes(trackOf.get(m.course_id as string) ?? "")).map((m) => m.id as string);
   const { data: lrows } = medIds.length ? await sb.from("lessons").select("id,module_id").in("module_id", medIds).eq("status", "published").eq("on_map", true) : { data: [] as { id: string; module_id: string }[] };
   const lessonsBy = new Map<string, string[]>(); for (const l of lrows ?? []) lessonsBy.set(l.module_id as string, [...(lessonsBy.get(l.module_id as string) ?? []), l.id as string]);
   return <Exam history={history} modules={pool.map((m) => ({ own: trackOf.get(m.course_id as string) === myTrack, level: lvTitle.get(trackOf.get(m.course_id as string) ?? "") ?? "", lessons: lessonsBy.get(m.id as string) ?? [], mixed: medIds.includes(m.id as string), id: m.id as string, code: (m.code as string) || "", title: m.title as string, cover: moduleCover((m.code as string) || "", slugs.get(m.course_id as string) ?? ""), sem: (m.semester as number) || 1, group: titles.get(m.course_id as string) ?? "" }))} />;

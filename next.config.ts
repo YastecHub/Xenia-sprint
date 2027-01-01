@@ -10,7 +10,7 @@ const config: NextConfig = {
   ...(cloudflare ? { env: { XS_CF: "1", XS_PRIVATE_DIR: process.env.XS_PRIVATE_DIR ?? "", XS_PPT_IDS: process.env.XS_PPT_IDS ?? "", XS_COVERS: process.env.XS_COVERS ?? "" } } : {}),
   poweredByHeader: false,
   // Keep visited pages in the client cache briefly so tab switching is instant. Server actions that change data revalidate it.
-  experimental: { staleTimes: { dynamic: 60, static: 180 } },
+  experimental: { staleTimes: { dynamic: 60, static: 180 }, serverActions: { bodySizeLimit: "4mb" } },
   // The app lives at xeniasprint.com. Old addresses send pages there; /api (cron, payments) and the service worker stay put.
   async redirects() {
     return ["xenia-sprint.vercel.app", "xeniasprint.vercel.app"].map((host) => ({ source: "/:path((?!api/|sw\\.js).*)", has: [{ type: "host" as const, value: host }], destination: "https://xeniasprint.com/:path", permanent: false }));
