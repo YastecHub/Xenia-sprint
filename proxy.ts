@@ -37,4 +37,4 @@ export async function proxy(req: NextRequest) {
   }
   return res;
 }
-export const config = { matcher: ["/own/:path*", "/pdf/:path*", "/media/:path*", "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|.*\\.(?:png|svg|jpg|jpeg|webp|gif|ico)$).*)"] };
+export const config = { matcher: ["/own/:path*", "/pdf/:path*", "/media/:path*", "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|sw.js|.*\\.(?:png|svg|jpg|jpeg|webp|gif|ico|mp3)$).*)"] };

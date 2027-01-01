@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { gate, useGate } from "@/lib/promptGate";
 import { sfxOn } from "@/lib/sfx";
 
-const KEY = "xs-newyear-2027";
+const KEY = "xs-newyear-2027-b"; // a new key shows the screen to everyone once more
+const FRIENDS = ["bunny", "panda", "bear", "girl"].map((n) => `/mascot/cast/${n}.webp`);
+const PICTURES = ["/brand/wordmark.png", "/newyear/zen.webp", ...FRIENDS];
 const ENDS = Date.parse("2027-02-01T00:00:00+01:00");
 const QUIET = ["/lesson", "/lobby", "/cbt", "/match", "/germ-patrol", "/plans", "/quiz"]; // never on top of a quiz or the payment page
 const COLOURS = ["#FFC800", "#1c1c1e", "#4DB8FF", "#FF7A59", "#FFC800"];
@@ -16,8 +18,10 @@ const BITS = Array.from({ length: 46 }, (_, i) => ({ left: (i * 37) % 100, size:
 export function NewYear() {
   const path = usePathname();
   const { tour } = useGate();
-  const [open, setOpen] = useState(false);
+  // "cover" waits for a tap, because the phone will not play the sound without one.
+  const [stage, setStage] = useState<"shut" | "cover" | "open">("shut");
   const sound = useRef<HTMLAudioElement | null>(null);
+  const open = stage !== "shut";
 
   useEffect(() => {
     if (open || tour || QUIET.some((p) => path?.startsWith(p))) return;
@@ -25,32 +29,43 @@ export function NewYear() {
     try { seen = localStorage.getItem(KEY) === "1"; } catch { /* private window */ }
     const preview = new URLSearchParams(location.search).get("newyear") === "1";
     if (!preview && (seen || Date.now() >= ENDS)) return;
-    const t = setTimeout(() => setOpen(true), 700);
-    return () => clearTimeout(t);
+    let gone = false;
+    // Every picture and the sound are fetched first, so the screen arrives whole, with its sound.
+    const pictures = Promise.all(PICTURES.map((src) => { const i = new Image(); i.src = src; return i.decode().catch(() => { /* shown when it comes */ }); }));
+    const audio = !sfxOn() ? Promise.resolve(null) : fetch("/newyear/jingle.mp3").then((r) => (r.ok && !r.redirected ? r.blob() : null)).then((b) => { if (!b) return null; const a = new Audio(URL.createObjectURL(b)); a.volume = 0.7; return a; }).catch(() => null);
+    const slow = new Promise<null>((done) => setTimeout(() => done(null), 8000));
+    void Promise.race([Promise.all([pictures, audio]), slow]).then(async (ready) => {
+      if (gone) return;
+      const a = ready?.[1] ?? null;
+      sound.current = a;
+      if (!a) return setStage("open");
+      try { await a.play(); if (gone) a.pause(); else setStage("open"); } catch { if (!gone) setStage("cover"); }
+    });
+    return () => { gone = true; };
   }, [path, tour, open]);
 
   useEffect(() => {
     if (!open) return;
     gate.set("party", true);
-    try { localStorage.setItem(KEY, "1"); } catch { /* private window */ }
     const prev = document.body.style.overflow; document.body.style.overflow = "hidden";
-    // Browsers only allow sound after a touch, so if it cannot start now it starts on the first one.
-    let off = () => {};
-    if (sfxOn()) {
-      const a = new Audio("/newyear/jingle.mp3"); a.volume = 0.7; sound.current = a;
-      void a.play().catch(() => {
-        const first = () => { off(); void a.play().catch(() => { /* sound is optional */ }); };
-        off = () => window.removeEventListener("pointerdown", first);
-        window.addEventListener("pointerdown", first);
-      });
-    }
-    return () => { off(); document.body.style.overflow = prev; gate.set("party", false); };
+    return () => { document.body.style.overflow = prev; gate.set("party", false); };
   }, [open]);
 
+  useEffect(() => { if (stage === "open") try { localStorage.setItem(KEY, "1"); } catch { /* private window */ } }, [stage]);
+
   if (!open || typeof document === "undefined") return null;
-  const close = () => { setOpen(false); if (location.search.includes("newyear")) history.replaceState(null, "", location.pathname); };
+  const close = () => { sound.current?.pause(); setStage("shut"); if (location.search.includes("newyear")) history.replaceState(null, "", location.pathname); };
+  if (stage === "cover") return createPortal(
+    <div className="ny" role="dialog" aria-modal="true" aria-label="Happy New Year">
+      <div className="ny-body">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="ny-cover" src="/newyear/zen.webp" alt="Zen waving a sparkler" />
+        <p>Zen has something for you.</p>
+        <button type="button" className="btn btn-gold ny-go" onClick={() => { void sound.current?.play().catch(() => { /* sound is optional */ }); setStage("open"); }}>Open</button>
+      </div>
+    </div>, document.body);
   return createPortal(
-    <div className="ny" role="dialog" aria-modal="true" aria-label="Happy New Year 2027">
+    <div key="open" className="ny" role="dialog" aria-modal="true" aria-label="Happy New Year 2027">
       <div className="ny-rain" aria-hidden>{BITS.map((b, i) => (
         <i key={i} style={{ left: `${b.left}%`, width: b.bar ? b.size * 0.6 : b.size, height: b.bar ? b.size * 1.8 : b.size, background: b.colour, animationDelay: `${b.delay}s`, animationDuration: `${b.time}s` }} />))}</div>
       <div className="ny-body">
@@ -64,8 +79,8 @@ export function NewYear() {
         <div className="ny-crew">
           <img className="ny-friend" style={{ left: "0%" }} src="/mascot/cast/bunny.webp" alt="" />
           <img className="ny-friend" style={{ right: "0%" }} src="/mascot/cast/panda.webp" alt="" />
-          <img className="ny-friend" style={{ left: "13%", animationDelay: ".25s" }} src="/mascot/cast/bear.webp" alt="" />
-          <img className="ny-friend" style={{ right: "13%", animationDelay: ".4s" }} src="/mascot/cast/girl.webp" alt="" />
+          <img className="ny-friend" style={{ left: "13%" }} src="/mascot/cast/bear.webp" alt="" />
+          <img className="ny-friend" style={{ right: "13%" }} src="/mascot/cast/girl.webp" alt="" />
           <img className="ny-zen" src="/newyear/zen.webp" alt="Zen waving a sparkler" />
         </div>
         <p>A fresh start. January XP is yours to win.</p>
