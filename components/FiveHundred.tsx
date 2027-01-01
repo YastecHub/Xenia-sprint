@@ -21,7 +21,7 @@ export function FiveHundred() {
     const preview = new URLSearchParams(location.search).get("m500") === "1";
     try {
       // The New Year screen goes first; this one waits for the next visit.
-      if (!preview && (localStorage.getItem(KEY) || !localStorage.getItem("xs-newyear-2027-c") || Date.now() >= ENDS)) return;
+      if (!preview && (localStorage.getItem(KEY) || !localStorage.getItem("xs-newyear-2027-c") || !localStorage.getItem("xs-sprint-2027-01") || sessionStorage.getItem("xs-popup") || Date.now() >= ENDS)) return;
     } catch { return; /* private window */ }
     const img = new Image();
     img.src = ART;

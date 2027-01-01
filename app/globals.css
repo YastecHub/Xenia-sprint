@@ -2182,3 +2182,18 @@ html[data-theme="dark"] .seg4 button.on, html[data-theme="black"] .seg4 button.o
 /* 500 learners screen: shares the New Year layout */
 .m5-num { font-size: clamp(84px, 30vw, 132px); line-height: 1; font-weight: 1000; color: #FFC800; text-shadow: 0 6px 0 #D9A400; animation: ny-pop .5s cubic-bezier(.2,1.5,.4,1) both; position: relative; }
 .m5-art { width: min(100%, 390px, 46dvh); height: auto; animation: ny-pop .55s .1s cubic-bezier(.2,1.5,.4,1) both; }
+.sp-body { gap: 8px; justify-content: safe center; }
+.sp-art { width: min(100%, 360px, 40dvh); height: auto; flex: none; animation: ny-pop .55s cubic-bezier(.2,1.5,.4,1) both; }
+.sp-top { display: flex; align-items: flex-end; gap: 8px; width: 100%; margin-top: 4px; }
+.sp-p { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 10px 2px 12px; border-radius: 18px; color: #1c1c1e; font-weight: 900; font-size: 13px; }
+.sp-p b { font-size: 22px; font-weight: 1000; }
+.sp-p strong { font-size: clamp(17px, 5.2vw, 21px); font-weight: 1000; }
+.sp-1 { background: #FFC800; border-bottom: 6px solid #D9A400; padding-block: 18px; }
+.sp-2 { background: #DDE3EA; border-bottom: 6px solid #B8C2CE; }
+.sp-3 { background: #FFB38A; border-bottom: 6px solid #E08A5B; }
+.sp-h { font-size: 18px; font-weight: 900; margin-top: 8px; }
+.sp-more { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; list-style: none; padding: 0; margin: 0; }
+.sp-more li { display: flex; flex-direction: column; justify-content: center; border: 2px solid #ececf0; border-radius: 14px; padding: 7px 4px; font-size: 13px; font-weight: 900; line-height: 1.25; }
+.sp-more em { font-style: normal; color: #C79200; font-weight: 1000; }
+.ny .sp-rule { font-size: 14px; color: #6b6b70; }
+.sp-link { font-weight: 900; font-size: 14px; color: #1899D6; padding: 8px; flex: none; }
