@@ -21,7 +21,7 @@ function isLight(img: HTMLImageElement): boolean | null {
 }
 function judge(img: HTMLImageElement) {
   if (!img.complete || img.naturalWidth < 40 || SKIP.test(img.currentSrc || img.src) || img.closest(".pdf-pg, .avatar, .mascot, [data-keep]")) return;
-  if (img.clientWidth > 0 && img.clientWidth <= 72 && !img.closest(".node-pic")) { img.classList.remove("inv-dark"); return; }   // logos and small pictures never change
+  if (img.clientWidth > 0 && img.clientWidth <= 72 && !img.closest(".node-pic") || img.closest(".ny")) { img.classList.remove("inv-dark"); return; }   // logos and small pictures never change
   const dark = document.documentElement.dataset.theme;
   if (dark !== "dark" && dark !== "black") { img.classList.remove("inv-dark"); return; }
   const l = isLight(img); if (l === null) return;

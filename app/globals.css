@@ -2197,3 +2197,6 @@ html[data-theme="dark"] .seg4 button.on, html[data-theme="black"] .seg4 button.o
 .sp-more em { font-style: normal; color: #C79200; font-weight: 1000; }
 .ny .sp-rule { font-size: 14px; color: #6b6b70; }
 .sp-link { font-weight: 900; font-size: 14px; color: #1899D6; padding: 8px; flex: none; }
+/* Celebration screens are always white: confetti stays behind the words and the gold button keeps dark text. */
+.ny .ny-body { z-index: 1; }
+.ny .ny-go.btn-gold { color: #1c1c1e; }
