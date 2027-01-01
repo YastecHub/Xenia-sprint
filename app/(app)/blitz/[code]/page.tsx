@@ -30,6 +30,6 @@ export default async function BlitzPage({ params }: { params: Promise<{ code: st
     <Link href={`/learn?c=${encodeURIComponent(course ?? "")}&m=${mod.id}`} className="text-sm font-black text-info">‹ Back to the map</Link>
     <header><h1 className="text-2xl font-black">Blitz</h1><p className="text-sm font-semibold text-muted">Build your own quiz from {mod.code}. Practice only: no hearts lost and no XP.</p></header>
     <OwnTextLinks module={mod.code} />
-    <BlitzBuilder tests={/^(l100|jupeb)-/.test(course ?? "")} code={code} title={mod.title} lessons={lessons} />
+    <BlitzBuilder tests={/^(l100|jupeb|jamb)-/.test(course ?? "")} code={code} title={mod.title} lessons={lessons} />
   </div>);
 }
