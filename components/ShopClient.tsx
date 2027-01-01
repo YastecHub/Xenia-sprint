@@ -1,4 +1,5 @@
 "use client";
+import { markPaying } from "@/lib/payMark";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -44,7 +45,7 @@ export function ShopClient({ payReady, packs }: { payReady: boolean; packs: Pack
   const pay = async (id: string) => {
     setBusy("p" + id); setMsg("");
     const r = await fetch("/api/pay/initialize", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ packId: id }) }).then((x) => x.json()).catch(() => null) as { url?: string; error?: string } | null;
-    if (r?.url) { window.location.href = r.url; return; }
+    if (r?.url) { markPaying(); window.location.href = r.url; return; }
     setBusy(""); setMsg(r?.error ?? "Could not start the payment.");
   };
   const frame = async (id: string) => {

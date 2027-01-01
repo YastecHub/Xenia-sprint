@@ -15,7 +15,7 @@ export function VideoRecs({ items, back }: { items: Rec[]; back: string }) {
   }, [items.length]);
   return (<div className="space-y-5 md:space-y-3">
     {items.slice(0, n).map((x) => (
-      <Link key={x.id} replace href={`/view?k=video&id=${x.id}&b=${encodeURIComponent(back)}`} className="block md:flex md:gap-2">
+      <Link key={x.id} prefetch={false} replace href={`/view?k=video&id=${x.id}&b=${encodeURIComponent(back)}`} className="block md:flex md:gap-2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`https://i.ytimg.com/vi/${x.id}/hqdefault.jpg`} alt="" loading="lazy" className="w-[calc(100%+2rem)] -mx-4 max-w-none aspect-video object-cover bg-line md:mx-0 md:w-40 md:max-w-40 md:shrink-0 md:rounded-lg" />
         <div className="flex gap-3 pt-2.5 md:pt-0 md:block min-w-0">

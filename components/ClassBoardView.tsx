@@ -57,14 +57,14 @@ export function ClassBoardView() {
   const short = (t: string) => (/anat/i.test(t) ? "Anatomy" : /physi/i.test(t) ? "Physiology" : /bio/i.test(t) ? "Biochem" : t.slice(0, 10));
   const selRef = useRef<string | null>(null);
   useEffect(() => { selRef.current = sel; }, [sel]);
-  // Reads your classes again whenever you create or join one, return to the app, or every 15 seconds, so counts and new classes are never stale.
+  // Reads your classes again whenever you create or join one, return to the app, or every minute, so counts and new classes are never stale.
   useEffect(() => {
     const read = () => sb.rpc("my_classes").then((r) => { const l = (r.data ?? []) as Cls[]; setClasses(l); setSel((cur) => (cur && l.some((c) => c.id === cur) ? cur : (l.find((c) => c.active) ?? l[0])?.id ?? null)); });
     read();
     const onNew = () => { read(); if (selRef.current) load(selRef.current); router.refresh(); };
     const vis = () => { if (document.visibilityState === "visible") read(); };
     window.addEventListener("xs-classes", onNew); document.addEventListener("visibilitychange", vis);
-    const t = setInterval(vis, 15000);
+    const t = setInterval(vis, 60000);
     return () => { window.removeEventListener("xs-classes", onNew); document.removeEventListener("visibilitychange", vis); clearInterval(t); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sb]);

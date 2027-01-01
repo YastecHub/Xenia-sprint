@@ -56,7 +56,7 @@ export function CourseSwitch({ code, cover, courses: everything, activeMod, pct 
           {g.head && <h3 className="font-black">{g.head}</h3>}
           <div className="grid grid-cols-2 gap-3">
             {g.mods.map((m) => { const p = pc(m.d, m.n); return (
-              <Link key={m.id} href={`/learn?c=${m.slug}&m=${m.id}`} onClick={() => pick(m.id, m.slug)} aria-current={m.id === activeMod ? "true" : undefined}
+              <Link key={m.id} prefetch={false} href={`/learn?c=${m.slug}&m=${m.id}`} onClick={() => pick(m.id, m.slug)} aria-current={m.id === activeMod ? "true" : undefined}
                 className={`relative overflow-hidden rounded-2xl border-2 border-b-4 bg-paper ${m.id === activeMod ? "border-gold" : "border-line"}`}>
                 <div className="aspect-[4/3] bg-snow overflow-hidden">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={m.cover} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" draggable={false} /></div>
                 <div className="p-2.5 space-y-1.5">

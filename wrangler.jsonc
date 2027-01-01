@@ -9,8 +9,9 @@
     "binding": "ASSETS",
     "html_handling": "none",
     "not_found_handling": "none",
-    // The app sees every request first, so paid files stay behind the plan check in proxy.ts. Only build files skip it.
-    "run_worker_first": ["/*", "!/_next/static/*"]
+    // The app sees every request first, so paid files stay behind the plan check in proxy.ts.
+    // Build files and the free picture folders skip it, so they do not count towards the daily request limit. Never add own, conv, media, pdf or _private here.
+    "run_worker_first": ["/*", "!/_next/static/*", "!/art/*", "!/brand/*", "!/covers/*", "!/email/*", "!/fonts/*", "!/hist/*", "!/icons/*", "!/landing/*", "!/m500/*", "!/mascot/*", "!/newyear/*", "!/og-game/*", "!/pic/*", "!/quiz/*", "!/splash/*", "!/sprint/*"]
   },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "xenia-sprint" }],
   // Same times as vercel.json (UTC): streak reminders, then the payment check and renewals.

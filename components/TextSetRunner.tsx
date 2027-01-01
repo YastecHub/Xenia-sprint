@@ -96,7 +96,7 @@ export function TextSetRunner({ setId, title, qs: saved, cards: savedCards, by, 
       {msg && <p className="text-sm font-black text-info text-center" role="status">{msg}</p>}
       <div><h2 className="text-lg mb-1">Results people shared with you</h2>
         {res === null ? <div className="skel h-12" /> : res.length === 0 ? <p className="text-sm font-bold text-muted">No one has shared a result yet.</p>
-          : <ul className="divide-y divide-line">{res.map((r, i) => <li key={i} className="flex items-center justify-between py-2.5"><Link href={`/u/${r.username}`} className="font-black">{r.name}</Link><span className="font-black tabular-nums">{r.score}/{r.total}</span></li>)}</ul>}</div>
+          : <ul className="divide-y divide-line">{res.map((r, i) => <li key={i} className="flex items-center justify-between py-2.5"><Link prefetch={false} href={`/u/${r.username}`} className="font-black">{r.name}</Link><span className="font-black tabular-nums">{r.score}/{r.total}</span></li>)}</ul>}</div>
     </div>)}
   </div>);
 }

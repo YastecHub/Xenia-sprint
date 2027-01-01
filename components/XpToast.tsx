@@ -48,7 +48,7 @@ export function XpToast() {
     const poke = () => { void check(); };
     const vis = () => { if (document.visibilityState === "visible") void check(); };
     window.addEventListener("xs-xp", on); window.addEventListener("xs-xp-check", poke); document.addEventListener("visibilitychange", vis);
-    const iv = setInterval(() => { if (document.visibilityState === "visible") void check(); }, 20000);
+    const iv = setInterval(() => { if (document.visibilityState === "visible") void check(); }, 60000);   // earning XP and changing page already check at once
     void check();
     return () => { window.removeEventListener("xs-xp", on); window.removeEventListener("xs-xp-check", poke); document.removeEventListener("visibilitychange", vis); clearInterval(iv); };
   }, [check, push]);

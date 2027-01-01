@@ -18,7 +18,7 @@ type F = { hidden?: boolean; name: string; avatar: string | null; username: stri
 
 const Row = ({ p, sub }: { p: P; sub?: string }) => (
   <li className="flex items-center gap-3 py-2.5">
-    <Link href={`/u/${p.username}`} className="flex items-center gap-3 min-w-0 flex-1"><Avatar avatar={p.avatar} name={p.name} size={46} />
+    <Link prefetch={false} href={`/u/${p.username}`} className="flex items-center gap-3 min-w-0 flex-1"><Avatar avatar={p.avatar} name={p.name} size={46} />
       <span className="min-w-0"><span className="block font-black truncate">{p.name}</span><span className="block text-xs font-bold text-muted truncate">{sub ?? `@${p.username}`}</span></span></Link>
     {p.private && !p.i_follow ? <span className="text-sm font-black text-muted pr-1">Private</span> : <FollowButton id={p.id} initial={!!p.i_follow} small />}
   </li>);
@@ -94,7 +94,7 @@ function Likers({ k, n, onClose }: { k: string; n: number; onClose: () => void }
       <ul className="overflow-y-auto px-4 pb-2 divide-y divide-line">
         {list === null && <li className="py-3"><div className="skel h-10" /></li>}
         {list?.map((p) => <li key={p.id} className="flex items-center gap-3 py-2.5">
-          <Link href={`/u/${p.username}`} className="flex items-center gap-3 min-w-0 flex-1"><StatusAvatar avatar={p.avatar} name={p.name} status={p.status} size={44} /><span className="min-w-0"><span className="block font-black truncate">{p.name}{p.is_me ? " (you)" : ""}</span><span className="block text-xs font-bold text-muted truncate">@{p.username}</span></span></Link>
+          <Link prefetch={false} href={`/u/${p.username}`} className="flex items-center gap-3 min-w-0 flex-1"><StatusAvatar avatar={p.avatar} name={p.name} status={p.status} size={44} /><span className="min-w-0"><span className="block font-black truncate">{p.name}{p.is_me ? " (you)" : ""}</span><span className="block text-xs font-bold text-muted truncate">@{p.username}</span></span></Link>
           {!p.is_me && <FollowButton id={p.id} initial={!!p.i_follow} small />}</li>)}
         {list?.length === 0 && <li className="py-6 text-center text-sm font-bold text-muted">No reactions yet.</li>}
       </ul></div></div>, document.body);
@@ -177,12 +177,12 @@ function FeedList({ items, sug = [], resume = [] }: { items: F[]; sug?: P[]; res
   if (items.length && items.length < 4) rows.push({ tip: 0 });
   return (<div>
     {people.length > 0 && <ul className="flex gap-4 overflow-x-auto pb-3 -mx-1 px-1" aria-label="Friends with news">{people.map((p) => <li key={p.username} className="shrink-0 w-16 text-center">
-      <Link href={`/u/${p.username}`} className="grid justify-items-center gap-1"><Avatar avatar={p.avatar} name={p.name} size={56} plain /><span className="text-[11px] font-black truncate w-full">{p.name.split(" ")[0]}</span></Link></li>)}</ul>}
+      <Link prefetch={false} href={`/u/${p.username}`} className="grid justify-items-center gap-1"><Avatar avatar={p.avatar} name={p.name} size={56} plain /><span className="text-[11px] font-black truncate w-full">{p.name.split(" ")[0]}</span></Link></li>)}</ul>}
     <ul className="divide-y divide-line">{rows.map((r, i) => {
       if ("sug" in r) { const start = (r.sug * 3) % Math.max(1, sug.length); const pick = [0, 1, 2].map((k) => sug[(start + k) % sug.length]).filter((p, k, a) => p && a.indexOf(p) === k);
         return (<li key={`sg${i}`} className="py-4"><div className="rounded-3xl border-2 border-line p-3 space-y-2"><h3 className="font-black px-1">People you may know</h3>
           <ul className="flex gap-3 overflow-x-auto pb-1 snap-x">{pick.map((p) => <li key={p.id} className="snap-start shrink-0 w-[140px] rounded-2xl border-2 border-line p-3 text-center space-y-2 [&_button]:w-full [&_button]:!px-1 [&_button]:!text-[11px]">
-            <Link href={`/u/${p.username}`} className="grid justify-items-center gap-1"><Avatar avatar={p.avatar} name={p.name} size={56} /><span className="font-black truncate w-full text-sm">{p.name}</span></Link>
+            <Link prefetch={false} href={`/u/${p.username}`} className="grid justify-items-center gap-1"><Avatar avatar={p.avatar} name={p.name} size={56} /><span className="font-black truncate w-full text-sm">{p.name}</span></Link>
             <FollowButton id={p.id} initial={!!p.i_follow} small /></li>)}</ul></div></li>); }
       if ("card" in r) { const k = cards[r.card % cards.length]; return <Promo key={`pm${i}`} card={k.c} tone={k.tone} />; }
       if ("tip" in r) { const ti = (r.tip + slot * 3 + Math.floor(Date.now() / 86400000)) % TIPS.length; const t = TIPS[ti]; const k = `t:${ti}`;
@@ -190,9 +190,9 @@ function FeedList({ items, sug = [], resume = [] }: { items: F[]; sug?: P[]; res
           <div className="min-w-0 flex-1"><div className="font-black">{t.who}</div><p className="mt-1 rounded-2xl rounded-tl-md bg-snow px-3.5 py-2.5 text-[15px] font-semibold">{t.say}</p><Actions k={k} f={{}} tip /></div></li>); }
       const f = r; const key = f.key ?? `${f.username}:${i}`; const count = cn[key] ?? f.comments ?? 0;
       return (<li key={key} className="py-4 flex gap-3">
-        <Link href={`/u/${f.username}`} className="shrink-0"><Avatar avatar={f.avatar} name={f.name} size={44} plain /></Link>
+        <Link prefetch={false} href={`/u/${f.username}`} className="shrink-0"><Avatar avatar={f.avatar} name={f.name} size={44} plain /></Link>
         <div className="min-w-0 flex-1">
-          <div className="flex items-baseline gap-2"><Link href={`/u/${f.username}`} className="font-black truncate">{f.name}</Link>{f.hidden && <span className="shrink-0 rounded-md border border-line bg-snow px-1.5 text-[10px] font-black uppercase leading-4 text-muted">Hidden</span>}<span className="text-xs font-bold text-muted shrink-0">{when(f.at)}</span></div>
+          <div className="flex items-baseline gap-2"><Link prefetch={false} href={`/u/${f.username}`} className="font-black truncate">{f.name}</Link>{f.hidden && <span className="shrink-0 rounded-md border border-line bg-snow px-1.5 text-[10px] font-black uppercase leading-4 text-muted">Hidden</span>}<span className="text-xs font-bold text-muted shrink-0">{when(f.at)}</span></div>
           <p className="text-[15px] font-semibold mt-0.5">{f.kind === "achievement" ? <>Earned the <b>{f.text}</b> achievement</> : <>Finished <b>{f.text}</b></>}</p>
           {f.key && <Actions k={f.key} f={{ ...f, comments: count }} onComments={() => setOpen(open === f.key ? null : f.key!)} />}
           {f.key && open === f.key && <CommentSheet k={f.key} who={f.name} onClose={() => setOpen(null)} onCount={(n) => setCn((o) => ({ ...o, [key]: n }))} />}
@@ -220,7 +220,7 @@ export function FriendsClient({ me, suggestions, feed, following, followers, res
         <span className="text-info"><Icon name="atlas" size={26} /></span>
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name" aria-label="Search by name or username" className="flex-1 bg-transparent font-black text-base !outline-none focus:!outline-none focus-visible:!outline-none" style={{ outline: "none", boxShadow: "none" }} /></label>
       {!q.trim() && suggestions.filter((p) => !gone.includes(p.id)).length > 0 && <ul className="flex gap-2 overflow-x-auto snap-x -mx-1 px-1 pb-1" aria-label="People you may know">{suggestions.filter((p) => !gone.includes(p.id)).slice(0, 12).map((p) => <li key={p.id} className="snap-start shrink-0 w-[128px] rounded-2xl border-2 border-line p-2 text-center space-y-1.5 [&_button]:w-full [&_button]:!px-1 [&_button]:!text-[11px] [&_button]:whitespace-nowrap">
-        <Link href={`/u/${p.username}`} className="grid justify-items-center gap-1"><Avatar avatar={p.avatar} name={p.name} size={44} /><span className="font-black truncate w-full text-xs">{p.name}</span></Link>
+        <Link prefetch={false} href={`/u/${p.username}`} className="grid justify-items-center gap-1"><Avatar avatar={p.avatar} name={p.name} size={44} /><span className="font-black truncate w-full text-xs">{p.name}</span></Link>
         <FollowButton id={p.id} initial={!!p.i_follow} small /></li>)}</ul>}
     </div>
     {res && <section aria-label="Search results"><ul className="divide-y divide-line">{res.map((p) => <Row key={p.id} p={p} />)}</ul>{!res.length && <p className="text-sm font-bold text-muted">No one found.</p>}</section>}
