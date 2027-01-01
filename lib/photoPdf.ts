@@ -1,12 +1,12 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
-import sharp from "sharp";
+import type sharpType from "sharp";
 import type { PhotoSet } from "./photoSets";
 
 const W = 595;
 const H = 842;
 const M = 36;
 
-async function download(id: string): Promise<Buffer | null> {
+async function download(id: string, sharp: typeof sharpType): Promise<Buffer | null> {
   const res = await fetch(`https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`);
   if (!res.ok || (res.headers.get("content-type") ?? "").includes("text/html")) return null;
   // Apply the camera rotation once, so the crop fractions match the upright picture.
@@ -34,8 +34,11 @@ function wrap(text: string, font: PDFFont, size: number, max: number): string[] 
 
 /** Lays the question crops out one under another on A4 pages, numbered, under one title. */
 export async function photoPdf(set: PhotoSet): Promise<Uint8Array | null> {
+  // sharp cannot run on Cloudflare. Loaded at the top of the file it stopped every class file from opening there, not only these sets.
+  if (process.env.XS_CF === "1") return null;
+  const sharp = (await import("sharp")).default;
   const ids = [...new Set(set.shots.map((s) => s[0]))];
-  const files = new Map(await Promise.all(ids.map(async (id) => [id, await download(id)] as const)));
+  const files = new Map(await Promise.all(ids.map(async (id) => [id, await download(id, sharp)] as const)));
   const doc = await PDFDocument.create();
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const plain = await doc.embedFont(StandardFonts.Helvetica);
