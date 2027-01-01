@@ -40,7 +40,8 @@ function Gift({ opened = false }: { opened?: boolean }) {
 }
 
 const POS = "xs-gift-pos";
-const SHOWN = "xs-gift-open-2";   // the new design opens by itself once per device
+const SHOWN = "xs-gift-open-2";
+const CREW = ["bunny", "panda", "bear", "girl"];   // the new design opens by itself once per device
 const QUIET = ["/lesson", "/lobby", "/cbt", "/match", "/germ-patrol", "/plans", "/quiz"];   // never on top of a quiz or the payment page
 
 /** The offer for learners in their free period: opens by itself once, then a small gift stays on screen, shaking, until the free period ends or they pay. Drag it anywhere; tap it to open the offer. */
@@ -76,7 +77,7 @@ export function PromoPopup() {
       if (!o.renew) void sb.rpc("promo_mark_seen"); // the offer price holds from the moment it has been shown
       // In the last three days of the free trial the offer opens by itself once a day, showing the days left.
       const endDays = typeof o.days_left === "number" && o.days_left <= 3 ? Math.max(0, o.days_left) : null;
-      const key = endDays !== null ? `${o.renew ? "xs-plan-end" : "xs-trial-end"}:${endDays}` : SHOWN;
+      const key = endDays !== null ? `${o.renew ? "xs-plan-end" : "xs-trial-end-ny"}:${endDays}` : SHOWN;
       try { if (localStorage.getItem(key)) return; } catch { /* show it */ }
       // First time only: new learners meet the tour and the crew first, then the offer opens by itself.
       const tryShow = () => {
@@ -133,12 +134,32 @@ export function PromoPopup() {
   const up = () => { const s = d.current; d.current = null; setDrag(false); if (!s) return; if (s.moved) { try { localStorage.setItem(POS, JSON.stringify(pos)); } catch { /* ignore */ } } else { setAuto(false); setErr(""); setOpened(false); setOpen(true); } };
   const days = offer.days_left ?? 0;
   const quiet = QUIET.some((q) => path?.startsWith(q));
+  const ending = opened && !offer.renew && days <= 3;   // the last three days of the free trial
   return (<>
     {!open && !quiet && pos && !offer.renew && (
       <button type="button" aria-label={`Bonus offer: pay ${naira(offer.price)} for your first month`} className={`promo-fab ${drag ? "drag" : ""}`} style={{ left: pos.x, top: pos.y }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
         <span className="promo-fab-art"><Gift /></span><span className="promo-fab-tag">{naira(offer.price)}</span>
       </button>)}
-    {open && (
+    {open && ending && (
+    <div className="promo-wrap" role="dialog" aria-modal="true" aria-label="Your free trial is ending">
+      <button type="button" className="promo-skip" onClick={() => setOpen(false)}>Close</button>
+      <div className="promo-body">
+        {/* eslint-disable @next/next/no-img-element */}
+        <div className="ny-crew" aria-hidden>
+          {CREW.map((n, i) => <img key={n} className="ny-friend" style={i < 2 ? { left: `${i * 13}%` } : { right: `${(i - 2) * 13}%` }} src={`/mascot/cast/${n}.webp`} alt="" />)}
+          <img className="ny-zen" src="/newyear/zen.webp" alt="" />
+        </div>
+        <h2 className="promo-title" style={{ textWrap: "balance" }}>{days <= 0 ? "Your free trial ends today" : `Your free trial ends in ${days} day${days === 1 ? "" : "s"}`}</h2>
+        <p className="promo-price">{offer.normal > offer.price && <s>{naira(offer.normal)}</s>}<b>{naira(offer.price)}</b></p>
+        <p className="promo-sub">For your next month.</p>
+        {err && <p className="promo-err" role="alert">{err}</p>}
+      </div>
+      <div className="promo-foot">
+        <button type="button" className="promo-pay" disabled={busy} onClick={pay}>{busy ? "Opening payment…" : `Pay ${naira(offer.price)} now`}</button>
+        <p className="promo-fine">No automatic renewal.</p>
+      </div>
+    </div>)}
+    {open && !ending && (
     <div className="promo-wrap" role="dialog" aria-modal="true" aria-label="Bonus offer">
       {auto && left > 0
         ? <span className="promo-skip promo-wait" aria-live="polite">Skip in {left}</span>

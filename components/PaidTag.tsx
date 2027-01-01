@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { PLANS } from "@/lib/pay/plans";
 
-type Paid = { username: string | null; name: string | null; plan: string | null; until: string | null; seen: string | null };
+type Paid = { username: string | null; name: string | null; plan: string | null; until: string | null; seen: string | null; trial?: string | null };
 let cache: Promise<Paid[]> | null = null, at = 0;
 /** One shared read for every badge on the page, refreshed after a minute so "Online now" does not go stale. */
 const load = () => {
@@ -17,13 +17,20 @@ function usePaid(username?: string | null, name?: string | null) {
   return list.find((p) => (username && p.username === username) || (!username && name && p.name === name));
 }
 
-/** Super admin only: the plan a learner paid for, shown as a small badge on top of their XP. Everyone else gets an empty list, so nothing shows. */
+/** Owner and board viewers only: the plan a learner paid for, or where their free trial stands, above their XP. Everyone else gets an empty list, so nothing shows. */
 export function PlanBadge({ username, name }: { username?: string | null; name?: string | null }) {
   const hit = usePaid(username, name);
-  if (!hit?.plan) return null;
+  if (!hit?.plan) return hit?.trial ? <TrialTag ends={hit.trial} /> : null;
   const plan = PLANS.find((p) => p.id === hit.plan);
   const until = hit.until ? new Date(hit.until).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
   return <span title={`Paid: ${plan?.name ?? hit.plan} until ${until}`} className="inline-flex items-center rounded-md px-1.5 text-[10px] font-black uppercase leading-4" style={{ background: `linear-gradient(135deg, ${plan?.c1 ?? "#FFE68A"}, ${plan?.c2 ?? "#F2B800"})`, color: "#111" }}>{plan?.name ?? hit.plan}</span>;
+}
+
+/** "Trial 2d" in red for the last three days, grey before that and once it is over. */
+function TrialTag({ ends }: { ends: string }) {
+  const days = Math.max(0, Math.ceil((new Date(ends).getTime() - Date.now()) / 86400000));
+  const soon = days > 0 && days <= 3;
+  return <span title={`Free trial ${days ? "ends" : "ended"} ${new Date(ends).toLocaleString("en-GB")}`} className={`inline-flex items-center whitespace-nowrap rounded-md border px-1.5 text-[10px] font-black uppercase leading-4 ${soon ? "" : "border-line bg-snow text-muted"}`} style={soon ? { background: "#FFE1E1", borderColor: "#FF9B9B", color: "#B3261E" } : undefined}>{days ? `Trial ${days}d` : "Trial over"}</span>;
 }
 
 /** Super admin only: green "Online now", or how long ago, shown under the XP. */
