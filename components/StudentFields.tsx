@@ -1,9 +1,9 @@
 "use client";
 export type Student = { level: string; matric: string; year: string };
-const LEVELS = [["jamb", "JAMB"], ["jupeb", "JUPEB / A-Level"], ["100", "100 Level"], ["200", "200 Level"]] as const;
+const LEVELS = [["jamb", "UTME (JAMB)"], ["jupeb", "JUPEB / A-Level"], ["100", "100 Level"], ["200", "200 Level"]] as const;
 
 export const studentReady = (s: Student) => !!s.level && (s.level === "jamb" || !!s.year) && /^[A-Za-z0-9/.-]{5,20}$/.test(s.matric.trim());
-const NUMBER: Record<string, string> = { jamb: "JAMB registration number", jupeb: "JAMB or JUPEB registration number", "100": "Matric or registration number", "200": "Matric or JAMB (DE) registration number" };
+const NUMBER: Record<string, string> = { jamb: "UTME (JAMB) registration number", jupeb: "UTME or JUPEB registration number", "100": "Matric or registration number", "200": "Matric or JAMB (DE) registration number" };
 
 /** Level, matric number and year of entry. Used at sign-up and by learners who joined before we asked. */
 export function StudentFields({ value, onChange }: { value: Student; onChange: (v: Student) => void }) {

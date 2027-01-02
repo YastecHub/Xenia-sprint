@@ -37,7 +37,7 @@ async function loadJamb(form: FormData) {
   const { data: admin } = await sb.rpc("is_admin");
   if (!admin) return;
   const file = form.get("file");
-  if (!(file instanceof File) || !file.size) back("choose the JAMB file first");
+  if (!(file instanceof File) || !file.size) back("choose the UTME file first");
   const { data: have } = await sb.from("tracks").select("id").eq("id", "jamb").maybeSingle();
   const made = have ? null : (await sb.rpc("admin_level_add", { p_title: "JAMB" })).error;
   const switched = made ?? (await sb.rpc("set_track", { p_track: "jamb" })).error;
@@ -107,9 +107,9 @@ export default async function Levels({ searchParams }: { searchParams: Promise<{
             <button className="adm-btn">{l.open ? "Yes, hide it" : "Yes, open it"}</button></form></details>}
       </section>))}
     <form action={loadJamb} className="card space-y-2">
-      <label htmlFor="jamb-file" className="block font-black">Load JAMB lessons</label>
+      <label htmlFor="jamb-file" className="block font-black">Load UTME lessons</label>
       <input id="jamb-file" name="file" type="file" accept=".gz" required className="block w-full text-sm font-bold" />
-      <button className="w-full rounded-2xl bg-gold px-4 py-3 font-black text-black">LOAD JAMB</button>
+      <button className="w-full rounded-2xl bg-gold px-4 py-3 font-black text-black">LOAD UTME</button>
       <p className="text-sm font-bold text-muted">Choose the jamb file. Everything loads as drafts on a hidden level. It takes a few minutes, so stay on this page. Safe to press again.</p>
     </form>
     <form action={add} className="card space-y-2">

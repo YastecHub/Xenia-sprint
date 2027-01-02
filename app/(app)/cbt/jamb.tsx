@@ -139,7 +139,7 @@ export function JambExam({ subjects, history }: { subjects: Mod[]; history: Hist
             <i aria-hidden>{on ? chosen.indexOf(s.id) + 1 : ""}</i>
           </button></li>); })}</ul>
         <p className="text-center text-xs font-black text-muted">{chosen.length} of {MAX} chosen</p>
-        <div className="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Exam style">{[["JAMB standard", "60 English, 40 others", true], ["Short practice", "20 a subject", false]].map(([t, d, v]) => (
+        <div className="grid grid-cols-2 gap-2.5" role="radiogroup" aria-label="Exam style">{[["UTME standard", "60 English, 40 others", true], ["Short practice", "20 a subject", false]].map(([t, d, v]) => (
           <button key={String(t)} type="button" role="radio" aria-checked={full === v} onClick={() => setFull(v as boolean)} className={`rounded-2xl border-2 border-b-4 px-2 py-3 text-center ${full === v ? "border-info bg-info-soft" : "border-line"}`}>
             <span className="block font-black">{t}</span><span className="block text-xs font-semibold text-muted">{d}</span></button>))}</div>
         {error && <p role="alert" className="font-bold text-bad">{error}</p>}

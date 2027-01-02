@@ -11,6 +11,11 @@ import { AREAS, areaOf, isHundred } from "@/lib/areas";
 
 export const metadata = { title: "Subjects" };
 type Other = { id: string; title: string; level_id: string; codes: { code: string; semester: number }[] };
+/** The picture for a subject picked from another level, found by its first course code (these rows carry no slug). */
+const pic = (mods: { code: string }[], slug = "") => mods.map((m) => moduleCover(m.code, slug)).find((p) => !p.includes("planes-osmosis")) ?? subjectCover(slug);
+const Cover = ({ src }: { src: string }) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <span className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border-2 border-line bg-white"><img src={src} alt="" loading="lazy" decoding="async" className="size-full object-contain p-1" /></span>);
 /** "First semester: BIO 101, CHM 101 · Second semester: BIO 102" */
 const codes = (mods: { code: string; semester: number }[]) => ["First", "Second", "Third"]
   .map((name, i) => { const here = mods.filter((m) => m.semester === i + 1).map((m) => m.code).filter(Boolean); return here.length ? `${name} semester: ${here.join(", ")}` : ""; })
@@ -45,12 +50,14 @@ export default async function Subjects({ searchParams }: { searchParams: Promise
             return (<ul className="space-y-3">
               {added.map((c) => (
                 <li key={c.id} className="card flex items-center gap-2">
+                  <Cover src={pic(c.modules.filter((m) => m.semester === n), c.slug)} />
                   <span className="min-w-0 flex-1"><span className="block font-black">{c.title}</span><span className="block text-xs font-bold text-muted">{sems(c.modules)}</span></span>
                   <Link className="btn btn-gold !min-h-10 !px-4 shrink-0" href={`/learn?c=${c.slug}`}>Open</Link>
                   <form action={enrolAction} className="shrink-0"><input type="hidden" name="course" value={c.id} /><input type="hidden" name="op" value="leave" /><SubmitButton busy="Removing" className="btn !min-h-10 !px-3">Remove</SubmitButton></form>
                 </li>))}
               {more.map((o) => (
                 <li key={o.id} className="card"><form action={addOtherSubjectAction} className="flex items-center gap-3"><input type="hidden" name="course" value={o.id} />
+                  <Cover src={pic(o.codes.filter((m) => m.semester === n))} />
                   <span className="min-w-0 flex-1"><span className="block font-black">{o.title}</span><span className="block text-xs font-bold text-muted">{sems(o.codes)}</span></span>
                   <SubmitButton busy="Adding" className="btn !min-h-10 !px-4 shrink-0">Add</SubmitButton></form></li>))}
             </ul>);

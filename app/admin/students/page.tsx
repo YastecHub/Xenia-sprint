@@ -7,7 +7,7 @@ import { StudentPreview } from "@/components/StudentPrompt";
 export const metadata = { title: "Students" };
 export const dynamic = "force-dynamic";
 type Row = { id: string; name: string; level: string; matric: string | null; year: number | null; verified: boolean };
-const LEVEL: Record<string, string> = { jamb: "JAMB", jupeb: "JUPEB", "100": "100 Level", "200": "200 Level" };
+const LEVEL: Record<string, string> = { jamb: "UTME", jupeb: "JUPEB", "100": "100 Level", "200": "200 Level" };
 
 async function verify(form: FormData) {
   "use server";
