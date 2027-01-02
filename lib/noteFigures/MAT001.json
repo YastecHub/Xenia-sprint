@@ -1,1 +1,176 @@
-{}
+{
+ "MAT 001|Set theory|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat001-s-set-plan",
+   "caption": "Set theory: the plan for the chapter"
+  }
+ ],
+ "MAT 001|Set theory|COMMON MISTAKE": [
+  {
+   "name": "nf-mat001-s-venn-overlap",
+   "caption": "n(A) includes the overlap: subtract it to get A only"
+  }
+ ],
+ "MAT 001|Real numbers and binary operations|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat001-s-real-plan",
+   "caption": "Real numbers: the plan for the chapter"
+  }
+ ],
+ "MAT 001|Real numbers and binary operations|2.2 SURDS": [
+  {
+   "name": "nf-mat001-s-surd-rules",
+   "caption": "Surd rules, and why the root of a sum is not the sum of roots"
+  }
+ ],
+ "MAT 001|Real numbers and binary operations|EXAM TIP": [
+  {
+   "name": "nf-mat001-s-binop-identity",
+   "caption": "Find the identity e, then the inverse x, for a binary operation"
+  }
+ ],
+ "MAT 001|Real numbers and binary operations|2.3(b) Uniqueness of identity and inverse": [
+  {
+   "name": "nf-mat001-s-binop-unique",
+   "caption": "Two identities must be equal: the identity is unique"
+  }
+ ],
+ "MAT 001|Mathematical induction, sequences and series|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat001-s-ind-plan",
+   "caption": "Induction and series: the plan for the chapter"
+  }
+ ],
+ "MAT 001|Mathematical induction, sequences and series|3.4 HARMONIC PROGRESSION (HP)": [
+  {
+   "name": "nf-mat001-s-hp-recip",
+   "caption": "The reciprocals of a harmonic progression form an arithmetic progression"
+  }
+ ],
+ "MAT 001|Mathematical induction, sequences and series|COMMON MISTAKE": [
+  {
+   "name": "nf-mat001-s-ind-steps",
+   "caption": "The three parts of an induction proof, and the mistake of skipping the basis"
+  }
+ ],
+ "MAT 001|Mappings and functions|4.3 ONE-TO-ONE AND ONTO MAPPINGS": [
+  {
+   "name": "nf-mat001-s-map-types",
+   "caption": "A one-to-one mapping versus a mapping that is not one-to-one"
+  }
+ ],
+ "MAT 001|Mappings and functions|COMMON MISTAKE": [
+  {
+   "name": "nf-mat001-s-inv-recip",
+   "caption": "The inverse function is not the reciprocal: f(x) = 2x + 1"
+  }
+ ],
+ "MAT 001|Simultaneous equations|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat001-s-sim-plan",
+   "caption": "Simultaneous equations: the plan for the chapter"
+  }
+ ],
+ "MAT 001|Theory of quadratic equations|6.3 SUM AND PRODUCT OF ROOTS": [
+  {
+   "name": "nf-mat001-s-quad-sumprod",
+   "caption": "Sum of roots is -b/a, product is c/a: x^2 - 5x + 6"
+  }
+ ],
+ "MAT 001|Polynomials and partial fractions|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat001-s-poly-plan",
+   "caption": "Polynomials: the plan for the chapter"
+  }
+ ],
+ "MAT 001|Polynomials and partial fractions|COMMON MISTAKE": [
+  {
+   "name": "nf-mat001-s-pf-mistakes",
+   "caption": "Two partial fraction mistakes: no division first, and A/(x^2+1)"
+  }
+ ],
+ "MAT 001|Binomial theorem|8.3 THE BINOMIAL SERIES FOR ANY INDEX": [
+  {
+   "name": "nf-mat001-s-binom-any",
+   "caption": "The series for (1 + x)^n with n negative or a fraction works for |x| < 1"
+  }
+ ],
+ "MAT 001|Binomial theorem|COMMON MISTAKE": [
+  {
+   "name": "nf-mat001-s-binom-factor",
+   "caption": "Factor out the constant first: (2 + x)^-1 = 1/2 (1 + x/2)^-1"
+  }
+ ],
+ "MAT 001|Logarithms and indices|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat001-s-log-plan",
+   "caption": "Logs and indices: the plan for the chapter"
+  }
+ ],
+ "MAT 001|Logarithms and indices|9.6 APPLICATIONS": [
+  {
+   "name": "nf-mat001-s-log-growth",
+   "caption": "Money growing at 10 percent a year doubles in about 7.3 years"
+  }
+ ],
+ "MAT 001|Matrices and determinants|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat001-s-mat-plan",
+   "caption": "Matrices: the plan for the chapter"
+  }
+ ],
+ "MAT 001|Matrices and determinants|EXAM TIP": [
+  {
+   "name": "nf-mat001-s-mat-props",
+   "caption": "Matrix multiplication is not commutative and can give zero without a zero factor"
+  }
+ ],
+ "MAT 001|Matrices and determinants|CORE IDEA: FINDING THE INVERSE": [
+  {
+   "name": "nf-mat001-s-mat-inverse",
+   "caption": "The inverse of a 2 by 2 matrix: swap, change signs, divide by the determinant"
+  }
+ ],
+ "MAT 001|Matrices and determinants|10.5 SOLVING SIMULTANEOUS EQUATIONS": [
+  {
+   "name": "nf-mat001-s-mat-solve",
+   "caption": "Solve 2x + y = 7 and x + y = 4 by the inverse or by Cramer's rule"
+  }
+ ],
+ "MAT 001|Matrices and determinants|10.6 CHAPTER SUMMARY": [
+  {
+   "name": "nf-mat001-s-mat-summary",
+   "caption": "Matrix results gathered in one table"
+  }
+ ],
+ "MAT 001|Inequalities, absolute value and intervals|11.2 QUADRATIC AND RATIONAL INEQUALITIES": [
+  {
+   "name": "nf-mat001-s-ineq-quad",
+   "caption": "x^2 - x - 6 > 0 holds where the parabola is above the axis"
+  }
+ ],
+ "MAT 001|Trigonometric functions and graphs|12.5 SOLVING TRIANGLES": [
+  {
+   "name": "nf-mat001-s-trig-triangle",
+   "caption": "Sine rule, cosine rule and the area formula on a labelled triangle"
+  }
+ ],
+ "MAT 001|Trigonometric identities, equations and inverse functions|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat001-s-tid-plan",
+   "caption": "Trig identities: the plan for the chapter"
+  }
+ ],
+ "MAT 001|Trigonometric identities, equations and inverse functions|13.7 CHAPTER SUMMARY": [
+  {
+   "name": "nf-mat001-s-tid-summary",
+   "caption": "The main identities and formulas in one place"
+  }
+ ],
+ "MAT 001|Complex numbers|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat001-s-cx-plan",
+   "caption": "Complex numbers: the plan for the chapter"
+  }
+ ]
+}
