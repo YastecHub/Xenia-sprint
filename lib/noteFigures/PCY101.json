@@ -286,5 +286,129 @@
       "name": "nf-pcy101-s4-ng-development",
       "caption": "Growth of pharmacy in Nigeria"
     }
+  ],
+  "PCY 101|Evolution of the profession and its disciplines|Basic pharmaceutical sciences": [
+    {
+      "name": "nf-pcy101-s5-sciences",
+      "caption": "The pharmaceutical sciences"
+    }
+  ],
+  "PCY 101|Evolution of the profession and its disciplines|From compounder to care provider": [
+    {
+      "name": "nf-pcy101-s5-care-shift",
+      "caption": "How the pharmacist's work changed"
+    }
+  ],
+  "PCY 101|Evolution of the profession and its disciplines|Weights, measures and Latin terms": [
+    {
+      "name": "nf-pcy101-s5-units",
+      "caption": "Units of weight and volume"
+    },
+    {
+      "name": "nf-pcy101-s5-latin",
+      "caption": "Common Latin abbreviations"
+    }
+  ],
+  "PCY 101|Evolution of the profession and its disciplines|Career professionalism": [
+    {
+      "name": "nf-pcy101-s5-career",
+      "caption": "Growing as a professional"
+    }
+  ],
+  "PCY 101|Stages in the development of a new drug|Discovery and preclinical": [
+    {
+      "name": "nf-pcy101-s6-discovery",
+      "caption": "Discovery and preclinical studies"
+    }
+  ],
+  "PCY 101|Stages in the development of a new drug|Clinical trial phases": [
+    {
+      "name": "nf-pcy101-s6-phases-flow",
+      "caption": "Phases of a clinical trial"
+    }
+  ],
+  "PCY 101|Stages in the development of a new drug|Approval, patents and generics": [
+    {
+      "name": "nf-pcy101-s6-approval",
+      "caption": "Approval, patents and names"
+    }
+  ],
+  "PCY 101|Stages in the development of a new drug|Safety monitoring after marketing": [
+    {
+      "name": "nf-pcy101-s6-pharmacovigilance",
+      "caption": "Pharmacovigilance"
+    }
+  ],
+  "PCY 101|Concept of dosage forms|Why dosage forms": [
+    {
+      "name": "nf-pcy101-s7-why-forms",
+      "caption": "Why dosage forms are needed"
+    }
+  ],
+  "PCY 101|Concept of dosage forms|Solid dosage forms": [
+    {
+      "name": "nf-pcy101-s7-solids",
+      "caption": "Solid dosage forms"
+    }
+  ],
+  "PCY 101|Concept of dosage forms|Liquid and semisolid forms": [
+    {
+      "name": "nf-pcy101-s7-liquids",
+      "caption": "Liquid and semisolid forms"
+    }
+  ],
+  "PCY 101|Concept of dosage forms|Routes of administration": [
+    {
+      "name": "nf-pcy101-s7-routes",
+      "caption": "Routes of administration"
+    }
+  ],
+  "PCY 101|The prescription|Parts of a prescription": [
+    {
+      "name": "nf-pcy101-s8-latin-parts",
+      "caption": "The classic parts of a prescription"
+    }
+  ],
+  "PCY 101|The prescription|Handling prescriptions": [
+    {
+      "name": "nf-pcy101-s8-handling",
+      "caption": "Handling a prescription"
+    }
+  ],
+  "PCY 101|The prescription|Dose calculations basics": [
+    {
+      "name": "nf-pcy101-s8-dose-basics",
+      "caption": "Dose calculation basics"
+    }
+  ],
+  "PCY 101|The prescription|Legal and ethical aspects": [
+    {
+      "name": "nf-pcy101-s8-legal",
+      "caption": "Legal and ethical duties"
+    }
+  ],
+  "PCY 101|Pharmacy in Nigeria: the early years|Before the Europeans": [
+    {
+      "name": "nf-pcy101-s9-traditional",
+      "caption": "Traditional healing before the Europeans"
+    }
+  ],
+  "PCY 101|Pharmacy in Nigeria: the early years|Colonial beginnings": [
+    {
+      "name": "nf-pcy101-s9-colonial",
+      "caption": "Colonial beginnings"
+    }
+  ],
+  "PCY 101|Pharmacy in Nigeria: the early years|Growth and regulation": [
+    {
+      "name": "nf-pcy101-s9-growth",
+      "caption": "Growth and regulation"
+    }
+  ],
+  "PCY 101|Pharmacy in Nigeria: the early years|Hospital and community practice compared": [
+    {
+      "name": "nf-pcy101-s9-compare",
+      "caption": "Hospital and community practice"
+    }
   ]
 }
