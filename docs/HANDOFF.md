@@ -13,6 +13,21 @@ public: keep personal details and keys out of it.
 - Always use our font (Nunito). No emojis in the app. Say "UTME", not "JAMB".
 - Never drop something previously asked for when remaking a design or video.
 
+## Current focus (owner's instruction, 2 January 2027)
+
+Work only on these, to save usage:
+
+- every 100-level course
+- the UTME courses
+- the medical courses ANA 201a, 201b, 203, 205; BCH 201, 203, 205, 209;
+  PHS 201a, 201b, 203, 205
+
+Leave everything else alone until the owner says otherwise: physiotherapy
+(including all PIO modules) and radiography, and ANA 202a/b, 204, 206, 208,
+BCH 204, 208 and PHS 202, 204, 206, 208. They will be built later. This covers
+all work on them: notes, pictures, questions and cards. JUPEB was not named,
+so do not start new JUPEB work without asking.
+
 ## Rules
 
 - New content stays draft. Only an administrator publishes; do not get round
@@ -48,11 +63,10 @@ public: keep personal details and keys out of it.
 Done: every 100-level module; JUPEB BIO, CHM and MAT; PHS 203 and 205;
 ANA 202a and 202b (draft); UTME Biology and Physics.
 
-Still to do, published first (students can see these):
-ANA 201a, 201b, 203, 205; BCH 201, 203, 205, 209; PHS 201a, 201b;
-JUPEB PHY 001-004. Then drafts: UTME Chemistry, English (96 drawn but never
-pushed from its session), Mathematics; ANA 204, 206, 208; BCH 204, 208;
-PHS 202, 204, 206, 208; then the radiography and physiotherapy modules.
+Still to do in the focus list: ANA 203, 205; BCH 201, 203, 205; PHS 201a, 201b
+(published, students see these); then UTME Chemistry, English (96 drawn but
+never pushed from its session) and Mathematics. Check the latest state with
+the coverage script. JUPEB PHY 001-004 also lacks pictures but is on hold.
 
 Sessions share one 5-hour usage limit, so run a few at a time and push after
 each batch. Measure progress with `scripts/note-coverage.py`, not with session
