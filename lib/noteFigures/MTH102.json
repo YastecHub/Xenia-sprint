@@ -690,5 +690,101 @@
    "name": "nf-mth102-s-su-derivover",
    "caption": "Derivative over function"
   }
+ ],
+ "MTH 102|Integration by parts idea|Choosing u": [
+  {
+   "name": "nf-mth102-s-bp-choose",
+   "caption": "Choosing u for x^3 e^x"
+  }
+ ],
+ "MTH 102|Integration by parts idea|Repeats needed": [
+  {
+   "name": "nf-mth102-s-bp-repeat",
+   "caption": "How many times is parts applied"
+  }
+ ],
+ "MTH 102|Integration by parts idea|Formula check": [
+  {
+   "name": "nf-mth102-s-bp-formula",
+   "caption": "Checking the parts formula"
+  }
+ ],
+ "MTH 102|Integration by parts idea|Log integral": [
+  {
+   "name": "nf-mth102-s-bp-log",
+   "caption": "The integral of a logarithm"
+  }
+ ],
+ "MTH 102|Differential equations basics|Direct integration": [
+  {
+   "name": "nf-mth102-s-de-direct",
+   "caption": "Solving by direct integration"
+  }
+ ],
+ "MTH 102|Differential equations basics|Exponential growth": [
+  {
+   "name": "nf-mth102-s-de-growth",
+   "caption": "Exponential growth"
+  }
+ ],
+ "MTH 102|Differential equations basics|Order": [
+  {
+   "name": "nf-mth102-s-de-order",
+   "caption": "The order of a differential equation"
+  }
+ ],
+ "MTH 102|Differential equations basics|Initial values": [
+  {
+   "name": "nf-mth102-s-de-initial",
+   "caption": "Fitting an initial value"
+  }
+ ],
+ "MTH 102|Mean value and averages|Average of a line": [
+  {
+   "name": "nf-mth102-s-av-line",
+   "caption": "The average of a line"
+  }
+ ],
+ "MTH 102|Mean value and averages|Average of constant": [
+  {
+   "name": "nf-mth102-s-av-const",
+   "caption": "The average of a constant"
+  }
+ ],
+ "MTH 102|Mean value and averages|Average velocity": [
+  {
+   "name": "nf-mth102-s-av-velocity",
+   "caption": "Average velocity"
+  }
+ ],
+ "MTH 102|Mean value and averages|Total change": [
+  {
+   "name": "nf-mth102-s-av-total",
+   "caption": "Total change from a rate"
+  }
+ ],
+ "MTH 102|Areas between curves|Between line and axis": [
+  {
+   "name": "nf-mth102-s-ac-axis",
+   "caption": "The area between a line and the axis"
+  }
+ ],
+ "MTH 102|Areas between curves|Two constants": [
+  {
+   "name": "nf-mth102-s-ac-two",
+   "caption": "Between two horizontal lines"
+  }
+ ],
+ "MTH 102|Areas between curves|Line and parabola crossing": [
+  {
+   "name": "nf-mth102-s-ac-cross",
+   "caption": "Where a line meets a parabola"
+  }
+ ],
+ "MTH 102|Areas between curves|Curve roots": [
+  {
+   "name": "nf-mth102-s-ac-roots",
+   "caption": "Where a curve crosses the axis"
+  }
  ]
 }
