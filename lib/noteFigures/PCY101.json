@@ -554,5 +554,125 @@
       "name": "nf-pcy101-s15-contam",
       "caption": "Contamination and preservation"
     }
+  ],
+  "PCY 101|Medicinal plants and natural products|Plant drugs": [
+    {
+      "name": "nf-pcy101-s16-why-plants",
+      "caption": "Why medicinal plants matter"
+    }
+  ],
+  "PCY 101|Medicinal plants and natural products|Active constituents": [
+    {
+      "name": "nf-pcy101-s16-extraction",
+      "caption": "From plant to pure compound"
+    }
+  ],
+  "PCY 101|Medicinal plants and natural products|Using herbs safely": [
+    {
+      "name": "nf-pcy101-s16-herb-safety",
+      "caption": "Using herbs safely"
+    }
+  ],
+  "PCY 101|Medicinal plants and natural products|From plant to medicine": [
+    {
+      "name": "nf-pcy101-s16-plant-to-med",
+      "caption": "Developing a medicine from a plant"
+    }
+  ],
+  "PCY 101|Industrial pharmacy|Manufacturing": [
+    {
+      "name": "nf-pcy101-s17-make-tablet",
+      "caption": "Making a tablet"
+    }
+  ],
+  "PCY 101|Industrial pharmacy|Quality assurance and control": [
+    {
+      "name": "nf-pcy101-s17-tablet-tests",
+      "caption": "Tests on tablets"
+    }
+  ],
+  "PCY 101|Industrial pharmacy|Packaging and labelling": [
+    {
+      "name": "nf-pcy101-s17-pack-label",
+      "caption": "Packaging and labelling"
+    }
+  ],
+  "PCY 101|Industrial pharmacy|Supply of medicines": [
+    {
+      "name": "nf-pcy101-s17-supply-cycle",
+      "caption": "The medicine supply cycle"
+    }
+  ],
+  "PCY 101|Hospital pharmacy services|Units and functions": [
+    {
+      "name": "nf-pcy101-s18-hosp-structure",
+      "caption": "How a hospital pharmacy is organised"
+    }
+  ],
+  "PCY 101|Hospital pharmacy services|Medication errors": [
+    {
+      "name": "nf-pcy101-s18-error-chain",
+      "caption": "Where errors can happen"
+    }
+  ],
+  "PCY 101|Hospital pharmacy services|Clinical pharmacy practice": [
+    {
+      "name": "nf-pcy101-s18-soap",
+      "caption": "The SOAP note"
+    }
+  ],
+  "PCY 101|Hospital pharmacy services|Sterile preparation services": [
+    {
+      "name": "nf-pcy101-s18-sterile",
+      "caption": "Sterile preparation services"
+    }
+  ],
+  "PCY 101|Public health and pharmacy|Disease prevention": [
+    {
+      "name": "nf-pcy101-s19-chain-infection",
+      "caption": "The chain of infection"
+    }
+  ],
+  "PCY 101|Public health and pharmacy|Drug abuse": [
+    {
+      "name": "nf-pcy101-s19-drug-abuse",
+      "caption": "Drug abuse"
+    }
+  ],
+  "PCY 101|Public health and pharmacy|Rational medicine use": [
+    {
+      "name": "nf-pcy101-s19-rational",
+      "caption": "Irrational use and the tools against it"
+    }
+  ],
+  "PCY 101|Public health and pharmacy|Health promotion activities": [
+    {
+      "name": "nf-pcy101-s19-promotion",
+      "caption": "Health promotion activities"
+    }
+  ],
+  "PCY 101|Compounding and pharmaceutics practice|Extemporaneous preparation": [
+    {
+      "name": "nf-pcy101-s20-mixing",
+      "caption": "Mixing techniques"
+    }
+  ],
+  "PCY 101|Compounding and pharmaceutics practice|Stability and storage": [
+    {
+      "name": "nf-pcy101-s20-storage",
+      "caption": "Storage and signs of spoilage"
+    }
+  ],
+  "PCY 101|Compounding and pharmaceutics practice|Excipients in formulations": [
+    {
+      "name": "nf-pcy101-s20-excipients",
+      "caption": "Excipients and their jobs"
+    }
+  ],
+  "PCY 101|Compounding and pharmaceutics practice|Weighing and measuring": [
+    {
+      "name": "nf-pcy101-s20-weigh-measure",
+      "caption": "Weighing and measuring"
+    }
   ]
 }
