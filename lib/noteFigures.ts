@@ -95,10 +95,35 @@ import chmutme from "./noteFigures/CHMUTME.json";
 import engutme from "./noteFigures/ENGUTME.json";
 import mthutme from "./noteFigures/MTHUTME.json";
 import phyutme from "./noteFigures/PHYUTME.json";
+import ana202a from "./noteFigures/ANA202a.json";
+import ana202b from "./noteFigures/ANA202b.json";
+import ana204 from "./noteFigures/ANA204.json";
+import ana206 from "./noteFigures/ANA206.json";
+import ana208 from "./noteFigures/ANA208.json";
+import bch204 from "./noteFigures/BCH204.json";
+import bch208 from "./noteFigures/BCH208.json";
+import phs202 from "./noteFigures/PHS202.json";
+import phs204 from "./noteFigures/PHS204.json";
+import phs206 from "./noteFigures/PHS206.json";
+import phs208 from "./noteFigures/PHS208.json";
+import bch201a from "./noteFigures/BCH201a.json";
+import bch201b from "./noteFigures/BCH201b.json";
+import bch201c from "./noteFigures/BCH201c.json";
+import pio201a from "./noteFigures/PIO201a.json";
+import pio201b from "./noteFigures/PIO201b.json";
+import pio212 from "./noteFigures/PIO212.json";
+import pio214 from "./noteFigures/PIO214.json";
+import pio216 from "./noteFigures/PIO216.json";
+import ent211 from "./noteFigures/ENT211.json";
+import nsc213 from "./noteFigures/NSC213.json";
+import phy201 from "./noteFigures/PHY201.json";
+import mcb221 from "./noteFigures/MCB221.json";
+import rad201 from "./noteFigures/RAD201.json";
 type Fig = { name: string; caption: string }[];
 export const NOTE_FIGURES: Record<string, Fig> = (() => {
   const out: Record<string, Fig> = { ...BASE };
   for (const f of [bio101, bio102, chm101, chm102, mth101, mth102, pcy101, phy101, phy102, phy103, phy104, zoo101, zoo102, cos101, gst111, gst112,
-    ana201a, ana201b, ana203, ana205, bch201, bch203, bch205, bch209, phs201a, phs201b, phs203, phs205, bio001, bio002, bio003, bio004, bio005, chm001, chm002, chm003, chm004, chm005, mat001, mat002, mat003, mat004a, mat004b, phy001, phy002, phy003, phy004, bioutme, chmutme, engutme, mthutme, phyutme] as Record<string, Fig>[]) for (const [k, v] of Object.entries(f)) out[k] = [...(out[k] ?? []), ...v.filter((x) => !(out[k] ?? []).some((y) => y.name === x.name))];
+    ana201a, ana201b, ana203, ana205, bch201, bch203, bch205, bch209, phs201a, phs201b, phs203, phs205, bio001, bio002, bio003, bio004, bio005, chm001, chm002, chm003, chm004, chm005, mat001, mat002, mat003, mat004a, mat004b, phy001, phy002, phy003, phy004, bioutme, chmutme, engutme, mthutme, phyutme,
+    ana202a, ana202b, ana204, ana206, ana208, bch204, bch208, phs202, phs204, phs206, phs208, bch201a, bch201b, bch201c, pio201a, pio201b, pio212, pio214, pio216, ent211, nsc213, phy201, mcb221, rad201] as Record<string, Fig>[]) for (const [k, v] of Object.entries(f)) out[k] = [...(out[k] ?? []), ...v.filter((x) => !(out[k] ?? []).some((y) => y.name === x.name))];
   return out;
 })();
