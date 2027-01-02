@@ -1,1 +1,24 @@
-{}
+{
+ "ANA 201a|Start here: the anatomical position and directional terms|Recall and revise": [{"name":"nf-ana201a-s10-4","caption":"Position, direction and planes"}],
+ "ANA 201a|Planes, sections and movements|Rotation and special movements": [{"name":"nf-ana201a-s20-3","caption":"Rotation, pronation, supination"}],
+ "ANA 201a|Planes, sections and movements|Putting it together: axes, planes and clinical reasoning": [{"name":"nf-ana201a-s20-4","caption":"Movement, plane and axis"}],
+ "ANA 201a|Introduction to the upper limb|Bones of the shoulder and arm": [{"name":"nf-ana201a-s70-2","caption":"Clavicle, scapula, humerus"}],
+ "ANA 201a|Introduction to the upper limb|Muscles linking the limb to the trunk": [{"name":"nf-ana201a-s70-4","caption":"Muscles of the pectoral girdle"}],
+ "ANA 201a|The clavicle|Joints and ligaments": [{"name":"nf-ana201a-s80-3","caption":"Clavicle joints and ligaments"}],
+ "ANA 201a|The scapula|Glenoid, notches and tubercles": [{"name":"nf-ana201a-s90-3","caption":"Glenoid region landmarks"}],
+ "ANA 201a|Bones of the forearm and hand|Metacarpals, phalanges and palpable points": [{"name":"nf-ana201a-s110-3","caption":"Bones of the hand"}],
+ "ANA 201a|Pectoral region and shoulder muscles|Clinical reasoning: nerve injury and cuff tears": [{"name":"nf-ana201a-s130-4","caption":"Nerve injury signs at the shoulder"}],
+ "ANA 201a|Shoulder joints|The glenohumeral joint: structure and ligaments": [{"name":"nf-ana201a-s140-2","caption":"Glenohumeral joint"}],
+ "ANA 201a|Shoulder joints|Movements, stability and supply": [{"name":"nf-ana201a-s140-3","caption":"Movement and stability of the shoulder"}],
+ "ANA 201a|The axilla: boundaries and walls|Fascia and spaces": [{"name":"nf-ana201a-s150-3","caption":"Axillary fascia and gaps"}],
+ "ANA 201a|The axilla: boundaries and walls|Clinical reasoning: the axillary region": [{"name":"nf-ana201a-s150-4","caption":"Why the axilla matters"}],
+ "ANA 201a|Contents of the axilla and clinical correlates|Axillary lymph nodes": [{"name":"nf-ana201a-s160-3","caption":"Five groups of axillary nodes"}],
+ "ANA 201a|Contents of the axilla and clinical correlates|Clinical correlates": [{"name":"nf-ana201a-s160-4","caption":"Clinical correlates of the axilla"}],
+ "ANA 201a|Spaces of the shoulder: quadrangular and triangular spaces|The triangular space and triangular interval": [{"name":"nf-ana201a-s170-2","caption":"Spaces behind the shoulder"}],
+ "ANA 201a|Spaces of the shoulder: quadrangular and triangular spaces|Clinical importance of the shoulder spaces": [{"name":"nf-ana201a-s170-3","caption":"Axillary nerve injury"}],
+ "ANA 201a|Spaces of the shoulder: quadrangular and triangular spaces|Recall and revise": [{"name":"nf-ana201a-s170-4","caption":"Shoulder spaces in brief"}],
+ "ANA 201a|The brachial plexus|The five terminal nerves": [{"name":"nf-ana201a-s180-3","caption":"Terminal nerves of the plexus"}],
+ "ANA 201a|Scapular anastomosis|Clinical reasoning": [{"name":"nf-ana201a-s200-4","caption":"Clinical use of the anastomosis"}],
+ "ANA 201a|Muscles of the arm and the brachial artery|The brachial artery": [{"name":"nf-ana201a-s210-3","caption":"Brachial artery course and branches"}],
+ "ANA 201a|The elbow joint and radioulnar joints|Radioulnar joints, pronation and supination": [{"name":"nf-ana201a-s220-3","caption":"Radioulnar joints"}]
+}
