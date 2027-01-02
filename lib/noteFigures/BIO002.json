@@ -1,1 +1,252 @@
-{}
+{
+ "BIO 002|General Characteristics and Diversity of Plants|ii. Fungi (Thallophtes)": [
+  {
+   "name": "nf-bio002-fungi-groups",
+   "caption": "The main groups of fungi"
+  }
+ ],
+ "BIO 002|General Characteristics and Diversity of Plants|Classes of Bryophytes": [
+  {
+   "name": "nf-bio002-bryophyte-classes",
+   "caption": "Three classes of bryophytes"
+  }
+ ],
+ "BIO 002|General Characteristics and Diversity of Plants|Higher Plants": [
+  {
+   "name": "nf-bio002-higher-plants",
+   "caption": "Higher plants: ferns, gymnosperms and flowering plants"
+  }
+ ],
+ "BIO 002|General Characteristics and Diversity of Plants|ECONOMIC AND ECOLOGICAL IMPORTANCE OF PLANT GROUPS": [
+  {
+   "name": "nf-bio002-group-uses",
+   "caption": "Uses of the plant groups"
+  }
+ ],
+ "BIO 002|General Characteristics and Diversity of Plants|Economic Importance": [
+  {
+   "name": "nf-bio002-fern-uses",
+   "caption": "Economic uses of ferns"
+  }
+ ],
+ "BIO 002|Taxonomy of Lower and Higher Plants|Introduction": [
+  {
+   "name": "nf-bio002-why-taxonomy",
+   "caption": "Why plants need universal names"
+  }
+ ],
+ "BIO 002|Taxonomy of Lower and Higher Plants|Rules for Writing Scientific Names": [
+  {
+   "name": "nf-bio002-name-rules",
+   "caption": "Rules for writing scientific names"
+  }
+ ],
+ "BIO 002|Taxonomy of Lower and Higher Plants|Lower Plant Classifications": [
+  {
+   "name": "nf-bio002-lower-plant-divisions",
+   "caption": "Divisions of the lower plants"
+  }
+ ],
+ "BIO 002|Taxonomy of Lower and Higher Plants|MAJOR PLANT GROUPS AND THEIR CHARACTERISTICS": [
+  {
+   "name": "nf-bio002-algae-characteristics",
+   "caption": "Green, brown and red algae compared"
+  }
+ ],
+ "BIO 002|Taxonomy of Lower and Higher Plants|HERBARIUM AND PLANT COLLECTIONS": [
+  {
+   "name": "nf-bio002-herbarium-steps",
+   "caption": "Making a herbarium specimen"
+  }
+ ],
+ "BIO 002|Plant Conservation|Introduction": [
+  {
+   "name": "nf-bio002-plants-provide",
+   "caption": "What plants provide"
+  }
+ ],
+ "BIO 002|Plant Conservation|IMPORTANCE OF PLANT CONSERVATION": [
+  {
+   "name": "nf-bio002-why-conserve",
+   "caption": "Why plants must be conserved"
+  }
+ ],
+ "BIO 002|Plant Conservation|Scientific Importance": [
+  {
+   "name": "nf-bio002-plant-science-value",
+   "caption": "Scientific value of plants"
+  }
+ ],
+ "BIO 002|Plant Conservation|Sacred Groves and Community Conservation": [
+  {
+   "name": "nf-bio002-groves-community",
+   "caption": "Sacred groves and community conservation"
+  }
+ ],
+ "BIO 002|Plant Conservation|Field Gene Banks": [
+  {
+   "name": "nf-bio002-field-gene-banks",
+   "caption": "Field gene banks and other storage"
+  }
+ ],
+ "BIO 002|Plant Conservation|BIOLOGICAL CONTROL AND PEST MANAGEMENT": [
+  {
+   "name": "nf-bio002-chem-vs-bio",
+   "caption": "Chemical and biological pest control"
+  }
+ ],
+ "BIO 002|Plant Conservation|Biological Control": [
+  {
+   "name": "nf-bio002-bio-control-types",
+   "caption": "Kinds of biological control"
+  }
+ ],
+ "BIO 002|Plant Morphology and Anatomy|Floral Formula": [
+  {
+   "name": "nf-bio002-hibiscus-formula",
+   "caption": "The floral formula of hibiscus"
+  }
+ ],
+ "BIO 002|Plant Morphology and Anatomy|STRUCTURE-FUNCTION RELATIONSHIPS": [
+  {
+   "name": "nf-bio002-structure-function",
+   "caption": "Structure fits function in plants"
+  }
+ ],
+ "BIO 002|Nutrition in Plants|INTRODUCTION TO PLANT NUTRITION": [
+  {
+   "name": "nf-bio002-plant-nutrition-modes",
+   "caption": "Ways plants obtain food"
+  }
+ ],
+ "BIO 002|Nutrition in Plants|Advantages": [
+  {
+   "name": "nf-bio002-c3-c4-cam",
+   "caption": "C3, C4 and CAM plants compared"
+  },
+  {
+   "name": "nf-bio002-fertiliser-types",
+   "caption": "Inorganic fertilisers and organic manure"
+  }
+ ],
+ "BIO 002|Nutrition in Plants|MACRONUTRIENTS (Required in large amounts: &gt;1 mg/g dry weight)": [
+  {
+   "name": "nf-bio002-macronutrients",
+   "caption": "Macronutrients and their roles"
+  }
+ ],
+ "BIO 002|Nutrition in Plants|6. Sulfur (S)": [
+  {
+   "name": "nf-bio002-sulfur-roles",
+   "caption": "What sulfur does in a plant"
+  }
+ ],
+ "BIO 002|Nutrition in Plants|Results": [
+  {
+   "name": "nf-bio002-leaf-starch-test",
+   "caption": "Testing a leaf for starch"
+  }
+ ],
+ "BIO 002|Transport System in Plants|Introduction": [
+  {
+   "name": "nf-bio002-xylem-vs-phloem",
+   "caption": "Xylem and phloem compared"
+  }
+ ],
+ "BIO 002|Transport System in Plants|Phloem Transport Mechanism": [
+  {
+   "name": "nf-bio002-pressure-flow",
+   "caption": "Pressure flow in phloem"
+  }
+ ],
+ "BIO 002|Respiration|AND MECHANISM OF GASEOUS EXCHANGE IN PLANTS": [
+  {
+   "name": "nf-bio002-gas-exchange-routes",
+   "caption": "Where gases enter and leave a plant"
+  }
+ ],
+ "BIO 002|Respiration|Location of Lenticels": [
+  {
+   "name": "nf-bio002-lenticel-sites",
+   "caption": "Where lenticels are found"
+  }
+ ],
+ "BIO 002|Respiration|Stage 4: Electron Transport Chain": [
+  {
+   "name": "nf-bio002-electron-transport",
+   "caption": "The electron transport chain"
+  }
+ ],
+ "BIO 002|Respiration|Consequences of Prolonged Anaerobic Respiration": [
+  {
+   "name": "nf-bio002-anaerobic-harm",
+   "caption": "Harm from long periods without oxygen"
+  }
+ ],
+ "BIO 002|Plant Reproduction|Introduction": [
+  {
+   "name": "nf-bio002-asexual-vs-sexual",
+   "caption": "Asexual and sexual reproduction in plants"
+  }
+ ],
+ "BIO 002|Plant Reproduction|Vegetative Propagation": [
+  {
+   "name": "nf-bio002-vegetative-methods",
+   "caption": "Natural and artificial vegetative propagation"
+  }
+ ],
+ "BIO 002|Plant Reproduction|B. Artificial Vegetative Propagation": [
+  {
+   "name": "nf-bio002-artificial-propagation",
+   "caption": "Artificial propagation methods"
+  }
+ ],
+ "BIO 002|Plant Reproduction|Based on Completeness": [
+  {
+   "name": "nf-bio002-flower-completeness",
+   "caption": "Complete and incomplete flowers"
+  }
+ ],
+ "BIO 002|Growth in Higher Plants and Growth Regulators|III. Cytokinins (e.g., Zeatin)": [
+  {
+   "name": "nf-bio002-auxin-cytokinin-ratio",
+   "caption": "The auxin to cytokinin ratio"
+  }
+ ],
+ "BIO 002|Crop Improvement|Introduction": [
+  {
+   "name": "nf-bio002-crop-aims",
+   "caption": "Aims of crop improvement"
+  }
+ ],
+ "BIO 002|Crop Improvement|CHALLENGES OF RESISTANT PLANT SPECIES": [
+  {
+   "name": "nf-bio002-herbicide-resistance",
+   "caption": "How herbicide resistance evolves"
+  }
+ ],
+ "BIO 002|Economic and Ecological Importance of Plants|Introduction": [
+  {
+   "name": "nf-bio002-plant-uses-overview",
+   "caption": "Direct and indirect benefits of plants"
+  }
+ ],
+ "BIO 002|Economic and Ecological Importance of Plants|v. Ornamental Plants": [
+  {
+   "name": "nf-bio002-ornamentals",
+   "caption": "Common ornamental plants"
+  }
+ ],
+ "BIO 002|More past questions 1|More past questions 1 to 8": [
+  {
+   "name": "nf-bio002-mcq-method",
+   "caption": "Steps for answering a multiple-choice question"
+  }
+ ],
+ "BIO 002|More past questions 1|More past questions 9 to 11": [
+  {
+   "name": "nf-bio002-mcq-traps",
+   "caption": "Common traps in multiple-choice questions"
+  }
+ ]
+}
