@@ -1,1 +1,62 @@
-{}
+{
+ "MAT 004A|The straight line|1.5 DIVIDING A SEGMENT AND LOCI": [
+  {
+   "name": "nf-mat004a-s-line-divide",
+   "caption": "The section formula: P divides AB from A to B in the ratio 1 to 2"
+  }
+ ],
+ "MAT 004A|The circle|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat004a-s-circ-plan",
+   "caption": "The circle: the plan for the chapter"
+  }
+ ],
+ "MAT 004A|The circle|COMMON MISTAKE": [
+  {
+   "name": "nf-mat004a-s-circ-mistake",
+   "caption": "Read the centre with the signs flipped; the right side is r squared"
+  }
+ ],
+ "MAT 004A|Vectors i|COMMON MISTAKE": [
+  {
+   "name": "nf-mat004a-s-vec-mistake",
+   "caption": "AB is end minus start, and a magnitude of a sum is not a sum of magnitudes"
+  }
+ ],
+ "MAT 004A|Vectors ii|5.5 CHAPTER SUMMARY": [
+  {
+   "name": "nf-mat004a-s-vec2-summary",
+   "caption": "Dot and cross product results, projection and equations of lines and planes"
+  }
+ ],
+ "MAT 004A|Vector functions|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat004a-s-vf-plan",
+   "caption": "Vector functions: the plan for the chapter"
+  }
+ ],
+ "MAT 004A|Vector functions|6.4 INTEGRATION OF VECTOR FUNCTIONS": [
+  {
+   "name": "nf-mat004a-s-vf-integrate",
+   "caption": "Integrate each component and use the initial condition for the vector constant"
+  }
+ ],
+ "MAT 004A|Work, energy and power|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat004a-s-wep-plan",
+   "caption": "Work, energy and power: the plan for the chapter"
+  }
+ ],
+ "MAT 004A|Force and motion|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat004a-s-fm-plan",
+   "caption": "Force and motion: the plan for the chapter"
+  }
+ ],
+ "MAT 004A|Forces and equilibrium|11.5 CENTRE OF GRAVITY": [
+  {
+   "name": "nf-mat004a-s-eq-cg",
+   "caption": "Centre of gravity of two point weights: a weighted average of positions"
+  }
+ ]
+}
