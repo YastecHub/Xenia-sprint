@@ -642,5 +642,77 @@
       "name": "nf-zoo101-s14-plasma-carries",
       "caption": "What plasma carries"
     }
+  ],
+  "ZOO 101|Digestion in detail|Mouth to stomach": [
+    {
+      "name": "nf-zoo101-s15-secretions",
+      "caption": "Secretions of the mouth and stomach"
+    }
+  ],
+  "ZOO 101|Digestion in detail|Intestines and accessory organs": [
+    {
+      "name": "nf-zoo101-s15-intestine-juices",
+      "caption": "Juices acting in the small intestine"
+    }
+  ],
+  "ZOO 101|Digestion in detail|The liver": [
+    {
+      "name": "nf-zoo101-s15-liver-jobs",
+      "caption": "Jobs of the liver"
+    }
+  ],
+  "ZOO 101|Digestion in detail|Absorption and disorders": [
+    {
+      "name": "nf-zoo101-s15-gut-disorders",
+      "caption": "Disorders of the gut and nutrition"
+    }
+  ],
+  "ZOO 101|Muscles and movement|Muscle contraction": [
+    {
+      "name": "nf-zoo101-s16-signal-to-contraction",
+      "caption": "From nerve signal to contraction"
+    }
+  ],
+  "ZOO 101|Muscles and movement|Major muscles": [
+    {
+      "name": "nf-zoo101-s16-major-muscles",
+      "caption": "Major muscles"
+    }
+  ],
+  "ZOO 101|Muscles and movement|Muscle health and exercise": [
+    {
+      "name": "nf-zoo101-s16-fibre-contraction",
+      "caption": "Muscle fibres and contractions"
+    }
+  ],
+  "ZOO 101|Muscles and movement|Levers and posture": [
+    {
+      "name": "nf-zoo101-s16-levers",
+      "caption": "Classes of lever in the body"
+    }
+  ],
+  "ZOO 101|The brain and spinal cord|Parts of the brain": [
+    {
+      "name": "nf-zoo101-s17-lobes",
+      "caption": "Lobes of the cerebrum"
+    }
+  ],
+  "ZOO 101|The brain and spinal cord|Protection and spinal cord": [
+    {
+      "name": "nf-zoo101-s17-cord-inside",
+      "caption": "Inside the spinal cord"
+    }
+  ],
+  "ZOO 101|The brain and spinal cord|Nerve impulses": [
+    {
+      "name": "nf-zoo101-s17-action-potential",
+      "caption": "A nerve impulse"
+    }
+  ],
+  "ZOO 101|The brain and spinal cord|Reflexes": [
+    {
+      "name": "nf-zoo101-s17-reflex-kinds",
+      "caption": "Examples of reflexes"
+    }
   ]
 }
