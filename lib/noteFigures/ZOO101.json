@@ -838,5 +838,101 @@
       "name": "nf-zoo101-s22-young",
       "caption": "How mammals bring young into the world"
     }
+  ],
+  "ZOO 101|Human health and parasites|Protozoan diseases": [
+    {
+      "name": "nf-zoo101-s23-malaria-cycle",
+      "caption": "The malaria cycle"
+    }
+  ],
+  "ZOO 101|Human health and parasites|Worm parasites": [
+    {
+      "name": "nf-zoo101-s23-taenia-cycle",
+      "caption": "Life cycle of the pork tapeworm"
+    }
+  ],
+  "ZOO 101|Human health and parasites|Ectoparasites and vectors": [
+    {
+      "name": "nf-zoo101-s23-vectors",
+      "caption": "Vectors and ectoparasites"
+    }
+  ],
+  "ZOO 101|Human health and parasites|Prevention and public health": [
+    {
+      "name": "nf-zoo101-s23-prevent",
+      "caption": "Preventing parasitic diseases"
+    }
+  ],
+  "ZOO 101|Osmoregulation and excretion|Nitrogenous wastes": [
+    {
+      "name": "nf-zoo101-s24-urea-route",
+      "caption": "How urea is made and removed"
+    }
+  ],
+  "ZOO 101|Osmoregulation and excretion|Kidney disorders": [
+    {
+      "name": "nf-zoo101-s24-kidney-disease",
+      "caption": "Kidney disorders"
+    }
+  ],
+  "ZOO 101|Osmoregulation and excretion|Osmoregulation in other animals": [
+    {
+      "name": "nf-zoo101-s24-osmo-animals",
+      "caption": "Water balance in other animals"
+    }
+  ],
+  "ZOO 101|Osmoregulation and excretion|Human urinary tract": [
+    {
+      "name": "nf-zoo101-s24-tract",
+      "caption": "The urinary tract"
+    }
+  ],
+  "ZOO 101|Nutrition and metabolism|Energy and metabolism": [
+    {
+      "name": "nf-zoo101-s25-resp-stages",
+      "caption": "Stages of aerobic respiration"
+    }
+  ],
+  "ZOO 101|Nutrition and metabolism|Vitamins": [
+    {
+      "name": "nf-zoo101-s25-vitamins",
+      "caption": "Vitamins and deficiency"
+    }
+  ],
+  "ZOO 101|Nutrition and metabolism|Minerals and water": [
+    {
+      "name": "nf-zoo101-s25-minerals",
+      "caption": "Minerals and water"
+    }
+  ],
+  "ZOO 101|Nutrition and metabolism|Feeding problems": [
+    {
+      "name": "nf-zoo101-s25-feeding",
+      "caption": "Too much and too little"
+    }
+  ],
+  "ZOO 101|Embryology and development|Fertilisation": [
+    {
+      "name": "nf-zoo101-s26-fertilisation",
+      "caption": "Steps of fertilisation"
+    }
+  ],
+  "ZOO 101|Embryology and development|Early development": [
+    {
+      "name": "nf-zoo101-s26-cell-numbers",
+      "caption": "From one cell to many"
+    }
+  ],
+  "ZOO 101|Embryology and development|Fetal support structures": [
+    {
+      "name": "nf-zoo101-s26-fetal-support",
+      "caption": "Structures that support the foetus"
+    }
+  ],
+  "ZOO 101|Embryology and development|Birth and after": [
+    {
+      "name": "nf-zoo101-s26-labour",
+      "caption": "Stages of labour"
+    }
   ]
 }
