@@ -594,5 +594,101 @@
    "name": "nf-mth102-s-rc-rest",
    "caption": "When is the particle at rest"
   }
+ ],
+ "MTH 102|Indefinite integrals|Constant integrands": [
+  {
+   "name": "nf-mth102-s-ii-const",
+   "caption": "Integrating a constant"
+  }
+ ],
+ "MTH 102|Indefinite integrals|Simple powers": [
+  {
+   "name": "nf-mth102-s-ii-simple",
+   "caption": "Integrating 12x"
+  }
+ ],
+ "MTH 102|Indefinite integrals|Cubic terms": [
+  {
+   "name": "nf-mth102-s-ii-cubic",
+   "caption": "Integrating 24x^3"
+  }
+ ],
+ "MTH 102|Indefinite integrals|Exponentials": [
+  {
+   "name": "nf-mth102-s-ii-exp",
+   "caption": "Integrating an exponential"
+  }
+ ],
+ "MTH 102|Definite integrals and areas|Constant area": [
+  {
+   "name": "nf-mth102-s-da-const",
+   "caption": "The area under a constant"
+  }
+ ],
+ "MTH 102|Definite integrals and areas|Area under a line": [
+  {
+   "name": "nf-mth102-s-da-line",
+   "caption": "The area under a line"
+  }
+ ],
+ "MTH 102|Definite integrals and areas|Cubic area": [
+  {
+   "name": "nf-mth102-s-da-cubic",
+   "caption": "The area under 3x^2"
+  }
+ ],
+ "MTH 102|Definite integrals and areas|Limits swapped": [
+  {
+   "name": "nf-mth102-s-da-swap",
+   "caption": "Swapping the limits reverses the sign"
+  }
+ ],
+ "MTH 102|Trigonometric integrals|Cosine": [
+  {
+   "name": "nf-mth102-s-ti-cos",
+   "caption": "Integrating 5 cos x"
+  }
+ ],
+ "MTH 102|Trigonometric integrals|Sine": [
+  {
+   "name": "nf-mth102-s-ti-sin",
+   "caption": "Integrating 5 sin x"
+  }
+ ],
+ "MTH 102|Trigonometric integrals|Inside multiple": [
+  {
+   "name": "nf-mth102-s-ti-inside",
+   "caption": "An inside multiple"
+  }
+ ],
+ "MTH 102|Trigonometric integrals|Secant squared": [
+  {
+   "name": "nf-mth102-s-ti-sec",
+   "caption": "Integrating 5 sec^2 x"
+  }
+ ],
+ "MTH 102|Integration by substitution|Bracket powers": [
+  {
+   "name": "nf-mth102-s-su-bracket",
+   "caption": "Integrating a bracket power"
+  }
+ ],
+ "MTH 102|Integration by substitution|Reciprocal linear": [
+  {
+   "name": "nf-mth102-s-su-recip",
+   "caption": "Integrating a reciprocal"
+  }
+ ],
+ "MTH 102|Integration by substitution|Linear inside power": [
+  {
+   "name": "nf-mth102-s-su-linear",
+   "caption": "Integrating a linear expression term by term"
+  }
+ ],
+ "MTH 102|Integration by substitution|Derivative over function": [
+  {
+   "name": "nf-mth102-s-su-derivover",
+   "caption": "Derivative over function"
+  }
  ]
 }
