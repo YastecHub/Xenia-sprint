@@ -1,1 +1,80 @@
-{}
+{
+ "MAT 002|Functions and their graphs|1.5 FUNCTIONS IN THE REAL WORLD": [
+  {
+   "name": "nf-mat002-s-fn-taxi",
+   "caption": "A piecewise taxi fare: flat for 2 km, then a rate per km"
+  }
+ ],
+ "MAT 002|Limits and continuity|2.6 L’HÔPITAL’S RULE": [
+  {
+   "name": "nf-mat002-s-lim-lhop",
+   "caption": "L'Hopital's rule: differentiate top and bottom for 0/0 forms"
+  }
+ ],
+ "MAT 002|Limits and continuity|2.8 CHAPTER SUMMARY": [
+  {
+   "name": "nf-mat002-s-lim-summary",
+   "caption": "Limit methods and the conditions for continuity"
+  }
+ ],
+ "MAT 002|Differentiation i|3.3 THE CHAIN RULE": [
+  {
+   "name": "nf-mat002-s-diff-chain",
+   "caption": "Chain rule: outer derivative times inner derivative"
+  }
+ ],
+ "MAT 002|Differentiation i|3.5 CHAPTER SUMMARY": [
+  {
+   "name": "nf-mat002-s-diff-summary",
+   "caption": "Differentiation rules gathered in one table"
+  }
+ ],
+ "MAT 002|Differentiation ii|4.6 CHAPTER SUMMARY": [
+  {
+   "name": "nf-mat002-s-diff2-summary",
+   "caption": "Inverse trig, logarithmic, implicit, parametric and partial derivatives"
+  }
+ ],
+ "MAT 002|Integration i|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat002-s-int-plan",
+   "caption": "The plan for the chapter on integration"
+  }
+ ],
+ "MAT 002|Integration i|COMMON MISTAKE": [
+  {
+   "name": "nf-mat002-s-int-mistakes",
+   "caption": "Two integration slips: forgetting +C and not changing the limits"
+  }
+ ],
+ "MAT 002|Integration ii|8.2 INTEGRALS GIVING INVERSE TRIGONOMETRIC FUNCTIONS": [
+  {
+   "name": "nf-mat002-s-int2-invtrig",
+   "caption": "Two standard forms that give tan^-1 and sin^-1"
+  }
+ ],
+ "MAT 002|Integration ii|8.5 REDUCTION FORMULAE": [
+  {
+   "name": "nf-mat002-s-int2-reduction",
+   "caption": "A reduction formula lowers the power until the integral is simple"
+  }
+ ],
+ "MAT 002|Applications of integration|9.4 NUMERICAL INTEGRATION": [
+  {
+   "name": "nf-mat002-s-app-numeric",
+   "caption": "Trapezium and Simpson rules for the integral of x^2 from 0 to 1"
+  }
+ ],
+ "MAT 002|First order ordinary differential equations|10.2 SEPARABLE EQUATIONS": [
+  {
+   "name": "nf-mat002-s-ode-separable",
+   "caption": "Separate the variables, integrate both sides, use the condition"
+  }
+ ],
+ "MAT 002|First order ordinary differential equations|10.4 LINEAR FIRST-ORDER EQUATIONS": [
+  {
+   "name": "nf-mat002-s-ode-linear",
+   "caption": "Multiply by the integrating factor e^(integral of P)"
+  }
+ ]
+}
