@@ -5,6 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { gate, useGate } from "@/lib/promptGate";
 
 const KEY = "xs-notes-news-1";
+/** Off until the notes of every module have their pictures. /learn?notes=1 still previews it. */
+const LIVE = false;
 const ENDS = Date.parse("2027-02-01T00:00:00+01:00");
 const QUIET = ["/lesson", "/lobby", "/cbt", "/match", "/germ-patrol", "/plans", "/quiz"];
 const PAGES = [2, 3, 1].map((n) => `/notes-news/${n}.webp`);
@@ -27,7 +29,7 @@ export function NotesNews() {
     const asked = new URLSearchParams(location.search).get("notes") === "1";
     try {
       // One announcement a visit: this waits if another screen has already opened.
-      if (!asked && (localStorage.getItem(KEY) || sessionStorage.getItem("xs-popup") || Date.now() >= ENDS)) return;
+      if (!asked && (!LIVE || localStorage.getItem(KEY) || sessionStorage.getItem("xs-popup") || Date.now() >= ENDS)) return;
     } catch { return; /* private window */ }
     let gone = false;
     // A short wait lets any announcement with more to say go first; then the pictures load before the screen shows.
