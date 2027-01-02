@@ -214,5 +214,229 @@
       "name": "nf-ana202a-l9-infarct-sites",
       "caption": "Site of infarct by blocked artery"
     }
+  ],
+  "ANA 202a|Conducting system and nerves of the heart|Conducting tissue": [
+    {
+      "name": "nf-ana202a-l10-conduction",
+      "caption": "Path of the cardiac impulse"
+    }
+  ],
+  "ANA 202a|Conducting system and nerves of the heart|Autonomics": [
+    {
+      "name": "nf-ana202a-l10-heart-autonomic",
+      "caption": "Autonomic control of the heart"
+    }
+  ],
+  "ANA 202a|Conducting system and nerves of the heart|Rhythm problems": [
+    {
+      "name": "nf-ana202a-l10-arrhythmias",
+      "caption": "Rhythm disorders"
+    }
+  ],
+  "ANA 202a|Conducting system and nerves of the heart|Fetal circulation": [
+    {
+      "name": "nf-ana202a-l10-fetal-after-birth",
+      "caption": "Fetal structures and what they become"
+    }
+  ],
+  "ANA 202a|Great vessels of the thorax|Aorta": [
+    {
+      "name": "nf-ana202a-l11-aorta-parts",
+      "caption": "Parts of the thoracic aorta"
+    }
+  ],
+  "ANA 202a|Great vessels of the thorax|Veins": [
+    {
+      "name": "nf-ana202a-l11-thoracic-veins",
+      "caption": "Great veins of the thorax"
+    }
+  ],
+  "ANA 202a|Great vessels of the thorax|Pulmonary vessels": [
+    {
+      "name": "nf-ana202a-l11-pulm-vessels",
+      "caption": "Pulmonary vessels"
+    }
+  ],
+  "ANA 202a|Great vessels of the thorax|Disorders": [
+    {
+      "name": "nf-ana202a-l11-aortic-disorders",
+      "caption": "Disorders of the great vessels"
+    }
+  ],
+  "ANA 202a|Oesophagus, trachea and thoracic duct|Oesophagus": [
+    {
+      "name": "nf-ana202a-l12-oesophagus",
+      "caption": "Constrictions of the oesophagus"
+    }
+  ],
+  "ANA 202a|Oesophagus, trachea and thoracic duct|Trachea": [
+    {
+      "name": "nf-ana202a-l12-trachea",
+      "caption": "The trachea"
+    }
+  ],
+  "ANA 202a|Oesophagus, trachea and thoracic duct|Thoracic duct": [
+    {
+      "name": "nf-ana202a-l12-thoracic-duct",
+      "caption": "Course of the thoracic duct"
+    }
+  ],
+  "ANA 202a|Oesophagus, trachea and thoracic duct|Nerves": [
+    {
+      "name": "nf-ana202a-l12-thoracic-nerves",
+      "caption": "Nerves in the thorax"
+    }
+  ],
+  "ANA 202a|Anterolateral abdominal wall|Layers": [
+    {
+      "name": "nf-ana202a-l13-abd-layers",
+      "caption": "Layers of the abdominal wall"
+    }
+  ],
+  "ANA 202a|Anterolateral abdominal wall|Rectus sheath": [
+    {
+      "name": "nf-ana202a-l13-rectus-sheath",
+      "caption": "The rectus sheath"
+    }
+  ],
+  "ANA 202a|Anterolateral abdominal wall|Nerves and vessels": [
+    {
+      "name": "nf-ana202a-l13-abd-supply",
+      "caption": "Nerves and vessels of the wall"
+    }
+  ],
+  "ANA 202a|Anterolateral abdominal wall|Regions and incisions": [
+    {
+      "name": "nf-ana202a-l13-nine-regions",
+      "caption": "The nine abdominal regions"
+    },
+    {
+      "name": "nf-ana202a-l13-incisions",
+      "caption": "Common abdominal incisions"
+    }
+  ],
+  "ANA 202a|Inguinal region and hernias|Canal": [
+    {
+      "name": "nf-ana202a-l14-inguinal-canal",
+      "caption": "The inguinal canal"
+    }
+  ],
+  "ANA 202a|Inguinal region and hernias|Cord": [
+    {
+      "name": "nf-ana202a-l14-cord-coverings",
+      "caption": "Coverings of the spermatic cord"
+    },
+    {
+      "name": "nf-ana202a-l14-cord-contents",
+      "caption": "Contents of the spermatic cord"
+    }
+  ],
+  "ANA 202a|Inguinal region and hernias|Hernias": [
+    {
+      "name": "nf-ana202a-l14-hernias",
+      "caption": "Indirect and direct inguinal hernia"
+    }
+  ],
+  "ANA 202a|Inguinal region and hernias|Testis": [
+    {
+      "name": "nf-ana202a-l14-testis-descent",
+      "caption": "Descent of the testis"
+    }
+  ],
+  "ANA 202a|Peritoneum and peritoneal cavity|Basics": [
+    {
+      "name": "nf-ana202a-l15-peritoneum-organs",
+      "caption": "Peritoneal and retroperitoneal organs"
+    }
+  ],
+  "ANA 202a|Peritoneum and peritoneal cavity|Folds": [
+    {
+      "name": "nf-ana202a-l15-omenta",
+      "caption": "Peritoneal folds"
+    }
+  ],
+  "ANA 202a|Peritoneum and peritoneal cavity|Spaces": [
+    {
+      "name": "nf-ana202a-l15-peritoneal-spaces",
+      "caption": "Peritoneal spaces"
+    }
+  ],
+  "ANA 202a|Peritoneum and peritoneal cavity|Clinical and nerves": [
+    {
+      "name": "nf-ana202a-l15-peritoneum-clinical",
+      "caption": "Peritoneum: nerves and clinical points"
+    }
+  ],
+  "ANA 202a|Stomach|Parts": [
+    {
+      "name": "nf-ana202a-l16-stomach-parts",
+      "caption": "Parts of the stomach"
+    }
+  ],
+  "ANA 202a|Stomach|Relations": [
+    {
+      "name": "nf-ana202a-l16-stomach-relations",
+      "caption": "Relations of the stomach"
+    }
+  ],
+  "ANA 202a|Stomach|Blood and lymph": [
+    {
+      "name": "nf-ana202a-l16-stomach-arteries",
+      "caption": "Arteries of the stomach"
+    }
+  ],
+  "ANA 202a|Stomach|Nerves and clinical": [
+    {
+      "name": "nf-ana202a-l16-stomach-nerves",
+      "caption": "Nerves and clinical points"
+    }
+  ],
+  "ANA 202a|Duodenum|Parts": [
+    {
+      "name": "nf-ana202a-l17-duodenum-parts",
+      "caption": "Four parts of the duodenum"
+    }
+  ],
+  "ANA 202a|Duodenum|Second part": [
+    {
+      "name": "nf-ana202a-l17-duodenum-papilla",
+      "caption": "The second part of the duodenum"
+    }
+  ],
+  "ANA 202a|Duodenum|Supply": [
+    {
+      "name": "nf-ana202a-l17-duodenum-supply",
+      "caption": "Blood supply of the duodenum"
+    }
+  ],
+  "ANA 202a|Duodenum|Clinical": [
+    {
+      "name": "nf-ana202a-l17-duodenal-ulcer",
+      "caption": "Duodenal ulcer"
+    }
+  ],
+  "ANA 202a|Jejunum and ileum|Differences": [
+    {
+      "name": "nf-ana202a-l18-jejunum-ileum",
+      "caption": "Jejunum and ileum compared"
+    }
+  ],
+  "ANA 202a|Jejunum and ileum|Position and supply": [
+    {
+      "name": "nf-ana202a-l18-sma-branches",
+      "caption": "Supply of the jejunum and ileum"
+    }
+  ],
+  "ANA 202a|Jejunum and ileum|Absorption features": [
+    {
+      "name": "nf-ana202a-l18-absorption",
+      "caption": "Features for absorption"
+    }
+  ],
+  "ANA 202a|Jejunum and ileum|Clinical": [
+    {
+      "name": "nf-ana202a-l18-meckel",
+      "caption": "Meckel's diverticulum and other problems"
+    }
   ]
 }
