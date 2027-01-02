@@ -190,5 +190,101 @@
       "name": "nf-pcy101-stock-cost",
       "caption": "Stock and cost"
     }
+  ],
+  "PCY 101|Orientation to pharmacy|The pharmacist in health services": [
+    {
+      "name": "nf-pcy101-s1-role",
+      "caption": "What the pharmacist does"
+    }
+  ],
+  "PCY 101|Orientation to pharmacy|Ethics and professionalism": [
+    {
+      "name": "nf-pcy101-s1-ethics",
+      "caption": "Ethical principles in daily practice"
+    }
+  ],
+  "PCY 101|Orientation to pharmacy|Regulatory bodies in Nigeria": [
+    {
+      "name": "nf-pcy101-s1-regulators",
+      "caption": "Regulatory bodies in Nigeria"
+    }
+  ],
+  "PCY 101|Orientation to pharmacy|Skills a pharmacist needs": [
+    {
+      "name": "nf-pcy101-s1-skills",
+      "caption": "Skills a pharmacist needs"
+    }
+  ],
+  "PCY 101|Opportunities in pharmacy|Practice areas": [
+    {
+      "name": "nf-pcy101-s2-areas",
+      "caption": "Fields of pharmacy practice"
+    }
+  ],
+  "PCY 101|Opportunities in pharmacy|Challenges and future trends": [
+    {
+      "name": "nf-pcy101-s2-trends",
+      "caption": "Challenges and future trends"
+    }
+  ],
+  "PCY 101|Opportunities in pharmacy|Education and degrees": [
+    {
+      "name": "nf-pcy101-s2-education",
+      "caption": "Path to becoming a pharmacist"
+    }
+  ],
+  "PCY 101|Opportunities in pharmacy|The community pharmacy": [
+    {
+      "name": "nf-pcy101-s2-community",
+      "caption": "The community pharmacy"
+    }
+  ],
+  "PCY 101|History of pharmacy: ancient times|Early healing": [
+    {
+      "name": "nf-pcy101-s3-early",
+      "caption": "Early healing traditions"
+    }
+  ],
+  "PCY 101|History of pharmacy: ancient times|Greek and Roman contributions": [
+    {
+      "name": "nf-pcy101-s3-greek-roman",
+      "caption": "Greek and Roman contributors"
+    }
+  ],
+  "PCY 101|History of pharmacy: ancient times|Arab and medieval period": [
+    {
+      "name": "nf-pcy101-s3-arab-medieval",
+      "caption": "Arab and medieval pharmacy"
+    }
+  ],
+  "PCY 101|History of pharmacy: ancient times|Symbols of pharmacy": [
+    {
+      "name": "nf-pcy101-s3-symbols",
+      "caption": "Symbols of pharmacy"
+    }
+  ],
+  "PCY 101|History of pharmacy: industrial and modern eras|The four eras": [
+    {
+      "name": "nf-pcy101-s4-eras-work",
+      "caption": "What the pharmacist did in each era"
+    }
+  ],
+  "PCY 101|History of pharmacy: industrial and modern eras|Discoveries that shaped pharmacy": [
+    {
+      "name": "nf-pcy101-s4-discoveries",
+      "caption": "Discoveries that shaped pharmacy"
+    }
+  ],
+  "PCY 101|History of pharmacy: industrial and modern eras|Lessons from drug disasters": [
+    {
+      "name": "nf-pcy101-s4-disasters",
+      "caption": "Lessons from drug disasters"
+    }
+  ],
+  "PCY 101|History of pharmacy: industrial and modern eras|Pharmacy development in Nigeria": [
+    {
+      "name": "nf-pcy101-s4-ng-development",
+      "caption": "Growth of pharmacy in Nigeria"
+    }
   ]
 }
