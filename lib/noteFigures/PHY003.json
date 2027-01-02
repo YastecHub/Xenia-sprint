@@ -1,1 +1,56 @@
-{}
+{
+ "PHY 003|Electrostatics|Principle of Superposition": [
+  {
+   "name": "nf-phy003-superposition",
+   "caption": "Fields from separate charges add as vectors"
+  }
+ ],
+ "PHY 003|Electrostatics|1.8 Additional Examples and Practice Problems": [
+  {
+   "name": "nf-phy003-triangle-force",
+   "caption": "Adding two Coulomb forces as vectors"
+  }
+ ],
+ "PHY 003|Electrostatics|Practice Problems": [
+  {
+   "name": "nf-phy003-point-charge",
+   "caption": "The three formulas for a point charge"
+  }
+ ],
+ "PHY 003|Capacitors|6. Timing Circuits": [
+  {
+   "name": "nf-phy003-timing",
+   "caption": "An RC circuit sets the charging time"
+  }
+ ],
+ "PHY 003|Capacitors|Practice Problems": [
+  {
+   "name": "nf-phy003-capacitor-combos",
+   "caption": "Capacitors in parallel and in series"
+  }
+ ],
+ "PHY 003|Magnetic Fields|Practice Problems": [
+  {
+   "name": "nf-phy003-parallel-wires",
+   "caption": "Parallel currents attract, opposite currents repel"
+  }
+ ],
+ "PHY 003|Force on Conductors and Moving Charges|Practice Problems": [
+  {
+   "name": "nf-phy003-proton-circle",
+   "caption": "A charge moving across a field follows a circle"
+  }
+ ],
+ "PHY 003|Alternating Current (A.C) Circuit|7.8 Resonance in LCR Circuit": [
+  {
+   "name": "nf-phy003-resonance",
+   "caption": "Current peaks at the resonant frequency"
+  }
+ ],
+ "PHY 003|More past questions 1|More past questions 1 to 1": [
+  {
+   "name": "nf-phy003-capacitance-factors",
+   "caption": "Capacitance grows with plate area and shrinks with gap"
+  }
+ ]
+}
