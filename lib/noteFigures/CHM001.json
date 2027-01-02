@@ -1,1 +1,168 @@
-{}
+{
+  "CHM 001|Measurements|WHAT YOU WILL LEARN": [
+    {
+      "name": "nf-chm001-si-units",
+      "caption": "SI base units and common prefixes"
+    }
+  ],
+  "CHM 001|Measurements|DEFINITION: SIGNIFICANT FIGURES": [
+    {
+      "name": "nf-chm001-sig-figs",
+      "caption": "Which digits count as significant"
+    }
+  ],
+  "CHM 001|Measurements|1.3 Data Analysis": [
+    {
+      "name": "nf-chm001-accuracy-precision",
+      "caption": "Accuracy, precision and percentage error"
+    }
+  ],
+  "CHM 001|Measurements|5-SECOND LABORATORY CHECK": [
+    {
+      "name": "nf-chm001-lab-check",
+      "caption": "A quick check before writing any answer"
+    }
+  ],
+  "CHM 001|Measurements|9. For multiplication, the final answer is normally limited by the measurement w": [
+    {
+      "name": "nf-chm001-sf-operations",
+      "caption": "Rounding rules for adding and multiplying"
+    }
+  ],
+  "CHM 001|Mole Concept, Atomic Masses and Stoichiometry|WHAT YOU WILL LEARN": [
+    {
+      "name": "nf-chm001-mole-map",
+      "caption": "Converting between mass, moles, particles and gas volume"
+    }
+  ],
+  "CHM 001|Mole Concept, Atomic Masses and Stoichiometry|What we should notice": [
+    {
+      "name": "nf-chm001-mass-mole-formulas",
+      "caption": "Formulas linking mass, moles and particles"
+    },
+    {
+      "name": "nf-chm001-stoich-steps",
+      "caption": "Steps for any stoichiometry calculation"
+    }
+  ],
+  "CHM 001|Mole Concept, Atomic Masses and Stoichiometry|DEFINITION : MOLE": [
+    {
+      "name": "nf-chm001-mole-definition",
+      "caption": "One mole is 6.022 x 10^23 particles"
+    }
+  ],
+  "CHM 001|Mole Concept, Atomic Masses and Stoichiometry|4. Divide by the smallest mole value. 5. Multiply if necessary to obtain whole n": [
+    {
+      "name": "nf-chm001-empirical-steps",
+      "caption": "Finding an empirical formula from percentages"
+    }
+  ],
+  "CHM 001|Mole Concept, Atomic Masses and Stoichiometry|2.8(c) Actual and percentage yield": [
+    {
+      "name": "nf-chm001-percent-yield",
+      "caption": "Theoretical, actual and percentage yield"
+    }
+  ],
+  "CHM 001|Mole Concept, Atomic Masses and Stoichiometry|Molarity": [
+    {
+      "name": "nf-chm001-molarity",
+      "caption": "Concentration in mol per dm3 and dilution"
+    }
+  ],
+  "CHM 001|Mole Concept, Atomic Masses and Stoichiometry|Objective Questions": [
+    {
+      "name": "nf-chm001-mole-traps",
+      "caption": "Common traps in mole calculations"
+    }
+  ],
+  "CHM 001|Mole Concept, Atomic Masses and Stoichiometry|Chapter Summary": [
+    {
+      "name": "nf-chm001-mole-summary",
+      "caption": "Summary of mole concept formulas"
+    }
+  ],
+  "CHM 001|Atomic Structure|WHAT YOU WILL LEARN": [
+    {
+      "name": "nf-chm001-subatomic-particles",
+      "caption": "Protons, neutrons and electrons compared"
+    }
+  ],
+  "CHM 001|Atomic Structure|3.3(a) Black Body Radiation": [
+    {
+      "name": "nf-chm001-black-body",
+      "caption": "Energy is emitted in packets called quanta"
+    }
+  ],
+  "CHM 001|Atomic Structure|3.4(c) Determination of Ionization Energy": [
+    {
+      "name": "nf-chm001-ionization-determination",
+      "caption": "Successive ionization energies show the shells"
+    }
+  ],
+  "CHM 001|Atomic Structure|Objective Questions": [
+    {
+      "name": "nf-chm001-quantum-numbers",
+      "caption": "Four quantum numbers describe each electron"
+    }
+  ],
+  "CHM 001|The Periodic Table|4.3(d) Ionization Potential (Ionization Energy)": [
+    {
+      "name": "nf-chm001-ie-trends",
+      "caption": "Ionization energy trends and exceptions"
+    }
+  ],
+  "CHM 001|The Periodic Table|FORWARD LINK TO CHM 003": [
+    {
+      "name": "nf-chm001-blocks",
+      "caption": "The s, p, d and f blocks of the periodic table"
+    }
+  ],
+  "CHM 001|The Periodic Table|OBJECTIVE QUESTION": [
+    {
+      "name": "nf-chm001-periodic-trends",
+      "caption": "Atomic radius, ionization energy and electronegativity"
+    }
+  ],
+  "CHM 001|Types of Chemical Reactions|IMPORTANT DISTINCTION": [
+    {
+      "name": "nf-chm001-redox-terms",
+      "caption": "Oxidation, reduction, oxidising and reducing agents"
+    }
+  ],
+  "CHM 001|Types of Chemical Reactions|Rules for assigning oxidation numbers RULES FOR OXIDATION NUMBERS": [
+    {
+      "name": "nf-chm001-oxidation-number-rules",
+      "caption": "Rules for finding oxidation numbers"
+    }
+  ],
+  "CHM 001|Types of Chemical Reactions|Objective Questions OBJECTIVE QUESTION": [
+    {
+      "name": "nf-chm001-reaction-types",
+      "caption": "The five main reaction types"
+    }
+  ],
+  "CHM 001|Chemical Bonding|WHAT YOU WILL LEARN": [
+    {
+      "name": "nf-chm001-bond-types",
+      "caption": "Ionic, covalent, metallic and dative bonds"
+    }
+  ],
+  "CHM 001|Chemical Bonding|6.3 Molecular Geometry: VSEPR Theory DEFINITION: VSEPR THEORY": [
+    {
+      "name": "nf-chm001-vsepr",
+      "caption": "Electron pairs repel, so molecules take set shapes"
+    }
+  ],
+  "CHM 001|Chemical Bonding|Practice Problems": [
+    {
+      "name": "nf-chm001-lewis-steps",
+      "caption": "Steps to draw a Lewis structure and find polarity"
+    }
+  ],
+  "CHM 001|More past questions 1|More past questions 1 to 7": [
+    {
+      "name": "nf-chm001-exam-method",
+      "caption": "A method for multiple-choice chemistry questions"
+    }
+  ]
+}
