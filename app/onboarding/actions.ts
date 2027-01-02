@@ -1,4 +1,5 @@
 "use server";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 import type { FormState } from "@/app/(auth)/actions";
@@ -47,6 +48,9 @@ async function finishInner(fd: FormData): Promise<FormState> {
     if ((u as { why?: string } | null)?.why === "taken") return { error: `Someone else already uses @${uname}. Go back and choose another username.` };
   }
   if (code) { const { error: ce } = await sb.rpc("redeem_invite", { p_code: code }); if (ce && !ce.message.includes("different")) return { error: "That class code is not valid or has expired. Clear it to learn on your own, or check it with your course team." }; }
+  // Signed up from a class invite link: join that class. A dead code never blocks the sign-up.
+  const jar = await cookies(), linked = jar.get("xs-class")?.value;
+  if (linked) { if (!code) await sb.rpc("redeem_invite", { p_code: linked }); jar.delete("xs-class"); }
   const referral = String(fd.get("referral") ?? "").trim();
   if (referral) { const { data: ok } = await sb.rpc("invite_accept", { p_username: referral }); if (!(ok as { ok?: boolean } | null)?.ok) return { error: "That referral code was not found. Check it with your friend, or clear it to continue." }; }
   const school = String(fd.get("school") ?? "").trim().slice(0, 80);

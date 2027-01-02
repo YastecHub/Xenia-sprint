@@ -63,6 +63,10 @@ export function ClassManager({ d }: { d: Detail }) {
   const list = d.members.filter((m) => m.name.toLowerCase().includes(q.trim().toLowerCase()));
   const openInv = async () => { const { data } = await supabaseBrowser().rpc("streak_invitables"); const have = new Set(d.members.map((m) => m.id)); setInvSheet(((data as Who[]) ?? []).filter((w) => !have.has(w.id))); };
   const sendInv = async (id: string) => { if (invSent.has(id)) return; setInvSent((p) => new Set(p).add(id)); const { data } = await supabaseBrowser().rpc("class_invite", { p_cohort: d.id, p_users: [id] }); if (!(data as { ok: boolean } | null)?.ok) setInvSent((p) => { const n = new Set(p); n.delete(id); return n; }); };
+  const link = d.code ? `${typeof window === "undefined" ? "" : window.location.origin}/join/${encodeURIComponent(d.code)}` : "";
+  const [copied, setCopied] = useState<"code" | "link" | null>(null);
+  const put = async (what: "code" | "link") => { const v = what === "code" ? d.code ?? "" : link; try { await navigator.clipboard.writeText(v); setCopied(what); setTimeout(() => setCopied(null), 1800); } catch { window.prompt("Copy this", v); } };
+  const share = async () => { try { if (navigator.share) await navigator.share({ title: d.name, text: `Join ${d.name} on Xenia Sprint. Class code: ${d.code}`, url: link }); else await put("link"); } catch { /* closed the share sheet */ } };
   const copy = async () => { if (d.code) { try { await navigator.clipboard.writeText(d.code); setMsg({ ok: true, t: "Class code copied." }); } catch { setMsg({ ok: false, t: `Your class code is ${d.code}` }); } } };
 
   return (<div className="space-y-4">
@@ -94,12 +98,23 @@ export function ClassManager({ d }: { d: Detail }) {
       <Round label="Search" onClick={() => { setTab("members"); document.getElementById("member-search")?.focus(); }}>{ic("M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3")}</Round>
     </div>}
     {invSheet && createPortal(<div className="confirm-back" role="dialog" aria-modal="true" aria-label="Invite to class" onClick={() => setInvSheet(null)}>
-      <div className="confirm-sheet" onClick={(e) => e.stopPropagation()} style={{ justifyItems: "stretch", textAlign: "left", maxHeight: "82vh", gridTemplateRows: "auto 1fr auto" }}>
+      <div className="confirm-sheet" onClick={(e) => e.stopPropagation()} style={{ justifyItems: "stretch", textAlign: "left", maxHeight: "90vh", overflowY: "auto" }}>
         <h2 className="text-xl text-center">Invite to {d.name}</h2>
-        <ul className="grid gap-2 overflow-y-auto overscroll-contain">{invSheet.length === 0 && <li className="py-6 text-center font-bold text-muted">Nobody to invite here yet. Share the class code instead.</li>}
-          {invSheet.map((x) => { const on = invSent.has(x.id); return (<li key={x.id} className="flex items-center gap-3 rounded-2xl border-2 border-line bg-paper px-3 py-2"><Avatar avatar={x.avatar} name={x.name} size={40} /><span className="min-w-0 flex-1"><span className="block truncate font-black">{x.name}</span><span className="text-[11px] font-black uppercase tracking-wide text-muted">{x.tag}</span></span>
+        {d.code && <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/og/class?c=${encodeURIComponent(d.code)}&v=${d.members.length}`} alt={`Invite card for ${d.name}`} width={1200} height={630} className="w-full h-auto rounded-2xl border-2 border-line bg-snow" />
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" onClick={() => put("code")} className="btn w-full">{copied === "code" ? "Copied" : "Copy code"}</button>
+            <button type="button" onClick={() => put("link")} className="btn w-full">{copied === "link" ? "Copied" : "Copy link"}</button>
+          </div>
+          <button type="button" onClick={share} className="btn btn-gold w-full">Share invite</button>
+        </>}
+        {invSheet.length > 0 && <>
+          <h3 className="text-sm font-black text-muted">People you follow</h3>
+          <ul className="grid gap-2">{invSheet.map((x) => { const on = invSent.has(x.id); return (<li key={x.id} className="flex items-center gap-3 rounded-2xl border-2 border-line bg-paper px-3 py-2"><Avatar avatar={x.avatar} name={x.name} size={40} /><span className="min-w-0 flex-1"><span className="block truncate font-black">{x.name}</span><span className="text-[11px] font-black uppercase tracking-wide text-muted">{x.tag}</span></span>
             <button type="button" onClick={() => sendInv(x.id)} disabled={on} className="rounded-full px-4 min-h-9 text-sm font-black text-white" style={{ background: on ? "var(--color-ok)" : "var(--color-info)" }}>{on ? "Invited" : "Invite"}</button></li>); })}</ul>
-        <div className="grid gap-2">{d.code && <button type="button" onClick={copy} className="btn btn-info w-full">Copy the class code</button>}<button type="button" onClick={() => setInvSheet(null)} className="w-full min-h-11 font-black text-muted">Close</button></div>
+        </>}
+        <button type="button" onClick={() => setInvSheet(null)} className="w-full min-h-11 font-black text-muted">Close</button>
       </div></div>, document.body)}
     <div className="lib-tabs" role="tablist">
       <button role="tab" aria-selected={tab === "members"} className={tab === "members" ? "on" : ""} onClick={() => setTab("members")}>Members<span>{d.members.length}</span></button>
@@ -136,7 +151,7 @@ export function ClassManager({ d }: { d: Detail }) {
       <button className="btn btn-gold w-full" disabled={pending} onClick={() => run(async () => { const r = await classUpdateAction(d.id, name, approval); if (r.error) return r; const sv = schoolValue(school, otherSchool); return sv ? classSetSchoolAction(d.id, sv) : r; }, "Saved.")}>Save</button>
       <div className="border-t border-line pt-4 space-y-2">
         <label className="block text-sm font-black">Class code (invite)<input className="input mt-1 uppercase tracking-widest" value={code} maxLength={20} onChange={(e) => setCode(e.target.value)} autoComplete="off" /></label>
-        <div className="flex gap-2"><button className="btn flex-1" onClick={copy}>Copy code</button><button className="btn flex-1" disabled={pending} onClick={() => run(() => classSetCodeAction(d.id, code), "Code changed. The old code no longer works.")}>Change code</button></div>
+        <div className="flex gap-2"><button className="btn flex-1" onClick={copy}>Copy code</button><button className="btn flex-1" onClick={() => put("link")}>{copied === "link" ? "Copied" : "Copy link"}</button><button className="btn flex-1" disabled={pending} onClick={() => run(() => classSetCodeAction(d.id, code), "Code changed. The old code no longer works.")}>Change code</button></div>
       </div>
     </section>}
 

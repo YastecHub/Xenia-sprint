@@ -15,7 +15,7 @@ const PODIUM = [
 
 export default async function Page() {
   const { profile } = await requireUser();
-  const sciences = ((profile as { track?: string | null } | null)?.track ?? "mbbs") !== "mbbs";
+  const track = (profile as { track?: string | null } | null)?.track ?? "mbbs";
   const rules: { icon: IconName; text: string; noplay?: boolean }[] = [
     { icon: "bolt", text: "Study every day of the month, no broken streak" },
     { icon: "calendar", text: "Account at least 2 weeks old" },
@@ -26,7 +26,7 @@ export default async function Page() {
   const ORDER = [PODIUM[1], PODIUM[0], PODIUM[2]];
   return (<div className="mx-auto max-w-xl space-y-5">
     <header><h1 className="text-2xl font-black leading-tight">Monthly prizes</h1>
-      <p className="text-sm font-bold text-muted">Top 3 and 8 awards. Starts January 2027.</p></header>
+      <p className="text-sm font-bold text-muted">Top 3 and {track === "jamb" ? 10 : 8} awards. Starts January 2027.</p></header>
     <ol className="divide-y divide-line rounded-2xl border-2 border-line" aria-label="Prizes">{ORDER.map((p) => (
       <li key={p.rank} className="flex items-center gap-3 px-3 py-2.5">
         <Medal rank={p.rank} />
@@ -36,7 +36,7 @@ export default async function Page() {
         </span>
         <span data-noplay className="text-lg font-black tabular-nums">{p.cash}</span>
       </li>))}</ol>
-    <MoreAwards sciences={sciences} />
+    <MoreAwards sciences={track !== "mbbs"} jamb={track === "jamb"} />
     <section className="space-y-2"><h2 className="text-base font-black">To qualify</h2>
       <ul className="space-y-1.5 text-sm font-bold text-muted">{rules.map((r) => (
         <li key={r.text} {...(r.noplay ? { "data-noplay": true } : {})} className="flex gap-2"><span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-line" />{r.text}</li>))}</ul></section>

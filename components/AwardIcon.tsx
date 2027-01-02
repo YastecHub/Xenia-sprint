@@ -9,12 +9,14 @@ const ART: Record<string, [string, string, React.ReactNode]> = {
   physics: ["#6C5CE7", "#4B3DB8", <><ellipse cx="24" cy="25" rx="17" ry="7" fill="none" stroke={W} strokeWidth="3" /><ellipse cx="24" cy="25" rx="17" ry="7" fill="none" stroke={W} strokeWidth="3" transform="rotate(60 24 25)" /><ellipse cx="24" cy="25" rx="17" ry="7" fill="none" stroke={W} strokeWidth="3" transform="rotate(120 24 25)" /><circle cx="24" cy="25" r="4" fill={G} /></>],
   chemistry: ["#00A8A8", "#007F7F", <><path d="M18 8h12v3h-2v8l9 16c1.500 3-.5 6-4 6H15c-3.500 0-5.500-3-4-6l9-16v-8h-2z" fill={W} /><path d="M17 30h14l4 7c.8 1.500-.2 2.500-1.800 2.500H14.800c-1.600 0-2.600-1-1.800-2.500z" fill="#FF9600" /><circle cx="23" cy="35" r="2" fill={W} /><circle cx="36" cy="12" r="3.500" fill={G} /></>],
   biology: ["#58CC02", "#3F9C00", <><path d="M40 8C20 8 10 18 10 33c0 2 .3 4 1 6 2-8 7-14 16-18-6 5-9 10-10 17 15 1 25-9 23-30z" fill={W} /><path d="M12 40c4-9 10-15 20-20" fill="none" stroke="#58CC02" strokeWidth="2.500" strokeLinecap="round" /></>],
+  jamb_english: ["#E8590C", "#B8440A", <><path d="M7 11c6-3 12-2 17 2 5-4 11-5 17-2v27c-6-3-12-2-17 2-5-4-11-5-17-2z" fill={W} /><path d="M24 13v27" stroke="#E8590C" strokeWidth="2.500" /><path d="M11 18h8M11 24h8M29 18h8M29 24h8" stroke="#E8590C" strokeWidth="2.500" strokeLinecap="round" /></>],
+  jamb_mathematics: ["#0CA678", "#087F5B", <><rect x="8" y="8" width="32" height="32" rx="8" fill={W} /><path d="M16 13v9M11.500 17.500h9M28 17.500h9M12.500 29l7 7M19.500 29l-7 7M28 30h9M28 35h9" stroke="#0CA678" strokeWidth="3" strokeLinecap="round" /></>],
   anatomy: ["#00B894", "#008F73", <><g fill={W} transform="rotate(-40 24 24)"><rect x="12" y="20" width="24" height="8" /><circle cx="11" cy="19" r="6" /><circle cx="11" cy="29" r="6" /><circle cx="37" cy="19" r="6" /><circle cx="37" cy="29" r="6" /></g></>],
   physiology: ["#FF4B6E", "#D4294D", <><path d="M24 41C11 33 6 26 6 18.500 6 13 10 9 15.500 9c3.500 0 6.500 2 8.500 5 2-3 5-5 8.500-5C38 9 42 13 42 18.500 42 26 37 33 24 41z" fill={W} /><path d="M8 24h9l3-7 5 13 4-9 2 3h9" fill="none" stroke="#FF4B6E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></>],
   biochemistry: ["#4C6EF5", "#3450C4", <><path d="M19 7h10v3h-2v9l10 17c1.500 3-.5 6-4 6H15c-3.500 0-5.500-3-4-6l10-17v-9h-2z" fill={W} /><path d="M16 29h16l4.500 8c1 2-.3 3.500-2.500 3.500H14c-2.200 0-3.500-1.500-2.500-3.500z" fill="#58CC02" /><circle cx="21" cy="35" r="2.500" fill={W} /><circle cx="28" cy="33" r="1.800" fill={W} /><circle cx="38" cy="12" r="4" fill={G} /><circle cx="42" cy="22" r="2.500" fill={G} /><path d="m38 12 4 10" stroke={G} strokeWidth="2" /></>],
 };
 export function AwardIcon({ award, size = 48 }: { award: string; size?: number }) {
-  const [c, shade, art] = ART[award] ?? ART.explorer;
+  const [c, shade, art] = ART[award] ?? ART[award.replace("jamb_", "")] ?? ART.explorer;
   return (<svg width={size} height={size} viewBox="0 0 48 52" aria-hidden style={{ flex: "none" }}>
     <rect y="4" width="48" height="48" rx="14" fill={shade} /><rect width="48" height="48" rx="14" fill={c} />{art}</svg>);
 }

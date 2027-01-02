@@ -3,13 +3,13 @@ import { NextResponse, type NextRequest } from "next/server";
 import { withTimeout } from "@/lib/supabase/timeout";
 
 // Refreshes the auth session cookie and gates signed-in areas.
-const PUBLIC = ["/", "/.well-known", "/login", "/signup", "/forgot", "/reset", "/privacy", "/terms", "/delete-account", "/help", "/auth", "/offline", "/invite", "/api/cron", "/og", "/og-mascot", "/preview", "/xf", "/meet"];
+const PUBLIC = ["/", "/.well-known", "/login", "/signup", "/forgot", "/reset", "/privacy", "/terms", "/delete-account", "/help", "/auth", "/offline", "/invite", "/join", "/api/cron", "/og", "/og-mascot", "/preview", "/xf", "/meet"];
 // /api/file checks the plan itself, because one short note per module is free. Lesson pictures are free; file covers are not.
 // Not /pdf/: that is the reader itself, which free accounts need for their pages.
 const PAID_FILES = ["/own/", "/conv/", "/media/sc-", "/media/jp-", "/api/thumb/"];
 const BOT = /whatsapp|facebookexternalhit|facebot|twitterbot|telegrambot|slackbot|linkedinbot|discordbot|skypeuripreview|pinterest|googlebot/i;
 export async function proxy(req: NextRequest) {
-  const bp = req.nextUrl.pathname.match(/^\/(s|invite)\/([^/]+)$/);
+  const bp = req.nextUrl.pathname.match(/^\/(s|invite|join)\/([^/]+)$/);
   if (bp && BOT.test(req.headers.get("user-agent") ?? "")) { const u = req.nextUrl.clone(); u.pathname = `/preview/${bp[1]}/${bp[2]}`; u.search = ""; return NextResponse.rewrite(u); }
   let res = NextResponse.next({ request: req });
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {

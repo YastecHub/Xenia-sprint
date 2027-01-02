@@ -4,8 +4,8 @@ import { joinClassAction } from "@/app/(app)/actions";
 import { Notice } from "@/components/ui";
 
 /** Optional class code. Learning works without it; a class only adds a class leaderboard. */
-export function JoinClass({ compact = false, switching = false, bare = false }: { compact?: boolean; switching?: boolean; bare?: boolean }) {
-  const [code, setCode] = useState("");
+export function JoinClass({ compact = false, switching = false, bare = false, initial = "" }: { compact?: boolean; switching?: boolean; bare?: boolean; initial?: string }) {
+  const [code, setCode] = useState(initial);
   const [s, setS] = useState<{ error?: string; ok?: boolean; pending?: boolean } | undefined>();
   const [pending, start] = useTransition();
   const submit = (e: React.FormEvent) => { e.preventDefault(); setS(undefined); const fd = new FormData(); fd.set("code", code); start(async () => { const r = await joinClassAction(undefined, fd); setS(r); if (r.ok) window.dispatchEvent(new Event("xs-classes")); }); };
