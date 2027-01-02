@@ -2249,3 +2249,25 @@ html[data-net] .fixed.inset-0, html[data-net] .topbar-flat, html[data-net] .ny {
   .ny-body { max-width: 30rem; margin-inline: auto; }
   .confirm-back > * { max-width: 32rem; }
 }
+
+/* News of the redrawn notes: three pages fanned out, with friends peeping over the edges. */
+.nn-body { justify-content: safe center; gap: 6px; }
+.nn-body h2 { line-height: 1.15; text-align: center; }
+.nn-body h2 span { background: linear-gradient(transparent 62%, #FFD229 62%, #FFD229 93%, transparent 93%); padding: 0 4px; }
+.nn-body .nn-sub { color: #5c5c66; font-size: 15px; }
+.nn-stage { position: relative; width: min(100%, 370px, 40dvh); aspect-ratio: 1 / 1.08; flex: none; margin-top: 30px; animation: ny-pop .55s cubic-bezier(.2,1.5,.4,1) both; }
+.nn-page { position: absolute; border-radius: 14px; border: 2px solid #ececf0; box-shadow: 0 14px 30px rgba(23,23,28,.18); background: #fff; }
+.nn-p0 { left: 2%; top: 10%; width: 46%; transform: rotate(-9deg); }
+.nn-p1 { right: 2%; top: 10%; width: 46%; transform: rotate(9deg); }
+.nn-p2 { left: 21%; top: 0; width: 58%; }
+.nn-peek { position: absolute; width: 22%; z-index: 2; }
+.nn-peek img { width: 100%; height: auto; display: block; }
+.nn-peek svg { position: absolute; bottom: -8%; width: 44%; height: auto; left: 4%; filter: drop-shadow(0 3px 2px rgba(0,0,0,.18)); }
+.nn-peek svg + svg { left: auto; right: 4%; }
+.nn-top { right: 4%; top: -7%; z-index: 3; transform: rotate(9deg); }
+.nn-left { left: -2%; bottom: -1%; transform: rotate(-6deg); }
+.nn-right { right: -2%; bottom: -1%; transform: rotate(6deg); }
+.nn-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+.nn-chips span { border-radius: 99px; padding: 7px 14px; font-size: 13px; font-weight: 900; background: #E8F7FF; color: #0B6FC7; }
+.nn-chips span + span { background: #FFF3C2; color: #8a6200; }
+@media (max-height: 720px) { .nn-body { gap: 4px; padding-top: 10px; padding-bottom: 10px; } .nn-body .nn-chips { display: none; } .nn-body .ny-mark { width: 104px; } }
