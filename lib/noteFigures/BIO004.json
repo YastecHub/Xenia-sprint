@@ -1,1 +1,230 @@
-{}
+{
+ "BIO 004|Diversity and General Characteristics of Animals|Introduction": [
+  {
+   "name": "nf-bio004-zoology-scope",
+   "caption": "What zoology studies"
+  }
+ ],
+ "BIO 004|Diversity and General Characteristics of Animals|General Characteristics of Animals": [
+  {
+   "name": "nf-bio004-animal-features",
+   "caption": "General characteristics of animals"
+  }
+ ],
+ "BIO 004|Systematics|Deuterostomes (\"Second mouth\")": [
+  {
+   "name": "nf-bio004-protostome-deuterostome",
+   "caption": "Protostomes and deuterostomes"
+  }
+ ],
+ "BIO 004|Systematics|Ecological Importance": [
+  {
+   "name": "nf-bio004-animal-ecology-roles",
+   "caption": "Ecological importance of animals"
+  }
+ ],
+ "BIO 004|Systematics|Subphyla": [
+  {
+   "name": "nf-bio004-chordate-subphyla",
+   "caption": "The three subphyla of chordates"
+  }
+ ],
+ "BIO 004|Systematics|Types in Vertebrates": [
+  {
+   "name": "nf-bio004-single-double-circulation",
+   "caption": "Single and double circulation"
+  }
+ ],
+ "BIO 004|Systematics|Tissue Types Across Phyla": [
+  {
+   "name": "nf-bio004-tissues-across-phyla",
+   "caption": "Animal tissues across phyla"
+  }
+ ],
+ "BIO 004|Evolution of Animals|Introduction": [
+  {
+   "name": "nf-bio004-animal-evolution-steps",
+   "caption": "Major steps in animal evolution"
+  }
+ ],
+ "BIO 004|Evolution of Animals|iii. Evolution of Birds": [
+  {
+   "name": "nf-bio004-bird-evolution",
+   "caption": "How birds evolved"
+  }
+ ],
+ "BIO 004|Invertebrates|Lifestyle": [
+  {
+   "name": "nf-bio004-echinoderm-lifestyle",
+   "caption": "Lifestyle of a suspension-feeding echinoderm"
+  }
+ ],
+ "BIO 004|Introduction to Chordates|II. Adaptations to Terrestrial Life": [
+  {
+   "name": "nf-bio004-terrestrial-adaptations",
+   "caption": "Adaptations to life on land"
+  }
+ ],
+ "BIO 004|Introduction to Chordates|IV. Ecological Role and Importance": [
+  {
+   "name": "nf-bio004-bird-ecology",
+   "caption": "Ecological roles of birds"
+  }
+ ],
+ "BIO 004|Introduction to Chordates|III. Orders of Mammalia": [
+  {
+   "name": "nf-bio004-mammal-groups",
+   "caption": "Groups of mammals"
+  }
+ ],
+ "BIO 004|Ecologic and Economic Importance of Animals|Introduction": [
+  {
+   "name": "nf-bio004-animal-economic-uses",
+   "caption": "Economic importance of animals"
+  }
+ ],
+ "BIO 004|Physiological Processes in Animals (Nutrition, Respiration, Circulation, Excretion, Reproduction)|PART A: NUTRITION IN ANIMALS": [
+  {
+   "name": "nf-bio004-nutrition-stages",
+   "caption": "Stages of animal nutrition"
+  }
+ ],
+ "BIO 004|Physiological Processes in Animals (Nutrition, Respiration, Circulation, Excretion, Reproduction)|TYPES OF DENTITION IN ANIMALS": [
+  {
+   "name": "nf-bio004-dentition-types",
+   "caption": "Types of dentition"
+  }
+ ],
+ "BIO 004|Physiological Processes in Animals (Nutrition, Respiration, Circulation, Excretion, Reproduction)|Pepsin": [
+  {
+   "name": "nf-bio004-pepsin-activation",
+   "caption": "How pepsin works"
+  }
+ ],
+ "BIO 004|Physiological Processes in Animals (Nutrition, Respiration, Circulation, Excretion, Reproduction)|ABSORPTION": [
+  {
+   "name": "nf-bio004-absorption-sites",
+   "caption": "Where absorption takes place"
+  }
+ ],
+ "BIO 004|Physiological Processes in Animals (Nutrition, Respiration, Circulation, Excretion, Reproduction)|Thoracic Cage": [
+  {
+   "name": "nf-bio004-thoracic-cage",
+   "caption": "The ribs of the thoracic cage"
+  }
+ ],
+ "BIO 004|Transport of Substances across Membranes|Structural and Functional Significance": [
+  {
+   "name": "nf-bio004-fluid-mosaic",
+   "caption": "The fluid mosaic membrane"
+  }
+ ],
+ "BIO 004|Nervous System|INTRODUCTION TO COORDINATION AND CONTROL": [
+  {
+   "name": "nf-bio004-nerve-vs-hormone",
+   "caption": "Nervous and hormonal control compared"
+  }
+ ],
+ "BIO 004|Nervous System|Neuron Function Summary Table": [
+  {
+   "name": "nf-bio004-neuron-types",
+   "caption": "Types of neuron"
+  }
+ ],
+ "BIO 004|Nervous System|Lobes and Functions": [
+  {
+   "name": "nf-bio004-brain-lobes",
+   "caption": "Lobes of the cerebrum"
+  }
+ ],
+ "BIO 004|Nervous System|ii. Spinal Nerves": [
+  {
+   "name": "nf-bio004-spinal-nerves",
+   "caption": "The 31 pairs of spinal nerves"
+  }
+ ],
+ "BIO 004|Nervous System|Dual Innervation and Balance": [
+  {
+   "name": "nf-bio004-dual-innervation",
+   "caption": "Opposite effects of sympathetic and parasympathetic nerves"
+  }
+ ],
+ "BIO 004|Nervous System|Autonomic Nervous System Comparison": [
+  {
+   "name": "nf-bio004-ans-comparison",
+   "caption": "Sympathetic and parasympathetic systems"
+  }
+ ],
+ "BIO 004|Sense Organs|INTRODUCTION TO SENSE ORGANS": [
+  {
+   "name": "nf-bio004-senses-overview",
+   "caption": "The senses and their organs"
+  }
+ ],
+ "BIO 004|Sense Organs|MECHANISMS OF SENSORY RECEPTION": [
+  {
+   "name": "nf-bio004-sensory-reception",
+   "caption": "From stimulus to sensation"
+  }
+ ],
+ "BIO 004|Sense Organs|Photoreceptor Cells": [
+  {
+   "name": "nf-bio004-rods-cones",
+   "caption": "Rods and cones"
+  }
+ ],
+ "BIO 004|Sense Organs|Sensory Disorders": [
+  {
+   "name": "nf-bio004-sensory-disorders",
+   "caption": "Common sensory disorders"
+  }
+ ],
+ "BIO 004|Endocrine System|Signal Transduction Mechanisms": [
+  {
+   "name": "nf-bio004-hormone-signalling",
+   "caption": "How hormones signal cells"
+  }
+ ],
+ "BIO 004|Endocrine System|Classification Based on Function": [
+  {
+   "name": "nf-bio004-hormone-classes",
+   "caption": "Hormones grouped by function"
+  }
+ ],
+ "BIO 004|Endocrine System|Hormones Produced": [
+  {
+   "name": "nf-bio004-hypothalamus-hormones",
+   "caption": "Hormones of the hypothalamus"
+  }
+ ],
+ "BIO 004|Endocrine System|D. PARATHYROID GLANDS": [
+  {
+   "name": "nf-bio004-pth-loop",
+   "caption": "Parathyroid hormone raises blood calcium"
+  }
+ ],
+ "BIO 004|Endocrine System|Functions": [
+  {
+   "name": "nf-bio004-melatonin-insulin",
+   "caption": "Melatonin, insulin and glucagon"
+  }
+ ],
+ "BIO 004|Endocrine System|Calcitonin (Thyroid)": [
+  {
+   "name": "nf-bio004-calcitonin-loop",
+   "caption": "Calcitonin lowers blood calcium"
+  }
+ ],
+ "BIO 004|Endocrine System|JUPEB BIOLOGY": [
+  {
+   "name": "nf-bio004-endocrine-glands",
+   "caption": "Main endocrine glands and hormones"
+  }
+ ],
+ "BIO 004|More past questions 1|More past questions 1 to 1": [
+  {
+   "name": "nf-bio004-mcq-method",
+   "caption": "Steps for answering a multiple-choice question"
+  }
+ ]
+}
