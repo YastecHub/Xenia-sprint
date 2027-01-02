@@ -794,5 +794,125 @@
       "name": "nf-pcy101-s25-course-cost",
       "caption": "Cost of a course"
     }
+  ],
+  "PCY 101|Physiology basics for pharmacy|Body systems": [
+    {
+      "name": "nf-pcy101-s26-systems-drugs",
+      "caption": "Body systems and their link to drugs"
+    }
+  ],
+  "PCY 101|Physiology basics for pharmacy|Vital signs": [
+    {
+      "name": "nf-pcy101-s26-vitals-values",
+      "caption": "Vital signs and typical adult values"
+    }
+  ],
+  "PCY 101|Physiology basics for pharmacy|Homeostasis and balance": [
+    {
+      "name": "nf-pcy101-s26-feedback",
+      "caption": "Negative feedback"
+    }
+  ],
+  "PCY 101|Physiology basics for pharmacy|Common diseases and drug targets": [
+    {
+      "name": "nf-pcy101-s26-disease-drug",
+      "caption": "Conditions and drug classes"
+    }
+  ],
+  "PCY 101|Study skills for pharmacy students|Learning strategies": [
+    {
+      "name": "nf-pcy101-s27-learn-works",
+      "caption": "What works and what does not"
+    }
+  ],
+  "PCY 101|Study skills for pharmacy students|Exam technique": [
+    {
+      "name": "nf-pcy101-s27-exam-flow",
+      "caption": "Exam technique"
+    }
+  ],
+  "PCY 101|Study skills for pharmacy students|Professional identity": [
+    {
+      "name": "nf-pcy101-s27-identity",
+      "caption": "Building a professional identity"
+    }
+  ],
+  "PCY 101|Study skills for pharmacy students|Information sources for pharmacists": [
+    {
+      "name": "nf-pcy101-s27-evidence",
+      "caption": "Levels of evidence, strongest to weakest"
+    }
+  ],
+  "PCY 101|Ethics cases in pharmacy|Everyday dilemmas": [
+    {
+      "name": "nf-pcy101-s28-dilemmas",
+      "caption": "Everyday dilemmas and safe responses"
+    }
+  ],
+  "PCY 101|Ethics cases in pharmacy|Ethical principles applied": [
+    {
+      "name": "nf-pcy101-s28-principles-applied",
+      "caption": "Principles and the actions that show them"
+    }
+  ],
+  "PCY 101|Ethics cases in pharmacy|Research ethics basics": [
+    {
+      "name": "nf-pcy101-s28-research-ethics",
+      "caption": "Research ethics basics"
+    }
+  ],
+  "PCY 101|Ethics cases in pharmacy|Career paths ahead": [
+    {
+      "name": "nf-pcy101-s28-career-paths",
+      "caption": "Career paths ahead"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: kinetics basics|Half life decay": [
+    {
+      "name": "nf-pcy101-s29-halving",
+      "caption": "Halving with each half life"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: kinetics basics|Number of half lives": [
+    {
+      "name": "nf-pcy101-s29-n-halflives",
+      "caption": "Counting half lives"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: kinetics basics|Loading dose": [
+    {
+      "name": "nf-pcy101-s29-loading",
+      "caption": "Loading dose"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: kinetics basics|Elimination rate": [
+    {
+      "name": "nf-pcy101-s29-elim-rate",
+      "caption": "Elimination rate"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: stock and cost|Packs needed": [
+    {
+      "name": "nf-pcy101-s30-packs",
+      "caption": "Packs needed"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: stock and cost|Profit": [
+    {
+      "name": "nf-pcy101-s30-profit",
+      "caption": "Profit"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: stock and cost|Reorder level": [
+    {
+      "name": "nf-pcy101-s30-reorder",
+      "caption": "Reorder level"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: stock and cost|Remaining stock": [
+    {
+      "name": "nf-pcy101-s30-remaining",
+      "caption": "Remaining stock"
+    }
   ]
 }
