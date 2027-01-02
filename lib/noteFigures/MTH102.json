@@ -498,5 +498,101 @@
    "name": "nf-mth102-s-imp-linear",
    "caption": "A linear relation"
   }
+ ],
+ "MTH 102|Higher derivatives|Second derivative of powers": [
+  {
+   "name": "nf-mth102-s-hd-cubic",
+   "caption": "The second derivative of x^3"
+  }
+ ],
+ "MTH 102|Higher derivatives|Second derivative of quadratics": [
+  {
+   "name": "nf-mth102-s-hd-quad",
+   "caption": "The second derivative of a quadratic is constant"
+  }
+ ],
+ "MTH 102|Higher derivatives|Third derivative": [
+  {
+   "name": "nf-mth102-s-hd-third",
+   "caption": "The third derivative"
+  }
+ ],
+ "MTH 102|Higher derivatives|Acceleration": [
+  {
+   "name": "nf-mth102-s-hd-accel",
+   "caption": "Acceleration is the second derivative of position"
+  }
+ ],
+ "MTH 102|Tangents and normals|Tangent gradient": [
+  {
+   "name": "nf-mth102-s-tn-gradient",
+   "caption": "The gradient of the tangent"
+  }
+ ],
+ "MTH 102|Tangents and normals|Normal gradient": [
+  {
+   "name": "nf-mth102-s-tn-normal",
+   "caption": "The normal gradient"
+  }
+ ],
+ "MTH 102|Tangents and normals|Point on curve": [
+  {
+   "name": "nf-mth102-s-tn-point",
+   "caption": "Finding the point on a curve"
+  }
+ ],
+ "MTH 102|Tangents and normals|Tangent intercept": [
+  {
+   "name": "nf-mth102-s-tn-intercept",
+   "caption": "The y intercept of a tangent"
+  }
+ ],
+ "MTH 102|Maxima and minima|Minimum value": [
+  {
+   "name": "nf-mth102-s-mm-min",
+   "caption": "A minimum value"
+  }
+ ],
+ "MTH 102|Maxima and minima|Maximum value": [
+  {
+   "name": "nf-mth102-s-mm-max",
+   "caption": "A maximum value"
+  }
+ ],
+ "MTH 102|Maxima and minima|Nature of point": [
+  {
+   "name": "nf-mth102-s-mm-nature",
+   "caption": "The nature of a stationary point"
+  }
+ ],
+ "MTH 102|Maxima and minima|Best rectangle": [
+  {
+   "name": "nf-mth102-s-mm-rect",
+   "caption": "The best rectangle is a square"
+  }
+ ],
+ "MTH 102|Rates of change|Circle area": [
+  {
+   "name": "nf-mth102-s-rc-circle",
+   "caption": "The area of a growing circle"
+  }
+ ],
+ "MTH 102|Rates of change|Velocity": [
+  {
+   "name": "nf-mth102-s-rc-velocity",
+   "caption": "Velocity is the gradient of position"
+  }
+ ],
+ "MTH 102|Rates of change|Cube volume": [
+  {
+   "name": "nf-mth102-s-rc-cube",
+   "caption": "The volume of a growing cube"
+  }
+ ],
+ "MTH 102|Rates of change|Particle at rest": [
+  {
+   "name": "nf-mth102-s-rc-rest",
+   "caption": "When is the particle at rest"
+  }
  ]
 }
