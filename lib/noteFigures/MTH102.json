@@ -210,5 +210,149 @@
    "name": "nf-mth102-stretch-reflect",
    "caption": "Stretching and reflecting y = x^2, and function values"
   }
+ ],
+ "MTH 102|Functions, graphs and limits|Functions of a real variable": [
+  {
+   "name": "nf-mth102-s-fn-vlt",
+   "caption": "A function passes the vertical line test"
+  }
+ ],
+ "MTH 102|Functions, graphs and limits|Limits and continuity": [
+  {
+   "name": "nf-mth102-s-lim-hole",
+   "caption": "A limit where the function has a hole"
+  }
+ ],
+ "MTH 102|Functions, graphs and limits|Limits by substitution": [
+  {
+   "name": "nf-mth102-s-lim-subst",
+   "caption": "Limits by substitution"
+  }
+ ],
+ "MTH 102|Functions, graphs and limits|Limits after factorising": [
+  {
+   "name": "nf-mth102-s-lim-factor",
+   "caption": "Limits after factorising"
+  }
+ ],
+ "MTH 102|Differentiation|First principles and standard derivatives": [
+  {
+   "name": "nf-mth102-s-d-first",
+   "caption": "Differentiating x^2 from first principles"
+  }
+ ],
+ "MTH 102|Differentiation|Chain, product, quotient and implicit rules": [
+  {
+   "name": "nf-mth102-s-d-rules",
+   "caption": "Four differentiation rules with an example each"
+  }
+ ],
+ "MTH 102|Differentiation|Power rule": [
+  {
+   "name": "nf-mth102-s-d-power",
+   "caption": "The power rule"
+  }
+ ],
+ "MTH 102|Differentiation|Constant multiples": [
+  {
+   "name": "nf-mth102-s-d-const",
+   "caption": "Constant multiples"
+  }
+ ],
+ "MTH 102|Applications of differentiation|Turning points and curve sketching": [
+  {
+   "name": "nf-mth102-s-app-turning",
+   "caption": "Classifying stationary points"
+  }
+ ],
+ "MTH 102|Applications of differentiation|Rates of change, tangents and normals": [
+  {
+   "name": "nf-mth102-s-app-tangent",
+   "caption": "Tangent and normal to a parabola"
+  }
+ ],
+ "MTH 102|Applications of differentiation|Stationary points": [
+  {
+   "name": "nf-mth102-s-app-stationary",
+   "caption": "A stationary point of x^2 - 6x"
+  }
+ ],
+ "MTH 102|Applications of differentiation|Gradient at a point": [
+  {
+   "name": "nf-mth102-s-app-gradient",
+   "caption": "The gradient at a point"
+  }
+ ],
+ "MTH 102|Integration|Indefinite integration": [
+  {
+   "name": "nf-mth102-s-int-antider",
+   "caption": "Integration reverses differentiation"
+  }
+ ],
+ "MTH 102|Integration|Definite integrals and areas": [
+  {
+   "name": "nf-mth102-s-int-defarea",
+   "caption": "A definite integral is an area"
+  }
+ ],
+ "MTH 102|Integration|Integrating powers": [
+  {
+   "name": "nf-mth102-s-int-powers",
+   "caption": "Integrating powers"
+  }
+ ],
+ "MTH 102|Integration|Definite integrals": [
+  {
+   "name": "nf-mth102-s-int-definite",
+   "caption": "The integral of 2x is a triangle area"
+  }
+ ],
+ "MTH 102|Limits at infinity|Ratios of linear terms": [
+  {
+   "name": "nf-mth102-s-linf-linear",
+   "caption": "A ratio of linear terms levels off"
+  }
+ ],
+ "MTH 102|Limits at infinity|Quadratic ratios": [
+  {
+   "name": "nf-mth102-s-linf-quad",
+   "caption": "Quadratic ratios: compare the x^2 terms"
+  }
+ ],
+ "MTH 102|Limits at infinity|Vanishing fractions": [
+  {
+   "name": "nf-mth102-s-linf-vanish",
+   "caption": "A fraction that vanishes"
+  }
+ ],
+ "MTH 102|Limits at infinity|Standard sine limit": [
+  {
+   "name": "nf-mth102-s-linf-sine",
+   "caption": "The standard sine limit"
+  }
+ ],
+ "MTH 102|Continuity|Holes": [
+  {
+   "name": "nf-mth102-s-cont-hole",
+   "caption": "A hole makes the function undefined"
+  }
+ ],
+ "MTH 102|Continuity|Filling a hole": [
+  {
+   "name": "nf-mth102-s-cont-fill",
+   "caption": "Filling a hole makes the function continuous"
+  }
+ ],
+ "MTH 102|Continuity|Polynomial continuity": [
+  {
+   "name": "nf-mth102-s-cont-poly",
+   "caption": "Polynomials are continuous"
+  }
+ ],
+ "MTH 102|Continuity|Vertical asymptotes": [
+  {
+   "name": "nf-mth102-s-cont-asym",
+   "caption": "A vertical asymptote"
+  }
  ]
 }
