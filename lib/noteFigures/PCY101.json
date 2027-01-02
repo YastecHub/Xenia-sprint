@@ -674,5 +674,125 @@
       "name": "nf-pcy101-s20-weigh-measure",
       "caption": "Weighing and measuring"
     }
+  ],
+  "PCY 101|Pharmacy law and records|Controlled and prescription medicines": [
+    {
+      "name": "nf-pcy101-s21-categories",
+      "caption": "Categories of medicines"
+    }
+  ],
+  "PCY 101|Pharmacy law and records|Professional conduct": [
+    {
+      "name": "nf-pcy101-s21-conduct",
+      "caption": "Professional conduct"
+    }
+  ],
+  "PCY 101|Pharmacy law and records|Documentation": [
+    {
+      "name": "nf-pcy101-s21-records",
+      "caption": "Common pharmacy records"
+    }
+  ],
+  "PCY 101|Pharmacy law and records|Regulatory agencies at work": [
+    {
+      "name": "nf-pcy101-s21-agencies",
+      "caption": "Who enforces what"
+    }
+  ],
+  "PCY 101|Communication in the health team|Working with others": [
+    {
+      "name": "nf-pcy101-s22-sbar",
+      "caption": "SBAR: a tool for clear communication"
+    }
+  ],
+  "PCY 101|Communication in the health team|Communicating with prescribers": [
+    {
+      "name": "nf-pcy101-s22-do-dont",
+      "caption": "Speaking to a prescriber"
+    }
+  ],
+  "PCY 101|Communication in the health team|Health literacy": [
+    {
+      "name": "nf-pcy101-s22-literacy",
+      "caption": "Communicating with low health literacy"
+    }
+  ],
+  "PCY 101|Communication in the health team|Conflict at work": [
+    {
+      "name": "nf-pcy101-s22-conflict",
+      "caption": "Handling conflict"
+    }
+  ],
+  "PCY 101|Biotechnology and new therapies|Biologicals": [
+    {
+      "name": "nf-pcy101-s23-biologic-make",
+      "caption": "How a biologic is made"
+    }
+  ],
+  "PCY 101|Biotechnology and new therapies|Drug delivery advances": [
+    {
+      "name": "nf-pcy101-s23-delivery",
+      "caption": "Newer delivery systems"
+    }
+  ],
+  "PCY 101|Biotechnology and new therapies|Personalised and digital health": [
+    {
+      "name": "nf-pcy101-s23-digital",
+      "caption": "Personalised and digital health"
+    }
+  ],
+  "PCY 101|Biotechnology and new therapies|Vaccines": [
+    {
+      "name": "nf-pcy101-s23-vaccine-types",
+      "caption": "Types of vaccine"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: infusion and drops|Infusion rate": [
+    {
+      "name": "nf-pcy101-s24-inf-rate",
+      "caption": "Infusion rate"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: infusion and drops|Drops per minute": [
+    {
+      "name": "nf-pcy101-s24-drops",
+      "caption": "Drops per minute"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: infusion and drops|Duration of a bag": [
+    {
+      "name": "nf-pcy101-s24-bag",
+      "caption": "How long a bag lasts"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: infusion and drops|Daily volume": [
+    {
+      "name": "nf-pcy101-s24-daily-vol",
+      "caption": "Volume given in a day"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: quantities and ratios|Ratio strength": [
+    {
+      "name": "nf-pcy101-s25-ratio-table",
+      "caption": "Ratio strength and percentage"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: quantities and ratios|Scaling a formula": [
+    {
+      "name": "nf-pcy101-s25-scaling",
+      "caption": "Scaling a formula"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: quantities and ratios|Capsules for a course": [
+    {
+      "name": "nf-pcy101-s25-capsule-course",
+      "caption": "Capsules for a course"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: quantities and ratios|Cost of a course": [
+    {
+      "name": "nf-pcy101-s25-course-cost",
+      "caption": "Cost of a course"
+    }
   ]
 }
