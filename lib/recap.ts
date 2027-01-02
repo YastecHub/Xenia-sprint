@@ -11,9 +11,8 @@ function opening(body: string) {
   return "";
 }
 
-export function recap(lessons: { id: string; title: string }[], sections: { lesson_id: string; title: string; body: string | null }[], from: number) {
-  return lessons.map((l, i) => {
-    const parts = sections.filter((s) => s.lesson_id === l.id).map((s) => { const o = opening(s.body ?? ""); return `- **${s.title.replace(/^\s*[\d.]+\s+/, "")}**${o ? `: ${o}` : ""}`; });
-    return `## ${from + i}. ${l.title}\n${parts.join("\n")}`;
-  }).join("\n\n");
+export type Recap = { n: number; title: string; parts: { title: string; line: string }[] };
+
+export function recap(lessons: { id: string; title: string }[], sections: { lesson_id: string; title: string; body: string | null }[], from: number): Recap[] {
+  return lessons.map((l, i) => ({ n: from + i, title: l.title, parts: sections.filter((s) => s.lesson_id === l.id).map((s) => ({ title: s.title.replace(/^\s*[\d.]+\s+/, ""), line: opening(s.body ?? "").replace(/\*\*|__|`/g, "") })) }));
 }

@@ -1,4 +1,6 @@
 "use client";
+import { RecapCards } from "@/components/RecapCards";
+import type { Recap } from "@/lib/recap";
 import { NoteClipper } from "@/components/NoteClipper";
 import { StudySound } from "@/components/StudySound";
 import { cheerFor } from "@/lib/cheer";
@@ -31,7 +33,7 @@ import { Countdown } from "@/components/HeartsPill";
 type Q = { id: string; stem: string; image?: string | null; kind?: string; qtype?: string; payload?: XPayload | null; time_limit?: number; model3d?: { key: string; focus?: string[] } | null; options: { id: string; text: string }[] };
 type Result = { question_id: string; chosen: string | null; is_correct: boolean; correct_option_id: string; explanation: string };
 type Out = { score: number; total: number; xp_awarded: number; results: Result[]; passed?: boolean; boss?: boolean; clinical?: boolean; unlocked?: { id: string; title: string } | null; xp_today?: number; xp_cap?: number; first_trial?: boolean; speed_xp?: number; streak_xp?: number };
-type Props = { practice?: boolean; intro?: { overview: string; concepts: [string, string][] } | null; retLesson?: { id: string; title: string } | null; lessonId: string; title: string; body: string; objectives: string[]; sourceRef: string | null; isSample: boolean; backHref: string; courseSlug: string | null; questions: Q[]; alreadyDone: boolean; hearts: number; nextIn: number; sections?: Sec[]; sectionsDone?: string[]; lockedBy?: string | null; saved: QuizState | null; lessonNo?: number; lessonTotal?: number; firstTrial?: boolean; ticks?: Record<string, boolean>; cards?: { id: string; front: string; back: string; image?: string | null }[]; preview?: boolean };
+type Props = { practice?: boolean; intro?: { overview: string; concepts: [string, string][] } | null; retLesson?: { id: string; title: string } | null; lessonId: string; title: string; body: string; covers?: Recap[] | null; subject?: string; objectives: string[]; sourceRef: string | null; isSample: boolean; backHref: string; courseSlug: string | null; questions: Q[]; alreadyDone: boolean; hearts: number; nextIn: number; sections?: Sec[]; sectionsDone?: string[]; lockedBy?: string | null; saved: QuizState | null; lessonNo?: number; lessonTotal?: number; firstTrial?: boolean; ticks?: Record<string, boolean>; cards?: { id: string; front: string; back: string; image?: string | null }[]; preview?: boolean };
 
 const shuffle = <T,>(a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
@@ -45,7 +47,7 @@ function ConceptIntro({ overview, concepts }: { overview: string; concepts: [str
   </section>);
 }
 
-export function LessonFlow({ practice, intro, retLesson, lessonId, title, body, objectives, sourceRef, isSample, backHref, courseSlug, questions, alreadyDone, hearts, nextIn, sections, sectionsDone, lockedBy, saved, lessonNo, lessonTotal, cards, firstTrial = true }: Props) {
+export function LessonFlow({ practice, intro, retLesson, lessonId, title, body, covers, subject, objectives, sourceRef, isSample, backHref, courseSlug, questions, alreadyDone, hearts, nextIn, sections, sectionsDone, lockedBy, saved, lessonNo, lessonTotal, cards, firstTrial = true }: Props) {
   const [outFold, setOutFold] = useState(false);
   const [lockFold, setLockFold] = useState(true); const [quizFold, setQuizFold] = useState(false); const [reviewMode, setReviewMode] = useState(false);
   useEffect(() => { try { setReviewMode(new URLSearchParams(window.location.search).get("review") === "1"); } catch { /* ignore */ } }, []);
@@ -297,7 +299,9 @@ export function LessonFlow({ practice, intro, retLesson, lessonId, title, body, 
       {isSample && <Notice>Sample content: unverified demonstration material, not official CCMAS teaching.</Notice>}
       {intro && <ConceptIntro {...intro} />}
       {objectives.length > 0 && <div className="rounded-2xl border border-line bg-paper px-4 py-3"><h2 className="text-xs font-black uppercase tracking-widest text-muted mb-1">You will learn</h2><ul className="list-disc pl-5 text-sm font-semibold leading-snug space-y-0.5">{objectives.map((o) => <li key={o}>{o}</li>)}</ul></div>}
-      {sections && sections.length > 0 ? <Sections lessonId={lessonId} topic={title} sections={sections} done={sectionsDone ?? []} cards={cards} /> : <Md text={body} />}
+      {!(sections && sections.length > 0) && <Md text={body} />}
+      {covers && <RecapCards items={covers} module={subject} />}
+      {sections && sections.length > 0 && <Sections lessonId={lessonId} topic={title} sections={sections} done={sectionsDone ?? []} cards={cards} />}
       {sourceRef && !/AI-written/i.test(sourceRef) && <p className="text-xs text-muted">Source: {sourceRef}</p>}
       {error && <Notice kind="bad">{/foreign key|violates|constraint/i.test(error) ? "Something went wrong saving your quiz. Please press Continue again." : error}</Notice>}
     </div>

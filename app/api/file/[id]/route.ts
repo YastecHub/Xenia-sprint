@@ -63,7 +63,7 @@ async function stacked(stored: URL, cookie: string) {
 /** A written deck as tall pages. Diagram pages of the ready-made file are kept at the end. */
 async function written(note: HandData, stored?: URL, cookie = "") {
   // The key holds the whole text of the note, so editing a section makes a new file at once.
-  const out = await savedFile(`written2|${stored?.pathname ?? ""}|${JSON.stringify(note)}`, "application/pdf", async () => {
+  const out = await savedFile(`written3|${stored?.pathname ?? ""}|${JSON.stringify(note)}`, "application/pdf", async () => {
     const made = await handPdf(note);
     return stored ? withDiagrams(made, stored, cookie) : made;
   }).catch(() => handPdf(note));   // the diagrams could not be added: send the notes alone and do not keep that copy

@@ -13,7 +13,7 @@ export default async function BlitzAll({ searchParams }: { searchParams: Promise
   const exam = (await searchParams).mode === "exam";
   const { sb, profile } = await requireUser();
   const [{ data: mods }, { data: ls }, { data: cs }, { data: tc }] = await Promise.all([
-    sb.from("modules").select("id,code,title,position,course:courses(position,slug,status)").order("position"),
+    sb.from("modules").select("id,code,title,position,course:courses(position,slug,status,track)").order("position"),
     allRows<{ id: string; title: string; position: number; module_id: string }>((a, b) => sb.from("lessons").select("id,title,position,module_id").eq("status", "published").order("position").order("id").range(a, b)),
     sb.rpc("blitz_counts_all"),
     sb.rpc("blitz_type_counts"),
@@ -21,7 +21,7 @@ export default async function BlitzAll({ searchParams }: { searchParams: Promise
   const qtm = new Map<string, Record<string, number>>(); for (const r of (tc as { lesson_id: string; qtype: string; n: number }[] | null) ?? []) { const m = qtm.get(r.lesson_id) ?? {}; m[r.qtype] = r.n; qtm.set(r.lesson_id, m); }
   const cm = new Map((cs as { lesson_id: string; easy: number; medium: number; hard: number; diagrams: number; clinical: number; total: number; mcq: number; typing: number }[] | null ?? []).map((c) => [c.lesson_id, c]));
   const lessons: BlitzLesson[] = [];
-  for (const m of (mods ?? []).filter((x) => (x.course as unknown as { status?: string } | null)?.status !== "draft")) {
+  for (const m of (mods ?? []).filter((x) => { const c = x.course as unknown as { status?: string; track?: string } | null; return c?.status !== "draft" && c?.track === ((profile as { track?: string }).track ?? "mbbs"); })) {
     for (const l of (ls ?? []).filter((x) => x.module_id === m.id)) {
       const c = cm.get(l.id);
       if (!c || c.total <= 0) continue;

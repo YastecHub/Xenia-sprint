@@ -42,12 +42,24 @@ export async function loadSection(sb: SupabaseClient, sectionId: string, [k, n]:
   return { ...d, title: `${d.title} (part ${k} of ${n})`, body, summary: k === 1 ? d.summary : "", cards: k === n ? d.cards : [], pictures: [...figures(body), ...(k === 1 ? d.pictures ?? [] : [])].slice(0, 8) };
 }
 
-/** The section a written deck was made from. Null keeps the ready-made file (PHS 201a decks come from class notes). */
+/** The section a written deck was made from, or for a ready-made deck the whole of its lesson, so that every note is drawn the same way.
+ *  Null keeps the ready-made file (no matching lesson). */
 export async function loadDeck(sb: SupabaseClient, id: string): Promise<HandData | null> {
   const d = OWN_DECKS.find((x) => x.id === id);
-  if (!d || !d.sub.startsWith("Written notes") || d.module === "PHS 201a") return null;
-  const { data } = await sb.from("lesson_sections").select(COLS).ilike("title", d.title.replace(/[\\%_]/g, "\\$&")).eq("lessons.modules.code", d.module).limit(5);
-  const rows = (data ?? []) as unknown as Row[];
-  const s = rows.find((r) => r.lessons.title.toLowerCase() === d.topic.toLowerCase()) ?? (rows.length === 1 ? rows[0] : null);
-  return s ? shape(sb, s) : null;
+  if (!d) return null;
+  const like = (t: string) => t.replace(/[\\%_]/g, "\\$&");
+  if (d.sub.startsWith("Written notes") && d.module !== "PHS 201a") {
+    const { data } = await sb.from("lesson_sections").select(COLS).ilike("title", like(d.title)).eq("lessons.modules.code", d.module).limit(5);
+    const rows = (data ?? []) as unknown as Row[];
+    const s = rows.find((r) => r.lessons.title.toLowerCase() === d.topic.toLowerCase()) ?? (rows.length === 1 ? rows[0] : null);
+    if (s) return shape(sb, s);
+  }
+  const { data } = await sb.from("lesson_sections").select(COLS).ilike("lessons.title", like(d.topic)).eq("lessons.modules.code", d.module).order("position").limit(12);
+  const rows = ((data ?? []) as unknown as Row[]).filter((r) => (r.body ?? "").trim().length > 0);
+  if (!rows.length || rows.some((r) => r.lesson_id !== rows[0].lesson_id)) return null;
+  const parts = await Promise.all(rows.map((r) => shape(sb, r)));
+  // Each section keeps its own headings under its title.
+  const body = rows.map((r) => `## ${r.title}\n${(r.body ?? "").replace(/^#+\s*(introduction|overview)\s*$/gim, "")}`).join("\n\n");
+  const pictures = [...figures(body), ...parts.flatMap((p) => p.pictures ?? [])].filter((p, i, all) => all.findIndex((q) => q.name === p.name) === i).slice(0, 8);
+  return { ...parts[0], title: d.title, body, summary: rows[0].summary ?? "", cards: parts.flatMap((p) => p.cards).slice(0, 60), pictures };
 }

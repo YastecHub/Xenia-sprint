@@ -10,7 +10,8 @@ export const metadata = { title: "Flashcards" };
 export default async function FlashcardsPage({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
   const sp = await searchParams;
   const { sb } = await requireUser();
-  const { data: mods } = await sb.from("modules").select("id,code,title,position,course:courses(slug)").order("position");
+  const [{ data: every }, { data: track }] = await Promise.all([sb.from("modules").select("id,code,title,position,course:courses(slug,track)").order("position"), sb.rpc("my_track")]);
+  const mods = (every ?? []).filter((m) => (m.course as unknown as { track?: string } | null)?.track === ((track as string | null) ?? "mbbs"));   // the learner's own level
   const list = (mods ?? []).filter((m) => /^[A-Z]{3} \d/.test(m.code as string));
   const codes = list.map((m) => m.code as string);
   const { data: rows } = await sb.rpc("flash_counts", { p_modules: codes });

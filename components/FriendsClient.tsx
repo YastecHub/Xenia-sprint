@@ -193,7 +193,7 @@ function FeedList({ items, sug = [], resume = [] }: { items: F[]; sug?: P[]; res
         <Link prefetch={false} href={`/u/${f.username}`} className="shrink-0"><Avatar avatar={f.avatar} name={f.name} size={44} plain /></Link>
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-2"><Link prefetch={false} href={`/u/${f.username}`} className="font-black truncate">{f.name}</Link>{f.hidden && <span className="shrink-0 rounded-md border border-line bg-snow px-1.5 text-[10px] font-black uppercase leading-4 text-muted">Hidden</span>}<span className="text-xs font-bold text-muted shrink-0">{when(f.at)}</span></div>
-          <p className="text-[15px] font-semibold mt-0.5">{f.kind === "achievement" ? <>Earned the <b>{f.text}</b> achievement</> : <>Finished <b>{f.text}</b></>}</p>
+          <p className="text-[15px] font-semibold mt-0.5">{f.kind === "activity" ? <b>{f.text}</b> : f.kind === "achievement" ? <>Earned the <b>{f.text}</b> achievement</> : <>Finished <b>{f.text}</b></>}</p>
           {f.key && <Actions k={f.key} f={{ ...f, comments: count }} onComments={() => setOpen(open === f.key ? null : f.key!)} />}
           {f.key && open === f.key && <CommentSheet k={f.key} who={f.name} onClose={() => setOpen(null)} onCount={(n) => setCn((o) => ({ ...o, [key]: n }))} />}
         </div>

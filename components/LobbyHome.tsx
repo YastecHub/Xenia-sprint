@@ -67,7 +67,9 @@ export function LobbyHome() {
   useEffect(() => { setTopicSet(new Set()); const id = mods.find((m) => m.code === mod)?.id; if (!mod || !id) { setLessons([]); return; } sb.from("lessons").select("id,title,position").eq("module_id", id).eq("status", "published").eq("on_map", true).order("position").then(({ data }) => setLessons(((data ?? []) as { id: string; title: string; position: number }[]).filter((l) => !/^Final Boss/i.test(l.title)))); }, [mod, mods, sb]);
   useEffect(() => { sb.rpc("my_lobbies").then(({ data }) => setMine((data ?? []) as typeof mine)); }, [sb]); // eslint-disable-line react-hooks/exhaustive-deps
   const [classes, setClasses] = useState<Cls[]>([]); const [cq, setCq] = useState(""); const [picked, setPicked] = useState<Record<string, Cls>>({});
-  useEffect(() => { sb.from("modules").select("id,code,title").eq("status", "published").neq("code", "").order("code").then(({ data }) => setMods((data ?? []) as { id?: string; code: string; title: string }[])); }, [sb]);
+  // Only the modules of the learner's own level.
+  useEffect(() => { void Promise.all([sb.rpc("my_track"), sb.from("modules").select("id,code,title,course:courses!inner(track)").eq("status", "published").neq("code", "").order("code")]).then(([t, { data }]) =>
+    setMods(((data ?? []) as unknown as { id?: string; code: string; title: string; course: { track: string } }[]).filter((m) => m.course.track === ((t.data as string | null) ?? "mbbs")))); }, [sb]);
   const f = FORMATS.find((x) => x.id === fmt)!; const g = f.game ?? game; const isCls = fmt === "class" || fmt === "school";
   useEffect(() => { if (sheet !== "cls") return; const t = setTimeout(() => sb.rpc("lobby_classes", { p_q: cq.trim() }).then(({ data }) => setClasses((data ?? []) as Cls[])), 200); return () => clearTimeout(t); }, [sheet, cq, sb]);
   const chosen = Object.values(picked); const nSchools = new Set(chosen.map((c) => c.school)).size;
