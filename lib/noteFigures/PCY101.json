@@ -410,5 +410,149 @@
       "name": "nf-pcy101-s9-compare",
       "caption": "Hospital and community practice"
     }
+  ],
+  "PCY 101|Pharmaceutical calculations: dose quantities|Tablets to supply": [
+    {
+      "name": "nf-pcy101-s10-tablets",
+      "caption": "Working out tablets to supply"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: dose quantities|Liquid volume": [
+    {
+      "name": "nf-pcy101-s10-liquid",
+      "caption": "Working out liquid to supply"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: dose quantities|Volume from strength": [
+    {
+      "name": "nf-pcy101-s10-vol-strength",
+      "caption": "From dose to volume"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: dose quantities|Weight based dose": [
+    {
+      "name": "nf-pcy101-s10-weight-dose",
+      "caption": "Weight based dosing"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: strength and dilution|Percentage w/v": [
+    {
+      "name": "nf-pcy101-s11-pct-table",
+      "caption": "Percentage w/v in grams and milligrams"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: strength and dilution|Grams in a volume": [
+    {
+      "name": "nf-pcy101-s11-grams-volume",
+      "caption": "Grams of drug in a volume"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: strength and dilution|Dilution": [
+    {
+      "name": "nf-pcy101-s11-dilution",
+      "caption": "Diluting a solution"
+    }
+  ],
+  "PCY 101|Pharmaceutical calculations: strength and dilution|Unit conversion": [
+    {
+      "name": "nf-pcy101-s11-units-conv",
+      "caption": "Converting units"
+    }
+  ],
+  "PCY 101|Basics of pharmacology|Core terms": [
+    {
+      "name": "nf-pcy101-s12-terms",
+      "caption": "Core terms in pharmacology"
+    }
+  ],
+  "PCY 101|Basics of pharmacology|Absorption and distribution": [
+    {
+      "name": "nf-pcy101-s12-abs-dist",
+      "caption": "Absorption and distribution"
+    }
+  ],
+  "PCY 101|Basics of pharmacology|Metabolism and excretion": [
+    {
+      "name": "nf-pcy101-s12-met-exc",
+      "caption": "Removing a drug from the body"
+    }
+  ],
+  "PCY 101|Basics of pharmacology|Drug classes": [
+    {
+      "name": "nf-pcy101-s12-class-table",
+      "caption": "Drugs for symptoms"
+    }
+  ],
+  "PCY 101|Adverse reactions and interactions|Reaction types": [
+    {
+      "name": "nf-pcy101-s13-reaction-kinds",
+      "caption": "Kinds of unwanted reaction"
+    }
+  ],
+  "PCY 101|Adverse reactions and interactions|Drug interactions": [
+    {
+      "name": "nf-pcy101-s13-interaction-mech",
+      "caption": "How drugs interact"
+    }
+  ],
+  "PCY 101|Adverse reactions and interactions|Antidotes and poisoning": [
+    {
+      "name": "nf-pcy101-s13-antidotes",
+      "caption": "Some specific antidotes"
+    }
+  ],
+  "PCY 101|Adverse reactions and interactions|Reporting reactions": [
+    {
+      "name": "nf-pcy101-s13-report",
+      "caption": "A good adverse reaction report"
+    }
+  ],
+  "PCY 101|Patient counselling|Content of counselling": [
+    {
+      "name": "nf-pcy101-s14-form-advice",
+      "caption": "Form specific advice"
+    }
+  ],
+  "PCY 101|Patient counselling|Counselling skills": [
+    {
+      "name": "nf-pcy101-s14-couns-skills",
+      "caption": "Counselling skills"
+    }
+  ],
+  "PCY 101|Patient counselling|Adherence": [
+    {
+      "name": "nf-pcy101-s14-adherence",
+      "caption": "Improving adherence"
+    }
+  ],
+  "PCY 101|Patient counselling|Special patient groups": [
+    {
+      "name": "nf-pcy101-s14-special-groups",
+      "caption": "Special patient groups"
+    }
+  ],
+  "PCY 101|Pharmaceutical microbiology and sterility|Microbes": [
+    {
+      "name": "nf-pcy101-s15-bact-shapes",
+      "caption": "Describing bacteria"
+    }
+  ],
+  "PCY 101|Pharmaceutical microbiology and sterility|Sterilisation and disinfection": [
+    {
+      "name": "nf-pcy101-s15-methods",
+      "caption": "Methods of removing microbes"
+    }
+  ],
+  "PCY 101|Pharmaceutical microbiology and sterility|Antimicrobial resistance": [
+    {
+      "name": "nf-pcy101-s15-amr",
+      "caption": "How resistance develops"
+    }
+  ],
+  "PCY 101|Pharmaceutical microbiology and sterility|Contamination and preservation": [
+    {
+      "name": "nf-pcy101-s15-contam",
+      "caption": "Contamination and preservation"
+    }
   ]
 }
