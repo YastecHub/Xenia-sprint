@@ -334,5 +334,191 @@
       "name": "nf-ana202b-l14-vagina-clinical",
       "caption": "Clinical points and embryology"
     }
+  ],
+  "ANA 202b|Perineum and urogenital triangle|Layout": [
+    {
+      "name": "nf-ana202b-l15-perineum-layout",
+      "caption": "Layout of the perineum"
+    }
+  ],
+  "ANA 202b|Perineum and urogenital triangle|Superficial pouch": [
+    {
+      "name": "nf-ana202b-l15-superficial-pouch",
+      "caption": "Superficial perineal pouch"
+    }
+  ],
+  "ANA 202b|Perineum and urogenital triangle|Deep pouch": [
+    {
+      "name": "nf-ana202b-l15-deep-pouch",
+      "caption": "Deep perineal pouch"
+    }
+  ],
+  "ANA 202b|Perineum and urogenital triangle|Perineal body": [
+    {
+      "name": "nf-ana202b-l15-perineal-body",
+      "caption": "The perineal body"
+    }
+  ],
+  "ANA 202b|Male external genitalia|Penis": [
+    {
+      "name": "nf-ana202b-l16-penis-parts",
+      "caption": "Parts of the penis"
+    }
+  ],
+  "ANA 202b|Male external genitalia|Vessels and nerves": [
+    {
+      "name": "nf-ana202b-l16-penis-supply",
+      "caption": "Vessels and nerves of the penis"
+    }
+  ],
+  "ANA 202b|Male external genitalia|Lymph and clinical": [
+    {
+      "name": "nf-ana202b-l16-penis-clinical",
+      "caption": "Lymph and clinical points"
+    }
+  ],
+  "ANA 202b|Male external genitalia|Development": [
+    {
+      "name": "nf-ana202b-l16-penis-dev",
+      "caption": "Male external genitalia: origins"
+    }
+  ],
+  "ANA 202b|Female external genitalia|Vulva": [
+    {
+      "name": "nf-ana202b-l17-vulva",
+      "caption": "Parts of the vulva"
+    }
+  ],
+  "ANA 202b|Female external genitalia|Glands and erectile tissue": [
+    {
+      "name": "nf-ana202b-l17-vulval-glands",
+      "caption": "Glands and erectile tissue of the vulva"
+    }
+  ],
+  "ANA 202b|Female external genitalia|Supply": [
+    {
+      "name": "nf-ana202b-l17-vulva-supply",
+      "caption": "Supply of the vulva"
+    }
+  ],
+  "ANA 202b|Female external genitalia|Clinical": [
+    {
+      "name": "nf-ana202b-l17-vulva-clinical",
+      "caption": "Clinical points"
+    }
+  ],
+  "ANA 202b|Peritoneum of the pelvis|Male": [
+    {
+      "name": "nf-ana202b-l18-male-peritoneum",
+      "caption": "Peritoneum in the male pelvis"
+    }
+  ],
+  "ANA 202b|Peritoneum of the pelvis|Female": [
+    {
+      "name": "nf-ana202b-l18-female-peritoneum",
+      "caption": "Peritoneal pouches in the female pelvis"
+    }
+  ],
+  "ANA 202b|Peritoneum of the pelvis|Extraperitoneal": [
+    {
+      "name": "nf-ana202b-l18-extraperitoneal",
+      "caption": "Extraperitoneal pelvic structures"
+    }
+  ],
+  "ANA 202b|Peritoneum of the pelvis|Relations summary": [
+    {
+      "name": "nf-ana202b-l18-relations-summary",
+      "caption": "Pelvic organs, front to back"
+    }
+  ],
+  "ANA 202b|Sectional and imaging anatomy of the pelvis|Methods": [
+    {
+      "name": "nf-ana202b-l19-pelvis-imaging",
+      "caption": "Imaging the pelvis"
+    }
+  ],
+  "ANA 202b|Sectional and imaging anatomy of the pelvis|Male sections": [
+    {
+      "name": "nf-ana202b-l19-male-sagittal",
+      "caption": "Male pelvis, front to back"
+    }
+  ],
+  "ANA 202b|Sectional and imaging anatomy of the pelvis|Female sections": [
+    {
+      "name": "nf-ana202b-l19-female-sagittal",
+      "caption": "Female pelvis, front to back"
+    }
+  ],
+  "ANA 202b|Sectional and imaging anatomy of the pelvis|Landmarks": [
+    {
+      "name": "nf-ana202b-l19-pelvis-imaging-landmarks",
+      "caption": "Landmarks on pelvic images"
+    }
+  ],
+  "ANA 202b|Development of pelvic organs|Cloaca": [
+    {
+      "name": "nf-ana202b-l20-cloaca",
+      "caption": "Division of the cloaca"
+    }
+  ],
+  "ANA 202b|Development of pelvic organs|Kidneys and ducts": [
+    {
+      "name": "nf-ana202b-l20-genital-ducts",
+      "caption": "Genital ducts"
+    }
+  ],
+  "ANA 202b|Development of pelvic organs|Anomalies": [
+    {
+      "name": "nf-ana202b-l20-pelvic-anomalies",
+      "caption": "Developmental anomalies"
+    }
+  ],
+  "ANA 202b|Development of pelvic organs|Remnants": [
+    {
+      "name": "nf-ana202b-l20-embryonic-remnants",
+      "caption": "Embryonic remnants"
+    }
+  ],
+  "ANA 202b|Clinical anatomy of pelvis and perineum|Cases": [
+    {
+      "name": "nf-ana202b-l21-pelvis-cases",
+      "caption": "Clinical cases"
+    }
+  ],
+  "ANA 202b|Clinical anatomy of pelvis and perineum|Safety rules": [
+    {
+      "name": "nf-ana202b-l21-pelvis-safety",
+      "caption": "Safety rules"
+    }
+  ],
+  "ANA 202b|Clinical anatomy of pelvis and perineum|Examination": [
+    {
+      "name": "nf-ana202b-l21-pelvis-exam",
+      "caption": "Pelvic examination"
+    }
+  ],
+  "ANA 202b|Clinical anatomy of pelvis and perineum|Public health": [
+    {
+      "name": "nf-ana202b-l21-pelvis-public-health",
+      "caption": "Public health and the pelvis"
+    }
+  ],
+  "ANA 202b|Mechanism of defaecation|Sequence": [
+    {
+      "name": "nf-ana202b-l22-defaecation-sequence",
+      "caption": "Sequence of defaecation"
+    }
+  ],
+  "ANA 202b|Mechanism of defaecation|Continence factors": [
+    {
+      "name": "nf-ana202b-l22-continence-factors",
+      "caption": "Factors keeping faecal continence"
+    }
+  ],
+  "ANA 202b|Mechanism of defaecation|Disorders": [
+    {
+      "name": "nf-ana202b-l22-defaecation-disorders",
+      "caption": "Disorders of defaecation"
+    }
   ]
 }
