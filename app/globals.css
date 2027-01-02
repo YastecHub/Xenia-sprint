@@ -1149,12 +1149,13 @@ input, textarea, [contenteditable="true"], [contenteditable="true"] * { -webkit-
 .sec-div .jump-here:active { transform: translateY(2px); border-bottom-width: 2px; }
 
 .unit-banner::after { content: ""; position: absolute; left: -16px; right: -16px; top: -14px; height: 14px; background: var(--page-bg); z-index: -1; pointer-events: none; }
-/* Winter theme (December to early January): snow caps and falling snow on the map. */
-html[data-xmas="1"] .unit-banner::before { content: ""; position: absolute; left: 6px; right: 6px; top: -15px; height: 34px; pointer-events: none; background: url(/snow-cap.png) center bottom / 100% 100% no-repeat; z-index: 1; }
-.snowfall { position: fixed; inset: 0; pointer-events: none; z-index: 8; overflow: hidden; }
-.snowfall i { position: absolute; top: -12px; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: var(--o); left: var(--x); animation: snowdrop var(--d) linear var(--w) infinite; }
-@keyframes snowdrop { 0% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(var(--dx), 55vh, 0); } 100% { transform: translate3d(0, 110vh, 0); } }
-@media (prefers-reduced-motion: reduce) { .snowfall { display: none; } }
+/* Nature theme: the foliage canopy on the course banner and falling leaves. */
+.unit-banner::before { content: ""; position: absolute; left: -7px; right: -7px; top: -24px; height: 48px; pointer-events: none; z-index: 1; background: url(/foliage/canopy.webp) center / 100% 100% no-repeat; }
+@media (min-width: 640px) { .unit-banner::before { height: 60px; top: -32px; } }
+.leaffall { position: fixed; inset: 0; pointer-events: none; z-index: 8; overflow: hidden; contain: strict; }
+.leaffall img { position: absolute; top: -40px; left: var(--x); width: var(--s); height: auto; opacity: var(--o); will-change: transform; animation: leafdrop var(--d) linear var(--w) infinite; }
+@keyframes leafdrop { 0% { transform: translate3d(0, 0, 0) rotate(var(--r)); } 33% { transform: translate3d(var(--dx), 36vh, 0) rotate(calc(var(--r) + var(--t) * .33)); } 66% { transform: translate3d(calc(var(--dx) * -.5), 72vh, 0) rotate(calc(var(--r) + var(--t) * .66)); } 100% { transform: translate3d(var(--dx), 112vh, 0) rotate(calc(var(--r) + var(--t))); } }
+@media (prefers-reduced-motion: reduce) { .leaffall { display: none; } }
 .row-jump { animation: rowjump .9s cubic-bezier(.3,.7,.4,1) 2 alternate; }
 @keyframes rowjump { 0% { transform: translateY(24px) scale(.92); } 100% { transform: translateY(-26px) scale(1.04); } }
 @media (prefers-reduced-motion: reduce) { .row-jump { animation: none; } }
@@ -1333,8 +1334,6 @@ html[data-theme="black"] .atlas-box iframe { background: #0A0A0A; }
 .bonus-glow { position: relative; display: grid; place-items: center; }
 .bonus-glow::before { content: none; }
 @keyframes bonuspulse { 0%, 100% { transform: scale(.9); opacity: .7; } 50% { transform: scale(1.15); opacity: 1; } }
-.snowfall i.st { display: none; border-radius: 0; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation-name: snowdrop, snowspin; animation-duration: var(--d), 5s; animation-timing-function: linear, linear; animation-iteration-count: infinite, infinite; animation-delay: var(--w), 0s; }
-@keyframes snowspin { to { rotate: 360deg; } }
 .lib-practice { background: linear-gradient(135deg, #F8D748 0%, #FF9A3C 100%) !important; color: #4A2A00 !important; box-shadow: 0 3px 0 #C77418 !important; border: 0; }
 .lib-practice:active { box-shadow: 0 1px 0 #C77418 !important; }
 

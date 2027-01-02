@@ -12,7 +12,7 @@ import { SchoolSetting } from "@/components/SchoolSetting";
 
 export const metadata = { title: "Profile" };
 export default async function Profile() {
-  const { sb, user, profile } = await requireUser();
+  const { sb, user, profile, isStaff } = await requireUser();
     const { data: uname } = await sb.rpc("ensure_username");
   const username = (uname as string) ?? "";
   const [{ data: card }, { data: earned }] = await Promise.all([sb.rpc("person_card", { p_username: username }), sb.from("user_achievements").select("code,earned_at").order("earned_at", { ascending: false }).limit(8)]);
@@ -50,6 +50,7 @@ export default async function Profile() {
         <ul className="flex gap-4 overflow-x-auto pb-1">{months.map((m) => <li key={m.k} className="shrink-0"><Link href={`/profile/badges/${m.k}`}><MonthBadge month={m.m} year={m.y} xp={m.xp} size={76} /></Link></li>)}</ul></section>
       <section aria-label="Achievements" className="space-y-3"><Link href="/achievements" className="flex items-center justify-between" aria-label="See all achievements"><h2 className="prof-h">Achievements</h2><span className="set-chev" aria-hidden /></Link>
         {earned?.length ? <ul className="ach-row">{earned.map((a) => <li key={a.code} className="shrink-0"><BadgeArt code={a.code} earned size={72} /></li>)}</ul> : <p className="text-sm text-muted">Earn your first achievement by finishing a lesson.</p>}</section>
+      {isStaff && <Link href="/admin" prefetch={false} className="card flex items-center gap-3 font-black"><span className="text-info"><Icon name="admin" size={26} /></span><span className="flex-1 text-lg">Admin console</span><span className="set-chev" aria-hidden /></Link>}
       <Link href="/compete/class" className="card flex items-center gap-3 font-black"><span className="text-info"><Icon name="friends" size={26} /></span><span className="flex-1 text-lg">{profile.cohort_id ? "My class" : "Join or create a class"}</span><span className="set-chev" aria-hidden /></Link>
       <details className="card xpdrop">
         <summary><span className="text-lg font-black">My school</span><span className="xp-count">Edit</span><span className="xp-chev" aria-hidden /></summary>

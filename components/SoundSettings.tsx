@@ -17,7 +17,7 @@ const ROWS: { k: PrefKey; label: string; hint: string }[] = [
   { k: "xs-anim", label: "Animations", hint: "Moving mascots, pop-ups and celebrations. Off keeps screens still." },
   { k: "xs-cheer", label: "Motivational messages", hint: "Short encouragement after each answer." },
   { k: "xs-music", label: "Game music", hint: "Music in multiplayer lobbies and games." },
-  { k: "xs-snow", label: "Seasonal effects", hint: "Snow on the map in December and early January." },
+  { k: "xs-snow", label: "Falling leaves", hint: "Leaves drifting down the screen." },
   { k: "xs-events", label: "Post-lesson event screens", hint: "The finish screen, XP claim and daily streak screen after a lesson." },
 ];
 function Slider({ label, k, onSet }: { label: string; k: "xs-vol-sfx" | "xs-vol-music"; onSet: () => void }) {

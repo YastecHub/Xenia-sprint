@@ -13,7 +13,7 @@ import { Nav } from "@/components/Nav";
 import { TopBar } from "@/components/TopBar";
 import { DarkImages } from "@/components/DarkImages";
 import { HideOnSettings } from "@/components/HideOnSettings";
-import { Snow } from "@/components/Snow";
+import { Foliage } from "@/components/Foliage";
 import { Notice } from "@/components/ui";
 import { Suspense } from "react";
 import { NavProgress } from "@/components/NavProgress";
@@ -78,7 +78,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       {/* Wide screens: the profile picture sits at the bottom left, away from the menu button. */}
       <Link href="/profile" aria-label="Your profile" className="side-me hidden md:block"><Avatar avatar={profile.avatar} name={profile.display_name} size={42} /></Link>
       <DarkImages /><HideOnSettings><TopBar /></HideOnSettings>
-      <Snow />
+      <Foliage />
       <main id="main" className="max-w-5xl mx-auto p-4 pb-28 md:pb-10 space-y-5">
         {profile.status === "suspended" && <Notice kind="bad">Your account is paused. Contact your course team.</Notice>}
         <StreakNudge />
