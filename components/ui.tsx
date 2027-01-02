@@ -1,3 +1,4 @@
+import { iconFor } from "@/lib/noteIcons";
 import { TermLink } from "@/components/TermLink";
 import { ReelEmbed } from "@/components/ReelEmbed";
 import { ShortVideo } from "@/components/ShortVideo";
@@ -45,7 +46,11 @@ export function Md({ text }: { text: string }) {
     const h = /^(#{1,4})\s+(.*)$/.exec(t);
     if (h) {
       const lvl = h[1].length;
-      out.push(lvl <= 2 ? <h2 key={out.length}>{inline(h[2])}</h2> : <h3 key={out.length}>{inline(h[2])}</h3>);
+      // A small colour picture of what the heading is about, on every level's notes.
+      const ic = iconFor(h[2]);
+      // eslint-disable-next-line @next/next/no-img-element
+      const head = <>{ic && <img src={`/note-icons/${ic}.webp`} alt="" width={30} height={30} loading="lazy" decoding="async" className="inline-block mr-2 align-[-0.4em]" />}{inline(h[2])}</>;
+      out.push(lvl <= 2 ? <h2 key={out.length}>{head}</h2> : <h3 key={out.length}>{head}</h3>);
       i++; continue;
     }
     const im = /^!\[([^\]]*)\]\((\/media\/[a-z0-9-]+)(?:\s+"([^"]*)")?\)$/i.exec(t);
