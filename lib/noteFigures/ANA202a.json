@@ -654,5 +654,59 @@
       "name": "nf-ana202a-l27-post-fascia",
       "caption": "Fascia of the posterior wall"
     }
+  ],
+  "ANA 202a|Female and male breast|Structure": [
+    {
+      "name": "nf-ana202a-l28-breast-structure",
+      "caption": "Structure of the breast"
+    }
+  ],
+  "ANA 202a|Female and male breast|Supply": [
+    {
+      "name": "nf-ana202a-l28-breast-supply",
+      "caption": "Supply of the breast"
+    }
+  ],
+  "ANA 202a|Female and male breast|Development and disease": [
+    {
+      "name": "nf-ana202a-l28-breast-disease",
+      "caption": "Breast development and disease"
+    }
+  ],
+  "ANA 202a|Axial sections of thorax and abdomen|Thoracic levels": [
+    {
+      "name": "nf-ana202a-l29-thorax-levels",
+      "caption": "Thoracic CT levels"
+    }
+  ],
+  "ANA 202a|Axial sections of thorax and abdomen|Abdominal levels": [
+    {
+      "name": "nf-ana202a-l29-transpyloric",
+      "caption": "The transpyloric plane at L1"
+    }
+  ],
+  "ANA 202a|Axial sections of thorax and abdomen|Imaging": [
+    {
+      "name": "nf-ana202a-l29-imaging-modalities",
+      "caption": "Imaging methods"
+    }
+  ],
+  "ANA 202a|Clinical anatomy of thorax and abdomen|Chest cases": [
+    {
+      "name": "nf-ana202a-l30-chest-cases",
+      "caption": "Chest cases and landmarks"
+    }
+  ],
+  "ANA 202a|Clinical anatomy of thorax and abdomen|Abdomen cases": [
+    {
+      "name": "nf-ana202a-l30-abd-cases",
+      "caption": "Abdominal cases"
+    }
+  ],
+  "ANA 202a|Clinical anatomy of thorax and abdomen|Procedures": [
+    {
+      "name": "nf-ana202a-l30-procedures",
+      "caption": "Procedures and landmarks"
+    }
   ]
 }
