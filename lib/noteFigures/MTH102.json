@@ -354,5 +354,149 @@
    "name": "nf-mth102-s-cont-asym",
    "caption": "A vertical asymptote"
   }
+ ],
+ "MTH 102|Derivatives from first principles|Linear functions": [
+  {
+   "name": "nf-mth102-s-fp-linear",
+   "caption": "The derivative of a straight line"
+  }
+ ],
+ "MTH 102|Derivatives from first principles|Constants": [
+  {
+   "name": "nf-mth102-s-fp-constants",
+   "caption": "The derivative at a point"
+  }
+ ],
+ "MTH 102|Derivatives from first principles|Difference quotient": [
+  {
+   "name": "nf-mth102-s-fp-quotient",
+   "caption": "The difference quotient closes in on the tangent"
+  }
+ ],
+ "MTH 102|Derivatives from first principles|Sum rule": [
+  {
+   "name": "nf-mth102-s-fp-sum",
+   "caption": "The sum rule"
+  }
+ ],
+ "MTH 102|The chain rule|Brackets to a power": [
+  {
+   "name": "nf-mth102-s-ch-power",
+   "caption": "A bracket to a power"
+  }
+ ],
+ "MTH 102|The chain rule|Linear inside": [
+  {
+   "name": "nf-mth102-s-ch-linear",
+   "caption": "A linear expression inside"
+  }
+ ],
+ "MTH 102|The chain rule|Exponential inside": [
+  {
+   "name": "nf-mth102-s-ch-exp",
+   "caption": "An exponential inside"
+  }
+ ],
+ "MTH 102|The chain rule|Sine inside": [
+  {
+   "name": "nf-mth102-s-ch-sine",
+   "caption": "A sine with an inside"
+  }
+ ],
+ "MTH 102|Product and quotient rules|Power times power": [
+  {
+   "name": "nf-mth102-s-pq-power",
+   "caption": "Two ways to differentiate x^3 times x^2"
+  }
+ ],
+ "MTH 102|Product and quotient rules|At zero": [
+  {
+   "name": "nf-mth102-s-pq-zero",
+   "caption": "The product rule at x = 0"
+  }
+ ],
+ "MTH 102|Product and quotient rules|Quotient at zero": [
+  {
+   "name": "nf-mth102-s-pq-quotient",
+   "caption": "The quotient rule at x = 0"
+  }
+ ],
+ "MTH 102|Product and quotient rules|Product value": [
+  {
+   "name": "nf-mth102-s-pq-value",
+   "caption": "The product rule from given values"
+  }
+ ],
+ "MTH 102|Trigonometric differentiation|Cosine": [
+  {
+   "name": "nf-mth102-s-td-cos",
+   "caption": "Differentiating 5 cos x"
+  }
+ ],
+ "MTH 102|Trigonometric differentiation|Sine": [
+  {
+   "name": "nf-mth102-s-td-sin",
+   "caption": "Differentiating 5 sin x"
+  }
+ ],
+ "MTH 102|Trigonometric differentiation|Tangent": [
+  {
+   "name": "nf-mth102-s-td-tan",
+   "caption": "Differentiating 5 tan x"
+  }
+ ],
+ "MTH 102|Trigonometric differentiation|Cosine with inside": [
+  {
+   "name": "nf-mth102-s-td-cosin",
+   "caption": "Cosine with an inside"
+  }
+ ],
+ "MTH 102|Exponential and log derivatives|Natural log": [
+  {
+   "name": "nf-mth102-s-ed-ln",
+   "caption": "Differentiating 5 ln x"
+  }
+ ],
+ "MTH 102|Exponential and log derivatives|Log of a multiple": [
+  {
+   "name": "nf-mth102-s-ed-logmult",
+   "caption": "The log of a linear expression"
+  }
+ ],
+ "MTH 102|Exponential and log derivatives|Exponential multiple": [
+  {
+   "name": "nf-mth102-s-ed-expmult",
+   "caption": "A multiple of the exponential"
+  }
+ ],
+ "MTH 102|Exponential and log derivatives|Value at zero": [
+  {
+   "name": "nf-mth102-s-ed-zero",
+   "caption": "The slope at zero"
+  }
+ ],
+ "MTH 102|Implicit differentiation|Circles": [
+  {
+   "name": "nf-mth102-s-imp-circle",
+   "caption": "Gradient on a circle"
+  }
+ ],
+ "MTH 102|Implicit differentiation|Rectangular hyperbola": [
+  {
+   "name": "nf-mth102-s-imp-hyper",
+   "caption": "Gradient on a rectangular hyperbola"
+  }
+ ],
+ "MTH 102|Implicit differentiation|Parabola": [
+  {
+   "name": "nf-mth102-s-imp-parab",
+   "caption": "Gradient on a parabola"
+  }
+ ],
+ "MTH 102|Implicit differentiation|Linear relation": [
+  {
+   "name": "nf-mth102-s-imp-linear",
+   "caption": "A linear relation"
+  }
  ]
 }
