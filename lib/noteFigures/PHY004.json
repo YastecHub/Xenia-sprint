@@ -1,1 +1,80 @@
-{}
+{
+ "PHY 004|Atomic Structure|Method": [
+  {
+   "name": "nf-phy004-chadwick",
+   "caption": "Alpha particles on beryllium release neutrons"
+  }
+ ],
+ "PHY 004|Atomic Structure|1.10 de Broglie Hypothesis and Wave-Particle Duality": [
+  {
+   "name": "nf-phy004-debroglie",
+   "caption": "Matter waves fit round the orbit"
+  }
+ ],
+ "PHY 004|Elements of Modern Physics|Practice Problems": [
+  {
+   "name": "nf-phy004-modern-problems",
+   "caption": "Three formulas for photon problems"
+  }
+ ],
+ "PHY 004|X-Rays: Nature, Properties and Applications|Moseley's Law": [
+  {
+   "name": "nf-phy004-moseley",
+   "caption": "Square root of X-ray frequency rises in a line with Z"
+  }
+ ],
+ "PHY 004|X-Rays: Nature, Properties and Applications|Medical Applications": [
+  {
+   "name": "nf-phy004-xray-medical",
+   "caption": "Dense tissue absorbs X-rays and shows as a shadow"
+  }
+ ],
+ "PHY 004|Wave-Particle Duality|4.7 Practical Applications of Wave-Particle Duality": [
+  {
+   "name": "nf-phy004-duality-uses",
+   "caption": "Short electron wavelengths give sharp images"
+  }
+ ],
+ "PHY 004|Radioactivity and Nuclear Energy|Radiation Protection Principles": [
+  {
+   "name": "nf-phy004-protection",
+   "caption": "Time, distance and shielding cut the dose"
+  }
+ ],
+ "PHY 004|Introduction to Semiconductors|6.6 Rectifier Circuits": [
+  {
+   "name": "nf-phy004-rectifier",
+   "caption": "Rectifiers turn a.c. into pulsing d.c."
+  }
+ ],
+ "PHY 004|Introduction to Semiconductors|6.8 Semiconductor Applications": [
+  {
+   "name": "nf-phy004-semiconductor-uses",
+   "caption": "Chips, sensors, LEDs and power devices"
+  }
+ ],
+ "PHY 004|Applied Physics: Applications to Life|Clinical Applications of CT": [
+  {
+   "name": "nf-phy004-ct-mri",
+   "caption": "CT uses X-rays; MRI uses magnets and radio waves"
+  }
+ ],
+ "PHY 004|Applied Physics: Applications to Life|7.8 Geothermal Energy": [
+  {
+   "name": "nf-phy004-geothermal",
+   "caption": "Hot rock heats water into steam for a turbine"
+  }
+ ],
+ "PHY 004|Applied Physics: Applications to Life|JUPEB PHYSICS": [
+  {
+   "name": "nf-phy004-jupeb-map",
+   "caption": "Topics that past JUPEB papers keep asking"
+  }
+ ],
+ "PHY 004|More past questions 1|More past questions 1 to 2": [
+  {
+   "name": "nf-phy004-past-q1-2",
+   "caption": "Semiconductor resistance and mass lost in fusion"
+  }
+ ]
+}
