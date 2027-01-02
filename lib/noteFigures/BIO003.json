@@ -1,1 +1,194 @@
-{}
+{
+ "BIO 003|History of the Discovery of Microorganisms|Introduction": [
+  {
+   "name": "nf-bio003-micro-groups",
+   "caption": "The groups of microorganisms"
+  }
+ ],
+ "BIO 003|History of the Discovery of Microorganisms|The Second Golden Era of Microbiology (1914–1940s)": [
+  {
+   "name": "nf-bio003-second-golden-era",
+   "caption": "Second golden era: microbes applied to medicine"
+  }
+ ],
+ "BIO 003|History of the Discovery of Microorganisms|The Third Golden Era of Microbiology (1940s–Present)": [
+  {
+   "name": "nf-bio003-third-golden-era",
+   "caption": "Third golden era: the molecular and genomic age"
+  }
+ ],
+ "BIO 003|History of the Discovery of Microorganisms|Sterilization and Contamination Control in Microbiology": [
+  {
+   "name": "nf-bio003-sterilise-vs-control",
+   "caption": "Sterilisation and contamination control"
+  }
+ ],
+ "BIO 003|Types and Taxonomic Groupings of Microorganisms|Introduction": [
+  {
+   "name": "nf-bio003-domains-and-viruses",
+   "caption": "Where microorganisms fit in classification"
+  }
+ ],
+ "BIO 003|Types and Taxonomic Groupings of Microorganisms|Types of Viruses": [
+  {
+   "name": "nf-bio003-virus-types",
+   "caption": "Viruses by host"
+  }
+ ],
+ "BIO 003|Types and Taxonomic Groupings of Microorganisms|3. Morphological Classification": [
+  {
+   "name": "nf-bio003-capsid-symmetry",
+   "caption": "Capsid shapes of viruses"
+  }
+ ],
+ "BIO 003|Types and Taxonomic Groupings of Microorganisms|Importance": [
+  {
+   "name": "nf-bio003-virus-importance",
+   "caption": "Why viruses matter"
+  }
+ ],
+ "BIO 003|Types and Taxonomic Groupings of Microorganisms|Archaea": [
+  {
+   "name": "nf-bio003-archaea-vs-bacteria",
+   "caption": "Archaea compared with bacteria"
+  }
+ ],
+ "BIO 003|Types and Taxonomic Groupings of Microorganisms|Classification by Temperature Preference": [
+  {
+   "name": "nf-bio003-temperature-groups",
+   "caption": "Microbes grouped by preferred temperature"
+  }
+ ],
+ "BIO 003|Types and Taxonomic Groupings of Microorganisms|Other Extremophiles": [
+  {
+   "name": "nf-bio003-extremophile-types",
+   "caption": "Other extremophiles"
+  }
+ ],
+ "BIO 003|Structures, Morphology and Characteristics of Microorganisms|Introduction": [
+  {
+   "name": "nf-bio003-micro-cell-types",
+   "caption": "Microbial cell types"
+  }
+ ],
+ "BIO 003|Structures, Morphology and Characteristics of Microorganisms|Cell Envelope Components": [
+  {
+   "name": "nf-bio003-gram-positive-negative",
+   "caption": "Gram-positive and Gram-negative cell walls"
+  }
+ ],
+ "BIO 003|Structures, Morphology and Characteristics of Microorganisms|Cellular Organization": [
+  {
+   "name": "nf-bio003-wall-materials",
+   "caption": "Cell wall materials"
+  }
+ ],
+ "BIO 003|Structures, Morphology and Characteristics of Microorganisms|Envelope (when present)": [
+  {
+   "name": "nf-bio003-virus-envelope",
+   "caption": "Enveloped and naked viruses"
+  }
+ ],
+ "BIO 003|Structures, Morphology and Characteristics of Microorganisms|Red Algae (Rhodophyta)": [
+  {
+   "name": "nf-bio003-red-algae",
+   "caption": "Features of red algae"
+  }
+ ],
+ "BIO 003|Structures, Morphology and Characteristics of Microorganisms|Semi-solid Media": [
+  {
+   "name": "nf-bio003-agar-media",
+   "caption": "Agar content of culture media"
+  }
+ ],
+ "BIO 003|Structures, Morphology and Characteristics of Microorganisms|BIOCHEMICAL CHARACTERIZATION SYSTEMS": [
+  {
+   "name": "nf-bio003-primary-id-tests",
+   "caption": "Primary identification tests"
+  }
+ ],
+ "BIO 003|Structures, Morphology and Characteristics of Microorganisms|FUNGAL REPRODUCTION": [
+  {
+   "name": "nf-bio003-fungal-reproduction",
+   "caption": "How fungi reproduce"
+  }
+ ],
+ "BIO 003|Microbial Ecology and Interactions|Introduction": [
+  {
+   "name": "nf-bio003-interaction-outcomes",
+   "caption": "Possible outcomes of microbial interactions"
+  }
+ ],
+ "BIO 003|Microbial Ecology and Interactions|TYPES OF MICROBIAL INTERACTIONS": [
+  {
+   "name": "nf-bio003-interaction-types",
+   "caption": "Types of microbial interaction"
+  }
+ ],
+ "BIO 003|Microbial Ecology and Interactions|Modes of Disease Transmission": [
+  {
+   "name": "nf-bio003-transmission-modes",
+   "caption": "How infectious diseases spread"
+  }
+ ],
+ "BIO 003|Microbial Ecology and Interactions|Types of vaccines": [
+  {
+   "name": "nf-bio003-vaccine-types",
+   "caption": "Types of vaccine"
+  }
+ ],
+ "BIO 003|Microbial Ecology and Interactions|Factors Affecting Food Spoilage": [
+  {
+   "name": "nf-bio003-spoilage-factors",
+   "caption": "Factors that affect food spoilage"
+  }
+ ],
+ "BIO 003|Microbial Ecology and Interactions|2. Chemical Methods": [
+  {
+   "name": "nf-bio003-chemical-agents",
+   "caption": "Chemical agents that control microbes"
+  }
+ ],
+ "BIO 003|Microbial Nucleic Acids and Genetic Information Transfer|Introduction": [
+  {
+   "name": "nf-bio003-dna-vs-rna",
+   "caption": "DNA and RNA compared"
+  }
+ ],
+ "BIO 003|Microbial Nucleic Acids and Genetic Information Transfer|Applications of HORIZONTAL GENE TRANSFER (HGT)": [
+  {
+   "name": "nf-bio003-hgt-applications",
+   "caption": "Consequences and uses of horizontal gene transfer"
+  }
+ ],
+ "BIO 003|Microbial Nucleic Acids and Genetic Information Transfer|TYPES OF MUTATIONS BY MOLECULAR": [
+  {
+   "name": "nf-bio003-mutation-types",
+   "caption": "Types of point and frameshift mutation"
+  }
+ ],
+ "BIO 003|Microbial Nucleic Acids and Genetic Information Transfer|PHENOTYPIC EXPRESSION OF MUTATIONS": [
+  {
+   "name": "nf-bio003-mutation-phenotypes",
+   "caption": "How mutations show up"
+  }
+ ],
+ "BIO 003|Microorganisms and their Applications in Biotechnology|Introduction": [
+  {
+   "name": "nf-bio003-why-microbes-biotech",
+   "caption": "Why microbes suit biotechnology"
+  }
+ ],
+ "BIO 003|Microorganisms and their Applications in Biotechnology|MICROORGANISMS IN ENVIRONMENTAL": [
+  {
+   "name": "nf-bio003-environmental-biotech",
+   "caption": "Microbes in environmental biotechnology"
+  }
+ ],
+ "BIO 003|Microorganisms and their Applications in Biotechnology|MICROORGANISMS IN PHARMACEUTICAL": [
+  {
+   "name": "nf-bio003-pharma-microbes",
+   "caption": "Medicines made with microbes"
+  }
+ ]
+}
