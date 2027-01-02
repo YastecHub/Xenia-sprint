@@ -1,1 +1,692 @@
-{}
+{
+ "PHS 203|Body fluid compartments|Composition of intracellular and extracellular fluid": [
+  {
+   "name": "nf-phs203-10-2",
+   "caption": "Inside and outside the cell"
+  }
+ ],
+ "PHS 203|Body fluid compartments|Measuring fluid volumes by dilution": [
+  {
+   "name": "nf-phs203-10-3",
+   "caption": "Measuring a compartment by dilution"
+  }
+ ],
+ "PHS 203|Body fluid compartments|Fluid exchange between plasma and interstitial fluid": [
+  {
+   "name": "nf-phs203-10-4",
+   "caption": "Starling forces across the capillary wall"
+  }
+ ],
+ "PHS 203|Blood: what it is and what it does|Composition of blood": [
+  {
+   "name": "nf-phs203-20-1",
+   "caption": "What blood is made of"
+  }
+ ],
+ "PHS 203|Blood: what it is and what it does|Functions of blood": [
+  {
+   "name": "nf-phs203-20-2",
+   "caption": "What blood does"
+  }
+ ],
+ "PHS 203|Blood: what it is and what it does|Physical properties of blood": [
+  {
+   "name": "nf-phs203-20-3",
+   "caption": "Physical properties of blood"
+  }
+ ],
+ "PHS 203|Blood: what it is and what it does|Blood volume and its regulation": [
+  {
+   "name": "nf-phs203-20-4",
+   "caption": "Responding to a fall in blood volume"
+  }
+ ],
+ "PHS 203|Plasma proteins and lymph|The plasma proteins": [
+  {
+   "name": "nf-phs203-30-1",
+   "caption": "The main plasma proteins"
+  }
+ ],
+ "PHS 203|Plasma proteins and lymph|Functions of plasma proteins": [
+  {
+   "name": "nf-phs203-30-2",
+   "caption": "What each protein does"
+  }
+ ],
+ "PHS 203|Plasma proteins and lymph|Formation and composition of lymph": [
+  {
+   "name": "nf-phs203-30-3",
+   "caption": "How lymph forms and returns"
+  }
+ ],
+ "PHS 203|Plasma proteins and lymph|Lymph flow, lymph nodes and oedema": [
+  {
+   "name": "nf-phs203-30-4",
+   "caption": "What drives lymph flow"
+  }
+ ],
+ "PHS 203|Haemopoiesis and the bone marrow|Sites of blood cell formation": [
+  {
+   "name": "nf-phs203-40-1",
+   "caption": "Where blood cells are made through life"
+  }
+ ],
+ "PHS 203|Haemopoiesis and the bone marrow|Stem cells and cell lineages": [
+  {
+   "name": "nf-phs203-40-2",
+   "caption": "From stem cell to blood cell"
+  }
+ ],
+ "PHS 203|Haemopoiesis and the bone marrow|Growth factors and control of haemopoiesis": [
+  {
+   "name": "nf-phs203-40-3",
+   "caption": "Growth factors and the cells they drive"
+  }
+ ],
+ "PHS 203|Haemopoiesis and the bone marrow|Marrow examination and disorders of marrow failure": [
+  {
+   "name": "nf-phs203-40-4",
+   "caption": "Looking at the marrow"
+  }
+ ],
+ "PHS 203|Red blood cells and erythropoiesis|Structure and normal values of the red cell": [
+  {
+   "name": "nf-phs203-50-1",
+   "caption": "Features of the red cell"
+  }
+ ],
+ "PHS 203|Red blood cells and erythropoiesis|Stages of erythropoiesis": [
+  {
+   "name": "nf-phs203-50-2",
+   "caption": "Stages of red cell development"
+  }
+ ],
+ "PHS 203|Red blood cells and erythropoiesis|Regulation of erythropoiesis by erythropoietin": [
+  {
+   "name": "nf-phs203-50-3",
+   "caption": "Erythropoietin feedback loop"
+  }
+ ],
+ "PHS 203|Red blood cells and erythropoiesis|Normal red cell values and the effect of age and altitude": [
+  {
+   "name": "nf-phs203-50-4",
+   "caption": "What changes the normal haemoglobin"
+  }
+ ],
+ "PHS 203|Clinical Level: Body fluids, plasma and red cells|Fluid compartments and plasma cases": [
+  {
+   "name": "nf-phs203-60-1",
+   "caption": "Body fluid facts for cases"
+  }
+ ],
+ "PHS 203|Clinical Level: Body fluids, plasma and red cells|Red cell cases": [
+  {
+   "name": "nf-phs203-60-2",
+   "caption": "Red cell production and its signals"
+  }
+ ],
+ "PHS 203|Haemoglobin structure and oxygen transport|Structure and types of haemoglobin": [
+  {
+   "name": "nf-phs203-70-1",
+   "caption": "Haemoglobin"
+  }
+ ],
+ "PHS 203|Haemoglobin structure and oxygen transport|The oxygen dissociation curve": [
+  {
+   "name": "nf-phs203-70-2",
+   "caption": "Reading the oxygen dissociation curve"
+  }
+ ],
+ "PHS 203|Haemoglobin structure and oxygen transport|Shifts of the dissociation curve": [
+  {
+   "name": "nf-phs203-70-3",
+   "caption": "Curve shifts and what causes them"
+  }
+ ],
+ "PHS 203|Haemoglobin structure and oxygen transport|Haemoglobin derivatives and abnormal haemoglobins": [
+  {
+   "name": "nf-phs203-70-4",
+   "caption": "Haemoglobin derivatives"
+  }
+ ],
+ "PHS 203|Iron, vitamin B12 and haemoglobin|Iron metabolism": [
+  {
+   "name": "nf-phs203-80-1",
+   "caption": "Iron in the body"
+  }
+ ],
+ "PHS 203|Iron, vitamin B12 and haemoglobin|Vitamin B12 and folate": [
+  {
+   "name": "nf-phs203-80-2",
+   "caption": "Vitamin B12 absorption"
+  }
+ ],
+ "PHS 203|Iron, vitamin B12 and haemoglobin|Haemoglobin synthesis": [
+  {
+   "name": "nf-phs203-80-3",
+   "caption": "Making haemoglobin"
+  }
+ ],
+ "PHS 203|Iron, vitamin B12 and haemoglobin|Other nutritional factors in red cell formation": [
+  {
+   "name": "nf-phs203-80-4",
+   "caption": "Nutrients that support red cells"
+  }
+ ],
+ "PHS 203|RBC breakdown, bilirubin and jaundice|Destruction of red cells": [
+  {
+   "name": "nf-phs203-90-1",
+   "caption": "How red cells are destroyed"
+  }
+ ],
+ "PHS 203|RBC breakdown, bilirubin and jaundice|Bilirubin formation and handling": [
+  {
+   "name": "nf-phs203-90-2",
+   "caption": "Bilirubin pathway"
+  }
+ ],
+ "PHS 203|RBC breakdown, bilirubin and jaundice|Classification of jaundice": [
+  {
+   "name": "nf-phs203-90-3",
+   "caption": "Three types of jaundice"
+  }
+ ],
+ "PHS 203|RBC breakdown, bilirubin and jaundice|Neonatal and inherited jaundice": [
+  {
+   "name": "nf-phs203-90-4",
+   "caption": "Causes of jaundice in babies"
+  }
+ ],
+ "PHS 203|Anaemia and sickle cell disease|Definition and classification of anaemia": [
+  {
+   "name": "nf-phs203-100-1",
+   "caption": "Classifying anaemia by cell size"
+  }
+ ],
+ "PHS 203|Anaemia and sickle cell disease|Effects of anaemia on the body": [
+  {
+   "name": "nf-phs203-100-2",
+   "caption": "Effects of anaemia"
+  }
+ ],
+ "PHS 203|Anaemia and sickle cell disease|Haemolytic anaemias": [
+  {
+   "name": "nf-phs203-100-3",
+   "caption": "Causes of haemolysis"
+  }
+ ],
+ "PHS 203|Anaemia and sickle cell disease|Sickle cell disease and thalassaemia": [
+  {
+   "name": "nf-phs203-100-4",
+   "caption": "How sickle cell disease develops"
+  }
+ ],
+ "PHS 203|Thalassaemia and other haemoglobin disorders|Thalassaemia": [
+  {
+   "name": "nf-phs203-110-1",
+   "caption": "Thalassaemia"
+  }
+ ],
+ "PHS 203|Thalassaemia and other haemoglobin disorders|Other haemoglobin disorders": [
+  {
+   "name": "nf-phs203-110-2",
+   "caption": "Other haemoglobin disorders"
+  }
+ ],
+ "PHS 203|Thalassaemia and other haemoglobin disorders|Features and diagnosis of thalassaemia": [
+  {
+   "name": "nf-phs203-110-3",
+   "caption": "Working up suspected thalassaemia"
+  }
+ ],
+ "PHS 203|Polycythaemia, blood indices and ESR|Polycythaemia": [
+  {
+   "name": "nf-phs203-120-1",
+   "caption": "Types of polycythaemia"
+  }
+ ],
+ "PHS 203|Polycythaemia, blood indices and ESR|Red cell indices and blood count": [
+  {
+   "name": "nf-phs203-120-2",
+   "caption": "Red cell indices"
+  }
+ ],
+ "PHS 203|Polycythaemia, blood indices and ESR|Erythrocyte sedimentation rate": [
+  {
+   "name": "nf-phs203-120-3",
+   "caption": "What the ESR shows"
+  }
+ ],
+ "PHS 203|Polycythaemia, blood indices and ESR|Blood loss and its effects": [
+  {
+   "name": "nf-phs203-120-4",
+   "caption": "Response to acute blood loss"
+  }
+ ],
+ "PHS 203|Clinical Level: Haemoglobin, iron and anaemia|Anaemia cases": [
+  {
+   "name": "nf-phs203-130-1",
+   "caption": "Naming the anaemia from the MCV"
+  }
+ ],
+ "PHS 203|Clinical Level: Haemoglobin, iron and anaemia|Haemoglobin and oxygen carriage cases": [
+  {
+   "name": "nf-phs203-130-2",
+   "caption": "Haemoglobin and iron vocabulary"
+  }
+ ],
+ "PHS 203|White blood cells|Types and normal counts of leucocytes": [
+  {
+   "name": "nf-phs203-140-1",
+   "caption": "The five white cells"
+  }
+ ],
+ "PHS 203|White blood cells|Functions of the granulocytes": [
+  {
+   "name": "nf-phs203-140-2",
+   "caption": "What granulocytes do"
+  }
+ ],
+ "PHS 203|White blood cells|Monocytes, lymphocytes and plasma cells": [
+  {
+   "name": "nf-phs203-140-3",
+   "caption": "Agranulocytes and their descendants"
+  }
+ ],
+ "PHS 203|White blood cells|Leucocytosis and leucopenia": [
+  {
+   "name": "nf-phs203-140-4",
+   "caption": "Which cell is raised and why"
+  }
+ ],
+ "PHS 203|Leukaemias, lymphomas and bone marrow failure|Leukaemias": [
+  {
+   "name": "nf-phs203-150-1",
+   "caption": "Main types of leukaemia"
+  }
+ ],
+ "PHS 203|Leukaemias, lymphomas and bone marrow failure|Lymphomas and marrow failure": [
+  {
+   "name": "nf-phs203-150-2",
+   "caption": "Lymphomas and related disorders"
+  }
+ ],
+ "PHS 203|Leukaemias, lymphomas and bone marrow failure|Diagnosing and treating blood cancers": [
+  {
+   "name": "nf-phs203-150-3",
+   "caption": "Steps in diagnosis"
+  }
+ ],
+ "PHS 203|Phagocytosis and the monocyte-macrophage system|Margination, diapedesis and chemotaxis": [
+  {
+   "name": "nf-phs203-160-1",
+   "caption": "How a neutrophil reaches the injury"
+  }
+ ],
+ "PHS 203|Phagocytosis and the monocyte-macrophage system|Phagocytosis and microbial killing": [
+  {
+   "name": "nf-phs203-160-2",
+   "caption": "Engulf, fuse and kill"
+  }
+ ],
+ "PHS 203|Phagocytosis and the monocyte-macrophage system|The monocyte-macrophage system": [
+  {
+   "name": "nf-phs203-160-3",
+   "caption": "The reticuloendothelial system"
+  }
+ ],
+ "PHS 203|Phagocytosis and the monocyte-macrophage system|Disorders of phagocyte function": [
+  {
+   "name": "nf-phs203-160-4",
+   "caption": "Where phagocyte action fails"
+  }
+ ],
+ "PHS 203|Inflammation and the triple response|Acute inflammation and its cardinal signs": [
+  {
+   "name": "nf-phs203-170-1",
+   "caption": "Five cardinal signs"
+  }
+ ],
+ "PHS 203|Inflammation and the triple response|Chemical mediators of inflammation": [
+  {
+   "name": "nf-phs203-170-2",
+   "caption": "Mediators of inflammation"
+  }
+ ],
+ "PHS 203|Inflammation and the triple response|The triple response of Lewis": [
+  {
+   "name": "nf-phs203-170-3",
+   "caption": "The triple response"
+  }
+ ],
+ "PHS 203|Inflammation and the triple response|Systemic effects and outcome of inflammation": [
+  {
+   "name": "nf-phs203-170-4",
+   "caption": "Systemic effects of inflammation"
+  }
+ ],
+ "PHS 203|Immunity: innate and adaptive|Innate immunity": [
+  {
+   "name": "nf-phs203-180-1",
+   "caption": "Innate defences"
+  }
+ ],
+ "PHS 203|Immunity: innate and adaptive|The complement system": [
+  {
+   "name": "nf-phs203-180-2",
+   "caption": "Complement in outline"
+  }
+ ],
+ "PHS 203|Immunity: innate and adaptive|Antigens, antibodies and immunoglobulins": [
+  {
+   "name": "nf-phs203-180-3",
+   "caption": "Antibody structure and action"
+  }
+ ],
+ "PHS 203|Immunity: innate and adaptive|Primary and secondary responses and acquired immunity": [
+  {
+   "name": "nf-phs203-180-4",
+   "caption": "Primary and secondary responses"
+  }
+ ],
+ "PHS 203|Lymphocytes: cellular and humoral immunity|T and B lymphocyte development": [
+  {
+   "name": "nf-phs203-190-1",
+   "caption": "Where lymphocytes mature"
+  }
+ ],
+ "PHS 203|Lymphocytes: cellular and humoral immunity|Cell-mediated immunity": [
+  {
+   "name": "nf-phs203-190-2",
+   "caption": "Cell-mediated response"
+  }
+ ],
+ "PHS 203|Lymphocytes: cellular and humoral immunity|Humoral immunity": [
+  {
+   "name": "nf-phs203-190-3",
+   "caption": "B cell response"
+  }
+ ],
+ "PHS 203|Lymphocytes: cellular and humoral immunity|Immunological tolerance and the major histocompatibility complex": [
+  {
+   "name": "nf-phs203-190-4",
+   "caption": "Tolerance and HLA"
+  }
+ ],
+ "PHS 203|Clinical Level: White cells and immunity|Infection and inflammation cases": [
+  {
+   "name": "nf-phs203-200-1",
+   "caption": "Reading the white count"
+  }
+ ],
+ "PHS 203|Clinical Level: White cells and immunity|Adaptive immunity cases": [
+  {
+   "name": "nf-phs203-200-2",
+   "caption": "Adaptive immunity cells"
+  }
+ ],
+ "PHS 203|Hypersensitivity and immunodeficiency|Type I hypersensitivity and allergy": [
+  {
+   "name": "nf-phs203-210-1",
+   "caption": "Immediate allergy"
+  }
+ ],
+ "PHS 203|Hypersensitivity and immunodeficiency|Types II, III and IV hypersensitivity": [
+  {
+   "name": "nf-phs203-210-2",
+   "caption": "Hypersensitivity types II to IV"
+  }
+ ],
+ "PHS 203|Hypersensitivity and immunodeficiency|Autoimmune disease": [
+  {
+   "name": "nf-phs203-210-3",
+   "caption": "Autoimmune diseases"
+  }
+ ],
+ "PHS 203|Hypersensitivity and immunodeficiency|Immunodeficiency": [
+  {
+   "name": "nf-phs203-210-4",
+   "caption": "Immunodeficiency"
+  }
+ ],
+ "PHS 203|Platelets and primary haemostasis|Platelet formation and structure": [
+  {
+   "name": "nf-phs203-220-1",
+   "caption": "Making platelets"
+  }
+ ],
+ "PHS 203|Platelets and primary haemostasis|Primary haemostasis": [
+  {
+   "name": "nf-phs203-220-2",
+   "caption": "Forming the platelet plug"
+  }
+ ],
+ "PHS 203|Platelets and primary haemostasis|Platelet disorders": [
+  {
+   "name": "nf-phs203-220-3",
+   "caption": "Causes of low platelets"
+  }
+ ],
+ "PHS 203|Platelets and primary haemostasis|Vascular response and bleeding tests": [
+  {
+   "name": "nf-phs203-220-4",
+   "caption": "Vessels and early tests"
+  }
+ ],
+ "PHS 203|Blood coagulation|Clotting factors": [
+  {
+   "name": "nf-phs203-230-1",
+   "caption": "Clotting factors to remember"
+  }
+ ],
+ "PHS 203|Blood coagulation|Extrinsic, intrinsic and common pathways": [
+  {
+   "name": "nf-phs203-230-2",
+   "caption": "The three pathways"
+  }
+ ],
+ "PHS 203|Blood coagulation|Clot formation and regulation": [
+  {
+   "name": "nf-phs203-230-3",
+   "caption": "Keeping clotting in check"
+  }
+ ],
+ "PHS 203|Blood coagulation|Anticoagulant drugs": [
+  {
+   "name": "nf-phs203-230-4",
+   "caption": "Anticoagulant drugs"
+  }
+ ],
+ "PHS 203|Fibrinolysis, thrombosis and bleeding disorders|Fibrinolysis": [
+  {
+   "name": "nf-phs203-240-1",
+   "caption": "Breaking down a clot"
+  }
+ ],
+ "PHS 203|Fibrinolysis, thrombosis and bleeding disorders|Thrombosis and embolism": [
+  {
+   "name": "nf-phs203-240-2",
+   "caption": "Virchow triad"
+  }
+ ],
+ "PHS 203|Fibrinolysis, thrombosis and bleeding disorders|Inherited bleeding disorders": [
+  {
+   "name": "nf-phs203-240-3",
+   "caption": "Haemophilia"
+  }
+ ],
+ "PHS 203|Fibrinolysis, thrombosis and bleeding disorders|Acquired bleeding disorders": [
+  {
+   "name": "nf-phs203-240-4",
+   "caption": "Acquired causes of bleeding"
+  }
+ ],
+ "PHS 203|Laboratory tests of haemostasis and anticoagulant drugs|Tests of haemostasis": [
+  {
+   "name": "nf-phs203-250-1",
+   "caption": "Tests of haemostasis"
+  }
+ ],
+ "PHS 203|Laboratory tests of haemostasis and anticoagulant drugs|Anticoagulant and antithrombotic drugs": [
+  {
+   "name": "nf-phs203-250-2",
+   "caption": "Anticoagulants and their reversal"
+  }
+ ],
+ "PHS 203|Laboratory tests of haemostasis and anticoagulant drugs|Interpreting coagulation results": [
+  {
+   "name": "nf-phs203-250-3",
+   "caption": "Patterns of abnormal results"
+  }
+ ],
+ "PHS 203|Clinical Level: Haemostasis and clotting|Bleeding cases": [
+  {
+   "name": "nf-phs203-260-1",
+   "caption": "Causes of bleeding in cases"
+  }
+ ],
+ "PHS 203|Clinical Level: Haemostasis and clotting|Thrombosis cases": [
+  {
+   "name": "nf-phs203-260-2",
+   "caption": "From clot to lung"
+  }
+ ],
+ "PHS 203|ABO and Rhesus blood groups|The ABO system": [
+  {
+   "name": "nf-phs203-270-1",
+   "caption": "The ABO groups"
+  }
+ ],
+ "PHS 203|ABO and Rhesus blood groups|ABO inheritance and typing": [
+  {
+   "name": "nf-phs203-270-2",
+   "caption": "Typing a blood group"
+  }
+ ],
+ "PHS 203|ABO and Rhesus blood groups|The Rhesus system": [
+  {
+   "name": "nf-phs203-270-3",
+   "caption": "Rhesus D antigen"
+  }
+ ],
+ "PHS 203|ABO and Rhesus blood groups|Haemolytic disease of the newborn": [
+  {
+   "name": "nf-phs203-270-4",
+   "caption": "Rhesus haemolytic disease"
+  }
+ ],
+ "PHS 203|Blood transfusion and its complications|Blood products and indications": [
+  {
+   "name": "nf-phs203-280-1",
+   "caption": "Blood products"
+  }
+ ],
+ "PHS 203|Blood transfusion and its complications|Transfusion reactions": [
+  {
+   "name": "nf-phs203-280-2",
+   "caption": "Transfusion reactions"
+  }
+ ],
+ "PHS 203|Blood transfusion and its complications|Metabolic and infective complications": [
+  {
+   "name": "nf-phs203-280-3",
+   "caption": "Complications of transfusion"
+  }
+ ],
+ "PHS 203|Blood transfusion and its complications|Safe transfusion practice": [
+  {
+   "name": "nf-phs203-280-4",
+   "caption": "Steps for safe transfusion"
+  }
+ ],
+ "PHS 203|Haemolytic disease of the newborn and Rhesus prophylaxis|How Rhesus disease develops": [
+  {
+   "name": "nf-phs203-290-1",
+   "caption": "Sensitisation step by step"
+  }
+ ],
+ "PHS 203|Haemolytic disease of the newborn and Rhesus prophylaxis|Prevention and treatment": [
+  {
+   "name": "nf-phs203-290-2",
+   "caption": "Rhesus prevention"
+  }
+ ],
+ "PHS 203|Haemolytic disease of the newborn and Rhesus prophylaxis|Neonatal jaundice and antenatal blood tests": [
+  {
+   "name": "nf-phs203-290-3",
+   "caption": "Jaundice in the newborn"
+  }
+ ],
+ "PHS 203|Clinical Level: Blood groups, transfusion and the spleen|Blood group and transfusion cases": [
+  {
+   "name": "nf-phs203-300-1",
+   "caption": "Blood group case points"
+  }
+ ],
+ "PHS 203|Clinical Level: Blood groups, transfusion and the spleen|Spleen and lymph cases": [
+  {
+   "name": "nf-phs203-300-2",
+   "caption": "Spleen facts for cases"
+  }
+ ],
+ "PHS 203|Spleen, reticuloendothelial system and lymphatics|The spleen": [
+  {
+   "name": "nf-phs203-310-1",
+   "caption": "Red pulp and white pulp"
+  }
+ ],
+ "PHS 203|Spleen, reticuloendothelial system and lymphatics|Lymph and lymphatic vessels": [
+  {
+   "name": "nf-phs203-310-2",
+   "caption": "Lymph drainage"
+  }
+ ],
+ "PHS 203|Spleen, reticuloendothelial system and lymphatics|Lymph nodes and the reticuloendothelial system": [
+  {
+   "name": "nf-phs203-310-3",
+   "caption": "Lymph through a node"
+  }
+ ],
+ "PHS 203|Spleen, reticuloendothelial system and lymphatics|Leukaemia and lymphoma": [
+  {
+   "name": "nf-phs203-310-4",
+   "caption": "Leukaemia and lymphoma"
+  }
+ ],
+ "PHS 203|Blood volume and its regulation|Blood volume and its measurement": [
+  {
+   "name": "nf-phs203-320-1",
+   "caption": "Measuring blood volume"
+  }
+ ],
+ "PHS 203|Blood volume and its regulation|Haematocrit and blood viscosity": [
+  {
+   "name": "nf-phs203-320-2",
+   "caption": "Haematocrit"
+  }
+ ],
+ "PHS 203|Blood volume and its regulation|Control of blood volume": [
+  {
+   "name": "nf-phs203-320-3",
+   "caption": "Controlling blood volume"
+  }
+ ],
+ "PHS 203|Haemopoietic stem cells and transplantation|Haemopoietic stem cells": [
+  {
+   "name": "nf-phs203-330-1",
+   "caption": "Stem cell lineage"
+  }
+ ],
+ "PHS 203|Haemopoietic stem cells and transplantation|Bone marrow and stem cell transplantation": [
+  {
+   "name": "nf-phs203-330-2",
+   "caption": "Transplant types and sources"
+  }
+ ],
+ "PHS 203|Haemopoietic stem cells and transplantation|Complications of transplantation": [
+  {
+   "name": "nf-phs203-330-3",
+   "caption": "Transplant complications"
+  }
+ ]
+}
