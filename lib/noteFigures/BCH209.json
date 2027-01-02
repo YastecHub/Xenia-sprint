@@ -1,1 +1,666 @@
-{}
+{
+ "BCH 209|Introduction to lipids: definition and classification|Classes of lipids": [
+  {
+   "name": "nf-bch209-lipid-classes",
+   "caption": "Simple, compound and derived lipids"
+  }
+ ],
+ "BCH 209|Introduction to lipids: definition and classification|Functions of lipids in the body": [
+  {
+   "name": "nf-bch209-lipid-functions",
+   "caption": "Main functions of lipids"
+  }
+ ],
+ "BCH 209|Fatty acids: structure and nomenclature|Structure of a fatty acid": [
+  {
+   "name": "nf-bch209-fa-structure",
+   "caption": "Carboxyl end, chain and omega end"
+  },
+  {
+   "name": "nf-bch209-fa-chainlength",
+   "caption": "Short, medium, long and very-long-chain fatty acids"
+  }
+ ],
+ "BCH 209|Fatty acids: structure and nomenclature|Naming fatty acids": [
+  {
+   "name": "nf-bch209-fa-naming",
+   "caption": "Carbons, double bonds and omega family"
+  }
+ ],
+ "BCH 209|Fatty acids: structure and nomenclature|Common saturated fatty acids and melting point": [
+  {
+   "name": "nf-bch209-saturated-fa",
+   "caption": "Saturated fatty acids by number of carbons"
+  }
+ ],
+ "BCH 209|Unsaturated fatty acids, cis and trans isomers|Monounsaturated and polyunsaturated fatty acids": [
+  {
+   "name": "nf-bch209-mufa-pufa",
+   "caption": "MUFA and PUFA examples"
+  }
+ ],
+ "BCH 209|Unsaturated fatty acids, cis and trans isomers|Cis and trans isomerism": [
+  {
+   "name": "nf-bch209-cis-trans",
+   "caption": "Kinked cis chains and straighter trans chains"
+  }
+ ],
+ "BCH 209|Unsaturated fatty acids, cis and trans isomers|Unsaturation, fluidity and health": [
+  {
+   "name": "nf-bch209-unsat-health",
+   "caption": "Effects of cis, trans and saturated fat"
+  }
+ ],
+ "BCH 209|Triacylglycerols: structure and properties|Structure of triacylglycerol": [
+  {
+   "name": "nf-bch209-tag-structure",
+   "caption": "Glycerol with three fatty acids"
+  }
+ ],
+ "BCH 209|Triacylglycerols: structure and properties|Chemical reactions of fats": [
+  {
+   "name": "nf-bch209-fat-reactions",
+   "caption": "Hydrolysis, saponification, hydrogenation and rancidity"
+  }
+ ],
+ "BCH 209|Triacylglycerols: structure and properties|Fat constants: acid, saponification and iodine values": [
+  {
+   "name": "nf-bch209-fat-values",
+   "caption": "What acid, saponification, iodine and peroxide values show"
+  }
+ ],
+ "BCH 209|Phospholipids: glycerophospholipids and sphingomyelin|Glycerophospholipid structure": [
+  {
+   "name": "nf-bch209-gpl-structure",
+   "caption": "Glycerol, two fatty acids, phosphate and head group"
+  },
+  {
+   "name": "nf-bch209-gpl-heads",
+   "caption": "Names of the main glycerophospholipids"
+  }
+ ],
+ "BCH 209|Phospholipids: glycerophospholipids and sphingomyelin|Sphingomyelin and amphipathic behaviour": [
+  {
+   "name": "nf-bch209-sphingomyelin",
+   "caption": "Sphingosine, ceramide and sphingomyelin"
+  }
+ ],
+ "BCH 209|Phospholipids: glycerophospholipids and sphingomyelin|Digestion and functions of phospholipids": [
+  {
+   "name": "nf-bch209-plase-sites",
+   "caption": "Phospholipases A1, A2, C and D"
+  }
+ ],
+ "BCH 209|Clinical Level: Lipid structure, classes and fatty acids|Case review: Introduction to lipids: definition and classification and Fatty acids: structure and nomenclature": [
+  {
+   "name": "nf-bch209-recap-classes-fa",
+   "caption": "Quick recap of classes and fatty acid naming"
+  }
+ ],
+ "BCH 209|Clinical Level: Lipid structure, classes and fatty acids|Case review: Unsaturated fatty acids, cis and trans isomers and Triacylglycerols: structure and properties": [
+  {
+   "name": "nf-bch209-recap-unsat-tag",
+   "caption": "Quick recap of cis/trans and triacylglycerol"
+  }
+ ],
+ "BCH 209|Clinical Level: Lipid structure, classes and fatty acids|Case review: Phospholipids: glycerophospholipids and sphingomyelin": [
+  {
+   "name": "nf-bch209-recap-phospholipids",
+   "caption": "Quick recap of phospholipid structure and enzymes"
+  }
+ ],
+ "BCH 209|Glycolipids and sphingolipids|Cerebrosides and sulphatides": [
+  {
+   "name": "nf-bch209-cerebroside-sulphatide",
+   "caption": "Building cerebrosides and sulphatides from ceramide"
+  }
+ ],
+ "BCH 209|Glycolipids and sphingolipids|Gangliosides and cell recognition": [
+  {
+   "name": "nf-bch209-gangliosides",
+   "caption": "Gangliosides, Tay-Sachs, cholera and ABO groups"
+  }
+ ],
+ "BCH 209|Glycolipids and sphingolipids|Sphingolipid synthesis and breakdown": [
+  {
+   "name": "nf-bch209-sphingolipid-synthesis",
+   "caption": "Made from serine and palmitoyl CoA, broken down in lysosomes"
+  }
+ ],
+ "BCH 209|Cholesterol and steroids: structure|The steroid nucleus and cholesterol": [
+  {
+   "name": "nf-bch209-cholesterol-structure",
+   "caption": "Four rings, C3 hydroxyl and side chain"
+  }
+ ],
+ "BCH 209|Cholesterol and steroids: structure|Sources, distribution and excretion of cholesterol": [
+  {
+   "name": "nf-bch209-cholesterol-balance",
+   "caption": "Sources, absorption and excretion of cholesterol"
+  }
+ ],
+ "BCH 209|Cholesterol and steroids: structure|Steroid derivatives": [
+  {
+   "name": "nf-bch209-steroid-derivatives",
+   "caption": "Steroid hormones, bile acids and vitamin D from cholesterol"
+  }
+ ],
+ "BCH 209|Lipids in biological membranes|The fluid mosaic model": [
+  {
+   "name": "nf-bch209-fluid-mosaic",
+   "caption": "Bilayer with integral and peripheral proteins"
+  }
+ ],
+ "BCH 209|Lipids in biological membranes|Membrane fluidity and asymmetry": [
+  {
+   "name": "nf-bch209-fluidity-asymmetry",
+   "caption": "What changes fluidity and which lipids sit on which face"
+  }
+ ],
+ "BCH 209|Lipids in biological membranes|Membrane lipids and disease": [
+  {
+   "name": "nf-bch209-membrane-disease",
+   "caption": "Diseases linked to membrane lipids"
+  }
+ ],
+ "BCH 209|Triglycerides, phospholipids and glycolipids|Synthesis and storage of triglyceride": [
+  {
+   "name": "nf-bch209-tg-synthesis",
+   "caption": "Glycerol 3-phosphate to triglyceride"
+  }
+ ],
+ "BCH 209|Triglycerides, phospholipids and glycolipids|Phospholipids": [
+  {
+   "name": "nf-bch209-phospholipid-routes",
+   "caption": "Routes and roles of the main phospholipids"
+  }
+ ],
+ "BCH 209|Triglycerides, phospholipids and glycolipids|Sphingolipids and glycolipids": [
+  {
+   "name": "nf-bch209-sphingolipid-family",
+   "caption": "Ceramide-based lipids and their sugars"
+  }
+ ],
+ "BCH 209|Laboratory tests for lipids|Qualitative tests": [
+  {
+   "name": "nf-bch209-qualitative-tests",
+   "caption": "Qualitative tests and what they show"
+  }
+ ],
+ "BCH 209|Laboratory tests for lipids|Separation and analysis": [
+  {
+   "name": "nf-bch209-separation",
+   "caption": "Extraction, chromatography and electrophoresis"
+  }
+ ],
+ "BCH 209|Laboratory tests for lipids|Clinical lipid measurements": [
+  {
+   "name": "nf-bch209-lipid-measurements",
+   "caption": "Methods, the Friedewald equation and fasting"
+  }
+ ],
+ "BCH 209|Lipid storage diseases and sphingolipidoses|Lysosomal storage of lipids": [
+  {
+   "name": "nf-bch209-lysosomal-storage",
+   "caption": "How a missing enzyme causes storage disease"
+  }
+ ],
+ "BCH 209|Lipid storage diseases and sphingolipidoses|Tay-Sachs, Gaucher and Niemann-Pick diseases": [
+  {
+   "name": "nf-bch209-tay-gaucher-np",
+   "caption": "Enzyme, stored lipid and features"
+  }
+ ],
+ "BCH 209|Lipid storage diseases and sphingolipidoses|Fabry, Krabbe and metachromatic leukodystrophy": [
+  {
+   "name": "nf-bch209-fabry-krabbe-mld",
+   "caption": "Enzyme, stored lipid and features"
+  }
+ ],
+ "BCH 209|Clinical Level: Cholesterol, membranes, laboratory tests and lipid storage diseases|Case review: Glycolipids and sphingolipids": [
+  {
+   "name": "nf-bch209-recap-glycolipids",
+   "caption": "Quick recap of cerebrosides, gangliosides and synthesis"
+  }
+ ],
+ "BCH 209|Clinical Level: Cholesterol, membranes, laboratory tests and lipid storage diseases|Case review: Lipids in biological membranes": [
+  {
+   "name": "nf-bch209-recap-membranes",
+   "caption": "Quick recap of the fluid mosaic model and fluidity"
+  }
+ ],
+ "BCH 209|Clinical Level: Cholesterol, membranes, laboratory tests and lipid storage diseases|Case review: Lipid storage diseases and sphingolipidoses": [
+  {
+   "name": "nf-bch209-recap-storage",
+   "caption": "Quick recap of four storage diseases"
+  }
+ ],
+ "BCH 209|Dietary lipids: digestion and absorption|Classification and functions of lipids": [
+  {
+   "name": "nf-bch209-dietary-lipid-classes",
+   "caption": "Lipid groups and what fat is for"
+  }
+ ],
+ "BCH 209|Dietary lipids: digestion and absorption|Digestion of dietary lipids": [
+  {
+   "name": "nf-bch209-fat-digestion",
+   "caption": "Enzymes and bile salts acting on dietary fat"
+  }
+ ],
+ "BCH 209|Dietary lipids: digestion and absorption|Absorption: micelles, chylomicron assembly and bile salt cycling": [
+  {
+   "name": "nf-bch209-fat-absorption",
+   "caption": "Micelles, chylomicrons and the bile salt cycle"
+  }
+ ],
+ "BCH 209|Dietary lipids: digestion and absorption|Disorders of lipid digestion and absorption": [
+  {
+   "name": "nf-bch209-fat-malabsorption",
+   "caption": "Causes and features of steatorrhoea"
+  }
+ ],
+ "BCH 209|Lipoproteins and their metabolism|Lipoprotein structure and classes": [
+  {
+   "name": "nf-bch209-lipoprotein-classes",
+   "caption": "Main apolipoprotein of each class"
+  }
+ ],
+ "BCH 209|Lipoproteins and their metabolism|Exogenous pathway: chylomicron metabolism": [
+  {
+   "name": "nf-bch209-exogenous-pathway",
+   "caption": "From gut to liver"
+  }
+ ],
+ "BCH 209|Lipoproteins and their metabolism|Endogenous pathway: VLDL, IDL and LDL": [
+  {
+   "name": "nf-bch209-endogenous-pathway",
+   "caption": "Liver-made lipoproteins and the LDL receptor"
+  }
+ ],
+ "BCH 209|Lipoproteins and their metabolism|HDL and reverse cholesterol transport": [
+  {
+   "name": "nf-bch209-hdl-rct",
+   "caption": "HDL returning cholesterol to the liver"
+  }
+ ],
+ "BCH 209|Clinical correlates: dyslipidaemias and lipid disorders|Primary hypercholesterolaemia and atherosclerosis": [
+  {
+   "name": "nf-bch209-familial-hypercholesterolaemia",
+   "caption": "Type IIa: causes, signs and treatment"
+  },
+  {
+   "name": "nf-bch209-atherosclerosis-steps",
+   "caption": "Response to injury in the artery wall"
+  }
+ ],
+ "BCH 209|Clinical correlates: dyslipidaemias and lipid disorders|Hypertriglyceridaemia and mixed dyslipidaemias": [
+  {
+   "name": "nf-bch209-fredrickson",
+   "caption": "Which lipoprotein is raised in each type"
+  },
+  {
+   "name": "nf-bch209-secondary-dyslipidaemia",
+   "caption": "Conditions and drugs that disturb lipids"
+  }
+ ],
+ "BCH 209|Clinical correlates: dyslipidaemias and lipid disorders|Other lipid disorders: sphingolipidoses and lysosomal storage": [
+  {
+   "name": "nf-bch209-sphingolipidoses-table",
+   "caption": "Enzyme defect and stored lipid"
+  }
+ ],
+ "BCH 209|Clinical correlates: dyslipidaemias and lipid disorders|Lipid disorders of the liver, fat metabolism and obesity": [
+  {
+   "name": "nf-bch209-liver-fat-obesity",
+   "caption": "Main points of each condition"
+  }
+ ],
+ "BCH 209|The lipid profile in diagnosis and treatment|Measuring the lipid profile": [
+  {
+   "name": "nf-bch209-lipid-profile-measure",
+   "caption": "Components of the panel and the LDL calculation"
+  }
+ ],
+ "BCH 209|The lipid profile in diagnosis and treatment|Reference ranges, targets and risk assessment": [
+  {
+   "name": "nf-bch209-lipid-targets",
+   "caption": "Adult targets in mmol/L"
+  }
+ ],
+ "BCH 209|The lipid profile in diagnosis and treatment|Treatment: lifestyle and drugs": [
+  {
+   "name": "nf-bch209-lipid-drugs",
+   "caption": "Effect of each drug group"
+  }
+ ],
+ "BCH 209|The lipid profile in diagnosis and treatment|Using the lipid profile in diagnosis and follow-up": [
+  {
+   "name": "nf-bch209-lipid-patterns",
+   "caption": "What each pattern suggests"
+  }
+ ],
+ "BCH 209|Clinical Level: Dietary lipids, lipoproteins and dyslipidaemia|Case review: Dietary lipids: digestion and absorption": [
+  {
+   "name": "nf-bch209-recap-digestion",
+   "caption": "Quick recap of fat digestion"
+  }
+ ],
+ "BCH 209|Clinical Level: Dietary lipids, lipoproteins and dyslipidaemia|Case review: Clinical correlates: dyslipidaemias and lipid disorders": [
+  {
+   "name": "nf-bch209-recap-dyslipidaemia",
+   "caption": "Quick recap of dyslipidaemia"
+  }
+ ],
+ "BCH 209|Clinical Level: Dietary lipids, lipoproteins and dyslipidaemia|Case review: Fatty acids and the mobilisation of stored fat": [
+  {
+   "name": "nf-bch209-recap-mobilisation",
+   "caption": "Quick recap of lipolysis and fatty acid entry to mitochondria"
+  }
+ ],
+ "BCH 209|Fatty acids and the mobilisation of stored fat|Structure and naming of fatty acids": [
+  {
+   "name": "nf-bch209-fa-saturation",
+   "caption": "Saturation, shape and essential fatty acids"
+  }
+ ],
+ "BCH 209|Fatty acids and the mobilisation of stored fat|Lipolysis in adipose tissue": [
+  {
+   "name": "nf-bch209-lipolysis-steps",
+   "caption": "Three lipases and hormone control"
+  }
+ ],
+ "BCH 209|Fatty acids and the mobilisation of stored fat|Activation and transport into mitochondria": [
+  {
+   "name": "nf-bch209-carnitine-shuttle",
+   "caption": "Getting long chain fatty acids into mitochondria"
+  }
+ ],
+ "BCH 209|Beta-oxidation of fatty acids|The steps of beta-oxidation": [
+  {
+   "name": "nf-bch209-beta-oxidation-cycle",
+   "caption": "Four steps in the mitochondrial matrix"
+  }
+ ],
+ "BCH 209|Beta-oxidation of fatty acids|Energy yield of fatty acid oxidation": [
+  {
+   "name": "nf-bch209-palmitate-atp",
+   "caption": "Counting the yield of a 16-carbon fatty acid"
+  }
+ ],
+ "BCH 209|Beta-oxidation of fatty acids|Special oxidation pathways and disorders": [
+  {
+   "name": "nf-bch209-special-oxidation",
+   "caption": "Extra enzymes for unusual fatty acids"
+  }
+ ],
+ "BCH 209|Odd-chain, branched-chain and peroxisomal fatty acid oxidation|Odd-chain fatty acids and propionyl CoA": [
+  {
+   "name": "nf-bch209-propionyl-route",
+   "caption": "Three steps into the citric acid cycle"
+  }
+ ],
+ "BCH 209|Odd-chain, branched-chain and peroxisomal fatty acid oxidation|Alpha-oxidation and Refsum disease": [
+  {
+   "name": "nf-bch209-alpha-oxidation",
+   "caption": "Why phytanic acid needs a detour"
+  }
+ ],
+ "BCH 209|Odd-chain, branched-chain and peroxisomal fatty acid oxidation|Peroxisomal oxidation and its disorders": [
+  {
+   "name": "nf-bch209-peroxisomal-oxidation",
+   "caption": "Very long chain fatty acids and X-linked adrenoleukodystrophy"
+  }
+ ],
+ "BCH 209|Ketone bodies: ketogenesis and ketoacidosis|Synthesis of ketone bodies": [
+  {
+   "name": "nf-bch209-ketogenesis-pathway",
+   "caption": "Liver mitochondria pathway"
+  }
+ ],
+ "BCH 209|Ketone bodies: ketogenesis and ketoacidosis|Use of ketone bodies by tissues": [
+  {
+   "name": "nf-bch209-ketone-use",
+   "caption": "Tissues that can and cannot burn ketones"
+  }
+ ],
+ "BCH 209|Ketone bodies: ketogenesis and ketoacidosis|Ketoacidosis": [
+  {
+   "name": "nf-bch209-ketoacidosis-features",
+   "caption": "Features and treatment"
+  }
+ ],
+ "BCH 209|Fatty acid synthesis|Acetyl CoA carboxylase and the synthesis pathway": [
+  {
+   "name": "nf-bch209-fa-synthesis",
+   "caption": "Citrate shuttle, malonyl CoA and fatty acid synthase"
+  }
+ ],
+ "BCH 209|Fatty acid synthesis|Regulation of fatty acid synthesis": [
+  {
+   "name": "nf-bch209-fa-synthesis-control",
+   "caption": "Hormones and feedback signals"
+  }
+ ],
+ "BCH 209|Fatty acid synthesis|Comparing synthesis with oxidation": [
+  {
+   "name": "nf-bch209-synthesis-vs-oxidation",
+   "caption": "Side-by-side comparison"
+  }
+ ],
+ "BCH 209|Triacylglycerol synthesis and glycerol metabolism|Sources of glycerol 3-phosphate": [
+  {
+   "name": "nf-bch209-glycerol-phosphate-sources",
+   "caption": "Liver versus fat cells"
+  }
+ ],
+ "BCH 209|Triacylglycerol synthesis and glycerol metabolism|The glycerol phosphate pathway": [
+  {
+   "name": "nf-bch209-glycerol-phosphate-pathway",
+   "caption": "Endoplasmic reticulum route to triacylglycerol"
+  }
+ ],
+ "BCH 209|Triacylglycerol synthesis and glycerol metabolism|The monoacylglycerol pathway and regulation": [
+  {
+   "name": "nf-bch209-mag-pathway",
+   "caption": "Rebuilding fat in the intestinal cell"
+  }
+ ],
+ "BCH 209|Clinical Level: Fat oxidation, ketones and lipid synthesis|Case review: Beta-oxidation of fatty acids": [
+  {
+   "name": "nf-bch209-recap-oxidation",
+   "caption": "Quick recap of the four steps"
+  }
+ ],
+ "BCH 209|Clinical Level: Fat oxidation, ketones and lipid synthesis|Case review: Ketone bodies: ketogenesis and ketoacidosis": [
+  {
+   "name": "nf-bch209-recap-ketones",
+   "caption": "Quick recap of ketogenesis enzymes"
+  }
+ ],
+ "BCH 209|Clinical Level: Fat oxidation, ketones and lipid synthesis|Case review: Triglycerides, phospholipids and glycolipids": [
+  {
+   "name": "nf-bch209-recap-tg-synthesis",
+   "caption": "Quick recap of the storage pathway"
+  }
+ ],
+ "BCH 209|Adipose tissue: white and brown fat|White adipose tissue": [
+  {
+   "name": "nf-bch209-white-fat",
+   "caption": "Where fat sits and how the store grows"
+  }
+ ],
+ "BCH 209|Adipose tissue: white and brown fat|Adipokines": [
+  {
+   "name": "nf-bch209-adipokines",
+   "caption": "Hormones released by fat tissue"
+  }
+ ],
+ "BCH 209|Adipose tissue: white and brown fat|Brown adipose tissue and thermogenesis": [
+  {
+   "name": "nf-bch209-brown-fat",
+   "caption": "Uncoupling protein 1 and non-shivering thermogenesis"
+  }
+ ],
+ "BCH 209|Phospholipid synthesis and lung surfactant|Synthesis of phosphatidylcholine and phosphatidylethanolamine": [
+  {
+   "name": "nf-bch209-kennedy-pathway",
+   "caption": "CDP-choline route to phosphatidylcholine"
+  }
+ ],
+ "BCH 209|Phospholipid synthesis and lung surfactant|Phosphatidylinositol and cardiolipin": [
+  {
+   "name": "nf-bch209-pi-cardiolipin",
+   "caption": "Lipid-activated synthesis and PIP2 signalling"
+  }
+ ],
+ "BCH 209|Phospholipid synthesis and lung surfactant|Lung surfactant and respiratory distress": [
+  {
+   "name": "nf-bch209-surfactant",
+   "caption": "Why premature infants struggle to breathe"
+  }
+ ],
+ "BCH 209|Cholesterol synthesis and its regulation|The pathway of cholesterol synthesis": [
+  {
+   "name": "nf-bch209-cholesterol-synthesis",
+   "caption": "From acetyl CoA to cholesterol"
+  }
+ ],
+ "BCH 209|Cholesterol synthesis and its regulation|Regulation of HMG CoA reductase": [
+  {
+   "name": "nf-bch209-hmgcoa-control",
+   "caption": "Sterols, hormones and statins"
+  }
+ ],
+ "BCH 209|Cholesterol synthesis and its regulation|Fates of cholesterol": [
+  {
+   "name": "nf-bch209-cholesterol-fates",
+   "caption": "What cholesterol becomes"
+  }
+ ],
+ "BCH 209|Bile acids, bile salts and the enterohepatic circulation|Synthesis of bile acids": [
+  {
+   "name": "nf-bch209-bile-acid-synthesis",
+   "caption": "From cholesterol to conjugated and secondary bile acids"
+  }
+ ],
+ "BCH 209|Bile acids, bile salts and the enterohepatic circulation|The enterohepatic circulation": [
+  {
+   "name": "nf-bch209-enterohepatic",
+   "caption": "Recycling bile salts between gut and liver"
+  }
+ ],
+ "BCH 209|Bile acids, bile salts and the enterohepatic circulation|Gallstones and cholestasis": [
+  {
+   "name": "nf-bch209-gallstones-cholestasis",
+   "caption": "Stone types, signs and treatment"
+  }
+ ],
+ "BCH 209|Essential fatty acids and eicosanoids|Polyunsaturated fatty acid families": [
+  {
+   "name": "nf-bch209-pufa-families",
+   "caption": "Parent fatty acids and their products"
+  }
+ ],
+ "BCH 209|Essential fatty acids and eicosanoids|Prostaglandins, thromboxanes and leukotrienes": [
+  {
+   "name": "nf-bch209-eicosanoid-pathways",
+   "caption": "Two routes from arachidonic acid"
+  }
+ ],
+ "BCH 209|Essential fatty acids and eicosanoids|Aspirin, NSAIDs and the clinical picture": [
+  {
+   "name": "nf-bch209-nsaid-effects",
+   "caption": "How blocking cyclooxygenase helps and harms"
+  }
+ ],
+ "BCH 209|Clinical Level: Phospholipid, cholesterol and bile acid metabolism|Case review: Triglycerides, phospholipids and glycolipids": [
+  {
+   "name": "nf-bch209-recap-tg-phospholipid",
+   "caption": "Quick recap of synthesis and membrane lipids"
+  }
+ ],
+ "BCH 209|Clinical Level: Phospholipid, cholesterol and bile acid metabolism|Case review: Cholesterol synthesis and its regulation": [
+  {
+   "name": "nf-bch209-recap-cholesterol",
+   "caption": "Quick recap of the pathway and drug targets"
+  }
+ ],
+ "BCH 209|Clinical Level: Phospholipid, cholesterol and bile acid metabolism|Case review: Bile acids, bile salts and the enterohepatic circulation": [
+  {
+   "name": "nf-bch209-recap-bile",
+   "caption": "Quick recap of bile salt handling"
+  }
+ ],
+ "BCH 209|Hormonal regulation of lipid metabolism|Insulin and glucagon": [
+  {
+   "name": "nf-bch209-insulin-glucagon-lipids",
+   "caption": "Opposite hormone effects"
+  }
+ ],
+ "BCH 209|Hormonal regulation of lipid metabolism|Acetyl CoA carboxylase, malonyl CoA and AMPK": [
+  {
+   "name": "nf-bch209-malonyl-ampk",
+   "caption": "Reciprocal control of synthesis and oxidation"
+  }
+ ],
+ "BCH 209|Hormonal regulation of lipid metabolism|Metabolic states: fed, fasting and starvation": [
+  {
+   "name": "nf-bch209-metabolic-states",
+   "caption": "Stages of fuel use"
+  }
+ ],
+ "BCH 209|Lipids and atherosclerosis|Development of an atherosclerotic plaque": [
+  {
+   "name": "nf-bch209-plaque-stages",
+   "caption": "From injury to rupture"
+  }
+ ],
+ "BCH 209|Lipids and atherosclerosis|Risk factors": [
+  {
+   "name": "nf-bch209-ascvd-risk",
+   "caption": "Modifiable and fixed risks"
+  }
+ ],
+ "BCH 209|Lipids and atherosclerosis|Clinical consequences and prevention": [
+  {
+   "name": "nf-bch209-ascvd-outcomes",
+   "caption": "Where plaques cause disease"
+  }
+ ],
+ "BCH 209|Lipid-lowering drugs and dietary management|Statins": [
+  {
+   "name": "nf-bch209-statin-action",
+   "caption": "Mechanism, examples and adverse effects"
+  }
+ ],
+ "BCH 209|Lipid-lowering drugs and dietary management|Fibrates, ezetimibe, resins, niacin and PCSK9 inhibitors": [
+  {
+   "name": "nf-bch209-other-drugs-table",
+   "caption": "What each group targets"
+  }
+ ],
+ "BCH 209|Lipid-lowering drugs and dietary management|Diet and lifestyle in dyslipidaemia": [
+  {
+   "name": "nf-bch209-diet-lifestyle",
+   "caption": "What lowers LDL and triglyceride"
+  }
+ ],
+ "BCH 209|Integration of lipid metabolism, obesity and metabolic syndrome|Fed and fasting states": [
+  {
+   "name": "nf-bch209-fed-fast-integration",
+   "caption": "Organ roles in each state"
+  }
+ ],
+ "BCH 209|Integration of lipid metabolism, obesity and metabolic syndrome|Obesity": [
+  {
+   "name": "nf-bch209-obesity-measures",
+   "caption": "BMI and waist cut-offs"
+  }
+ ],
+ "BCH 209|Integration of lipid metabolism, obesity and metabolic syndrome|Metabolic syndrome and fatty liver": [
+  {
+   "name": "nf-bch209-metabolic-syndrome",
+   "caption": "Definition and linked conditions"
+  }
+ ]
+}
