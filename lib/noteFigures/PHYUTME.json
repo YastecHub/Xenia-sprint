@@ -1,1 +1,740 @@
-{}
+{
+  "PHY UTME|Measurements and units|Errors, accuracy, density and relative density": [
+    {
+      "name": "nf-utme-phy-accuracy",
+      "caption": "Accuracy is closeness to truth; precision is closeness together"
+    }
+  ],
+  "PHY UTME|Measurements and units|Measuring length, mass and time": [
+    {
+      "name": "nf-utme-phy-vernier",
+      "caption": "Vernier reading = main scale + coinciding division"
+    }
+  ],
+  "PHY UTME|Measurements and units|Physical quantities, units and dimensions": [
+    {
+      "name": "nf-utme-phy-units-si",
+      "caption": "Seven base quantities build all the others"
+    }
+  ],
+  "PHY UTME|Scalars and vectors|Adding vectors: resultant": [
+    {
+      "name": "nf-utme-phy-parallelogram",
+      "caption": "Parallelogram law: the diagonal is the resultant"
+    }
+  ],
+  "PHY UTME|Scalars and vectors|Resolution of vectors and relative velocity": [
+    {
+      "name": "nf-utme-phy-resolution",
+      "caption": "One vector split into two perpendicular components"
+    }
+  ],
+  "PHY UTME|Scalars and vectors|Scalar and vector quantities": [
+    {
+      "name": "nf-utme-phy-distance-displacement",
+      "caption": "Distance follows the path; displacement is the straight line"
+    }
+  ],
+  "PHY UTME|Motion: speed, velocity and acceleration|Describing motion and motion graphs": [
+    {
+      "name": "nf-utme-phy-vt-graph",
+      "caption": "Slope gives acceleration; area gives distance"
+    }
+  ],
+  "PHY UTME|Motion: speed, velocity and acceleration|Equations of uniformly accelerated motion": [
+    {
+      "name": "nf-utme-phy-equations",
+      "caption": "Three equations for constant acceleration"
+    }
+  ],
+  "PHY UTME|Motion: speed, velocity and acceleration|Newton's laws, momentum and impulse": [
+    {
+      "name": "nf-utme-phy-collision",
+      "caption": "Momentum is the same before and after a collision"
+    }
+  ],
+  "PHY UTME|Projectiles, circular and simple harmonic motion|Circular motion": [
+    {
+      "name": "nf-utme-phy-circular",
+      "caption": "Velocity is tangential, force points to the centre"
+    }
+  ],
+  "PHY UTME|Projectiles, circular and simple harmonic motion|Projectile motion": [
+    {
+      "name": "nf-utme-phy-projectile",
+      "caption": "Horizontal velocity stays; gravity changes the vertical"
+    }
+  ],
+  "PHY UTME|Projectiles, circular and simple harmonic motion|Simple harmonic motion": [
+    {
+      "name": "nf-utme-phy-shm",
+      "caption": "Pendulum: fastest at the centre, at rest at the ends"
+    }
+  ],
+  "PHY UTME|Gravitational field|Newton's law of universal gravitation": [
+    {
+      "name": "nf-utme-phy-gravitation",
+      "caption": "Two masses attract each other equally"
+    }
+  ],
+  "PHY UTME|Gravitational field|Potential, escape velocity and satellites": [
+    {
+      "name": "nf-utme-phy-orbit",
+      "caption": "Faster launches go farther, then orbit, then escape"
+    }
+  ],
+  "PHY UTME|Gravitational field|Variation of g, mass and weight": [
+    {
+      "name": "nf-utme-phy-g-variation",
+      "caption": "g is strongest at the surface, larger at the poles"
+    }
+  ],
+  "PHY UTME|Equilibrium of forces|Centre of gravity and stability": [
+    {
+      "name": "nf-utme-phy-stability",
+      "caption": "Stable, unstable and neutral equilibrium"
+    }
+  ],
+  "PHY UTME|Equilibrium of forces|Couples and conditions for equilibrium": [
+    {
+      "name": "nf-utme-phy-couple",
+      "caption": "A couple turns a body without moving it along"
+    }
+  ],
+  "PHY UTME|Equilibrium of forces|Moments and the principle of moments": [
+    {
+      "name": "nf-utme-phy-moments",
+      "caption": "Clockwise moments equal anticlockwise moments"
+    }
+  ],
+  "PHY UTME|Work, energy and power|Energy and its conservation": [
+    {
+      "name": "nf-utme-phy-energy-fall",
+      "caption": "Potential energy turns into kinetic energy in a fall"
+    }
+  ],
+  "PHY UTME|Work, energy and power|Power and efficiency": [
+    {
+      "name": "nf-utme-phy-efficiency",
+      "caption": "Useful output is always less than the input"
+    }
+  ],
+  "PHY UTME|Work, energy and power|Work": [
+    {
+      "name": "nf-utme-phy-work",
+      "caption": "Only the part of the force along the motion does work"
+    }
+  ],
+  "PHY UTME|Friction|Friction on an inclined plane, uses and reduction": [
+    {
+      "name": "nf-utme-phy-incline",
+      "caption": "Forces on a block resting on a slope"
+    }
+  ],
+  "PHY UTME|Friction|Nature and laws of friction": [
+    {
+      "name": "nf-utme-phy-friction-graph",
+      "caption": "Friction rises to a limit, then drops a little on sliding"
+    }
+  ],
+  "PHY UTME|Friction|Viscosity and terminal velocity": [
+    {
+      "name": "nf-utme-phy-terminal",
+      "caption": "Speed levels off when drag and upthrust balance weight"
+    }
+  ],
+  "PHY UTME|Simple machines|Levers, pulleys and inclined plane": [
+    {
+      "name": "nf-utme-phy-levers",
+      "caption": "Three classes of lever"
+    }
+  ],
+  "PHY UTME|Simple machines|Machines, mechanical advantage, velocity ratio and efficiency": [
+    {
+      "name": "nf-utme-phy-machine-terms",
+      "caption": "The three measures of any machine"
+    }
+  ],
+  "PHY UTME|Simple machines|Screw, wheel and axle, gears and hydraulic press": [
+    {
+      "name": "nf-utme-phy-press",
+      "caption": "Hydraulic press: same pressure, bigger force"
+    }
+  ],
+  "PHY UTME|Elasticity|Elasticity and Hooke's law": [
+    {
+      "name": "nf-utme-phy-hooke",
+      "caption": "Extension is proportional to load up to the limit"
+    }
+  ],
+  "PHY UTME|Elasticity|Energy stored and combinations of springs": [
+    {
+      "name": "nf-utme-phy-springs",
+      "caption": "Springs in series are softer, in parallel stiffer"
+    }
+  ],
+  "PHY UTME|Elasticity|Stress, strain and Young modulus": [
+    {
+      "name": "nf-utme-phy-stress-strain",
+      "caption": "Stress against strain for a metal wire"
+    }
+  ],
+  "PHY UTME|Pressure|Atmospheric pressure and its measurement": [
+    {
+      "name": "nf-utme-phy-barometer",
+      "caption": "Mercury barometer reads air pressure as a height"
+    }
+  ],
+  "PHY UTME|Pressure|Pressure in liquids": [
+    {
+      "name": "nf-utme-phy-liquid-pressure",
+      "caption": "Deeper holes push water out harder"
+    }
+  ],
+  "PHY UTME|Pressure|Pressure in solids": [
+    {
+      "name": "nf-utme-phy-solid-pressure",
+      "caption": "Same weight, smaller area, bigger pressure"
+    }
+  ],
+  "PHY UTME|Liquids at rest|Floatation": [
+    {
+      "name": "nf-utme-phy-floatation",
+      "caption": "A floating body displaces its own weight"
+    }
+  ],
+  "PHY UTME|Liquids at rest|Relative density and the hydrometer": [
+    {
+      "name": "nf-utme-phy-hydrometer",
+      "caption": "A hydrometer floats higher in a denser liquid"
+    }
+  ],
+  "PHY UTME|Liquids at rest|Upthrust and Archimedes' principle": [
+    {
+      "name": "nf-utme-phy-upthrust",
+      "caption": "Upthrust equals the weight of liquid displaced"
+    }
+  ],
+  "PHY UTME|Temperature and its measurement|Temperature and heat": [
+    {
+      "name": "nf-utme-phy-heat-flow",
+      "caption": "Heat flows from the hotter body until temperatures match"
+    }
+  ],
+  "PHY UTME|Temperature and its measurement|Temperature scales and fixed points": [
+    {
+      "name": "nf-utme-phy-scales",
+      "caption": "Celsius, Fahrenheit and Kelvin compared"
+    }
+  ],
+  "PHY UTME|Temperature and its measurement|Types of thermometers": [
+    {
+      "name": "nf-utme-phy-thermometers",
+      "caption": "Each thermometer uses a property that changes with temperature"
+    }
+  ],
+  "PHY UTME|Thermal expansion|Applications and problems of expansion": [
+    {
+      "name": "nf-utme-phy-bimetal",
+      "caption": "A bimetallic strip bends when heated"
+    }
+  ],
+  "PHY UTME|Thermal expansion|Expansion of liquids and the anomaly of water": [
+    {
+      "name": "nf-utme-phy-water-anomaly",
+      "caption": "Water is densest at 4 degrees Celsius"
+    }
+  ],
+  "PHY UTME|Thermal expansion|Expansion of solids": [
+    {
+      "name": "nf-utme-phy-solid-expansion",
+      "caption": "Heated rod grows in length"
+    }
+  ],
+  "PHY UTME|Gas laws|Boyle's law": [
+    {
+      "name": "nf-utme-phy-boyle",
+      "caption": "At constant temperature, pressure times volume is fixed"
+    }
+  ],
+  "PHY UTME|Gas laws|Charles' law and the pressure law": [
+    {
+      "name": "nf-utme-phy-charles",
+      "caption": "Volume and pressure rise with kelvin temperature"
+    }
+  ],
+  "PHY UTME|Gas laws|The general gas equation": [
+    {
+      "name": "nf-utme-phy-gas-equation",
+      "caption": "Combined law for a fixed mass of gas"
+    }
+  ],
+  "PHY UTME|Quantity of heat|Cooling and applications": [
+    {
+      "name": "nf-utme-phy-cooling",
+      "caption": "Cooling is fastest while the excess temperature is large"
+    }
+  ],
+  "PHY UTME|Quantity of heat|Heat capacity and specific heat capacity": [
+    {
+      "name": "nf-utme-phy-heat-capacity",
+      "caption": "Same heat, different temperature rise"
+    }
+  ],
+  "PHY UTME|Quantity of heat|Method of mixtures": [
+    {
+      "name": "nf-utme-phy-mixtures",
+      "caption": "Heat lost by the hot body equals heat gained"
+    }
+  ],
+  "PHY UTME|Change of state|Effects of pressure and impurities": [
+    {
+      "name": "nf-utme-phy-phase-effects",
+      "caption": "How pressure and dissolved salt shift the points"
+    }
+  ],
+  "PHY UTME|Change of state|Heating and cooling curves and calculations": [
+    {
+      "name": "nf-utme-phy-heating-curve",
+      "caption": "Flat parts are melting and boiling"
+    }
+  ],
+  "PHY UTME|Change of state|Melting, boiling and latent heat": [
+    {
+      "name": "nf-utme-phy-states",
+      "caption": "Changes of state take heat at constant temperature"
+    }
+  ],
+  "PHY UTME|Vapours|Evaporation and boiling": [
+    {
+      "name": "nf-utme-phy-evaporation",
+      "caption": "Evaporation is from the surface; boiling is throughout"
+    }
+  ],
+  "PHY UTME|Vapours|Humidity and dew point": [
+    {
+      "name": "nf-utme-phy-dew-point",
+      "caption": "Cooling air to the dew point makes droplets"
+    }
+  ],
+  "PHY UTME|Vapours|Saturated and unsaturated vapours": [
+    {
+      "name": "nf-utme-phy-svp",
+      "caption": "Saturation: leaving and returning molecules balance"
+    }
+  ],
+  "PHY UTME|Structure of matter and kinetic theory|Kinetic theory of gases": [
+    {
+      "name": "nf-utme-phy-kinetic",
+      "caption": "Gas pressure comes from molecules hitting the walls"
+    }
+  ],
+  "PHY UTME|Structure of matter and kinetic theory|Molecular forces, surface tension and capillarity": [
+    {
+      "name": "nf-utme-phy-capillarity",
+      "caption": "Water rises in a thin tube; mercury is pushed down"
+    }
+  ],
+  "PHY UTME|Structure of matter and kinetic theory|Molecules in motion: Brownian motion and diffusion": [
+    {
+      "name": "nf-utme-phy-brownian",
+      "caption": "Random zigzag of a smoke particle under a microscope"
+    }
+  ],
+  "PHY UTME|Heat transfer|Conduction": [
+    {
+      "name": "nf-utme-phy-conduction",
+      "caption": "Heat passes along a metal rod particle by particle"
+    }
+  ],
+  "PHY UTME|Heat transfer|Convection": [
+    {
+      "name": "nf-utme-phy-convection",
+      "caption": "Warm water rises and cool water sinks"
+    }
+  ],
+  "PHY UTME|Heat transfer|Radiation and the vacuum flask": [
+    {
+      "name": "nf-utme-phy-flask",
+      "caption": "The vacuum flask blocks all three routes"
+    }
+  ],
+  "PHY UTME|Waves|Properties of waves": [
+    {
+      "name": "nf-utme-phy-wave-properties",
+      "caption": "Reflection, refraction, diffraction and interference"
+    }
+  ],
+  "PHY UTME|Waves|Stationary waves": [
+    {
+      "name": "nf-utme-phy-stationary",
+      "caption": "Nodes stay still; antinodes move most"
+    }
+  ],
+  "PHY UTME|Waves|Wave motion and the wave equation": [
+    {
+      "name": "nf-utme-phy-wave",
+      "caption": "Wavelength and amplitude of a wave"
+    }
+  ],
+  "PHY UTME|Propagation of sound waves|Echoes, reverberation and acoustics": [
+    {
+      "name": "nf-utme-phy-echo",
+      "caption": "An echo travels to the wall and back"
+    }
+  ],
+  "PHY UTME|Propagation of sound waves|Production and transmission of sound": [
+    {
+      "name": "nf-utme-phy-sound-longitudinal",
+      "caption": "Sound travels as compressions and rarefactions"
+    }
+  ],
+  "PHY UTME|Propagation of sound waves|Speed of sound": [
+    {
+      "name": "nf-utme-phy-speed-sound",
+      "caption": "Sound is fastest in solids and slowest in gases"
+    }
+  ],
+  "PHY UTME|Characteristics of sound waves|Air columns, resonance and beats": [
+    {
+      "name": "nf-utme-phy-air-columns",
+      "caption": "Closed and open pipes, and the beat pattern"
+    }
+  ],
+  "PHY UTME|Characteristics of sound waves|Pitch, loudness and quality": [
+    {
+      "name": "nf-utme-phy-pitch-loudness",
+      "caption": "Frequency sets pitch, amplitude sets loudness"
+    }
+  ],
+  "PHY UTME|Characteristics of sound waves|Vibrating strings": [
+    {
+      "name": "nf-utme-phy-strings",
+      "caption": "Harmonics of a stretched string"
+    }
+  ],
+  "PHY UTME|Light energy|Shadows and eclipses": [
+    {
+      "name": "nf-utme-phy-eclipse",
+      "caption": "A large source gives umbra and penumbra"
+    }
+  ],
+  "PHY UTME|Light energy|Sources of light and rectilinear propagation": [
+    {
+      "name": "nf-utme-phy-rectilinear",
+      "caption": "Light travels in straight lines through three holes"
+    }
+  ],
+  "PHY UTME|Light energy|The pinhole camera": [
+    {
+      "name": "nf-utme-phy-pinhole",
+      "caption": "The image is real and upside down"
+    }
+  ],
+  "PHY UTME|Reflection of light|Curved mirrors": [
+    {
+      "name": "nf-utme-phy-curved-mirrors",
+      "caption": "Concave mirrors converge; convex mirrors diverge"
+    }
+  ],
+  "PHY UTME|Reflection of light|Laws of reflection and plane mirrors": [
+    {
+      "name": "nf-utme-phy-plane-mirror",
+      "caption": "Angle of incidence equals angle of reflection"
+    }
+  ],
+  "PHY UTME|Reflection of light|The mirror formula and magnification": [
+    {
+      "name": "nf-utme-phy-mirror-formula",
+      "caption": "Ray diagram for an object beyond C"
+    }
+  ],
+  "PHY UTME|Refraction of light|Laws of refraction and refractive index": [
+    {
+      "name": "nf-utme-phy-refraction",
+      "caption": "Light bends toward the normal in a denser medium"
+    }
+  ],
+  "PHY UTME|Refraction of light|Prisms and lenses": [
+    {
+      "name": "nf-utme-phy-lenses",
+      "caption": "Convex lenses converge; concave lenses diverge"
+    }
+  ],
+  "PHY UTME|Refraction of light|Total internal reflection": [
+    {
+      "name": "nf-utme-phy-tir",
+      "caption": "Past the critical angle, all light reflects back"
+    }
+  ],
+  "PHY UTME|Optical instruments|Microscopes": [
+    {
+      "name": "nf-utme-phy-microscope",
+      "caption": "Compound microscope: two converging lenses"
+    }
+  ],
+  "PHY UTME|Optical instruments|Telescopes, cameras and projectors": [
+    {
+      "name": "nf-utme-phy-instruments",
+      "caption": "Image formed by three common instruments"
+    }
+  ],
+  "PHY UTME|Optical instruments|The human eye and its defects": [
+    {
+      "name": "nf-utme-phy-eye-defects",
+      "caption": "Short and long sight and their lenses"
+    }
+  ],
+  "PHY UTME|Dispersion of light and colours|Colours of light and objects": [
+    {
+      "name": "nf-utme-phy-colour-mixing",
+      "caption": "Primary colours of light add to give white"
+    }
+  ],
+  "PHY UTME|Dispersion of light and colours|Dispersion of white light": [
+    {
+      "name": "nf-utme-phy-dispersion",
+      "caption": "A prism splits white light into seven colours"
+    }
+  ],
+  "PHY UTME|Dispersion of light and colours|The electromagnetic spectrum": [
+    {
+      "name": "nf-utme-phy-em-spectrum",
+      "caption": "Same speed, different wavelengths"
+    }
+  ],
+  "PHY UTME|Electrostatics|Charges and methods of charging": [
+    {
+      "name": "nf-utme-phy-charging",
+      "caption": "Charging by induction in three steps"
+    }
+  ],
+  "PHY UTME|Electrostatics|Coulomb's law, electric field and potential": [
+    {
+      "name": "nf-utme-phy-field-lines",
+      "caption": "Field lines leave + and enter -"
+    }
+  ],
+  "PHY UTME|Electrostatics|Electroscope, distribution of charge and lightning": [
+    {
+      "name": "nf-utme-phy-electroscope",
+      "caption": "Gold leaf electroscope and charge crowding at a point"
+    }
+  ],
+  "PHY UTME|Capacitors|Capacitance and the parallel plate capacitor": [
+    {
+      "name": "nf-utme-phy-plate-capacitor",
+      "caption": "Bigger area and smaller gap give more capacitance"
+    }
+  ],
+  "PHY UTME|Capacitors|Capacitors in series and parallel": [
+    {
+      "name": "nf-utme-phy-capacitor-networks",
+      "caption": "The rules are opposite to resistor rules"
+    }
+  ],
+  "PHY UTME|Capacitors|Energy stored in a capacitor": [
+    {
+      "name": "nf-utme-phy-capacitor-energy",
+      "caption": "The area under the V against Q graph is the energy"
+    }
+  ],
+  "PHY UTME|Electric cells|E.m.f., internal resistance and cell combinations": [
+    {
+      "name": "nf-utme-phy-internal-resistance",
+      "caption": "Some voltage is lost inside the cell"
+    }
+  ],
+  "PHY UTME|Electric cells|Primary cells": [
+    {
+      "name": "nf-utme-phy-primary-cell",
+      "caption": "The simple cell: zinc and copper in dilute acid"
+    }
+  ],
+  "PHY UTME|Electric cells|Secondary cells": [
+    {
+      "name": "nf-utme-phy-secondary-cell",
+      "caption": "Rechargeable cells: discharge and charge"
+    }
+  ],
+  "PHY UTME|Current electricity|Bridge circuits, potentiometer and meters": [
+    {
+      "name": "nf-utme-phy-wheatstone",
+      "caption": "Wheatstone bridge: balanced when no current in G"
+    }
+  ],
+  "PHY UTME|Current electricity|Current, voltage, Ohm's law and resistivity": [
+    {
+      "name": "nf-utme-phy-ohm",
+      "caption": "Ammeter in series, voltmeter across the resistor"
+    }
+  ],
+  "PHY UTME|Current electricity|Resistor networks": [
+    {
+      "name": "nf-utme-phy-resistor-networks",
+      "caption": "Series adds; parallel shares the current"
+    }
+  ],
+  "PHY UTME|Electrical energy and power|Commercial electrical energy": [
+    {
+      "name": "nf-utme-phy-kwh",
+      "caption": "How an electricity bill is worked out"
+    }
+  ],
+  "PHY UTME|Electrical energy and power|Electrical energy and power": [
+    {
+      "name": "nf-utme-phy-power-formulas",
+      "caption": "Three ways to write electrical power"
+    }
+  ],
+  "PHY UTME|Electrical energy and power|Fuses, earthing and safe wiring": [
+    {
+      "name": "nf-utme-phy-wiring",
+      "caption": "Fuse and switch go on the live wire"
+    }
+  ],
+  "PHY UTME|Magnets and magnetic fields|Magnetic fields": [
+    {
+      "name": "nf-utme-phy-bar-field",
+      "caption": "Field lines run from north to south outside a magnet"
+    }
+  ],
+  "PHY UTME|Magnets and magnetic fields|Magnets and magnetisation": [
+    {
+      "name": "nf-utme-phy-domains",
+      "caption": "Magnetising lines up the domains"
+    }
+  ],
+  "PHY UTME|Magnets and magnetic fields|The earth's magnetism": [
+    {
+      "name": "nf-utme-phy-earth-field",
+      "caption": "Declination and dip (inclination)"
+    }
+  ],
+  "PHY UTME|Force on a conductor in a magnetic field|Force on a current-carrying conductor": [
+    {
+      "name": "nf-utme-phy-fleming",
+      "caption": "Fleming left hand rule: force, field, current"
+    }
+  ],
+  "PHY UTME|Force on a conductor in a magnetic field|Force on moving charges": [
+    {
+      "name": "nf-utme-phy-moving-charge",
+      "caption": "A charge crossing a field moves in a circle"
+    }
+  ],
+  "PHY UTME|Force on a conductor in a magnetic field|The d.c. motor and meters": [
+    {
+      "name": "nf-utme-phy-dc-motor",
+      "caption": "A coil in a field turns; the commutator reverses current"
+    }
+  ],
+  "PHY UTME|Electromagnetic induction|Faraday's and Lenz's laws": [
+    {
+      "name": "nf-utme-phy-faraday",
+      "caption": "A moving magnet induces a current in a coil"
+    }
+  ],
+  "PHY UTME|Electromagnetic induction|Generators and inductance": [
+    {
+      "name": "nf-utme-phy-ac-generator",
+      "caption": "A rotating coil gives an alternating e.m.f."
+    }
+  ],
+  "PHY UTME|Electromagnetic induction|Transformers and power transmission": [
+    {
+      "name": "nf-utme-phy-transformer",
+      "caption": "Step-up transformer on a soft iron core"
+    }
+  ],
+  "PHY UTME|Simple a.c. circuits|Alternating current and its values": [
+    {
+      "name": "nf-utme-phy-ac-values",
+      "caption": "Peak and r.m.s. values of an alternating current"
+    }
+  ],
+  "PHY UTME|Simple a.c. circuits|Reactance in capacitors and inductors": [
+    {
+      "name": "nf-utme-phy-reactance",
+      "caption": "Reactance changes with frequency"
+    }
+  ],
+  "PHY UTME|Simple a.c. circuits|Series RLC circuits, resonance and power": [
+    {
+      "name": "nf-utme-phy-rlc",
+      "caption": "Impedance triangle and resonance"
+    }
+  ],
+  "PHY UTME|Conduction through liquids and gases|Conduction of electricity through gases": [
+    {
+      "name": "nf-utme-phy-gas-discharge",
+      "caption": "Gases conduct at low pressure and high voltage"
+    }
+  ],
+  "PHY UTME|Conduction through liquids and gases|Electrolysis": [
+    {
+      "name": "nf-utme-phy-electrolysis",
+      "caption": "Ions travel to the electrode of opposite charge"
+    }
+  ],
+  "PHY UTME|Conduction through liquids and gases|Faraday's laws of electrolysis": [
+    {
+      "name": "nf-utme-phy-faraday-electrolysis",
+      "caption": "Mass deposited depends on charge and equivalent"
+    }
+  ],
+  "PHY UTME|Modern physics|Atomic structure and the photoelectric effect": [
+    {
+      "name": "nf-utme-phy-photoelectric",
+      "caption": "Light above the threshold frequency frees electrons"
+    }
+  ],
+  "PHY UTME|Modern physics|Nuclear energy and wave-particle duality": [
+    {
+      "name": "nf-utme-phy-fission",
+      "caption": "Fission releases energy and more neutrons"
+    }
+  ],
+  "PHY UTME|Modern physics|Radioactivity": [
+    {
+      "name": "nf-utme-phy-decay",
+      "caption": "Half the nuclei remain after each half-life"
+    }
+  ],
+  "PHY UTME|Introductory electronics|Conductors, insulators and semiconductors": [
+    {
+      "name": "nf-utme-phy-bands",
+      "caption": "Energy bands and the forbidden gap"
+    }
+  ],
+  "PHY UTME|Introductory electronics|The p-n junction diode and rectification": [
+    {
+      "name": "nf-utme-phy-rectifier",
+      "caption": "A diode passes current one way only"
+    }
+  ],
+  "PHY UTME|Introductory electronics|Transistors": [
+    {
+      "name": "nf-utme-phy-transistor",
+      "caption": "n-p-n transistor: small base current controls a large one"
+    }
+  ],
+  "PHY UTME|Final Boss: Physics|Electricity, magnetism and modern physics": [
+    {
+      "name": "nf-utme-phy-boss-electricity",
+      "caption": "Key electricity and modern physics formulas"
+    }
+  ],
+  "PHY UTME|Final Boss: Physics|Heat, waves and light": [
+    {
+      "name": "nf-utme-phy-boss-heat-waves",
+      "caption": "Key heat, wave and light formulas"
+    }
+  ],
+  "PHY UTME|Final Boss: Physics|Mechanics and properties of matter": [
+    {
+      "name": "nf-utme-phy-boss-mechanics",
+      "caption": "Key mechanics formulas in one place"
+    }
+  ]
+}
