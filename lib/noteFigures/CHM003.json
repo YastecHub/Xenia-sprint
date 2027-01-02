@@ -1,1 +1,62 @@
-{}
+{
+  "CHM 003|Periodicity|OBJECTIVE QUESTION": [
+    {
+      "name": "nf-chm003-periodic-causes",
+      "caption": "Why periodic trends occur"
+    }
+  ],
+  "CHM 003|Chemistry of Hydrogen|Practice Problems": [
+    {
+      "name": "nf-chm003-hydrogen-isotopes",
+      "caption": "Isotopes and hydrides of hydrogen"
+    }
+  ],
+  "CHM 003|S-Block Elements|Practice Problems": [
+    {
+      "name": "nf-chm003-s-block-compare",
+      "caption": "Group 1 and Group 2 compared"
+    }
+  ],
+  "CHM 003|P-Block Elements|Practice Problems": [
+    {
+      "name": "nf-chm003-p-block-groups",
+      "caption": "Groups 15 to 18 at a glance"
+    }
+  ],
+  "CHM 003|Chemistry of the Environment|Practice Problems": [
+    {
+      "name": "nf-chm003-acid-rain",
+      "caption": "How acid rain forms"
+    }
+  ],
+  "CHM 003|D-Block Elements and Coordination Chemistry|WHAT YOU WILL LEARN": [
+    {
+      "name": "nf-chm003-d-block-properties",
+      "caption": "Typical properties of the d-block"
+    }
+  ],
+  "CHM 003|D-Block Elements and Coordination Chemistry|Nomenclature of coordination compounds": [
+    {
+      "name": "nf-chm003-naming-complexes",
+      "caption": "Rules for naming coordination compounds"
+    }
+  ],
+  "CHM 003|D-Block Elements and Coordination Chemistry|OBJECTIVE QUESTION": [
+    {
+      "name": "nf-chm003-coordination-shapes",
+      "caption": "Coordination number, shape and ligand types"
+    }
+  ],
+  "CHM 003|Nanochemistry|WHAT YOU WILL LEARN": [
+    {
+      "name": "nf-chm003-nano-scale",
+      "caption": "Nanomaterials and how they are made"
+    }
+  ],
+  "CHM 003|More past questions 1|More past questions 1 to 4": [
+    {
+      "name": "nf-chm003-inorganic-exam-method",
+      "caption": "A method for past inorganic chemistry questions"
+    }
+  ]
+}

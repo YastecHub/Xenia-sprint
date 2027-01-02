@@ -1,1 +1,92 @@
-{}
+{
+  "CHM 002|Kinetic Theory of Matter|1.3 Kinetic Molecular Theory and the Gas Laws": [
+    {
+      "name": "nf-chm002-gas-laws",
+      "caption": "The gas laws and the ideal gas equation"
+    }
+  ],
+  "CHM 002|Kinetic Theory of Matter|Practice Problems": [
+    {
+      "name": "nf-chm002-gas-steps",
+      "caption": "Steps for solving gas law problems"
+    }
+  ],
+  "CHM 002|Solutions|WHAT YOU WILL LEARN": [
+    {
+      "name": "nf-chm002-concentration-units",
+      "caption": "Ways of stating the concentration of a solution"
+    }
+  ],
+  "CHM 002|Solutions|P_solution = χ_solvent × P°_solvent": [
+    {
+      "name": "nf-chm002-raoult",
+      "caption": "Raoult law and the colligative properties"
+    }
+  ],
+  "CHM 002|Solutions|11. Osmotic pressure is calculated using": [
+    {
+      "name": "nf-chm002-osmotic-pressure",
+      "caption": "Osmosis and the osmotic pressure equation"
+    }
+  ],
+  "CHM 002|Thermochemistry|WHAT YOU WILL LEARN": [
+    {
+      "name": "nf-chm002-enthalpy-sign",
+      "caption": "Exothermic and endothermic changes"
+    }
+  ],
+  "CHM 002|Thermochemistry|Practice Problems": [
+    {
+      "name": "nf-chm002-hess-steps",
+      "caption": "Using Hess law to find an enthalpy change"
+    }
+  ],
+  "CHM 002|Thermodynamics|Isothermal and adiabatic processes": [
+    {
+      "name": "nf-chm002-processes",
+      "caption": "Four thermodynamic processes compared"
+    }
+  ],
+  "CHM 002|Thermodynamics|Practice Problems": [
+    {
+      "name": "nf-chm002-spontaneity",
+      "caption": "Predicting spontaneity with the Gibbs equation"
+    }
+  ],
+  "CHM 002|Thermodynamics|Chapter Summary": [
+    {
+      "name": "nf-chm002-thermo-summary",
+      "caption": "The first and second laws and Gibbs energy"
+    }
+  ],
+  "CHM 002|Electrochemistry|WHAT YOU WILL LEARN": [
+    {
+      "name": "nf-chm002-galvanic-cell",
+      "caption": "Parts of a galvanic cell"
+    }
+  ],
+  "CHM 002|Electrochemistry|5.2 Conductance of Electrolyte Solutions": [
+    {
+      "name": "nf-chm002-conductance",
+      "caption": "Conductance and molar conductivity"
+    }
+  ],
+  "CHM 002|Electrochemistry|Practice Problems": [
+    {
+      "name": "nf-chm002-faraday",
+      "caption": "Faraday law calculations"
+    }
+  ],
+  "CHM 002|Electrochemistry|Formula and Quick-Reference Sheet": [
+    {
+      "name": "nf-chm002-electro-formulas",
+      "caption": "Key electrochemistry formulas"
+    }
+  ],
+  "CHM 002|Chemical Kinetics|WHAT YOU WILL LEARN": [
+    {
+      "name": "nf-chm002-kinetics-ideas",
+      "caption": "Rate law, order, half-life and activation energy"
+    }
+  ]
+}
