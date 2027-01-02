@@ -860,5 +860,101 @@
    "name": "nf-mth101-s-mod-distance",
    "caption": "Distance on a line"
   }
+ ],
+ "MTH 101|Revision problems one|Mixed equations": [
+  {
+   "name": "nf-mth101-s-rev-equations",
+   "caption": "Mixed equations: solve, then evaluate"
+  }
+ ],
+ "MTH 101|Revision problems one|Mixed powers": [
+  {
+   "name": "nf-mth101-s-rev-powers",
+   "caption": "Mixed powers: a difference of two squares"
+  }
+ ],
+ "MTH 101|Revision problems one|Mixed averages": [
+  {
+   "name": "nf-mth101-s-rev-means",
+   "caption": "Mixed averages: using the total"
+  }
+ ],
+ "MTH 101|Revision problems one|Mixed logs": [
+  {
+   "name": "nf-mth101-s-rev-logs",
+   "caption": "Mixed logs with base 2"
+  }
+ ],
+ "MTH 101|Revision problems two|Roots from sum": [
+  {
+   "name": "nf-mth101-s-rev-rootsum",
+   "caption": "Roots from their sum"
+  }
+ ],
+ "MTH 101|Revision problems two|Term position": [
+  {
+   "name": "nf-mth101-s-rev-termpos",
+   "caption": "Which term of 3, 7, 11 is 31"
+  }
+ ],
+ "MTH 101|Revision problems two|Line value": [
+  {
+   "name": "nf-mth101-s-rev-lineval",
+   "caption": "Reading a value on a line"
+  }
+ ],
+ "MTH 101|Revision problems two|Set complements": [
+  {
+   "name": "nf-mth101-s-rev-complement",
+   "caption": "Set complements"
+  }
+ ],
+ "MTH 101|Coordinate geometry problems|Distance on an axis": [
+  {
+   "name": "nf-mth101-s-cg-axis",
+   "caption": "Distance between points on an axis"
+  }
+ ],
+ "MTH 101|Coordinate geometry problems|Line equation": [
+  {
+   "name": "nf-mth101-s-cg-lineeq",
+   "caption": "The equation of a line"
+  }
+ ],
+ "MTH 101|Coordinate geometry problems|x intercept": [
+  {
+   "name": "nf-mth101-s-cg-xint",
+   "caption": "The x intercept and a triangle area"
+  }
+ ],
+ "MTH 101|Coordinate geometry problems|Parallel lines": [
+  {
+   "name": "nf-mth101-s-cg-parallel",
+   "caption": "Parallel lines have equal gradients"
+  }
+ ],
+ "MTH 101|Trigonometric identities|Pythagorean identity": [
+  {
+   "name": "nf-mth101-s-id-pyth",
+   "caption": "The Pythagorean identity"
+  }
+ ],
+ "MTH 101|Trigonometric identities|Tangent ratio": [
+  {
+   "name": "nf-mth101-s-id-tan",
+   "caption": "The tangent ratio from sine and cosine"
+  }
+ ],
+ "MTH 101|Trigonometric identities|Exact value scaled": [
+  {
+   "name": "nf-mth101-s-id-exact-sin",
+   "caption": "Exact values scaled: sine"
+  }
+ ],
+ "MTH 101|Trigonometric identities|Cosine scaled": [
+  {
+   "name": "nf-mth101-s-id-exact-cos",
+   "caption": "Exact values scaled: cosine"
+  }
  ]
 }
