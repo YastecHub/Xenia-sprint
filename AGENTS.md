@@ -28,3 +28,7 @@ The app was paused on 1 January 2027 for using up Vercel's free processing time 
 6. Keep pictures and sounds small (WebP, sized for a phone) and out of server functions.
 7. Push finished work in one go, not file by file: every push is a new build on both hosts.
 8. After a release, look at the host's usage page. If processing time climbs quickly, find the route and fix it before adding features.
+
+## Carrying on from earlier sessions
+
+Read `docs/HANDOFF.md` before starting work.
