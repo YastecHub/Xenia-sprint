@@ -619,10 +619,11 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display
 /* Single-screen landing */
 .lp-one { height: 100dvh; min-height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 18px 24px calc(14px + env(safe-area-inset-bottom)); overflow: hidden; background: var(--page-bg); color: var(--color-ink); }
 .lp-one-top { align-self: flex-start; }
-.lp-one-mid { width: 100%; max-width: 380px; display: grid; justify-items: center; gap: 14px; text-align: center; }
+.lp-one-mid { margin-block: auto; width: 100%; max-width: 380px; display: grid; justify-items: center; gap: 14px; text-align: center; }
 .lp-one-bee { position: relative; display: grid; place-items: center; }
 .lp-one-bee img { position: relative; max-height: 30dvh; width: auto; animation: idle 4s ease-in-out infinite; transform-origin: 50% 100%; }
-.lp-one-h1 { font-size: 2rem; line-height: 1.1; letter-spacing: -.01em; font-weight: 900; }
+.lp-one-h1 { font-size: 2.75rem; line-height: 1.05; letter-spacing: -.02em; font-weight: 1000; }
+.lp-one-crew { width: 100%; max-height: 38dvh; object-fit: contain; }
 .lp-one-sub { font-size: .98rem; line-height: 1.5; color: var(--color-muted); font-weight: 600; max-width: 30ch; }
 .lp-one-cta { display: grid; gap: 10px; width: 100%; margin-top: 6px; }
 .lp-one-foot { display: flex; gap: 18px; font-size: 12px; font-weight: 700; color: var(--color-muted); }
@@ -1262,7 +1263,7 @@ html[data-theme="dark"] img.inv-dark, html[data-theme="black"] img.inv-dark { fi
 
 
 /* Handwritten study notes keep their own colours in dark mode, only dimmed: inverting made the photos and diagrams look wrong. */
-html[data-theme="dark"][data-pdf-dark] .pdf-own .pdf-pg, html[data-theme="black"][data-pdf-dark] .pdf-own .pdf-pg { background: #fffdf5 !important; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08) !important; }
+html[data-theme="dark"][data-pdf-dark] .pdf-own .pdf-pg, html[data-theme="black"][data-pdf-dark] .pdf-own .pdf-pg { background: #fff !important; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08) !important; }
 html[data-theme="dark"][data-pdf-dark] .pdf-own .pdf-pg canvas, html[data-theme="black"][data-pdf-dark] .pdf-own .pdf-pg canvas { filter: brightness(.78) contrast(1.04) saturate(.95); }
 
 /* Reader surround follows the theme; the full-screen reader is always dark. */

@@ -293,7 +293,7 @@ export function LessonFlow({ practice, intro, retLesson, lessonId, title, body, 
     <NoteClipper source={title} />
     {retLesson && <Link href={`/lesson/${retLesson.id}`} className="term-back">← Back to “{retLesson.title}”</Link>}
     <div data-clip className="max-w-2xl mx-auto px-4 pt-5 pb-32 space-y-4">
-      <div className="flex items-center gap-3"><Mascot name={pickChar("id]/runner.tsx2")} size={52} /><div><div className="text-xs font-black uppercase tracking-widest text-muted">Lesson</div><h1 className="text-xl leading-tight">{title}</h1></div></div>
+      <div className="flex items-center gap-3"><Mascot name={pickChar("id]/runner.tsx2")} size={52} /><div><div className="text-xs font-black uppercase tracking-widest text-muted">{/^(Test|Mock) \d/.test(title) ? title.split(" ")[0] : title.startsWith("Clinical Level") ? "Clinical level" : "Lesson"}</div><h1 className="text-xl leading-tight">{title}</h1></div></div>
       {isSample && <Notice>Sample content: unverified demonstration material, not official CCMAS teaching.</Notice>}
       {intro && <ConceptIntro {...intro} />}
       {objectives.length > 0 && <div className="rounded-2xl border border-line bg-paper px-4 py-3"><h2 className="text-xs font-black uppercase tracking-widest text-muted mb-1">You will learn</h2><ul className="list-disc pl-5 text-sm font-semibold leading-snug space-y-0.5">{objectives.map((o) => <li key={o}>{o}</li>)}</ul></div>}
@@ -428,14 +428,14 @@ export function LessonFlow({ practice, intro, retLesson, lessonId, title, body, 
     } catch { /* streak screen is optional */ }
   };
   return (<div className="themed" style={themeFor(courseSlug)}>
-    {!claimed && !bossLost && prefOn("xs-events") && <LessonComplete title={out?.clinical ? (/^Test \d/.test(title) ? "Test passed!" : "Clinical level cleared!") : bossWon ? "Boss defeated!" : perfect ? "Perfect score!" : "Lesson complete!"} kind={out?.clinical ? (/^Test \d/.test(title) ? "test" : "clinical") : bossWon ? "boss" : perfect ? "perfect" : "complete"} xp={gained} accuracy={accPct} seconds={Math.max(1, Math.round((Date.now() - t0.current) / 1000))} course={(courseSlug ?? title).replace(/-/g, " ")} onClaim={claim} />}
+    {!claimed && !bossLost && prefOn("xs-events") && <LessonComplete title={out?.clinical ? (/^(Test|Mock) \d/.test(title) ? "Test passed!" : "Clinical level cleared!") : bossWon ? "Boss defeated!" : perfect ? "Perfect score!" : "Lesson complete!"} kind={out?.clinical ? (/^(Test|Mock) \d/.test(title) ? "test" : "clinical") : bossWon ? "boss" : perfect ? "perfect" : "complete"} xp={gained} accuracy={accPct} seconds={Math.max(1, Math.round((Date.now() - t0.current) / 1000))} course={(courseSlug ?? title).replace(/-/g, " ")} onClaim={claim} />}
     {dayStreak != null && <DayStreakScreen streak={dayStreak} onDone={() => setDayStreak(null)} />}
     {badges.length > 0 && <BadgeUnlock badges={badges} onDone={() => setBadges([])} />}
     {bar}
     <div className="max-w-2xl mx-auto px-4 pb-36 space-y-5">
       <div className="text-center space-y-3 pop" role="status">
         <Bee pose={!out ? "congrats" : perfect ? "congrats" : out.score / out.total >= 0.5 ? "celebrate" : "encourage"} size={170} />
-        <h1 className="text-3xl">{out?.clinical ? (/^Test \d/.test(title) ? (bossLost ? "Test not passed" : "Test passed!") : bossLost ? "Clinical level not cleared" : "Clinical level cleared!") : bossLost ? (out?.boss ? "Boss still standing!" : "Not passed yet") : bossWon ? "Boss defeated!" : !out ? "Lesson complete!" : perfect ? "Perfect score!" : out.score / out.total >= 0.5 ? "Nice work!" : "Keep going!"}</h1>
+        <h1 className="text-3xl">{out?.clinical ? (/^(Test|Mock) \d/.test(title) ? (bossLost ? "Test not passed" : "Test passed!") : bossLost ? "Clinical level not cleared" : "Clinical level cleared!") : bossLost ? (out?.boss ? "Boss still standing!" : "Not passed yet") : bossWon ? "Boss defeated!" : !out ? "Lesson complete!" : perfect ? "Perfect score!" : out.score / out.total >= 0.5 ? "Nice work!" : "Keep going!"}</h1>
         {out && <p className="text-muted font-bold">{out.score}/{out.total} correct first time{out.clinical || out.boss ? " · 70% needed to pass" : ""}</p>}
         {bossLost && <p className="text-sm font-bold text-bad-dark">{out?.boss || out?.clinical ? "Revise the lessons it covers and try again. " : "Read the lesson again and try again. "}You need 70% to unlock what comes next.</p>}
         <div className="grid grid-cols-2 gap-3 max-w-sm mx-auto">

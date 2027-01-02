@@ -316,7 +316,7 @@ export function PdfReader({ id, start, hidden, label, fallback, extract, back, f
   showTabRef.current = showTab;
   // Paint the whole screen behind the reader (the strip under the last page on phones is the page canvas, not the reader).
   useEffect(() => {
-    const c = id.startsWith("own-") ? "#fffdf5" : (scroller.current ? getComputedStyle(scroller.current).backgroundColor : "") || "#101114";
+    const c = id.startsWith("own-") ? "#ffffff" : (scroller.current ? getComputedStyle(scroller.current).backgroundColor : "") || "#101114";
     const h = document.documentElement, b = document.body, oh = h.style.background, ob = b.style.background;
     h.style.background = c; b.style.background = c;
     return () => { h.style.background = oh; b.style.background = ob; };

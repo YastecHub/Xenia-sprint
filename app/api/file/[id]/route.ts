@@ -53,7 +53,7 @@ async function stacked(stored: URL, cookie: string) {
   for (let i = 0; i < pages.length; i += PER) {
     const group = pages.slice(i, i + PER), H = M * 2 + group.reduce((n, _, k) => n + hs[i + k], 0) + GAP * (PER - 1);
     const pg = out.addPage([W, H]);
-    pg.drawRectangle({ x: 0, y: 0, width: W, height: H, color: rgb(1, 0.992, 0.958) });
+    pg.drawRectangle({ x: 0, y: 0, width: W, height: H, color: rgb(1, 1, 1) });
     let y = H - M;
     group.forEach((p, k) => { const h = hs[i + k]; y -= h; pg.drawPage(p, { x: M, y, width: w, height: h }); y -= GAP; });
   }
@@ -63,7 +63,7 @@ async function stacked(stored: URL, cookie: string) {
 /** A written deck as tall pages. Diagram pages of the ready-made file are kept at the end. */
 async function written(note: HandData, stored?: URL, cookie = "") {
   // The key holds the whole text of the note, so editing a section makes a new file at once.
-  const out = await savedFile(`written|${stored?.pathname ?? ""}|${JSON.stringify(note)}`, "application/pdf", async () => {
+  const out = await savedFile(`written2|${stored?.pathname ?? ""}|${JSON.stringify(note)}`, "application/pdf", async () => {
     const made = await handPdf(note);
     return stored ? withDiagrams(made, stored, cookie) : made;
   }).catch(() => handPdf(note));   // the diagrams could not be added: send the notes alone and do not keep that copy
@@ -98,7 +98,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     const stored = new URL(`/own/${id.slice(4)}.pdf`, req.url);
     try { const note = await loadDeck(sb, id); if (note) return await written(note, stored, req.headers.get("cookie") ?? ""); } catch (e) { console.error("hand-notes", id, e); }
     // Ready-made landscape decks (anatomy, PHS 201a) come as tall pages too.
-    try { const out = await savedFile(`stacked|${stored.pathname}`, "application/pdf", () => stacked(stored, req.headers.get("cookie") ?? "")); return new Response(Buffer.from(out), { headers: { "Content-Type": "application/pdf", "Cache-Control": "private, max-age=3600", "Content-Disposition": "inline" } }); } catch (e) { console.error("stack", id, e); }
+    try { const out = await savedFile(`stacked2|${stored.pathname}`, "application/pdf", () => stacked(stored, req.headers.get("cookie") ?? "")); return new Response(Buffer.from(out), { headers: { "Content-Type": "application/pdf", "Cache-Control": "private, max-age=3600", "Content-Disposition": "inline" } }); } catch (e) { console.error("stack", id, e); }
     return Response.redirect(stored, 307);
   }
   const [a, b] = await Promise.all([

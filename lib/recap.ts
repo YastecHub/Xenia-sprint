@@ -1,0 +1,19 @@
+/** "What it covers" for a test or clinical level: the lessons since the last one, each part with its opening sentence. */
+const plain = (s: string) => s.replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ").trim();
+
+function opening(body: string) {
+  for (const raw of body.split("\n")) {
+    const l = plain(raw);
+    if (!l || /^(#|\||>|!|[-*•]\s|\d+[.)]\s)/.test(l) || l.length < 40) continue;
+    const s = l.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? l;
+    return s.length > 190 ? `${s.slice(0, 187).replace(/\s+\S*$/, "")}...` : s;
+  }
+  return "";
+}
+
+export function recap(lessons: { id: string; title: string }[], sections: { lesson_id: string; title: string; body: string | null }[], from: number) {
+  return lessons.map((l, i) => {
+    const parts = sections.filter((s) => s.lesson_id === l.id).map((s) => { const o = opening(s.body ?? ""); return `- **${s.title.replace(/^\s*[\d.]+\s+/, "")}**${o ? `: ${o}` : ""}`; });
+    return `## ${from + i}. ${l.title}\n${parts.join("\n")}`;
+  }).join("\n\n");
+}

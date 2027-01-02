@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/session";
 import { InviteCard } from "@/components/InviteCard";
 import { ReferralShare, ReferralCode } from "@/components/Referral";
+import { invitePrices } from "@/lib/pay/plans";
 
 export const metadata = { title: "Invite friends" };
 export const dynamic = "force-dynamic";
@@ -25,6 +26,7 @@ export default async function Referrals() {
   return (<div className="max-w-xl mx-auto space-y-4">
     <header className="set-top"><h1>Invite friends</h1><Link href="/settings" className="set-done">DONE</Link></header>
 <div data-noplay className="pt-2"><InviteCard name={profile.display_name ?? "You"} avatar={profile.avatar} code={me.code} /></div>
+    <p data-noplay className="rounded-3xl bg-gold-soft p-4 text-center font-black">Your friend pays {invitePrices().first} for the first month<span className="block text-sm font-bold text-muted">instead of {invitePrices().month}</span></p>
     <ReferralShare code={me.code} />
     <section data-noplay className="set-card space-y-3" aria-label="Your next free month">
       <div className="flex items-baseline justify-between gap-3"><h2 className="font-black">Next free month</h2><span className="text-sm font-black tabular-nums">{have} of 5</span></div>

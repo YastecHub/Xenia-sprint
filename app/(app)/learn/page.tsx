@@ -16,6 +16,7 @@ import { ScrollToNode } from "@/components/ScrollToNode";
 import { JumpHere } from "@/components/JumpHere";
 import { UnitBanner, JumpToNow } from "@/components/UnitBanner";
 import { NodeStart } from "@/components/NodeStart";
+import { CheckIcon } from "@/components/CheckIcon";
 import { Fabs } from "@/components/Fabs";
 import { Avatar } from "@/components/Avatar";
 import { ProgressBar, Notice } from "@/components/ui";
@@ -187,12 +188,12 @@ export default async function Learn({ searchParams }: { searchParams: Promise<{ 
                               const word = course.track === "jamb" ? "mock" : "test";
                               const cbody = done ? (test ? `${word === "mock" ? "Mock" : "Test"} passed` : "Clinical level complete") : locked ? `Finish ${rem} more lesson${rem === 1 ? "" : "s"} above to unlock this ${test ? word : "clinical level"}.` : test ? `Questions from the last ${grp.length} lessons. You need 70% to pass.` : `Patient cases that test the last ${grp.length} lesson${grp.length === 1 ? "" : "s"}. Take it when you are ready.`;
                               return (<NodeStart study={studyOnly} href={`/lesson/${l.id}`} label={`${label}. ${test ? word : "Clinical quiz"}`} className={`clin-node ${done ? "is-done" : locked ? "is-locked" : "is-open"}`} title={word === "mock" ? l.title.replace(/^Test /, "Mock ") : l.title} no={num} total={0} xp={15} state={locked ? "locked" : done ? "done" : "open"} off={off} body={cbody} noCta>
-                              <svg className="clin-flag" viewBox="0 0 48 56" aria-hidden><defs>
+                              {test ? <CheckIcon mock={course.track === "jamb"} id={l.id} /> : <svg className="clin-flag" viewBox="0 0 48 56" aria-hidden><defs>
                                 <linearGradient id={`cg-${l.id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF1A8" /><stop offset=".45" stopColor="#FFC93C" /><stop offset="1" stopColor="#C98A00" /></linearGradient>
                                 <linearGradient id={`ci-${l.id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--t-hi, #B07CFF)" /><stop offset="1" stopColor="var(--t-d, #6A3DE0)" /></linearGradient></defs>
                                 <path d="M24 2 43 9v15c0 13-8.5 21.500-19 27C13.500 45.500 5 37 5 24V9z" fill={`url(#cg-${l.id})`} stroke="#8A5A00" strokeWidth="1.500" strokeLinejoin="round" />
                                 <path d="M24 7 38.500 12.500V24c0 10-6.500 17.500-14.500 22C16 41.500 9.500 34 9.500 24V12.500z" fill={`url(#ci-${l.id})`} />
-                                <path d="M21.500 16h5v7h7v5h-7v7h-5v-7h-7v-5h7z" fill="#fff" /><path d="M13 10.500 24 6.500" stroke="#fff" strokeOpacity=".55" strokeWidth="2" strokeLinecap="round" /></svg>
+                                <path d="M21.500 16h5v7h7v5h-7v7h-5v-7h-7v-5h7z" fill="#fff" /><path d="M13 10.500 24 6.500" stroke="#fff" strokeOpacity=".55" strokeWidth="2" strokeLinecap="round" /></svg>}
                               <span className="clin-medal">{done ? <span className="np-tick" aria-hidden><Icon name="check" size={46} /></span> : <ClinicalArt src={moduleCover(activeMod.code, course.slug)} />}</span>
                               {locked && <span className="clin-lock" aria-hidden><Icon name="lock" size={15} /></span>}
                             </NodeStart>); }
