@@ -1,1 +1,680 @@
-{}
+{
+ "PIO 214|The heart: structure and two pumps|Circulation: pulmonary and systemic": [
+  {
+   "name": "nf-phs205-10-2",
+   "caption": "Two circuits in series"
+  }
+ ],
+ "PIO 214|The heart: structure and two pumps|Structure of cardiac muscle": [
+  {
+   "name": "nf-phs205-10-3",
+   "caption": "How cardiac muscle works as a unit"
+  }
+ ],
+ "PIO 214|The heart: structure and two pumps|Pericardium and heart wall": [
+  {
+   "name": "nf-phs205-10-4",
+   "caption": "Coverings and layers of the heart"
+  }
+ ],
+ "PIO 214|Cardiac muscle contraction and energetics|Excitation-contraction coupling": [
+  {
+   "name": "nf-phs205-20-1",
+   "caption": "Calcium and contraction"
+  }
+ ],
+ "PIO 214|Cardiac muscle contraction and energetics|Length-tension relationship and the Starling law": [
+  {
+   "name": "nf-phs205-20-2",
+   "caption": "The Frank-Starling law"
+  }
+ ],
+ "PIO 214|Cardiac muscle contraction and energetics|Contractility and inotropic agents": [
+  {
+   "name": "nf-phs205-20-3",
+   "caption": "Changing contractility"
+  }
+ ],
+ "PIO 214|Cardiac muscle contraction and energetics|Cardiac metabolism and oxygen use": [
+  {
+   "name": "nf-phs205-20-4",
+   "caption": "How the heart uses oxygen"
+  }
+ ],
+ "PIO 214|Electrical properties of the heart|The ventricular action potential": [
+  {
+   "name": "nf-phs205-30-1",
+   "caption": "Phases of the ventricular action potential"
+  }
+ ],
+ "PIO 214|Electrical properties of the heart|Pacemaker potential and automaticity": [
+  {
+   "name": "nf-phs205-30-2",
+   "caption": "Pacemakers of the heart"
+  }
+ ],
+ "PIO 214|Electrical properties of the heart|Refractory periods and excitability": [
+  {
+   "name": "nf-phs205-30-3",
+   "caption": "Refractory periods and conduction"
+  }
+ ],
+ "PIO 214|Electrical properties of the heart|Ion effects and autonomic control": [
+  {
+   "name": "nf-phs205-30-4",
+   "caption": "Ions and nerves that change rhythm"
+  }
+ ],
+ "PIO 214|Conduction system and nervous control of the heart|The conduction pathway": [
+  {
+   "name": "nf-phs205-40-1",
+   "caption": "The route of the impulse"
+  }
+ ],
+ "PIO 214|Conduction system and nervous control of the heart|Autonomic innervation of the heart": [
+  {
+   "name": "nf-phs205-40-2",
+   "caption": "Nerves of the heart"
+  }
+ ],
+ "PIO 214|Conduction system and nervous control of the heart|Heart rate reflexes": [
+  {
+   "name": "nf-phs205-40-3",
+   "caption": "Heart rate reflexes"
+  }
+ ],
+ "PIO 214|Conduction system and nervous control of the heart|Heart block and conduction disturbances": [
+  {
+   "name": "nf-phs205-40-4",
+   "caption": "Degrees of heart block"
+  }
+ ],
+ "PIO 214|The electrocardiogram (ECG)|Waves and intervals": [
+  {
+   "name": "nf-phs205-50-1",
+   "caption": "What each ECG wave and interval shows"
+  }
+ ],
+ "PIO 214|The electrocardiogram (ECG)|ECG leads and vectors": [
+  {
+   "name": "nf-phs205-50-2",
+   "caption": "ECG leads"
+  }
+ ],
+ "PIO 214|The electrocardiogram (ECG)|Heart rate, rhythm and axis": [
+  {
+   "name": "nf-phs205-50-3",
+   "caption": "First things to read on an ECG"
+  }
+ ],
+ "PIO 214|The electrocardiogram (ECG)|Clinical ECG changes": [
+  {
+   "name": "nf-phs205-50-4",
+   "caption": "ECG changes and their meaning"
+  }
+ ],
+ "PIO 214|Clinical Level: Heart structure, electricity and the ECG|Case: chest pain and the ECG": [
+  {
+   "name": "nf-phs205-60-1",
+   "caption": "Where an infarct shows on the ECG"
+  }
+ ],
+ "PIO 214|Clinical Level: Heart structure, electricity and the ECG|Case: valves, murmurs and conduction": [
+  {
+   "name": "nf-phs205-60-2",
+   "caption": "Murmurs and conduction disease"
+  }
+ ],
+ "PIO 214|Cardiac arrhythmias|Mechanisms and classification": [
+  {
+   "name": "nf-phs205-70-1",
+   "caption": "How arrhythmias arise"
+  }
+ ],
+ "PIO 214|Cardiac arrhythmias|Atrial arrhythmias": [
+  {
+   "name": "nf-phs205-70-2",
+   "caption": "Atrial rhythms"
+  }
+ ],
+ "PIO 214|Cardiac arrhythmias|Ventricular arrhythmias and cardiac arrest": [
+  {
+   "name": "nf-phs205-70-3",
+   "caption": "Arrest rhythms"
+  }
+ ],
+ "PIO 214|Cardiac arrhythmias|Antiarrhythmic drugs": [
+  {
+   "name": "nf-phs205-70-4",
+   "caption": "Vaughan Williams classes"
+  }
+ ],
+ "PIO 214|The cardiac cycle and heart sounds|Phases of the cardiac cycle": [
+  {
+   "name": "nf-phs205-80-1",
+   "caption": "Phases of one heartbeat (about 0.8 second)"
+  }
+ ],
+ "PIO 214|The cardiac cycle and heart sounds|Pressure and volume changes": [
+  {
+   "name": "nf-phs205-80-2",
+   "caption": "Numbers in the left ventricle"
+  }
+ ],
+ "PIO 214|The cardiac cycle and heart sounds|Heart sounds": [
+  {
+   "name": "nf-phs205-80-3",
+   "caption": "The four heart sounds"
+  }
+ ],
+ "PIO 214|The cardiac cycle and heart sounds|Murmurs and valve disease": [
+  {
+   "name": "nf-phs205-80-4",
+   "caption": "Common murmurs"
+  }
+ ],
+ "PIO 214|Valvular heart disease and murmurs|Stenosis and regurgitation": [
+  {
+   "name": "nf-phs205-90-1",
+   "caption": "Stenosis and regurgitation"
+  }
+ ],
+ "PIO 214|Valvular heart disease and murmurs|Murmurs and their timing": [
+  {
+   "name": "nf-phs205-90-2",
+   "caption": "Timing of murmurs"
+  }
+ ],
+ "PIO 214|Valvular heart disease and murmurs|Complications and treatment of valve disease": [
+  {
+   "name": "nf-phs205-90-3",
+   "caption": "Treating damaged valves"
+  }
+ ],
+ "PIO 214|Cardiac output|Cardiac output and its determinants": [
+  {
+   "name": "nf-phs205-100-1",
+   "caption": "Cardiac output"
+  }
+ ],
+ "PIO 214|Cardiac output|Measurement of cardiac output": [
+  {
+   "name": "nf-phs205-100-2",
+   "caption": "Ways to measure cardiac output"
+  }
+ ],
+ "PIO 214|Cardiac output|Regulation of cardiac output": [
+  {
+   "name": "nf-phs205-100-3",
+   "caption": "The heart pumps what returns"
+  }
+ ],
+ "PIO 214|Cardiac output|Low output and heart failure physiology": [
+  {
+   "name": "nf-phs205-100-4",
+   "caption": "Heart failure"
+  }
+ ],
+ "PIO 214|Ventricular function: the Frank-Starling law and pressure-volume loops|Preload, afterload and contractility": [
+  {
+   "name": "nf-phs205-110-1",
+   "caption": "Three determinants of stroke volume"
+  }
+ ],
+ "PIO 214|Ventricular function: the Frank-Starling law and pressure-volume loops|The pressure-volume loop": [
+  {
+   "name": "nf-phs205-110-2",
+   "caption": "Around the pressure-volume loop"
+  }
+ ],
+ "PIO 214|Ventricular function: the Frank-Starling law and pressure-volume loops|Heart failure and the Starling curve": [
+  {
+   "name": "nf-phs205-110-3",
+   "caption": "Failure, compensation and hypertrophy"
+  }
+ ],
+ "PIO 214|Clinical Level: Rhythm disturbance, the cardiac cycle and cardiac output|Case: palpitations and arrhythmias": [
+  {
+   "name": "nf-phs205-120-1",
+   "caption": "Sorting a fast or irregular pulse"
+  }
+ ],
+ "PIO 214|Clinical Level: Rhythm disturbance, the cardiac cycle and cardiac output|Case: cardiac output and the failing pump": [
+  {
+   "name": "nf-phs205-120-2",
+   "caption": "From output to failure"
+  }
+ ],
+ "PIO 214|Blood vessels, smooth muscle and endothelium|Structure of blood vessels": [
+  {
+   "name": "nf-phs205-130-1",
+   "caption": "Types of vessel"
+  }
+ ],
+ "PIO 214|Blood vessels, smooth muscle and endothelium|Vascular smooth muscle": [
+  {
+   "name": "nf-phs205-130-2",
+   "caption": "Contracting vascular smooth muscle"
+  }
+ ],
+ "PIO 214|Blood vessels, smooth muscle and endothelium|Endothelial function": [
+  {
+   "name": "nf-phs205-130-3",
+   "caption": "What the endothelium releases"
+  }
+ ],
+ "PIO 214|Blood vessels, smooth muscle and endothelium|Atherosclerosis": [
+  {
+   "name": "nf-phs205-130-4",
+   "caption": "How an atheromatous plaque develops"
+  }
+ ],
+ "PIO 214|Haemodynamics: flow, pressure and resistance|Flow, pressure and resistance": [
+  {
+   "name": "nf-phs205-140-1",
+   "caption": "Flow, pressure and resistance"
+  }
+ ],
+ "PIO 214|Haemodynamics: flow, pressure and resistance|Laminar and turbulent flow": [
+  {
+   "name": "nf-phs205-140-2",
+   "caption": "Laminar and turbulent flow"
+  }
+ ],
+ "PIO 214|Haemodynamics: flow, pressure and resistance|Viscosity and haematocrit": [
+  {
+   "name": "nf-phs205-140-3",
+   "caption": "What changes blood viscosity"
+  }
+ ],
+ "PIO 214|Haemodynamics: flow, pressure and resistance|Compliance and the arterial pulse": [
+  {
+   "name": "nf-phs205-140-4",
+   "caption": "Compliance and the pulse"
+  }
+ ],
+ "PIO 214|Arterial blood pressure and its control|Measurement and normal values": [
+  {
+   "name": "nf-phs205-150-1",
+   "caption": "Blood pressure numbers"
+  }
+ ],
+ "PIO 214|Arterial blood pressure and its control|Short-term nervous regulation": [
+  {
+   "name": "nf-phs205-150-2",
+   "caption": "The baroreceptor reflex"
+  }
+ ],
+ "PIO 214|Arterial blood pressure and its control|Hormonal and long-term regulation": [
+  {
+   "name": "nf-phs205-150-3",
+   "caption": "The renin-angiotensin chain"
+  }
+ ],
+ "PIO 214|Arterial blood pressure and its control|Hypertension": [
+  {
+   "name": "nf-phs205-150-4",
+   "caption": "Hypertension: causes and damage"
+  }
+ ],
+ "PIO 214|Baroreceptors and short-term control of blood pressure|The baroreceptor reflex": [
+  {
+   "name": "nf-phs205-160-1",
+   "caption": "Baroreceptor reflex pathway"
+  }
+ ],
+ "PIO 214|Baroreceptors and short-term control of blood pressure|Chemoreceptors and other rapid mechanisms": [
+  {
+   "name": "nf-phs205-160-2",
+   "caption": "Backup pressure mechanisms"
+  }
+ ],
+ "PIO 214|Baroreceptors and short-term control of blood pressure|The baroreflex in posture and disease": [
+  {
+   "name": "nf-phs205-160-3",
+   "caption": "When the baroreflex is tested or fails"
+  }
+ ],
+ "PIO 214|Clinical Level: Vessels and blood pressure control|Case review: Blood vessels, smooth muscle and endothelium": [
+  {
+   "name": "nf-phs205-170-1",
+   "caption": "Match vessel to job"
+  }
+ ],
+ "PIO 214|Clinical Level: Vessels and blood pressure control|Case review: Haemodynamics: flow, pressure and resistance": [
+  {
+   "name": "nf-phs205-170-2",
+   "caption": "Flow and resistance review"
+  }
+ ],
+ "PIO 214|Clinical Level: Vessels and blood pressure control|Case review: Baroreceptors and short-term control of blood pressure": [
+  {
+   "name": "nf-phs205-170-3",
+   "caption": "Baroreceptor review"
+  }
+ ],
+ "PIO 214|The renin-angiotensin-aldosterone system and long-term pressure control|Renin, angiotensin and aldosterone": [
+  {
+   "name": "nf-phs205-180-1",
+   "caption": "Renin-angiotensin-aldosterone chain"
+  }
+ ],
+ "PIO 214|The renin-angiotensin-aldosterone system and long-term pressure control|Pressure natriuresis and other long-term controls": [
+  {
+   "name": "nf-phs205-180-2",
+   "caption": "Long-term pressure control by the kidney"
+  }
+ ],
+ "PIO 214|The renin-angiotensin-aldosterone system and long-term pressure control|Drugs acting on the renin-angiotensin system": [
+  {
+   "name": "nf-phs205-180-3",
+   "caption": "Renin-angiotensin drugs"
+  }
+ ],
+ "PIO 214|Measuring blood pressure, hypertension and hypotension|Pulse pressure and measurement": [
+  {
+   "name": "nf-phs205-190-1",
+   "caption": "Pressure terms and the cuff method"
+  }
+ ],
+ "PIO 214|Measuring blood pressure, hypertension and hypotension|Hypertension and hypotension": [
+  {
+   "name": "nf-phs205-190-2",
+   "caption": "High and low blood pressure"
+  }
+ ],
+ "PIO 214|Measuring blood pressure, hypertension and hypotension|Causes and consequences of hypertension": [
+  {
+   "name": "nf-phs205-190-3",
+   "caption": "Hypertension: causes and results"
+  }
+ ],
+ "PIO 214|The venous system and venous return|Venous pressure and reservoir function": [
+  {
+   "name": "nf-phs205-200-1",
+   "caption": "Veins as a reservoir"
+  }
+ ],
+ "PIO 214|The venous system and venous return|Venous return mechanisms": [
+  {
+   "name": "nf-phs205-200-2",
+   "caption": "What returns blood to the heart"
+  }
+ ],
+ "PIO 214|The venous system and venous return|Venous disorders": [
+  {
+   "name": "nf-phs205-200-3",
+   "caption": "Venous disorders"
+  }
+ ],
+ "PIO 214|The venous system and venous return|Measuring venous pressure": [
+  {
+   "name": "nf-phs205-200-4",
+   "caption": "Reading the jugular venous pressure"
+  }
+ ],
+ "PIO 214|Central venous pressure and the jugular venous pulse|Central venous pressure and venous return": [
+  {
+   "name": "nf-phs205-210-1",
+   "caption": "Central venous pressure and return"
+  }
+ ],
+ "PIO 214|Central venous pressure and the jugular venous pulse|The jugular venous pulse": [
+  {
+   "name": "nf-phs205-210-2",
+   "caption": "The jugular pulse in order"
+  }
+ ],
+ "PIO 214|Central venous pressure and the jugular venous pulse|Raised venous pressure and its signs": [
+  {
+   "name": "nf-phs205-210-3",
+   "caption": "Signs in the neck veins"
+  }
+ ],
+ "PIO 214|Clinical Level: Pressure regulation and venous return|Case review: The renin-angiotensin-aldosterone system and long-term pressure control": [
+  {
+   "name": "nf-phs205-220-1",
+   "caption": "Renin-angiotensin review"
+  }
+ ],
+ "PIO 214|Clinical Level: Pressure regulation and venous return|Case review: Measuring blood pressure, hypertension and hypotension": [
+  {
+   "name": "nf-phs205-220-2",
+   "caption": "Blood pressure measurement review"
+  }
+ ],
+ "PIO 214|Clinical Level: Pressure regulation and venous return|Case review: Central venous pressure and the jugular venous pulse": [
+  {
+   "name": "nf-phs205-220-3",
+   "caption": "Venous pressure review"
+  }
+ ],
+ "PIO 214|Capillary exchange and organ blood flow|Capillary structure and exchange": [
+  {
+   "name": "nf-phs205-230-1",
+   "caption": "Three kinds of capillary"
+  }
+ ],
+ "PIO 214|Capillary exchange and organ blood flow|Starling forces and oedema": [
+  {
+   "name": "nf-phs205-230-2",
+   "caption": "Fluid movement across the capillary"
+  }
+ ],
+ "PIO 214|Capillary exchange and organ blood flow|Local control of blood flow": [
+  {
+   "name": "nf-phs205-230-3",
+   "caption": "Local control of flow"
+  }
+ ],
+ "PIO 214|Capillary exchange and organ blood flow|Skin, skeletal muscle and splanchnic flow": [
+  {
+   "name": "nf-phs205-230-4",
+   "caption": "Share of cardiac output at rest"
+  }
+ ],
+ "PIO 214|Starling forces, oedema and lymph flow|The Starling forces": [
+  {
+   "name": "nf-phs205-240-1",
+   "caption": "Starling forces"
+  }
+ ],
+ "PIO 214|Starling forces, oedema and lymph flow|Oedema and lymph": [
+  {
+   "name": "nf-phs205-240-2",
+   "caption": "From filtration to oedema"
+  }
+ ],
+ "PIO 214|Starling forces, oedema and lymph flow|Causes of oedema in practice": [
+  {
+   "name": "nf-phs205-240-3",
+   "caption": "Causes of oedema and the force they disturb"
+  }
+ ],
+ "PIO 214|Local control of blood flow|Autoregulation and metabolic control": [
+  {
+   "name": "nf-phs205-250-1",
+   "caption": "Autoregulation and metabolic control"
+  }
+ ],
+ "PIO 214|Local control of blood flow|Endothelial and humoral control": [
+  {
+   "name": "nf-phs205-250-2",
+   "caption": "Local chemical controls"
+  }
+ ],
+ "PIO 214|Local control of blood flow|Local control in different organs": [
+  {
+   "name": "nf-phs205-250-3",
+   "caption": "Each organ's main control"
+  }
+ ],
+ "PIO 214|Clinical Level: Blood pressure, venous return and capillary exchange|Case: hypertension and its control": [
+  {
+   "name": "nf-phs205-260-1",
+   "caption": "Controlling high blood pressure"
+  }
+ ],
+ "PIO 214|Clinical Level: Blood pressure, venous return and capillary exchange|Case: swollen legs and venous return": [
+  {
+   "name": "nf-phs205-260-2",
+   "caption": "Causes of swollen legs"
+  }
+ ],
+ "PIO 214|Coronary and cerebral circulation|Coronary circulation": [
+  {
+   "name": "nf-phs205-270-1",
+   "caption": "Coronary arteries"
+  }
+ ],
+ "PIO 214|Coronary and cerebral circulation|Ischaemic heart disease": [
+  {
+   "name": "nf-phs205-270-2",
+   "caption": "Angina and infarction"
+  }
+ ],
+ "PIO 214|Coronary and cerebral circulation|Cerebral circulation": [
+  {
+   "name": "nf-phs205-270-3",
+   "caption": "Supply and control of the brain's blood flow"
+  }
+ ],
+ "PIO 214|Coronary and cerebral circulation|Pulmonary circulation": [
+  {
+   "name": "nf-phs205-270-4",
+   "caption": "The low-pressure lung circuit"
+  }
+ ],
+ "PIO 214|Ischaemic heart disease and myocardial infarction|Coronary supply and demand": [
+  {
+   "name": "nf-phs205-280-1",
+   "caption": "Supply and demand"
+  }
+ ],
+ "PIO 214|Ischaemic heart disease and myocardial infarction|Infarction and its consequences": [
+  {
+   "name": "nf-phs205-280-2",
+   "caption": "From plaque to complications"
+  }
+ ],
+ "PIO 214|Ischaemic heart disease and myocardial infarction|Investigation and treatment of ischaemic heart disease": [
+  {
+   "name": "nf-phs205-280-3",
+   "caption": "Investigating and treating ischaemic heart disease"
+  }
+ ],
+ "PIO 214|Cardiovascular responses to exercise and posture|Dynamic exercise": [
+  {
+   "name": "nf-phs205-290-1",
+   "caption": "Responses to dynamic exercise"
+  }
+ ],
+ "PIO 214|Cardiovascular responses to exercise and posture|Isometric exercise and training": [
+  {
+   "name": "nf-phs205-290-2",
+   "caption": "Isometric effort and training"
+  }
+ ],
+ "PIO 214|Cardiovascular responses to exercise and posture|Postural change and orthostasis": [
+  {
+   "name": "nf-phs205-290-3",
+   "caption": "Standing up"
+  }
+ ],
+ "PIO 214|Cardiovascular responses to exercise and posture|Temperature, ageing and altitude": [
+  {
+   "name": "nf-phs205-290-4",
+   "caption": "Heat, cold, age and altitude"
+  }
+ ],
+ "PIO 214|Foetal circulation and congenital heart shunts|The foetal circulation": [
+  {
+   "name": "nf-phs205-300-1",
+   "caption": "Route of blood before birth"
+  }
+ ],
+ "PIO 214|Foetal circulation and congenital heart shunts|Changes at birth and congenital shunts": [
+  {
+   "name": "nf-phs205-300-2",
+   "caption": "After birth and shunts"
+  }
+ ],
+ "PIO 214|Foetal circulation and congenital heart shunts|Other congenital heart defects": [
+  {
+   "name": "nf-phs205-300-3",
+   "caption": "Obstructive and duct-dependent defects"
+  }
+ ],
+ "PIO 214|Clinical Level: Coronary flow, exercise and shock|Case: angina and organ blood flow": [
+  {
+   "name": "nf-phs205-310-1",
+   "caption": "Angina and organ flow"
+  }
+ ],
+ "PIO 214|Clinical Level: Coronary flow, exercise and shock|Case: exercise, bleeding and shock": [
+  {
+   "name": "nf-phs205-310-2",
+   "caption": "Exercise, haemorrhage and shock"
+  }
+ ],
+ "PIO 214|Haemorrhage, circulatory shock and heart failure|Circulatory shock": [
+  {
+   "name": "nf-phs205-320-1",
+   "caption": "Types of shock"
+  }
+ ],
+ "PIO 214|Haemorrhage, circulatory shock and heart failure|Haemorrhage and compensation": [
+  {
+   "name": "nf-phs205-320-2",
+   "caption": "Classes of haemorrhage"
+  }
+ ],
+ "PIO 214|Haemorrhage, circulatory shock and heart failure|Treatment of shock": [
+  {
+   "name": "nf-phs205-320-3",
+   "caption": "Treating shock by type"
+  }
+ ],
+ "PIO 214|Haemorrhage, circulatory shock and heart failure|Heart failure management": [
+  {
+   "name": "nf-phs205-320-4",
+   "caption": "Drugs and devices in heart failure"
+  }
+ ],
+ "PIO 214|Drugs acting on the heart and blood vessels|Drugs that act on the heart": [
+  {
+   "name": "nf-phs205-330-1",
+   "caption": "Heart drugs"
+  }
+ ],
+ "PIO 214|Drugs acting on the heart and blood vessels|Drugs that act on the vessels and blood pressure": [
+  {
+   "name": "nf-phs205-330-2",
+   "caption": "Drugs that lower blood pressure"
+  }
+ ],
+ "PIO 214|Drugs acting on the heart and blood vessels|Drugs that act on clotting and lipids": [
+  {
+   "name": "nf-phs205-330-3",
+   "caption": "Antithrombotic and lipid drugs"
+  }
+ ],
+ "PIO 214|The circulation in pregnancy, ageing and altitude|Cardiovascular changes in pregnancy": [
+  {
+   "name": "nf-phs205-340-1",
+   "caption": "Changes in pregnancy"
+  }
+ ],
+ "PIO 214|The circulation in pregnancy, ageing and altitude|Ageing and the cardiovascular system": [
+  {
+   "name": "nf-phs205-340-2",
+   "caption": "Ageing of vessels and heart"
+  }
+ ],
+ "PIO 214|The circulation in pregnancy, ageing and altitude|The circulation at high altitude and in diving": [
+  {
+   "name": "nf-phs205-340-3",
+   "caption": "Adapting to altitude"
+  }
+ ]
+}
