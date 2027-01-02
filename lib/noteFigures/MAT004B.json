@@ -1,1 +1,68 @@
-{}
+{
+ "MAT 004B|Simple and compound interest|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat004b-s-int-plan",
+   "caption": "Interest: the plan for the chapter"
+  }
+ ],
+ "MAT 004B|Time value of money|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat004b-s-tvm-plan",
+   "caption": "Time value of money: the plan for the chapter"
+  }
+ ],
+ "MAT 004B|Annuities and perpetuities|EXAM TIP": [
+  {
+   "name": "nf-mat004b-s-ann-timing",
+   "caption": "Ordinary annuity, annuity due and deferred annuity on a time line"
+  }
+ ],
+ "MAT 004B|Sinking funds and loan amortization|EXAM TIP": [
+  {
+   "name": "nf-mat004b-s-loan-check",
+   "caption": "Check an amortisation table: interest plus principal equals the instalment"
+  }
+ ],
+ "MAT 004B|Inventory and turnover|5.4 STOCK TURNOVER AND DAYS OF INVENTORY": [
+  {
+   "name": "nf-mat004b-s-inv-turnover",
+   "caption": "Turnover = cost of goods sold / average inventory; days = 365 / turnover"
+  }
+ ],
+ "MAT 004B|Inventory and turnover|EXAM TIP": [
+  {
+   "name": "nf-mat004b-s-inv-average",
+   "caption": "Use average inventory, and state times or days"
+  }
+ ],
+ "MAT 004B|Marginal concepts and elasticity|COMMON MISTAKE": [
+  {
+   "name": "nf-mat004b-s-elast-mistake",
+   "caption": "Elasticity is a pure number, usually negative for demand; inelastic still changes"
+  }
+ ],
+ "MAT 004B|Production and cost functions, revenue and break-even|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat004b-s-prod-plan",
+   "caption": "Production and cost: the plan for the chapter"
+  }
+ ],
+ "MAT 004B|Consumer and producer surplus, mpc and mps, business growth and decay|EXAM TIP": [
+  {
+   "name": "nf-mat004b-s-growth-model",
+   "caption": "Growing 8 percent a year is not the same as growing continuously at 8 percent"
+  }
+ ],
+ "MAT 004B|Linear programming|WHAT YOU WILL LEARN": [
+  {
+   "name": "nf-mat004b-s-lp-plan",
+   "caption": "Linear programming: the plan for the chapter"
+  }
+ ],
+ "MAT 004B|Linear programming|EXAM TIP": [
+  {
+   "name": "nf-mat004b-s-lp-marks",
+   "caption": "Mark the corner points and test the objective at each one"
+  }
+ ]
+}
